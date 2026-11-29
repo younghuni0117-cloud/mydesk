@@ -46,3 +46,14 @@ The first flex/grid conversion could leave the percentage-height grid without a 
 A double click/double tap enters node text editing, while a single click still selects. Release-time node tap tracking handles pointer-capture retargeting so desktop and touch input can use the same gesture. The visible right resize marker is reduced to a 3×9px graphic while retaining a larger invisible interaction target and inverse zoom scaling.
 
 Dropping a moving node on an unrelated node highlights that destination, replaces incoming parent edges to the moved root with the new parent edge, retains descendant links, and positions the moved subtree alongside its parent. Self/descendant drops and new cycles are rejected. One pre-drag undo snapshot covers both movement and parenting. Positions, text and data schemas otherwise remain unchanged. Graph/layout/connection/synchronization tests pass 14/14. Existing older manual browser fixtures describe pre-sync/no-double-click editing behavior and are not validation of this update; live desktop/touch gestures remain unverified in this environment.
+
+## AI 기술 체계도 (aiMap1)
+
+- 신규 독립 맵 `ai-technology-map-v1`, 영문명 AI Technology Map. 9개 주요 분야를 포함한 256개 노드와 255개 부모→자식 연결. 기존 공유 라이브러리에 맵 하나만 원자적으로 append하며 기존 맵과 activeId는 유지한다. 방문할 때마다 재삽입하지 않으므로 사용자 편집/삭제를 존중한다.
+- 기본 화면에는 AI 루트와 9개 주요 분류만 표시한다. 새 계층형 맵은 한 번 클릭/터치로 분기 펼침·접힘, 두 번 클릭/터치로 글 편집. 명시적 `＋/− 하위 개수` 버튼도 제공한다. 기존 맵의 한 번 클릭 선택 동작은 유지하며, 원하는 경우 같은 분기 버튼으로 접을 수 있다.
+- `collapsedIds`, `layoutMode`, `layoutBaseline`은 선택적 맵 필드다. 새 맵에서 펼침·접힘 시 표시 노드만 계층 배치하며 수동 이동 오프셋을 유지한다. 기존 맵 좌표는 자동 재배치하지 않는다. 숨겨진 자손도 상위 드래그 시 함께 이동한다. 접힌 부모에 자식 추가 시 자동으로 펼친다.
+- 노드별 `nodeType`으로 알고리즘, 모델 구조, 모델 계열, 학습 방법, 플랫폼, 응용 등을 구별한다. 상세 글은 공란/`descriptionStatus: unwritten`으로 시작하고 하단 편집기에 미작성 안내를 표시한다. 설명을 입력하고 저장하면 written으로 바뀐다. 임의의 기술 설명을 만들지 않는다.
+- BC/모방학습은 RL 알고리즘과 구분한 관련 학습 기술 분기에 배치한다. GA/CEM/CMA-ES는 독립 최적화 분기에 둔다. 계층은 완전한 배타적 분류가 아니므로 여러 영역에서 쓰이는 기술은 문맥별 별도 노드로 나타난다.
+- 향후 비계층 관계를 위한 `relations: []` 필드만 마련했다. 관계선/검색/필터/알고리즘 상세 설명은 이번 1차 범위에 포함하지 않는다.
+- 저장·기기 연결·접근 권한·기존 스키마는 유지한다. 새로 연결된 기기는 기존 동기화 poll로 추가 맵과 펼침 상태를 수신한다. 데이터가 기기마다 강제 공개되는 구조로 변경하지 않는다.
+- Node 단위 테스트는 분기 상태, 편집 위치 오프셋, 기존 좌표 보존, 숨은 자손 이동, 저장 직렬화, 실제 seed의 기기 간 동기화를 포함한다. 현재 환경에 `cua_repl.js`가 없어 실제 브라우저/폴드 기기 터치 검증은 하지 못했다.
