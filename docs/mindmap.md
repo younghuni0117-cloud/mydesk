@@ -57,3 +57,14 @@ Dropping a moving node on an unrelated node highlights that destination, replace
 - 향후 비계층 관계를 위한 `relations: []` 필드만 마련했다. 관계선/검색/필터/알고리즘 상세 설명은 이번 1차 범위에 포함하지 않는다.
 - 저장·기기 연결·접근 권한·기존 스키마는 유지한다. 새로 연결된 기기는 기존 동기화 poll로 추가 맵과 펼침 상태를 수신한다. 데이터가 기기마다 강제 공개되는 구조로 변경하지 않는다.
 - Node 단위 테스트는 분기 상태, 편집 위치 오프셋, 기존 좌표 보존, 숨은 자손 이동, 저장 직렬화, 실제 seed의 기기 간 동기화를 포함한다. 현재 환경에 `cua_repl.js`가 없어 실제 브라우저/폴드 기기 터치 검증은 하지 못했다.
+
+### 기술 끝단 설명 박스 (explanation1)
+
+`mindmap-ai-explanations.mjs`는 기존 AI 맵의 196개 기술 끝단에 한국어 정의 박스를 각각 연결한다. 설명은 명시적으로 두 줄이며, 420px 너비에서 화면 글꼴에 따라 자연스럽게 추가 줄바꿈된다. 박스는 기존 편집기로 수정·이동·너비 조절할 수 있다. 추가 후 452개 노드/451개 연결로 기존 500개 제한 내에 있다.
+
+- 원래 기술 노드·상세 글·폭·좌표와 기존 연결은 수정하지 않는다. 새 노드 ID는 `<기술ID>-explanation`이며 재적용해도 중복 생성하거나 사용자 설명을 덮어쓰지 않는다.
+- 설명을 가진 기술은 처음에는 접어 두어 기술 박스의 `＋ 1`로 설명을 펼친다. 기존 상위 분류의 펼침 상태는 유지한다. 새 설명은 `nodeType: explanation`, `explains: 기술ID`로 구분한다.
+- 서버 등록 시 revision 비교로 동시 수정을 감지하고, AI 맵만 변경한다. 다른 맵과 activeId는 유지한다. 별도 저장소·권한·기기 연결 방식은 추가하지 않는다.
+- 요약은 개념 이해용이며 실제 구현법·수식·API 또는 학습 성공을 보장하는 설명이 아니다. 플랫폼·모델 계열의 라이선스와 기능은 개별 버전을 확인한다.
+
+내용 검토 참고: [scikit-learn 지도학습](https://scikit-learn.org/stable/supervised_learning.html), [군집화](https://scikit-learn.org/stable/modules/clustering.html), [차원 축소](https://scikit-learn.org/stable/modules/decomposition.html), [이상 탐지](https://scikit-learn.org/stable/modules/outlier_detection.html), [Spinning Up RL 분류](https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html), [PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html), [SAC](https://spinningup.openai.com/en/latest/algorithms/sac.html), [Transformer 원 논문](https://arxiv.org/abs/1706.03762), [FNO 원 논문](https://arxiv.org/abs/2010.08895), [PhysicsNeMo](https://docs.nvidia.com/physicsnemo/latest/index.html), [pymoo](https://www.pymoo.org/algorithms/list.html), [에이전트와 워크플로](https://www.anthropic.com/research/building-effective-agents). 직접 인용 없이 짧은 한국어 설명으로 작성했다.
