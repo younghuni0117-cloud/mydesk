@@ -15,7 +15,7 @@ export class SnakeGame{
  step(){if(this.phase!=='running'||this.paused)return;this.previous=this.snake.map(p=>({...p}));if(this.turns.length)this.direction=this.turns.shift();this.ensureBoss();const d=DIRECTIONS[this.direction],head={x:this.snake[0].x+d.x,y:this.snake[0].y+d.y},bonusIndex=this.bonusApples.findIndex(p=>sameCell(p,head)),growing=sameCell(head,this.food)||bonusIndex>=0,body=growing?this.snake:this.snake.slice(0,-1);
   if(head.x<0||head.y<0||head.x>=this.config.columns||head.y>=this.config.rows||body.some(p=>sameCell(p,head))){this.crash('벽 / 몸 충돌');return;}
   if(this.bossCells().some(p=>sameCell(p,head))){this.crash('보스 충돌');return;}this.snake.unshift(head);if(growing){this.score+=this.config.pointsPerFood;this.foods++;if(bonusIndex>=0){this.bonusApples.splice(bonusIndex,1);if(this.frenzyLeft>0){const p=this.placeFood(true);if(p)this.bonusApples.push(p);}}else this.food=this.placeFood();this.lastEvent='food';if(!this.food&&!this.boss&&!this.bonusApples.length&&!this.bomb){this.phase='won';this.lastEvent='won';}}else{this.snake.pop();this.lastEvent='move';}
-  if(sameCell(head,this.bomb)&&this.boss){this.bomb=null;this.boss.collected++;this.bombTimer=0;this.lastEvent='bomb';if(this.boss.collected>=this.boss.required){this.defeatedBosses++;this.boss=null;this.lastEvent='boss-defeated';}}
+  if(sameCell(head,this.bomb)&&this.boss){this.bomb=null;this.boss.collected++;this.bombTimer=this.config.bombInterval;this.lastEvent='bomb';if(this.boss.collected>=this.boss.required){this.defeatedBosses++;this.boss=null;this.lastEvent='boss-defeated';}}
   this.ensureBoss();this.moveBoss();
  }
  bossCells(b=this.boss){if(!b)return[];const cells=[];for(let y=0;y<b.size;y++)for(let x=0;x<b.size;x++)cells.push({x:b.x+x,y:b.y+y});return cells;}
