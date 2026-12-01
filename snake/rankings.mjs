@@ -1,0 +1,4 @@
+export const RANKING_KEY='mydesk.snake.rankings.v1';
+export const sortRankings=rows=>[...rows].sort((a,b)=>b.score-a.score||a.time-b.time||a.id.localeCompare(b.id));
+export function readRankings(storage){try{const rows=JSON.parse(storage.getItem(RANKING_KEY)||'[]');return Array.isArray(rows)?sortRankings(rows.filter(r=>r&&typeof r.id==='string'&&Number.isSafeInteger(r.score)&&r.score>=0&&Number.isFinite(r.time)&&typeof r.character==='string'&&typeof r.cause==='string').map(r=>({...r,bosses:Number.isSafeInteger(r.bosses)&&r.bosses>=0?r.bosses:0}))):[];}catch{return[];}}
+export function recordRanking(storage,record,current=[]){let rows=sortRankings([...current,...readRankings(storage)].filter((r,i,all)=>all.findIndex(a=>a.id===r.id)===i));if(!rows.some(r=>r.id===record.id))rows.push(record);rows=sortRankings(rows);try{storage.setItem(RANKING_KEY,JSON.stringify(rows));return{rows,saved:true};}catch{return{rows,saved:false};}}
