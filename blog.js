@@ -35,7 +35,9 @@ function privacyFields(){
 }
 $('post-private').onchange=privacyFields;
 function dates(post){return `<time datetime="${esc(post.created_at)}">등록 ${displayDate(post.created_at)}</time>`;}
-function controls(post){return managementKey?`<div class="blog-actions"><button data-edit="${esc(post.id)}">수정</button><button data-move="${esc(post.id)}">이동</button><button data-delete="${esc(post.id)}">삭제</button></div>`:'';}
+function controls(post){
+ if (managementKey && postMenuId(post) === 'social-hourly-jobs') return `<div class="blog-actions"><button data-delete="${esc(post.id)}">삭제</button></div>`;
+ return managementKey?`<div class="blog-actions"><button data-edit="${esc(post.id)}">수정</button><button data-move="${esc(post.id)}">이동</button><button data-delete="${esc(post.id)}">삭제</button></div>`:'';}
 function render(){
  adminUI();
  const chosen=postId?posts.find(p=>p.id===postId):null,id=chosen?postMenuId(chosen):selectedMenu,menu=menus.find(m=>m.id===id);
