@@ -68,3 +68,7 @@ Dropping a moving node on an unrelated node highlights that destination, replace
 - 요약은 개념 이해용이며 실제 구현법·수식·API 또는 학습 성공을 보장하는 설명이 아니다. 플랫폼·모델 계열의 라이선스와 기능은 개별 버전을 확인한다.
 
 내용 검토 참고: [scikit-learn 지도학습](https://scikit-learn.org/stable/supervised_learning.html), [군집화](https://scikit-learn.org/stable/modules/clustering.html), [차원 축소](https://scikit-learn.org/stable/modules/decomposition.html), [이상 탐지](https://scikit-learn.org/stable/modules/outlier_detection.html), [Spinning Up RL 분류](https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html), [PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html), [SAC](https://spinningup.openai.com/en/latest/algorithms/sac.html), [Transformer 원 논문](https://arxiv.org/abs/1706.03762), [FNO 원 논문](https://arxiv.org/abs/2010.08895), [PhysicsNeMo](https://docs.nvidia.com/physicsnemo/latest/index.html), [pymoo](https://www.pymoo.org/algorithms/list.html), [에이전트와 워크플로](https://www.anthropic.com/research/building-effective-agents). 직접 인용 없이 짧은 한국어 설명으로 작성했다.
+
+### 分기 확장 시 화면 유지 (branchView1)
+
+하위 펼침/접힘은 `fit()`을 호출하지 않는다. 계층 재배치 전후의 선택 부모 좌표 차이만 화면 이동량에 보정하여 누른 박스의 화면 위치와 현재 배율을 유지한다. 뷰포트 ResizeObserver도 연결선/현재 transform만 갱신해 푸터 줄바꿈 같은 크기 변화가 자동 전체 보기를 다시 실행하지 않게 한다. 전체 보기는 기존 버튼과 초기 진입·맵 선택 시 유지한다. 노드/연결/접힘 상태/웹 저장 방식은 그대로다.
