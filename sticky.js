@@ -9,7 +9,7 @@ let key,localAvailable=true;const incoming=new URLSearchParams(location.hash.sli
 const viewKey='mydesk.sticky.view.'+key.slice(-20);let view={x:0,y:0,z:1};try{const saved=JSON.parse(localStorage.getItem(viewKey)||'null');if(saved&&['x','y','z'].every(k=>Number.isFinite(saved[k]))&&saved.z>=.1&&saved.z<=2.5)view=saved;}catch{}
 function boardRect(){const r=board.getBoundingClientRect();return {left:r.left+board.clientLeft,top:r.top+board.clientTop,width:board.clientWidth,height:board.clientHeight};}
 let selected=null,drag=null,pinch=null,listMode='archived',persistTimer,suppressNoteClick=false,deferredRender=false;const elements=new Map(),pointers=new Map();
-const store=new NoteStorage({key,url:SHARED_MODEL_URL.replace(/robot_shared_model$/,'rpc/sticky_board'),apiKey:SHARED_MODEL_KEY,cache:cache(),busy:()=>Boolean(drag||pinch),onchange:render,status:text=>$('save-status').textContent=text});
+const store=new NoteStorage({key,url:SHARED_MODEL_URL.replace(/robot_shared_model$/,'rpc/sticky_board'),apiKey:SHARED_MODEL_KEY,cache:cache(),busy:()=>Boolean(drag||pinch),onchange:render,status:text=>{$('save-status').hidden=false;$('save-status').textContent=text;}});
 function applyView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.z})`;clearTimeout(persistTimer);persistTimer=setTimeout(()=>{try{localStorage.setItem(viewKey,JSON.stringify(view));}catch{$('save-status').textContent='화면 위치 저장 실패 · 메모의 웹 저장 상태를 확인하세요.';}},200);}
 function origin(){const rect=boardRect();return boardPoint({x:rect.left+Math.min(rect.width*.3,160),y:rect.top+70},rect,view);}
 function save(note){note.updatedAt=new Date().toISOString();try{store.queue(note);}catch(e){$('save-status').textContent=e.message;}}
@@ -45,3 +45,57 @@ for(const [id,status]of [['archive-bin','archived'],['trash-bin','trashed']])$(i
 window.addEventListener('hashchange',async()=>{const next=new URLSearchParams(location.hash.slice(1)).get('board');if(validKey(next)&&next!==key){await store.persist();location.reload();}});
 window.addEventListener('online',()=>store.poll());document.addEventListener('visibilitychange',()=>{if(document.hidden)store.flush();else store.poll();});window.addEventListener('beforeunload',e=>{if(store.pending.size&&store.failedLocal){e.preventDefault();e.returnValue='';}});setInterval(()=>{if(!document.hidden&&!drag&&!document.activeElement?.matches('.note-text'))store.poll();},5000);
 applyView();$('new-note').disabled=true;board.inert=true;await store.init();for(const note of store.notes){if(!note.compact){save({...note,width:Math.max(160,note.width*.7),height:Math.max(140,note.height*.7),compact:true});}}render();$('new-note').disabled=false;board.inert=false;if(!localAvailable)$('save-status').textContent='기기 저장소를 사용할 수 없습니다. 이 페이지 주소를 보관해 주세요.';
+
+const connectionBar = document.createElement('div');
+connectionBar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;padding:8px 0';
+const connectButton = node('button', '기기 연결');
+connectButton.type = 'button';
+connectionBar.append(connectButton);
+$('sticky-home-board').prepend(connectionBar);
+const connectionDialog = document.createElement('dialog');
+const connectionTitle = node('h2', '포스트잇 기기 연결');
+const connectionHelp = node('p', '메모가 있는 기기에서 연결 링크를 복사해 다른 기기에서 여세요. 같은 게시판의 메모가 자동으로 동기화됩니다. 이 링크를 가진 사람은 메모를 읽고 수정할 수 있습니다.');
+const connectionURL = document.createElement('input');
+connectionURL.type = 'text';
+connectionURL.readOnly = true;
+connectionURL.setAttribute('aria-label', '현재 게시판 연결 링크');
+connectionURL.style.cssText = 'display:block;width:100%;margin:12px 0';
+const copyConnection = node('button', '연결 링크 복사');
+copyConnection.type = 'button';
+const connectionFeedback = node('p', '');
+connectionFeedback.setAttribute('role', 'status');
+copyConnection.onclick = async () => {
+ try { await navigator.clipboard.writeText(connectionURL.value); connectionFeedback.textContent = '링크를 복사했습니다. 다른 기기에서 이 링크를 여세요.'; }
+ catch { connectionURL.select(); connectionFeedback.textContent = '선택된 링크를 복사해 주세요.'; }
+};
+const importLabel = node('label', '다른 기기의 연결 링크');
+const importConnection = document.createElement('input');
+importConnection.type = 'url';
+importConnection.id = 'sticky-connection-import';
+importLabel.htmlFor = importConnection.id;
+importConnection.style.cssText = 'display:block;width:100%;margin:12px 0';
+const applyConnection = node('button', '이 게시판 연결');
+applyConnection.type = 'button';
+applyConnection.onclick = async () => {
+ let target;
+ try { target = new URL(importConnection.value); } catch { connectionFeedback.textContent = '연결 링크 전체를 입력해 주세요.'; return; }
+ const next = new URLSearchParams(target.hash.slice(1)).get('board');
+ if (target.origin !== location.origin || !validKey(next)) { connectionFeedback.textContent = 'My Desk 게시판 연결 링크를 확인해 주세요.'; return; }
+ await store.flush();
+ await store.persist();
+ if (store.pending.size) { connectionFeedback.textContent = '현재 메모를 웹에 저장한 뒤 다시 연결해 주세요.'; return; }
+ const destination = new URL(location.href);
+ destination.hash = 'board=' + next;
+ location.href = destination.href;
+};
+const closeConnection = node('button', '닫기');
+closeConnection.type = 'button';
+closeConnection.onclick = () => connectionDialog.close();
+connectionDialog.append(connectionTitle, connectionHelp, connectionURL, copyConnection, importLabel, importConnection, applyConnection, closeConnection, connectionFeedback);
+document.body.append(connectionDialog);
+connectButton.onclick = () => {
+ const share = new URL('index.html', location.href);
+ share.hash = 'board=' + key;
+ connectionURL.value = share.href;
+ connectionDialog.showModal();
+};
