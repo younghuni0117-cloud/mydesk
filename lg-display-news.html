@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>LG디스플레이 뉴스 | My Desk</title>
+  <link rel="stylesheet" href="style.css?v=update69">
+  <style>
+    .news-list { padding: 0; list-style: none; }
+    .news-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; padding: 16px 20px; }
+    .news-list h2 { margin: 4px 0 0; font-size: 1rem; }
+    .news-list a:hover, .news-list a:focus-visible { text-decoration: underline; }
+    .news-meta { color: #566474; font-size: .875rem; }
+  </style>
+</head>
+<body data-page="lg-display-news"><a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<aside class="sidebar" id="sidebar" aria-label="사이드 메뉴"><a class="brand" href="index.html"><span class="brand-mark">M<span>·</span></span><span>My Desk<small>나의 정보와 기록</small></span></a><nav aria-label="주 메뉴"><a class="nav-item" data-menu-id="home" href="index.html">홈</a><a class="nav-item" data-menu-id="calendar" href="calendar.html">가족 달력</a><a class="nav-item" data-menu-id="mindmap" href="mindmap.html">마인드맵</a><a class="nav-item" data-menu-id="restaurants" href="restaurants.html">맛집 기록</a><details class="nav-group" data-menu-id="career"><summary><a class="nav-folder-link" href="blog.html?menu=career">커리어</a></summary><div class="nav-submenu"><a class="nav-item" data-menu-id="experienced-jobs" href="blog.html?menu=experienced-jobs">경력직 공고</a></div></details><details class="nav-group" data-menu-id="learning" open><summary><a class="nav-folder-link" href="blog.html?menu=learning">학습정보</a></summary><div class="nav-submenu"><details class="nav-group" data-menu-id="ai"><summary><a class="nav-folder-link" href="blog.html?menu=ai">AI</a></summary><div class="nav-submenu"><a class="nav-item" data-menu-id="reinforcement-learning" href="blog.html?menu=reinforcement-learning">강화학습</a></div></details><details class="nav-group" data-menu-id="simulation"><summary><a class="nav-folder-link" href="blog.html?menu=simulation">Simulation</a></summary><div class="nav-submenu"><a class="nav-item" data-menu-id="physicsnemo" href="blog.html?menu=physicsnemo">PhysicsNeMo</a></div></details></div></details><details class="nav-group" data-menu-id="experiments" open><summary><a class="nav-folder-link" href="blog.html?menu=experiments">강화학습 체험</a></summary><div class="nav-submenu"><a class="nav-item" data-menu-id="maze" href="maze.html">미로 탐험</a><a class="nav-item" data-menu-id="cartpole" href="cartpole-evolution.html">카트폴</a><a class="nav-item" data-menu-id="robot" href="robot.html">로봇 강화학습</a><a class="nav-item" data-menu-id="swing" href="swing.html">그네타기 강화학습</a><a class="nav-item" data-menu-id="neon-jump" href="neon-jump.html">Neon Jump</a></div></details><details class="nav-group" data-menu-id="llm-lab"><summary>LLM 만들기</summary><div class="nav-submenu"><a class="nav-item" data-menu-id="llm-grow" href="llm-lab.html">LLM 성장시키기</a></div></details></nav><a class="nav-manage" href="menus.html">메뉴 관리</a><div class="sidebar-bottom"><span class="owner-dot"></span><div>Personal workspace<small>관심사를 모으고, 배움을 남기는 곳.</small></div></div></aside>
+<button class="sidebar-backdrop" id="sidebar-backdrop" hidden aria-label="메뉴 닫기" tabindex="-1"></button>
+<div class="workspace"><header class="topbar"><div class="topbar-location"><button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="index.html">내 공간</a><span>/</span><span>LG디스플레이 뉴스</span></div><a class="repository-link" href="https://github.com/younghuni0117-cloud/mydesk" target="_blank" rel="noopener noreferrer">GitHub 저장소 <span aria-hidden="true">↗</span></a></header>
+<main id="main-content" tabindex="-1">
+  <header class="page-heading">
+    <h1>LG디스플레이 뉴스</h1>
+  </header>
+  <p id="news-status" role="status">기사를 불러오는 중입니다.</p>
+  <noscript><p>기사 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+  <ul class="news-list" id="news-list" aria-label="기사 목록"></ul>
+</main>
+<footer><a href="index.html">My Desk 홈</a></footer>
+</div>
+<script src="shell.js?v=removeoffice1"></script>
+<script type="module">
+  const status = document.getElementById('news-status');
+  const list = document.getElementById('news-list');
+  try {
+    const response = await fetch('lg-display-news.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('News unavailable');
+    const { articles } = await response.json();
+    const entries = document.createDocumentFragment();
+    for (const article of [...articles].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))) {
+      const url = new URL(article.url);
+      if (!['https:', 'http:'].includes(url.protocol)) continue;
+      const item = document.createElement('li');
+      const meta = document.createElement('div');
+      meta.className = 'news-meta';
+      const date = document.createElement('time');
+      date.dateTime = article.publishedDate;
+      date.textContent = article.publishedDate;
+      meta.append(date, ' · ', article.source);
+      const heading = document.createElement('h2');
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = article.title;
+      heading.append(link);
+      item.append(meta, heading);
+      entries.append(item);
+    }
+    const count = entries.childElementCount;
+    list.replaceChildren(entries);
+    status.hidden = count > 0;
+    status.textContent = count ? '' : '아직 등록된 기사가 없습니다.';
+  } catch {
+    status.textContent = '기사 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+</script>
+</body>
+</html>
