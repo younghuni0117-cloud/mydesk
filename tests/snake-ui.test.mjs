@@ -2,8 +2,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
 import {readRankings,recordRanking} from '../snake/rankings.mjs';
 import {SnakeGame,DIRECTIONS} from '../snake/model.mjs';import {CHARACTERS,unlockedCharacters,readCharacter,saveCharacter} from '../snake/characters.mjs';import {TouchController,readBest,writeBest,BEST_KEY} from '../snake/controller.mjs';
-function mount(){const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>k in o?o[k]:()=>{}}),els=new Map(),frames=new Map(),store=new Map(),events=new EventTarget();let number=0;
- class Element extends EventTarget{constructor(){super();this.hidden=false;this.textContent='';this.open=false;this.classList={add(){},remove(){}};}showModal(){this.open=true;}close(){this.open=false;}getBoundingClientRect(){return{left:0,top:0,width:420,height:600};}getContext(){return drawing;}setPointerCapture(){}focus(){}matches(){return false;}}
+function mount({canvasRect}={}){const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>k in o?o[k]:()=>{}}),els=new Map(),frames=new Map(),store=new Map(),events=new EventTarget();let number=0;
+ class Element extends EventTarget{constructor(){super();this.hidden=false;this.textContent='';this.open=false;this.classList={add(){},remove(){}};}showModal(){this.open=true;}close(){this.open=false;}getBoundingClientRect(){return this===document.getElementById('snake-canvas')&&canvasRect?canvasRect:{left:0,top:0,width:420,height:600};}getContext(){return drawing;}setPointerCapture(){}focus(){}matches(){return false;}}
  const document={hidden:false,activeElement:null,body:{classList:{contains:()=>false}},getElementById(id){if(!els.has(id))els.set(id,new Element());return els.get(id);},addEventListener:events.addEventListener.bind(events)};
  const window=new EventTarget();window.devicePixelRatio=2;window.screen={orientation:new EventTarget()};
  const localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
@@ -39,4 +39,18 @@ test('resize during a live bomb flight preserves logical coordinates, timing and
  const f=a.game.bombFlights[0],before=JSON.stringify(a.game.bombFlightPosition(f));
  a.window.dispatchEvent(new Event('resize'));assert.equal(JSON.stringify(a.game.bombFlightPosition(f)),before);assert.equal(f.elapsed,.25);assert.equal(a.game.boss.collected,0);
  a.get('render()');a.game.advanceBombs(.45);a.get('sync()');assert.equal(a.el('boss-health').value,2);
+});
+
+test('initial Canvas sizing uses the stage even when the absolute Canvas has no layout size yet',()=>{
+ const a=mount({canvasRect:{left:0,top:0,width:0,height:0}});
+ assert.equal(a.get('width'),420);assert.equal(a.get('height'),600);assert.equal(a.el('canvas').width,840);assert.equal(a.el('canvas').height,1200);
+ assert.ok(a.get('board.cell')>1);a.el('play').onclick();a.tick(0);a.tick(200);assert.equal(a.game.phase,'running');assert.ok(a.game.snake[0].x>12);
+});
+test('desktop and Fold viewport changes resize the backing buffer from the host without resetting play',()=>{
+ const a=mount();a.el('play').onclick();a.tick(0);a.tick(200);const state=JSON.stringify(a.game.snake);
+ for(const [w,h] of [[1600,760],[1200,600],[350,650],[780,750],[1000,400]]){
+  a.el('stage').clientWidth=w;a.el('stage').clientHeight=h;a.window.dispatchEvent(new Event('resize'));
+  assert.equal(a.el('canvas').width,w*2);assert.equal(a.el('canvas').height,h*2);assert.equal(JSON.stringify(a.game.snake),state);
+  const b=a.get('board');assert.ok(b.cell*24<=w&&b.cell*24<=h);assert.ok(b.x>=0&&b.y>=0);
+ }
 });

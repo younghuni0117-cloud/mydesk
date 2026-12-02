@@ -9,7 +9,7 @@ const makeRunId=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.rando
 let character;try{character=readCharacter(localStorage,best);}catch{character=CHARACTERS[0];}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function announce(text){$('status').textContent=text;}
-function size(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;width=rect.width;height=rect.height;canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);const cell=Math.min((width-28)/game.config.columns,(height-28)/game.config.rows);board={cell:Math.max(1,cell),x:(width-cell*game.config.columns)/2,y:(height-cell*game.config.rows)/2};controller.clear();render();}
+function size(){const stage=$('stage'),rect=stage.getBoundingClientRect(),dpr=window.devicePixelRatio||1;width=stage.clientWidth??rect.width;height=stage.clientHeight??rect.height;canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);const cell=Math.max(1,Math.min((width-28)/game.config.columns,(height-28)/game.config.rows));board={cell,x:(width-cell*game.config.columns)/2,y:(height-cell*game.config.rows)/2};controller.clear();render();}
 function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
 function setPause(){if(game.paused)game.resume();else game.pause();controller.clear();lastTime=null;sync();requestFrame();}
 function play(){if(['gameover','won'].includes(game.phase))reset();if(game.phase==='ready')game.start();else game.resume();lastTime=null;sync();requestFrame();canvas.focus({preventScroll:true});}
