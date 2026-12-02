@@ -21,3 +21,22 @@ test('orientation changes pause safely and canvas sizing never resets the game',
 test('character picker pauses safely, blocks locked selection, unlocks at a score threshold and preserves chosen skin after restarting',()=>{const a=mount();a.el('play').onclick();a.tick(0);a.el('characters').onclick();assert.ok(a.game.paused);assert.ok(a.el('character-dialog').open);a.get("selectCharacter('royal')");assert.equal(a.get('character.id'),'sprout');a.el('character-close').onclick();a.el('play').onclick();a.game.score=50;a.tick(200);assert.match(a.el('characters').textContent,/새 친구/);a.get("selectCharacter('peach')");assert.equal(a.get('character.id'),'peach');a.el('reset').onclick();assert.equal(a.get('character.id'),'peach');assert.equal(a.game.score,0);assert.ok(a.store.get('mydesk.snake.character.v1')==='peach');});
 
 test('each death adds one ranking entry and reopening the ranking does not duplicate it',()=>{const a=mount();a.el('play').onclick();a.tick(0);a.game.score=40;a.game.snake=[{x:23,y:5},{x:22,y:5}];a.tick(200);assert.equal(a.get('rankings.length'),1);assert.equal(a.get('rankings[0].score'),40);a.el('rankings').onclick();assert.ok(a.el('ranking-dialog').open);assert.match(a.el('ranking-list').innerHTML,/40점/);a.el('ranking-close').onclick();a.el('rankings').onclick();assert.equal(a.get('rankings.length'),1);});
+
+test('boss health bar follows confirmed impacts rather than pickups and hides after defeat',()=>{
+ const a=mount();a.el('play').onclick();a.game.score=100;a.game.ensureBoss();a.game.boss.moveEvery=999;
+ a.get('sync()');assert.equal(a.el('boss-status').hidden,false);assert.equal(a.el('boss-health').max,3);assert.equal(a.el('boss-health').value,3);
+ for(let i=0;i<3;i++){
+  a.game.bomb={x:a.game.snake[0].x+1,y:a.game.snake[0].y};a.game.step();a.get('sync()');
+  assert.equal(a.el('boss-health').value,3-i);
+  a.game.advanceBombs(a.game.config.bombFlightSeconds);a.get('sync()');a.get('render()');
+  if(i<2){assert.equal(a.el('boss-health').value,2-i);assert.equal(a.el('boss-hp').textContent,(2-i)+' / 3');}
+ }
+ assert.equal(a.el('boss-status').hidden,true);assert.match(a.el('status').textContent,/처치/);
+});
+test('resize during a live bomb flight preserves logical coordinates, timing and boss health',()=>{
+ const a=mount();a.el('play').onclick();a.game.score=100;a.game.ensureBoss();a.game.boss.moveEvery=999;
+ a.game.bomb={x:a.game.snake[0].x+1,y:a.game.snake[0].y};a.game.step();a.game.advanceBombs(.25);
+ const f=a.game.bombFlights[0],before=JSON.stringify(a.game.bombFlightPosition(f));
+ a.window.dispatchEvent(new Event('resize'));assert.equal(JSON.stringify(a.game.bombFlightPosition(f)),before);assert.equal(f.elapsed,.25);assert.equal(a.game.boss.collected,0);
+ a.get('render()');a.game.advanceBombs(.45);a.get('sync()');assert.equal(a.el('boss-health').value,2);
+});
