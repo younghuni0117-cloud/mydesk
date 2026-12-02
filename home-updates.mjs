@@ -12,7 +12,7 @@ function render() {
   const row = document.createElement('li');
   const link = document.createElement('a');
   link.href = item.url;
-  link.textContent = item.title;
+  link.textContent = '[' + item.kind + '] ' + item.displayDate + ', ' + item.title;
   link.addEventListener('click', () => {
    read.add(item.key);
    try { localStorage.setItem(storageKey, JSON.stringify([...read])); } catch {}
@@ -32,6 +32,12 @@ async function loadGroup(id, load) {
  catch { errors.add(id); }
  render();
 }
+function jobDate(post) {
+ const date = post.id.match(/^career-jobs-(?:initial-)?(\d{4})(\d{2})(\d{2})/);
+ if (date) return date.slice(1).join('-');
+ const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(post.created_at));
+ return ['year','month','day'].map(type => parts.find(part => part.type === type).value).join('-');
+}
 async function refresh() {
  await Promise.allSettled([
   loadGroup('home-news-updates', async () => {
@@ -41,14 +47,14 @@ async function refresh() {
    return [...data.articles].sort((a,b) => b.publishedDate.localeCompare(a.publishedDate)).map(article => {
     const url = new URL(article.url);
     if (url.protocol !== 'https:') throw Error('Invalid URL');
-    return {key:'news:' + (article.storyKey || url.href), title:article.title, date:article.publishedDate, url:url.href};
+    return {key:'news:' + (article.storyKey || url.href), kind:'뉴스', displayDate:article.publishedDate, title:article.title, date:article.publishedDate, url:url.href};
    });
   }),
   loadGroup('home-job-updates', async () => {
    const endpoint = SHARED_MODEL_URL.replace(/robot_shared_model$/, 'blog_posts');
    const response = await fetch(endpoint + '?select=id,title,created_at&menu_id=eq.experienced-jobs&order=created_at.desc,id.asc', {cache:'no-store',headers:{apikey:SHARED_MODEL_KEY}});
    if (!response.ok) throw Error('Unavailable');
-   return (await response.json()).map(post => ({key:'job:' + post.id,title:post.title,date:post.created_at,url:'blog.html?post=' + encodeURIComponent(post.id)}));
+   return (await response.json()).map(post => ({key:'job:' + post.id,kind:'채용',displayDate:jobDate(post),title:post.title,date:post.created_at,url:'blog.html?post=' + encodeURIComponent(post.id)}));
   })
  ]);
 }
