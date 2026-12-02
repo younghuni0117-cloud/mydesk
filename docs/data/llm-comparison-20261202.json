@@ -1,0 +1,2226 @@
+{
+  "date": "2026-12-02",
+  "checked": "2026-12-02 (Asia/Seoul)",
+  "models": [
+    {
+      "type": "상용 API",
+      "date": "2026-11-17",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1,050,000",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "GPT-6.2 Astra",
+      "family": "OpenAI",
+      "source": [
+        1,
+        2
+      ],
+      "tier": "api",
+      "note": "장기 추론·코딩 후보. 입력/출력 예산과 reasoning 설정 확인.",
+      "scores": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "2026-11-17",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1,050,000",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "GPT-6.2 Sol",
+      "family": "OpenAI",
+      "source": [
+        1,
+        2
+      ],
+      "tier": "api",
+      "note": "지연·비용과 성능의 균형. Astra와 별도 정책/가격 확인.",
+      "scores": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "미확인",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1,050,000",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "GPT-6 Luna",
+      "family": "OpenAI",
+      "source": [
+        1
+      ],
+      "tier": "fast",
+      "note": "고처리량·경량 작업. 복잡한 기술 추론은 상위 모델로 재검토.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "2026-11-09",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Claude Fable 5.2",
+      "family": "Anthropic",
+      "source": [
+        3,
+        4
+      ],
+      "tier": "api",
+      "note": "고난도 추론·복잡한 에이전트",
+      "scores": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "2026-11-09",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Claude Mythos 5.2",
+      "family": "Anthropic",
+      "source": [
+        3,
+        4
+      ],
+      "tier": "api",
+      "note": "검증된 사이버/생명과학 프로그램 접근 제한. 일반 API와 구분",
+      "scores": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "2026-09-22",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "source": [
+        3,
+        5
+      ],
+      "tier": "api",
+      "note": "장문·코딩·깊은 추론",
+      "scores": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "2026-09-28",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "source": [
+        3,
+        5
+      ],
+      "tier": "fast",
+      "note": "업무용 코딩·문서 처리의 균형",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "2026-10-07",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M",
+      "modal": "텍스트·이미지 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Claude Haiku 5.5",
+      "family": "Anthropic",
+      "source": [
+        3,
+        5
+      ],
+      "tier": "fast",
+      "note": "저지연 분류·추출·자동화",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "미확인",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1,048,576 (입력+출력 합계)",
+      "modal": "텍스트·이미지·오디오·영상·PDF 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemini 4 Carbon",
+      "family": "Google",
+      "source": [
+        6,
+        7
+      ],
+      "tier": "api",
+      "note": "모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.",
+      "scores": [
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "미확인",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M (문서 표기)",
+      "modal": "텍스트·이미지·오디오·영상·PDF 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemini 4 Neon",
+      "family": "Google",
+      "source": [
+        6
+      ],
+      "tier": "fast",
+      "note": "모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "미확인",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M (문서 표기)",
+      "modal": "텍스트·이미지·오디오·영상·PDF 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemini 4 Hydrogen",
+      "family": "Google",
+      "source": [
+        6
+      ],
+      "tier": "fast",
+      "note": "모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "미확인",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "1M (문서 표기)",
+      "modal": "텍스트·이미지·오디오·영상·PDF 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemini 4 Argon",
+      "family": "Google",
+      "source": [
+        6
+      ],
+      "tier": "fast",
+      "note": "모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "상용 API",
+      "date": "미확인",
+      "arch": "비공개",
+      "total": "비공개",
+      "active": "비공개",
+      "tokens": "비공개",
+      "context": "입력 1,048,576 / 출력 65,536",
+      "modal": "텍스트·이미지·오디오·영상·PDF 입력 → 텍스트",
+      "license": "상용 서비스 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemini 3.8 Flash",
+      "family": "Google",
+      "source": [
+        8
+      ],
+      "tier": "fast",
+      "note": "이전 주요 Flash 계열. 대량 문서·멀티모달 전처리 후보.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2025-08-05",
+      "arch": "MoE",
+      "total": "21B",
+      "active": "3.6B",
+      "tokens": "미확인",
+      "context": "131,072",
+      "modal": "텍스트 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "gpt-oss-20b",
+      "family": "OpenAI",
+      "p": 21,
+      "source": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "download": "gpt-oss:20b · MXFP4 · 14 GB",
+      "file": 14,
+      "format": "MXFP4(일부 계층 별도 정밀도)",
+      "tier": "mid",
+      "note": "공식 16GB 메모리 실행 설명. Harmony·지원 커널 필요.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2025-08-05",
+      "arch": "MoE",
+      "total": "117B",
+      "active": "5.1B",
+      "tokens": "미확인",
+      "context": "131,072",
+      "modal": "텍스트 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "gpt-oss-120b",
+      "family": "OpenAI",
+      "p": 117,
+      "source": [
+        24,
+        21,
+        25,
+        26
+      ],
+      "download": "gpt-oss:120b · MXFP4 · 65 GB",
+      "file": 65,
+      "format": "MXFP4(일부 계층 별도 정밀도)",
+      "tier": "large",
+      "note": "공식 단일 80GB GPU 실행 설명. 전체 가중치는 117B 규모.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense + PLE",
+      "total": "5.1B(표의 LM 기준; 인코더 별도)",
+      "active": "유효 2.3B(PLE; MoE 활성 아님)",
+      "tokens": "미확인",
+      "context": "128K",
+      "modal": "텍스트·이미지·오디오 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 4 E2B",
+      "family": "Google",
+      "p": 5.1,
+      "source": [
+        9,
+        10,
+        27
+      ],
+      "download": "gemma4:e2b · 4.6–7.5 GB (배포 엔진별)",
+      "tier": "small",
+      "note": "표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense + PLE",
+      "total": "8B(표의 LM 기준; 인코더 별도)",
+      "active": "유효 4.5B(PLE; MoE 활성 아님)",
+      "tokens": "미확인",
+      "context": "128K",
+      "modal": "텍스트·이미지·오디오 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 4 E4B",
+      "family": "Google",
+      "p": 8,
+      "source": [
+        9,
+        10,
+        27
+      ],
+      "download": "gemma4:e4b · 6.6–9.5 GB (배포 엔진별)",
+      "tier": "small",
+      "note": "표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "11.95B(표의 LM 기준; 인코더 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "256K",
+      "modal": "텍스트·이미지·오디오 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 4 12B",
+      "family": "Google",
+      "p": 11.95,
+      "source": [
+        9,
+        10,
+        27
+      ],
+      "download": "gemma4:12b · 7.7–8.0 GB (배포 엔진별)",
+      "tier": "mid",
+      "note": "표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE",
+      "total": "25.2B(표의 LM 기준; 인코더 별도)",
+      "active": "3.8B",
+      "tokens": "미확인",
+      "context": "256K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 4 26B A4B",
+      "family": "Google",
+      "p": 25.2,
+      "source": [
+        9,
+        10,
+        27
+      ],
+      "download": "gemma4:26b · 16–19 GB (배포 엔진별)",
+      "tier": "mid",
+      "note": "표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "30.7B(표의 LM 기준; 인코더 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "256K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 4 31B",
+      "family": "Google",
+      "p": 30.7,
+      "source": [
+        9,
+        10,
+        27
+      ],
+      "download": "gemma4:31b · 19–20 GB (배포 엔진별)",
+      "tier": "mid",
+      "note": "표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "1B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "2T",
+      "context": "32K",
+      "modal": "텍스트 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 3 1B",
+      "family": "Google",
+      "p": 1,
+      "source": [
+        11,
+        28
+      ],
+      "download": "gemma3:1b · 806 MB",
+      "tier": "tiny",
+      "note": "이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "4B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "4T",
+      "context": "128K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 3 4B",
+      "family": "Google",
+      "p": 4,
+      "source": [
+        11,
+        28
+      ],
+      "download": "gemma3:4b · 3.4 GB",
+      "tier": "small",
+      "note": "이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "12B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "12T",
+      "context": "128K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 3 12B",
+      "family": "Google",
+      "p": 12,
+      "source": [
+        11,
+        28
+      ],
+      "download": "gemma3:12b · 8.2 GB",
+      "tier": "mid",
+      "note": "이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "27B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "14T",
+      "context": "128K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 3 27B",
+      "family": "Google",
+      "p": 27,
+      "source": [
+        11,
+        28
+      ],
+      "download": "gemma3:27b · 17 GB",
+      "tier": "mid",
+      "note": "이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "2B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "8K",
+      "modal": "텍스트 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 2 2B",
+      "family": "Google",
+      "p": 2,
+      "source": [
+        12
+      ],
+      "download": "gemma2:2b · 1.6 GB",
+      "tier": "tiny",
+      "note": "이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적.",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "9B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "8K",
+      "modal": "텍스트 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 2 9B",
+      "family": "Google",
+      "p": 9,
+      "source": [
+        12
+      ],
+      "download": "gemma2:9b · 5.4 GB",
+      "tier": "small",
+      "note": "이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "27B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "8K",
+      "modal": "텍스트 → 텍스트",
+      "license": "Gemma 이용약관(독자 라이선스)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Gemma 2 27B",
+      "family": "Google",
+      "p": 27,
+      "source": [
+        12
+      ],
+      "download": "gemma2:27b · 16 GB",
+      "tier": "mid",
+      "note": "이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense FFN·DeltaNet/Attention 혼합",
+      "total": "0.8B(LM 명목 규모; 비전 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "262,144",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Qwen3.5-0.8B",
+      "family": "Alibaba",
+      "p": 0.8,
+      "source": [
+        29,
+        30
+      ],
+      "download": "qwen3.5:0.8b · 1.2–1.3 GB (엔진별)",
+      "tier": "tiny",
+      "note": "Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense FFN·DeltaNet/Attention 혼합",
+      "total": "2B(LM 명목 규모; 비전 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "262,144",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Qwen3.5-2B",
+      "family": "Alibaba",
+      "p": 2,
+      "source": [
+        31,
+        30
+      ],
+      "download": "qwen3.5:2b · 2.7–3.1 GB (엔진별)",
+      "tier": "tiny",
+      "note": "Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense FFN·DeltaNet/Attention 혼합",
+      "total": "4B(LM 명목 규모; 비전 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "262,144; 확장 1,010,000",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Qwen3.5-4B",
+      "family": "Alibaba",
+      "p": 4,
+      "source": [
+        32,
+        30
+      ],
+      "download": "qwen3.5:4b · 3.3–4.0 GB (엔진별)",
+      "tier": "small",
+      "note": "Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense FFN·DeltaNet/Attention 혼합",
+      "total": "9B(LM 명목 규모; 비전 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "262,144; 확장 1,010,000",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Qwen3.5-9B",
+      "family": "Alibaba",
+      "p": 9,
+      "source": [
+        33,
+        30
+      ],
+      "download": "qwen3.5:9b · 6.6–7.6 GB (엔진별)",
+      "tier": "mid",
+      "note": "Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense FFN·DeltaNet/Attention 혼합",
+      "total": "27B(LM 명목 규모; 비전 별도)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "262,144; 확장 1,010,000",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Qwen3.5-27B",
+      "family": "Alibaba",
+      "p": 27,
+      "source": [
+        34,
+        30
+      ],
+      "download": "qwen3.5:27b · 17–20 GB (엔진별)",
+      "tier": "mid",
+      "note": "Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE",
+      "total": "2.4T",
+      "active": "95B",
+      "tokens": "미확인",
+      "context": "262,144; 확장 1,010,000",
+      "modal": "텍스트 → 텍스트",
+      "license": "Qwen3.8-Max 독자 라이선스",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Qwen3.8-2.4T-A95B",
+      "family": "Alibaba",
+      "p": 2400,
+      "source": [
+        15
+      ],
+      "tier": "server",
+      "note": "텍스트 공개 가중치와 비전 지원 API 대응 모델을 구별. 대규모 서버 대상.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE",
+      "total": "109B",
+      "active": "17B",
+      "tokens": "약 40T",
+      "context": "10M",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Llama 4 Community 독자 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Llama 4 Scout",
+      "family": "Meta",
+      "p": 109,
+      "source": [
+        35,
+        36
+      ],
+      "download": "llama4:16x17b · 67 GB",
+      "tier": "server",
+      "ko": 2,
+      "note": "공식 12개 지원 언어에 한국어 미포함. MoE 활성 17B가 전체 메모리 17B라는 뜻은 아님.",
+      "scores": [
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE",
+      "total": "400B",
+      "active": "17B",
+      "tokens": "미확인",
+      "context": "1M",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Llama 4 Community 독자 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Llama 4 Maverick",
+      "family": "Meta",
+      "p": 400,
+      "source": [
+        37,
+        36
+      ],
+      "download": "llama4:128x17b · 245 GB",
+      "tier": "server",
+      "ko": 2,
+      "note": "공식 12개 지원 언어에 한국어 미포함. MoE 활성 17B가 전체 메모리 17B라는 뜻은 아님.",
+      "scores": [
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2024-07-23",
+      "arch": "Dense",
+      "total": "8B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "128K",
+      "modal": "텍스트 → 텍스트",
+      "license": "Llama 3.1 Community 독자 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Llama 3.1 8B Instruct",
+      "family": "Meta",
+      "p": 8,
+      "source": [
+        38,
+        39
+      ],
+      "download": "llama3.1:8b · Q4_K_M · 4.9 GB",
+      "tier": "small",
+      "ko": 2,
+      "note": "이전 Dense 계열. 다국어·상업 이용 세부 조건 재확인.",
+      "scores": [
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2024-07-23",
+      "arch": "Dense",
+      "total": "70B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "128K",
+      "modal": "텍스트 → 텍스트",
+      "license": "Llama 3.1 Community 독자 약관",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Llama 3.1 70B Instruct",
+      "family": "Meta",
+      "p": 70,
+      "source": [
+        40,
+        41
+      ],
+      "download": "실제 용량 미확인",
+      "tier": "large",
+      "ko": 2,
+      "note": "이전 Dense 계열. 다국어·상업 이용 세부 조건 재확인.",
+      "scores": [
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE + Engram",
+      "total": "552B backbone + 196B Engram; 전체 집계 미확인",
+      "active": "미확인",
+      "tokens": "45T(기반 V4.1-Flash 설명)",
+      "context": "1M",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "MIT",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "family": "DeepSeek",
+      "source": [
+        42,
+        43
+      ],
+      "tier": "server",
+      "note": "1017 갱신판. 기반 카드의 하위 구성 수치를 전체/활성 파라미터로 대체하지 않음.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE",
+      "total": "671B",
+      "active": "37B",
+      "tokens": "미확인",
+      "context": "128K",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1 (초기판)",
+      "family": "DeepSeek",
+      "p": 671,
+      "source": [
+        13
+      ],
+      "tier": "server",
+      "note": "추론 중심 초기판. R1-0528 및 Distill과 평가값을 섞지 않음.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "1.5B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "미확인",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT + 원본 Qwen 조건 확인",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "family": "DeepSeek",
+      "p": 1.5,
+      "source": [
+        13,
+        44
+      ],
+      "tier": "tiny",
+      "note": "원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.",
+      "scores": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "7B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "미확인",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT + 원본 Qwen 조건 확인",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1-Distill-Qwen-7B",
+      "family": "DeepSeek",
+      "p": 7,
+      "source": [
+        13,
+        45
+      ],
+      "tier": "small",
+      "note": "원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "14B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "미확인",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT + 원본 Qwen 조건 확인",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1-Distill-Qwen-14B",
+      "family": "DeepSeek",
+      "p": 14,
+      "source": [
+        13,
+        46
+      ],
+      "tier": "mid",
+      "note": "원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "32B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "미확인",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT + 원본 Qwen 조건 확인",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1-Distill-Qwen-32B",
+      "family": "DeepSeek",
+      "p": 32,
+      "source": [
+        13,
+        47
+      ],
+      "tier": "mid",
+      "note": "원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "70B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "미확인",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT + 원본 Llama 라이선스",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1-Distill-Llama-70B",
+      "family": "DeepSeek",
+      "p": 70,
+      "source": [
+        13,
+        48
+      ],
+      "tier": "large",
+      "note": "Llama 기반 증류. MIT만으로 원본 조건이 없어지지 않음.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "8.19B(배포 카드)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "미확인",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT + Qwen3 조건",
+      "minRAM": "미확인(실측 없음)",
+      "name": "DeepSeek-R1-0528-Qwen3-8B",
+      "family": "DeepSeek",
+      "p": 8.19,
+      "source": [
+        49,
+        50
+      ],
+      "download": "deepseek-r1:8b · Q4_K_M · 5.2 GB",
+      "tier": "small",
+      "note": "현재 Ollama :8b는 Qwen3 기반. 원본 Distill-Llama-8B 점수를 이 태그에 대입하지 않음.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "API preview 2026-10-06; 가중치 출시일 미확인",
+      "arch": "MoE",
+      "total": "약 1T",
+      "active": "49B(임베딩/출력 제외); 52B(포함)",
+      "tokens": "미확인",
+      "context": "1M",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Mistral Ecosystem Open-Weight; MaaS 별도 상용 계약",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Mistral Large 4",
+      "family": "Mistral AI",
+      "p": 1000,
+      "source": [
+        16,
+        17
+      ],
+      "tier": "server",
+      "note": "가중치 공개 확인. 공개 가중치와 무제약 오픈소스를 동일시하지 않음.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2026-03-16",
+      "arch": "MoE",
+      "total": "119B",
+      "active": "6.5B",
+      "tokens": "미확인",
+      "context": "256K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Mistral Small 4",
+      "family": "Mistral AI",
+      "p": 119,
+      "source": [
+        51,
+        52
+      ],
+      "tier": "large",
+      "note": "이름은 Small이지만 전체 가중치는 119B. 비전·추론·도구 활용 통합.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "8B(LM 명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "256K",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Ministral 3 8B Instruct",
+      "family": "Mistral AI",
+      "p": 8,
+      "source": [
+        53,
+        54
+      ],
+      "download": "ministral-3:8b · 6.0 GB",
+      "tier": "small",
+      "ko": 3,
+      "note": "엣지 배포·함수 호출. 원문 한국어 지원 명시; 품질 실측은 없음.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "22B",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "32K",
+      "modal": "텍스트 → 텍스트",
+      "license": "MNPL-0.1 (비프로덕션 조건)",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Codestral-22B-v0.1",
+      "family": "Mistral AI",
+      "p": 22,
+      "source": [
+        55
+      ],
+      "tier": "mid",
+      "note": "이전 코딩/FIM 전문 모델. 일반 상용 배포 전 별도 라이선스 확인.",
+      "scores": [
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2025-02 (일 미확인)",
+      "arch": "Dense",
+      "total": "3.8B",
+      "active": "해당 없음",
+      "tokens": "5T",
+      "context": "128K",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Phi-4-mini-instruct",
+      "family": "Microsoft",
+      "p": 3.8,
+      "source": [
+        56,
+        57
+      ],
+      "download": "phi4-mini · 2.5 GB",
+      "tier": "small",
+      "note": "소형 추론·도구 연계 후보. 장문 한도와 실사용 메모리는 별개.",
+      "scores": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2024-12-12",
+      "arch": "Dense",
+      "total": "14B",
+      "active": "해당 없음",
+      "tokens": "9.8T",
+      "context": "16K",
+      "modal": "텍스트 → 텍스트",
+      "license": "MIT",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Phi-4",
+      "family": "Microsoft",
+      "p": 14,
+      "source": [
+        14,
+        58
+      ],
+      "download": "phi4 · 9.1 GB",
+      "tier": "mid",
+      "ko": 2,
+      "note": "영어 중심·수학/코딩. 비영어 품질 제한을 공식 카드가 안내.",
+      "scores": [
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "2026-03-04",
+      "arch": "Dense",
+      "total": "15B(명목 규모)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "16,384",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "MIT",
+      "minRAM": "미확인(실측 없음)",
+      "name": "Phi-4-reasoning-vision-15B",
+      "family": "Microsoft",
+      "p": 15,
+      "source": [
+        59
+      ],
+      "tier": "mid",
+      "ko": 2,
+      "note": "Thinking/Non-Thinking 비전 추론. 영어 중심, Ollama 태그 미확인.",
+      "scores": [
+        4,
+        2,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "Dense",
+      "total": "약 33B(LM31.7B+비전1.29B)",
+      "active": "해당 없음",
+      "tokens": "미확인",
+      "context": "262,144",
+      "modal": "텍스트·이미지 → 텍스트",
+      "license": "EXAONE 독자 약관; 상업 조건 별도 확인",
+      "minRAM": "미확인(실측 없음)",
+      "name": "EXAONE-4.5-33B",
+      "family": "LG AI연구원",
+      "p": 33,
+      "source": [
+        60
+      ],
+      "tier": "mid",
+      "ko": 4,
+      "note": "한국어·영어 기술 문서 후보. 256K 예시는 단일 H200 또는 A100 40GB 4장; Q4 단문 조건과 구별.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "공개 가중치",
+      "date": "미확인",
+      "arch": "MoE",
+      "total": "750B",
+      "active": "37B",
+      "tokens": "미확인",
+      "context": "262,144",
+      "modal": "텍스트 → 텍스트",
+      "license": "Apache-2.0",
+      "minRAM": "미확인(실측 없음)",
+      "name": "K-EXAONE-2.0-750B-A37B",
+      "family": "LG AI연구원",
+      "p": 750,
+      "source": [
+        61
+      ],
+      "tier": "server",
+      "ko": 4,
+      "note": "한국어 포함 10개 언어. 대규모 서버형 모델, 로컬 노트북 후보와 구별.",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "OpenAI 모델 목록",
+      "url": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "label": "GPT-6.2 Astra / Sol 시스템 카드·2026-11-17",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+    },
+    {
+      "label": "Claude 모델 개요",
+      "url": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "label": "Claude Fable / Mythos 5.2 발표",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    {
+      "label": "Anthropic 모델 발표 목록",
+      "url": "https://www.anthropic.com/news/models"
+    },
+    {
+      "label": "Gemini 모델 문서",
+      "url": "https://aistudio.google.com/docs/models"
+    },
+    {
+      "label": "Gemini 4 Carbon 사양",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
+    },
+    {
+      "label": "Gemini 3.8 Flash 사양",
+      "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
+    },
+    {
+      "label": "Gemma 4 모델·로딩 메모리",
+      "url": "https://gemma.ai/models/gemma-4/"
+    },
+    {
+      "label": "google/gemma-4-31B-it",
+      "url": "https://huggingface.co/google/gemma-4-31B-it"
+    },
+    {
+      "label": "google/gemma-3-4b-it",
+      "url": "https://huggingface.co/google/gemma-3-4b-it"
+    },
+    {
+      "label": "Ollama gemma2",
+      "url": "https://ollama.com/library/gemma2"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+    },
+    {
+      "label": "microsoft/phi-4",
+      "url": "https://huggingface.co/microsoft/phi-4"
+    },
+    {
+      "label": "Qwen/Qwen3.8-2.4T-A95B",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    },
+    {
+      "label": "mistralai/Mistral-Large-4-1T-A52B",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    },
+    {
+      "label": "Mistral Large 4 API preview 발표",
+      "url": "https://mistral.ai/news/mistral-large-4/"
+    },
+    {
+      "label": "Artificial Analysis 독립 평가",
+      "url": "https://artificialanalysis.ai/models"
+    },
+    {
+      "label": "Arena 독립 평가",
+      "url": "https://arena.ai/leaderboard"
+    },
+    {
+      "label": "openai/gpt-oss-20b",
+      "url": "https://huggingface.co/openai/gpt-oss-20b"
+    },
+    {
+      "label": "GPT-OSS 공식 출시",
+      "url": "https://openai.com/index/introducing-gpt-oss/"
+    },
+    {
+      "label": "GPT-OSS 설정·문맥",
+      "url": "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json"
+    },
+    {
+      "label": "Ollama gpt-oss:20b",
+      "url": "https://ollama.com/library/gpt-oss:20b"
+    },
+    {
+      "label": "openai/gpt-oss-120b",
+      "url": "https://huggingface.co/openai/gpt-oss-120b"
+    },
+    {
+      "label": "GPT-OSS 설정·문맥",
+      "url": "https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json"
+    },
+    {
+      "label": "Ollama gpt-oss:120b",
+      "url": "https://ollama.com/library/gpt-oss:120b"
+    },
+    {
+      "label": "Ollama gemma4",
+      "url": "https://ollama.com/library/gemma4"
+    },
+    {
+      "label": "Ollama gemma3",
+      "url": "https://ollama.com/library/gemma3"
+    },
+    {
+      "label": "Qwen/Qwen3.5-0.8B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+    },
+    {
+      "label": "Ollama qwen3.5",
+      "url": "https://ollama.com/library/qwen3.5"
+    },
+    {
+      "label": "Qwen/Qwen3.5-2B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B"
+    },
+    {
+      "label": "Qwen/Qwen3.5-4B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B"
+    },
+    {
+      "label": "Qwen/Qwen3.5-9B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+    },
+    {
+      "label": "Qwen/Qwen3.5-27B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B"
+    },
+    {
+      "label": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
+    },
+    {
+      "label": "Ollama llama4",
+      "url": "https://ollama.com/library/llama4"
+    },
+    {
+      "label": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+    },
+    {
+      "label": "meta-llama/Llama-3.1-8B-Instruct",
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+    },
+    {
+      "label": "Ollama llama3.1:8b",
+      "url": "https://ollama.com/library/llama3.1:8b"
+    },
+    {
+      "label": "meta-llama/Llama-3.1-70B-Instruct",
+      "url": "https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct"
+    },
+    {
+      "label": "Ollama llama3.1:70b",
+      "url": "https://ollama.com/library/llama3.1:70b"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
+    },
+    {
+      "label": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+    },
+    {
+      "label": "Ollama deepseek-r1:8b",
+      "url": "https://ollama.com/library/deepseek-r1:8b"
+    },
+    {
+      "label": "mistralai/Mistral-Small-4-119B-2603",
+      "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
+    },
+    {
+      "label": "Mistral Small 4 발표",
+      "url": "https://mistral.ai/news/mistral-small-4/"
+    },
+    {
+      "label": "mistralai/Ministral-3-8B-Instruct-2512",
+      "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+    },
+    {
+      "label": "Ollama ministral-3",
+      "url": "https://ollama.com/library/ministral-3"
+    },
+    {
+      "label": "mistralai/Codestral-22B-v0.1",
+      "url": "https://huggingface.co/mistralai/Codestral-22B-v0.1"
+    },
+    {
+      "label": "microsoft/Phi-4-mini-instruct",
+      "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
+    },
+    {
+      "label": "Ollama phi4-mini",
+      "url": "https://ollama.com/library/phi4-mini"
+    },
+    {
+      "label": "Ollama phi4",
+      "url": "https://ollama.com/library/phi4"
+    },
+    {
+      "label": "microsoft/Phi-4-reasoning-vision-15B",
+      "url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B"
+    },
+    {
+      "label": "LGAI-EXAONE/EXAONE-4.5-33B",
+      "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B"
+    },
+    {
+      "label": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+      "url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+    }
+  ],
+  "post": {
+    "id": "llm-model-comparison-20261202",
+    "category": "ai",
+    "topic": "LLM 기술 정보",
+    "menu_id": "ai",
+    "title": "주요 LLM 모델별 성능 및 활용 분야 비교",
+    "summary": "2026-12-02 기준 54개 주요 LLM·변형의 공식 사양, 공개 벤치마크, 이론/실제 용량, 하드웨어별 선택과 Simulation 활용 가이드. 미확인 수치와 정성 평가를 구분했습니다.",
+    "body": "<div class=\"llm-comparison\"><p><strong>AI / LLM 기술 정보 · 기준일 2026-12-02 · 확인 시간대 Asia/Seoul</strong></p><p>공식 문서에서 확인한 54개 모델·변형을 비교한다. 상용 API, 공개 가중치, 실제 배포 태그를 구분한다. 최신 문서에 등재된 모델도 계정·지역·제공사에 따라 접근 조건이 다르다. 이 글은 모델을 직접 실행한 성능 실험이 아니라 출처 기반 조사와 편집자의 활용 가이드다.</p><nav class=\"llm-toc\" aria-label=\"비교 자료 목차\"><a href=\"#llm-1\">1. 범위와 읽는 법</a><a href=\"#llm-2\">2. 상용 API 사양</a><a href=\"#llm-3\">3. 공개 가중치 사양</a><a href=\"#llm-4\">4. 용량과 실행 환경</a><a href=\"#llm-5\">5. 벤치마크</a><a href=\"#llm-6\">6. 업무 적합성</a><a href=\"#llm-7\">7. 특징·장단점</a><a href=\"#llm-8\">8. 규모·하드웨어 가이드</a><a href=\"#llm-9\">9. Simulation 활용</a><a href=\"#llm-10\">10. 출처·갱신</a></nav><h2 id=\"llm-1\">1. 범위와 읽는 법</h2><p>비공개: 검토한 공식 자료에서 공개하지 않은 항목. 미확인: 이번 조사에서 수치·출시일·배포 구성을 확정하지 못한 항목. N/A: 해당 표의 동일 평가 조건으로 확인할 점수가 없는 항목. 미확인은 모델이나 기능이 없다는 뜻이 아니다.</p><p>B=10억, T=1조 파라미터 또는 토큰. K/M 문맥 표기는 원문을 유지한다. Dense는 전체 계산 구조, MoE의 활성 파라미터는 한 토큰 계산에 선택되는 부분이다. 낮은 활성 수가 전체 가중치 저장 메모리를 줄여 주는 것은 아니다. Gemma의 PLE 유효 파라미터와 MoE 활성 파라미터는 별개다.</p><p>GPT·Claude·Gemini 최신 공식 문서와 공개 가중치 주요 세대를 함께 다뤘다. Qwen4-Max 발표 항목은 조사했으나 상세 원문·사양 확인이 충분하지 않아 확정 모델 행에서 제외했다. 모델 이름에 붙은 날짜·HF 업로드 시각을 공식 출시일로 대체하지 않았다. 음성/영상 입력 가능과 음성/영상 생성 가능도 구별한다.</p><h2 id=\"llm-2\">2. 상용 API 모델 기본 사양</h2><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"기본 사양 · 문맥은 토큰 수\"><table><caption>기본 사양 · 문맥은 토큰 수</caption><thead><tr><th scope=\"col\">개발사 / 모델</th><th scope=\"col\">공식 출시일</th><th scope=\"col\">유형 / 구조</th><th scope=\"col\">전체 / 활성 파라미터</th><th scope=\"col\">학습 토큰</th><th scope=\"col\">Context Window</th><th scope=\"col\">입력 → 출력</th><th scope=\"col\">라이선스 / 근거</th></tr></thead><tbody><tr><th scope=\"row\">OpenAI<br><strong>GPT-6.2 Astra</strong></th><td>2026-11-17</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1,050,000</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://developers.openai.com/api/docs/models\">[1]</a> <a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">[2]</a></td></tr><tr><th scope=\"row\">OpenAI<br><strong>GPT-6.2 Sol</strong></th><td>2026-11-17</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1,050,000</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://developers.openai.com/api/docs/models\">[1]</a> <a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">[2]</a></td></tr><tr><th scope=\"row\">OpenAI<br><strong>GPT-6 Luna</strong></th><td>미확인</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1,050,000</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://developers.openai.com/api/docs/models\">[1]</a></td></tr><tr><th scope=\"row\">Anthropic<br><strong>Claude Fable 5.2</strong></th><td>2026-11-09</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/claude-fable-and-mythos-5-2\">[4]</a></td></tr><tr><th scope=\"row\">Anthropic<br><strong>Claude Mythos 5.2</strong></th><td>2026-11-09</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/claude-fable-and-mythos-5-2\">[4]</a></td></tr><tr><th scope=\"row\">Anthropic<br><strong>Claude Opus 5.5</strong></th><td>2026-09-22</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/news/models\">[5]</a></td></tr><tr><th scope=\"row\">Anthropic<br><strong>Claude Sonnet 5.5</strong></th><td>2026-09-28</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/news/models\">[5]</a></td></tr><tr><th scope=\"row\">Anthropic<br><strong>Claude Haiku 5.5</strong></th><td>2026-10-07</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M</td><td>텍스트·이미지 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/news/models\">[5]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemini 4 Carbon</strong></th><td>미확인</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1,048,576 (입력+출력 합계)</td><td>텍스트·이미지·오디오·영상·PDF 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://aistudio.google.com/docs/models\">[6]</a> <a href=\"https://aistudio.google.com/docs/models/gemini-4-carbon\">[7]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemini 4 Neon</strong></th><td>미확인</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M (문서 표기)</td><td>텍스트·이미지·오디오·영상·PDF 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://aistudio.google.com/docs/models\">[6]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemini 4 Hydrogen</strong></th><td>미확인</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M (문서 표기)</td><td>텍스트·이미지·오디오·영상·PDF 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://aistudio.google.com/docs/models\">[6]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemini 4 Argon</strong></th><td>미확인</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>1M (문서 표기)</td><td>텍스트·이미지·오디오·영상·PDF 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://aistudio.google.com/docs/models\">[6]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemini 3.8 Flash</strong></th><td>미확인</td><td>상용 API<br>비공개</td><td>비공개<br>활성: 비공개</td><td>비공개</td><td>입력 1,048,576 / 출력 65,536</td><td>텍스트·이미지·오디오·영상·PDF 입력 → 텍스트</td><td>상용 서비스 약관<br><a href=\"https://aistudio.google.com/docs/models/gemini-3.8-flash\">[8]</a></td></tr></tbody></table></div><p>GPT의 최대 문맥에는 입력·출력 예약 예산이 적용된다. Gemini 4 Carbon의 1,048,576은 통합 예산이며, 3.8 Flash의 입력 한도와 같은 의미가 아니다. Claude Mythos 5.2는 제한 프로그램 대상이다. API 문서의 최대 문맥을 로컬 실행 가능 길이로 해석하지 않는다.</p><h2 id=\"llm-3\">3. 공개 가중치 모델 기본 사양</h2><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"기본 사양 · 문맥은 토큰 수\"><table><caption>기본 사양 · 문맥은 토큰 수</caption><thead><tr><th scope=\"col\">개발사 / 모델</th><th scope=\"col\">공식 출시일</th><th scope=\"col\">유형 / 구조</th><th scope=\"col\">전체 / 활성 파라미터</th><th scope=\"col\">학습 토큰</th><th scope=\"col\">Context Window</th><th scope=\"col\">입력 → 출력</th><th scope=\"col\">라이선스 / 근거</th></tr></thead><tbody><tr><th scope=\"row\">OpenAI<br><strong>gpt-oss-20b</strong></th><td>2025-08-05</td><td>공개 가중치<br>MoE</td><td>21B<br>활성: 3.6B</td><td>미확인</td><td>131,072</td><td>텍스트 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/openai/gpt-oss-20b\">[20]</a> <a href=\"https://openai.com/index/introducing-gpt-oss/\">[21]</a> <a href=\"https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json\">[22]</a> <a href=\"https://ollama.com/library/gpt-oss:20b\">[23]</a></td></tr><tr><th scope=\"row\">OpenAI<br><strong>gpt-oss-120b</strong></th><td>2025-08-05</td><td>공개 가중치<br>MoE</td><td>117B<br>활성: 5.1B</td><td>미확인</td><td>131,072</td><td>텍스트 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/openai/gpt-oss-120b\">[24]</a> <a href=\"https://openai.com/index/introducing-gpt-oss/\">[21]</a> <a href=\"https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json\">[25]</a> <a href=\"https://ollama.com/library/gpt-oss:120b\">[26]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 4 E2B</strong></th><td>미확인</td><td>공개 가중치<br>Dense + PLE</td><td>5.1B(표의 LM 기준; 인코더 별도)<br>활성: 유효 2.3B(PLE; MoE 활성 아님)</td><td>미확인</td><td>128K</td><td>텍스트·이미지·오디오 → 텍스트</td><td>Apache-2.0<br><a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 4 E4B</strong></th><td>미확인</td><td>공개 가중치<br>Dense + PLE</td><td>8B(표의 LM 기준; 인코더 별도)<br>활성: 유효 4.5B(PLE; MoE 활성 아님)</td><td>미확인</td><td>128K</td><td>텍스트·이미지·오디오 → 텍스트</td><td>Apache-2.0<br><a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 4 12B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>11.95B(표의 LM 기준; 인코더 별도)<br>활성: 해당 없음</td><td>미확인</td><td>256K</td><td>텍스트·이미지·오디오 → 텍스트</td><td>Apache-2.0<br><a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 4 26B A4B</strong></th><td>미확인</td><td>공개 가중치<br>MoE</td><td>25.2B(표의 LM 기준; 인코더 별도)<br>활성: 3.8B</td><td>미확인</td><td>256K</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 4 31B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>30.7B(표의 LM 기준; 인코더 별도)<br>활성: 해당 없음</td><td>미확인</td><td>256K</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 3 1B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>1B(명목 규모)<br>활성: 해당 없음</td><td>2T</td><td>32K</td><td>텍스트 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 3 4B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>4B(명목 규모)<br>활성: 해당 없음</td><td>4T</td><td>128K</td><td>텍스트·이미지 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 3 12B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>12B(명목 규모)<br>활성: 해당 없음</td><td>12T</td><td>128K</td><td>텍스트·이미지 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 3 27B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>27B(명목 규모)<br>활성: 해당 없음</td><td>14T</td><td>128K</td><td>텍스트·이미지 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 2 2B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>2B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>8K</td><td>텍스트 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 2 9B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>9B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>8K</td><td>텍스트 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Google<br><strong>Gemma 2 27B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>27B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>8K</td><td>텍스트 → 텍스트</td><td>Gemma 이용약관(독자 라이선스)<br><a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Alibaba<br><strong>Qwen3.5-0.8B</strong></th><td>미확인</td><td>공개 가중치<br>Dense FFN·DeltaNet/Attention 혼합</td><td>0.8B(LM 명목 규모; 비전 별도)<br>활성: 해당 없음</td><td>미확인</td><td>262,144</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/Qwen/Qwen3.5-0.8B\">[29]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Alibaba<br><strong>Qwen3.5-2B</strong></th><td>미확인</td><td>공개 가중치<br>Dense FFN·DeltaNet/Attention 혼합</td><td>2B(LM 명목 규모; 비전 별도)<br>활성: 해당 없음</td><td>미확인</td><td>262,144</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/Qwen/Qwen3.5-2B\">[31]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Alibaba<br><strong>Qwen3.5-4B</strong></th><td>미확인</td><td>공개 가중치<br>Dense FFN·DeltaNet/Attention 혼합</td><td>4B(LM 명목 규모; 비전 별도)<br>활성: 해당 없음</td><td>미확인</td><td>262,144; 확장 1,010,000</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/Qwen/Qwen3.5-4B\">[32]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Alibaba<br><strong>Qwen3.5-9B</strong></th><td>미확인</td><td>공개 가중치<br>Dense FFN·DeltaNet/Attention 혼합</td><td>9B(LM 명목 규모; 비전 별도)<br>활성: 해당 없음</td><td>미확인</td><td>262,144; 확장 1,010,000</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/Qwen/Qwen3.5-9B\">[33]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Alibaba<br><strong>Qwen3.5-27B</strong></th><td>미확인</td><td>공개 가중치<br>Dense FFN·DeltaNet/Attention 혼합</td><td>27B(LM 명목 규모; 비전 별도)<br>활성: 해당 없음</td><td>미확인</td><td>262,144; 확장 1,010,000</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/Qwen/Qwen3.5-27B\">[34]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Alibaba<br><strong>Qwen3.8-2.4T-A95B</strong></th><td>미확인</td><td>공개 가중치<br>MoE</td><td>2.4T<br>활성: 95B</td><td>미확인</td><td>262,144; 확장 1,010,000</td><td>텍스트 → 텍스트</td><td>Qwen3.8-Max 독자 라이선스<br><a href=\"https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B\">[15]</a></td></tr><tr><th scope=\"row\">Meta<br><strong>Llama 4 Scout</strong></th><td>미확인</td><td>공개 가중치<br>MoE</td><td>109B<br>활성: 17B</td><td>약 40T</td><td>10M</td><td>텍스트·이미지 → 텍스트</td><td>Llama 4 Community 독자 약관<br><a href=\"https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct\">[35]</a> <a href=\"https://ollama.com/library/llama4\">[36]</a></td></tr><tr><th scope=\"row\">Meta<br><strong>Llama 4 Maverick</strong></th><td>미확인</td><td>공개 가중치<br>MoE</td><td>400B<br>활성: 17B</td><td>미확인</td><td>1M</td><td>텍스트·이미지 → 텍스트</td><td>Llama 4 Community 독자 약관<br><a href=\"https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct\">[37]</a> <a href=\"https://ollama.com/library/llama4\">[36]</a></td></tr><tr><th scope=\"row\">Meta<br><strong>Llama 3.1 8B Instruct</strong></th><td>2024-07-23</td><td>공개 가중치<br>Dense</td><td>8B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>128K</td><td>텍스트 → 텍스트</td><td>Llama 3.1 Community 독자 약관<br><a href=\"https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct\">[38]</a> <a href=\"https://ollama.com/library/llama3.1:8b\">[39]</a></td></tr><tr><th scope=\"row\">Meta<br><strong>Llama 3.1 70B Instruct</strong></th><td>2024-07-23</td><td>공개 가중치<br>Dense</td><td>70B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>128K</td><td>텍스트 → 텍스트</td><td>Llama 3.1 Community 독자 약관<br><a href=\"https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct\">[40]</a> <a href=\"https://ollama.com/library/llama3.1:70b\">[41]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-V4.1-Flash-1017</strong></th><td>미확인</td><td>공개 가중치<br>MoE + Engram</td><td>552B backbone + 196B Engram; 전체 집계 미확인<br>활성: 미확인</td><td>45T(기반 V4.1-Flash 설명)</td><td>1M</td><td>텍스트·이미지 → 텍스트</td><td>MIT<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017\">[42]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash\">[43]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1 (초기판)</strong></th><td>미확인</td><td>공개 가중치<br>MoE</td><td>671B<br>활성: 37B</td><td>미확인</td><td>128K</td><td>텍스트 → 텍스트</td><td>MIT<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1-Distill-Qwen-1.5B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>1.5B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>미확인</td><td>텍스트 → 텍스트</td><td>MIT + 원본 Qwen 조건 확인<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B\">[44]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1-Distill-Qwen-7B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>7B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>미확인</td><td>텍스트 → 텍스트</td><td>MIT + 원본 Qwen 조건 확인<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B\">[45]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1-Distill-Qwen-14B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>14B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>미확인</td><td>텍스트 → 텍스트</td><td>MIT + 원본 Qwen 조건 확인<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B\">[46]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1-Distill-Qwen-32B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>32B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>미확인</td><td>텍스트 → 텍스트</td><td>MIT + 원본 Qwen 조건 확인<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B\">[47]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1-Distill-Llama-70B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>70B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>미확인</td><td>텍스트 → 텍스트</td><td>MIT + 원본 Llama 라이선스<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B\">[48]</a></td></tr><tr><th scope=\"row\">DeepSeek<br><strong>DeepSeek-R1-0528-Qwen3-8B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>8.19B(배포 카드)<br>활성: 해당 없음</td><td>미확인</td><td>미확인</td><td>텍스트 → 텍스트</td><td>MIT + Qwen3 조건<br><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B\">[49]</a> <a href=\"https://ollama.com/library/deepseek-r1:8b\">[50]</a></td></tr><tr><th scope=\"row\">Mistral AI<br><strong>Mistral Large 4</strong></th><td>API preview 2026-10-06; 가중치 출시일 미확인</td><td>공개 가중치<br>MoE</td><td>약 1T<br>활성: 49B(임베딩/출력 제외); 52B(포함)</td><td>미확인</td><td>1M</td><td>텍스트·이미지 → 텍스트</td><td>Mistral Ecosystem Open-Weight; MaaS 별도 상용 계약<br><a href=\"https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B\">[16]</a> <a href=\"https://mistral.ai/news/mistral-large-4/\">[17]</a></td></tr><tr><th scope=\"row\">Mistral AI<br><strong>Mistral Small 4</strong></th><td>2026-03-16</td><td>공개 가중치<br>MoE</td><td>119B<br>활성: 6.5B</td><td>미확인</td><td>256K</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/mistralai/Mistral-Small-4-119B-2603\">[51]</a> <a href=\"https://mistral.ai/news/mistral-small-4/\">[52]</a></td></tr><tr><th scope=\"row\">Mistral AI<br><strong>Ministral 3 8B Instruct</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>8B(LM 명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>256K</td><td>텍스트·이미지 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512\">[53]</a> <a href=\"https://ollama.com/library/ministral-3\">[54]</a></td></tr><tr><th scope=\"row\">Mistral AI<br><strong>Codestral-22B-v0.1</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>22B<br>활성: 해당 없음</td><td>미확인</td><td>32K</td><td>텍스트 → 텍스트</td><td>MNPL-0.1 (비프로덕션 조건)<br><a href=\"https://huggingface.co/mistralai/Codestral-22B-v0.1\">[55]</a></td></tr><tr><th scope=\"row\">Microsoft<br><strong>Phi-4-mini-instruct</strong></th><td>2025-02 (일 미확인)</td><td>공개 가중치<br>Dense</td><td>3.8B<br>활성: 해당 없음</td><td>5T</td><td>128K</td><td>텍스트 → 텍스트</td><td>MIT<br><a href=\"https://huggingface.co/microsoft/Phi-4-mini-instruct\">[56]</a> <a href=\"https://ollama.com/library/phi4-mini\">[57]</a></td></tr><tr><th scope=\"row\">Microsoft<br><strong>Phi-4</strong></th><td>2024-12-12</td><td>공개 가중치<br>Dense</td><td>14B<br>활성: 해당 없음</td><td>9.8T</td><td>16K</td><td>텍스트 → 텍스트</td><td>MIT<br><a href=\"https://huggingface.co/microsoft/phi-4\">[14]</a> <a href=\"https://ollama.com/library/phi4\">[58]</a></td></tr><tr><th scope=\"row\">Microsoft<br><strong>Phi-4-reasoning-vision-15B</strong></th><td>2026-03-04</td><td>공개 가중치<br>Dense</td><td>15B(명목 규모)<br>활성: 해당 없음</td><td>미확인</td><td>16,384</td><td>텍스트·이미지 → 텍스트</td><td>MIT<br><a href=\"https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B\">[59]</a></td></tr><tr><th scope=\"row\">LG AI연구원<br><strong>EXAONE-4.5-33B</strong></th><td>미확인</td><td>공개 가중치<br>Dense</td><td>약 33B(LM31.7B+비전1.29B)<br>활성: 해당 없음</td><td>미확인</td><td>262,144</td><td>텍스트·이미지 → 텍스트</td><td>EXAONE 독자 약관; 상업 조건 별도 확인<br><a href=\"https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B\">[60]</a></td></tr><tr><th scope=\"row\">LG AI연구원<br><strong>K-EXAONE-2.0-750B-A37B</strong></th><td>미확인</td><td>공개 가중치<br>MoE</td><td>750B<br>활성: 37B</td><td>미확인</td><td>262,144</td><td>텍스트 → 텍스트</td><td>Apache-2.0<br><a href=\"https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B\">[61]</a></td></tr></tbody></table></div><p>공개 가중치는 모두 같은 오픈소스 라이선스가 아니다. Llama·구세대 Gemma·EXAONE·Qwen3.8·Mistral Large 4·Codestral은 각 약관을 확인해야 한다. 학습 토큰이 미확인인 모델의 토큰 수를 다른 세대에서 가져오지 않았다. 소형 멀티모달 모델의 LM 명목 수치에는 비전/오디오 인코더가 별도로 붙을 수 있다.</p><h2 id=\"llm-4\">4. 가중치 용량과 하드웨어 요구사항</h2><p><strong>이론 용량(십진 GB) = 파라미터(B) × bit ÷ 8.</strong> FP16/BF16=2B, INT8/Q8=1B, INT4/Q4=0.5B. 균일 정밀도 텐서만 가정하며 실제 양자화 그룹·스케일·고정밀 계층·임베딩·인코더·파일 포맷은 반영하지 않는다. 명목 규모를 사용한 행은 근사치다. MoE도 활성 수가 아닌 전체 수를 사용한다.</p><p>아래 최소 RAM은 실측하지 않았으므로 미확인으로 유지한다. 권장 RAM/VRAM은 단일 요청·2K–4K 문맥·Q4 수준을 가정한 보수적 예산 제안이며, 실행 보장이나 최소값이 아니다. GPT-OSS는 네이티브 MXFP4 지원 경로를 우선한다. CPU RAM과 GPU VRAM은 서로 대체 가능한 같은 숫자가 아니며, Apple 통합 메모리에는 OS·앱·GPU 사용량이 함께 들어간다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"이론 가중치와 실행 예산 · 용량 GB\"><table><caption>이론 가중치와 실행 예산 · 용량 GB</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">FP16/BF16</th><th scope=\"col\">INT8/Q8</th><th scope=\"col\">INT4/Q4</th><th scope=\"col\">최소 실행 RAM</th><th scope=\"col\">권장 시스템 RAM(제안)</th><th scope=\"col\">권장 VRAM(제안)</th></tr></thead><tbody><tr><th scope=\"row\">gpt-oss-20b</th><td>42</td><td>21</td><td>10.5</td><td>미확인(실측 없음)</td><td>32GB</td><td>16–24GB(네이티브 MXFP4 지원 조건)</td></tr><tr><th scope=\"row\">gpt-oss-120b</th><td>234</td><td>117</td><td>58.5</td><td>미확인(실측 없음)</td><td>128GB 이상</td><td>80GB 이상(지원 커널 확인)</td></tr><tr><th scope=\"row\">Gemma 4 E2B</th><td>10.2</td><td>5.1</td><td>2.55</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Gemma 4 E4B</th><td>16</td><td>8</td><td>4</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Gemma 4 12B</th><td>23.9</td><td>11.95</td><td>5.97</td><td>미확인(실측 없음)</td><td>32GB</td><td>16–24GB</td></tr><tr><th scope=\"row\">Gemma 4 26B A4B</th><td>50.4</td><td>25.2</td><td>12.6</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">Gemma 4 31B</th><td>61.4</td><td>30.7</td><td>15.35</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">Gemma 3 1B</th><td>2</td><td>1</td><td>0.5</td><td>미확인(실측 없음)</td><td>8–16GB</td><td>4–8GB</td></tr><tr><th scope=\"row\">Gemma 3 4B</th><td>8</td><td>4</td><td>2</td><td>미확인(실측 없음)</td><td>16GB</td><td>8GB</td></tr><tr><th scope=\"row\">Gemma 3 12B</th><td>24</td><td>12</td><td>6</td><td>미확인(실측 없음)</td><td>32GB</td><td>16–24GB</td></tr><tr><th scope=\"row\">Gemma 3 27B</th><td>54</td><td>27</td><td>13.5</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">Gemma 2 2B</th><td>4</td><td>2</td><td>1</td><td>미확인(실측 없음)</td><td>8–16GB</td><td>4–8GB</td></tr><tr><th scope=\"row\">Gemma 2 9B</th><td>18</td><td>9</td><td>4.5</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Gemma 2 27B</th><td>54</td><td>27</td><td>13.5</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">Qwen3.5-0.8B</th><td>1.6</td><td>0.8</td><td>0.4</td><td>미확인(실측 없음)</td><td>8–16GB</td><td>4–8GB</td></tr><tr><th scope=\"row\">Qwen3.5-2B</th><td>4</td><td>2</td><td>1</td><td>미확인(실측 없음)</td><td>8–16GB</td><td>4–8GB</td></tr><tr><th scope=\"row\">Qwen3.5-4B</th><td>8</td><td>4</td><td>2</td><td>미확인(실측 없음)</td><td>16GB</td><td>8GB</td></tr><tr><th scope=\"row\">Qwen3.5-9B</th><td>18</td><td>9</td><td>4.5</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Qwen3.5-27B</th><td>54</td><td>27</td><td>13.5</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">Qwen3.8-2.4T-A95B</th><td>4,800</td><td>2,400</td><td>1,200</td><td>미확인(실측 없음)</td><td>서버·다중 GPU 견적</td><td>서버·다중 GPU 견적</td></tr><tr><th scope=\"row\">Llama 4 Scout</th><td>218</td><td>109</td><td>54.5</td><td>미확인(실측 없음)</td><td>128GB 이상</td><td>80GB 이상(지원 커널 확인)</td></tr><tr><th scope=\"row\">Llama 4 Maverick</th><td>800</td><td>400</td><td>200</td><td>미확인(실측 없음)</td><td>서버·다중 GPU 견적</td><td>서버·다중 GPU 견적</td></tr><tr><th scope=\"row\">Llama 3.1 8B Instruct</th><td>16</td><td>8</td><td>4</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Llama 3.1 70B Instruct</th><td>140</td><td>70</td><td>35</td><td>미확인(실측 없음)</td><td>96–128GB</td><td>48–80GB 이상</td></tr><tr><th scope=\"row\">DeepSeek-V4.1-Flash-1017</th><td>미확인</td><td>미확인</td><td>미확인</td><td>미확인(실측 없음)</td><td>전체 구성 미확인; 견적 필요</td><td>미확인; 서버 검토</td></tr><tr><th scope=\"row\">DeepSeek-R1 (초기판)</th><td>1,342</td><td>671</td><td>335.5</td><td>미확인(실측 없음)</td><td>서버·다중 GPU 견적</td><td>서버·다중 GPU 견적</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-1.5B</th><td>3</td><td>1.5</td><td>0.75</td><td>미확인(실측 없음)</td><td>8–16GB</td><td>4–8GB</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-7B</th><td>14</td><td>7</td><td>3.5</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-14B</th><td>28</td><td>14</td><td>7</td><td>미확인(실측 없음)</td><td>32GB</td><td>16–24GB</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-32B</th><td>64</td><td>32</td><td>16</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Llama-70B</th><td>140</td><td>70</td><td>35</td><td>미확인(실측 없음)</td><td>96–128GB</td><td>48–80GB 이상</td></tr><tr><th scope=\"row\">DeepSeek-R1-0528-Qwen3-8B</th><td>16.38</td><td>8.19</td><td>4.09</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Mistral Large 4</th><td>2,000</td><td>1,000</td><td>500</td><td>미확인(실측 없음)</td><td>서버·다중 GPU 견적</td><td>서버·다중 GPU 견적</td></tr><tr><th scope=\"row\">Mistral Small 4</th><td>238</td><td>119</td><td>59.5</td><td>미확인(실측 없음)</td><td>128GB 이상</td><td>80GB 이상(지원 커널 확인)</td></tr><tr><th scope=\"row\">Ministral 3 8B Instruct</th><td>16</td><td>8</td><td>4</td><td>미확인(실측 없음)</td><td>24–32GB</td><td>12–16GB</td></tr><tr><th scope=\"row\">Codestral-22B-v0.1</th><td>44</td><td>22</td><td>11</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">Phi-4-mini-instruct</th><td>7.6</td><td>3.8</td><td>1.9</td><td>미확인(실측 없음)</td><td>16GB</td><td>8GB</td></tr><tr><th scope=\"row\">Phi-4</th><td>28</td><td>14</td><td>7</td><td>미확인(실측 없음)</td><td>32GB</td><td>16–24GB</td></tr><tr><th scope=\"row\">Phi-4-reasoning-vision-15B</th><td>30</td><td>15</td><td>7.5</td><td>미확인(실측 없음)</td><td>32GB</td><td>16–24GB</td></tr><tr><th scope=\"row\">EXAONE-4.5-33B</th><td>66</td><td>33</td><td>16.5</td><td>미확인(실측 없음)</td><td>48–64GB</td><td>24–48GB</td></tr><tr><th scope=\"row\">K-EXAONE-2.0-750B-A37B</th><td>1,500</td><td>750</td><td>375</td><td>미확인(실측 없음)</td><td>서버·다중 GPU 견적</td><td>서버·다중 GPU 견적</td></tr></tbody></table></div><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"Ollama 실제 배포 용량·실행 경로\"><table><caption>Ollama 실제 배포 용량·실행 경로</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">확인한 태그 / 다운로드 용량</th><th scope=\"col\">CPU</th><th scope=\"col\">GPU</th><th scope=\"col\">Apple Silicon</th><th scope=\"col\">Ollama 지원 / 근거</th></tr></thead><tbody><tr><th scope=\"row\">gpt-oss-20b</th><td>gpt-oss:20b · MXFP4 · 14 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gpt-oss:20b\">[23]</a></td></tr><tr><th scope=\"row\">gpt-oss-120b</th><td>gpt-oss:120b · MXFP4 · 65 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gpt-oss:120b\">[26]</a></td></tr><tr><th scope=\"row\">Gemma 4 E2B</th><td>gemma4:e2b · 4.6–7.5 GB (배포 엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 E4B</th><td>gemma4:e4b · 6.6–9.5 GB (배포 엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 12B</th><td>gemma4:12b · 7.7–8.0 GB (배포 엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 26B A4B</th><td>gemma4:26b · 16–19 GB (배포 엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 31B</th><td>gemma4:31b · 19–20 GB (배포 엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 3 1B</th><td>gemma3:1b · 806 MB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 3 4B</th><td>gemma3:4b · 3.4 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 3 12B</th><td>gemma3:12b · 8.2 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 3 27B</th><td>gemma3:27b · 17 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 2 2B</th><td>gemma2:2b · 1.6 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Gemma 2 9B</th><td>gemma2:9b · 5.4 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Gemma 2 27B</th><td>gemma2:27b · 16 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Qwen3.5-0.8B</th><td>qwen3.5:0.8b · 1.2–1.3 GB (엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-2B</th><td>qwen3.5:2b · 2.7–3.1 GB (엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-4B</th><td>qwen3.5:4b · 3.3–4.0 GB (엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-9B</th><td>qwen3.5:9b · 6.6–7.6 GB (엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-27B</th><td>qwen3.5:27b · 17–20 GB (엔진별)</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.8-2.4T-A95B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B\">[15]</a></td></tr><tr><th scope=\"row\">Llama 4 Scout</th><td>llama4:16x17b · 67 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/llama4\">[36]</a></td></tr><tr><th scope=\"row\">Llama 4 Maverick</th><td>llama4:128x17b · 245 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/llama4\">[36]</a></td></tr><tr><th scope=\"row\">Llama 3.1 8B Instruct</th><td>llama3.1:8b · Q4_K_M · 4.9 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/llama3.1:8b\">[39]</a></td></tr><tr><th scope=\"row\">Llama 3.1 70B Instruct</th><td>실제 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/llama3.1:70b\">[41]</a></td></tr><tr><th scope=\"row\">DeepSeek-V4.1-Flash-1017</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017\">[42]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash\">[43]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1 (초기판)</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-1.5B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B\">[44]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-7B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B\">[45]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-14B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B\">[46]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-32B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B\">[47]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Llama-70B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B\">[48]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-0528-Qwen3-8B</th><td>deepseek-r1:8b · Q4_K_M · 5.2 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/deepseek-r1:8b\">[50]</a></td></tr><tr><th scope=\"row\">Mistral Large 4</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B\">[16]</a> <a href=\"https://mistral.ai/news/mistral-large-4/\">[17]</a></td></tr><tr><th scope=\"row\">Mistral Small 4</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/mistralai/Mistral-Small-4-119B-2603\">[51]</a> <a href=\"https://mistral.ai/news/mistral-small-4/\">[52]</a></td></tr><tr><th scope=\"row\">Ministral 3 8B Instruct</th><td>ministral-3:8b · 6.0 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/ministral-3\">[54]</a></td></tr><tr><th scope=\"row\">Codestral-22B-v0.1</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/mistralai/Codestral-22B-v0.1\">[55]</a></td></tr><tr><th scope=\"row\">Phi-4-mini-instruct</th><td>phi4-mini · 2.5 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/phi4-mini\">[57]</a></td></tr><tr><th scope=\"row\">Phi-4</th><td>phi4 · 9.1 GB</td><td>지원 런타임에서 가능; 속도 실측 없음</td><td>지원 GPU/커널 확인 필요</td><td>호환 태그·Metal/MLX 버전 확인; 미실측</td><td>공식 라이브러리 등재 <a href=\"https://ollama.com/library/phi4\">[58]</a></td></tr><tr><th scope=\"row\">Phi-4-reasoning-vision-15B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B\">[59]</a></td></tr><tr><th scope=\"row\">EXAONE-4.5-33B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B\">[60]</a></td></tr><tr><th scope=\"row\">K-EXAONE-2.0-750B-A37B</th><td>태그·파일 용량 미확인</td><td>백엔드 호환성·RAM 별도 검토</td><td>해당 모델 GPU 런타임 확인 필요</td><td>해당 배포 Apple 지원 미확인</td><td>미확인 <a href=\"https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B\">[61]</a></td></tr></tbody></table></div><p>용량은 확인일의 라이브러리 표시값이다. 같은 태그라도 llama.cpp·MLX·ModelOpt 등 엔진별 아티팩트와 projector 포함 여부로 차이가 있어 범위로 적었다. 배포 태그는 변경 가능하므로 실제 설치 전 digest·양자화·기반 모델을 재확인한다. 특히 deepseek-r1:8b는 현재 Qwen3 기반 0528판으로, 초기 Distill-Llama-8B와 다르다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"Gemma 4 공식 로딩 메모리 추정 · GB (추론 전체 메모리 아님)\"><table><caption>Gemma 4 공식 로딩 메모리 추정 · GB (추론 전체 메모리 아님)</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">BF16</th><th scope=\"col\">SFP8</th><th scope=\"col\">Q4_0</th><th scope=\"col\">범위 / 출처</th></tr></thead><tbody><tr><th scope=\"row\">E2B</th><td>11.4</td><td>5.7</td><td>2.9</td><td>로딩 여유 약 20% 포함; KV Cache·실행 버퍼 별도 <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a></td></tr><tr><th scope=\"row\">E4B</th><td>17.9</td><td>8.9</td><td>4.5</td><td>로딩 여유 약 20% 포함; KV Cache·실행 버퍼 별도 <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a></td></tr><tr><th scope=\"row\">12B</th><td>26.7</td><td>13.4</td><td>6.7</td><td>로딩 여유 약 20% 포함; KV Cache·실행 버퍼 별도 <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a></td></tr><tr><th scope=\"row\">26B A4B</th><td>57.7</td><td>28.8</td><td>14.4</td><td>로딩 여유 약 20% 포함; KV Cache·실행 버퍼 별도 <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a></td></tr><tr><th scope=\"row\">31B</th><td>69.9</td><td>34.9</td><td>17.5</td><td>로딩 여유 약 20% 포함; KV Cache·실행 버퍼 별도 <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a></td></tr></tbody></table></div><p>실행 메모리 = 가중치 + KV Cache + Runtime Buffer + 프레임워크 + OS/기타 앱. KV Cache는 문맥·동시 요청·KV head·정밀도에 영향을 받는다. 모델 카드의 최대 128K/256K/1M를 일반 PC 권장 길이로 보지 않는다. 공식 GPT-OSS 20b의 16GB 설명과 120b의 단일 80GB GPU 설명도 특정 지원 경로의 예시다.</p><h2 id=\"llm-5\">5. 공개 벤치마크: 조건별 비교</h2><p>아래 수치는 모두 개발사 공개 평가이며 백분율이다. 동일한 행에 숫자가 있어도 도구·추론 예산·채점 버전이 불명확하면 직접 순위를 매기지 않는다. AIME 2024와 2026, LiveCodeBench v6와 버전 미명시, MMMU와 MMMU-Pro, GPQA와 GPQA Diamond는 합산하지 않는다. 일반 GPQA 점수를 Diamond 열에 넣지 않았다. 독립기관 재현을 직접 수행한 결과는 없다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"요청 지표의 검증 범위\"><table><caption>요청 지표의 검증 범위</caption><thead><tr><th scope=\"col\">벤치마크</th><th scope=\"col\">영역</th><th scope=\"col\">이 글에 수록한 조건</th></tr></thead><tbody><tr><th scope=\"row\">MMLU-Pro</th><td>전문 지식</td><td>Gemma 4 / Qwen3.5 원문 표</td></tr><tr><th scope=\"row\">GPQA Diamond</th><td>고난도 과학 추론</td><td>Gemma 4 / Qwen3.5 / R1; GPQA 일반판 제외</td></tr><tr><th scope=\"row\">AIME</th><td>수학</td><td>2024 pass@1과 2026 no-tools 별도 표</td></tr><tr><th scope=\"row\">MATH-500</th><td>수학</td><td>초기 R1·원본 Distill 평가</td></tr><tr><th scope=\"row\">HumanEval</th><td>코드</td><td>Phi-4 개발사 simple-evals; HumanEval+ 아님</td></tr><tr><th scope=\"row\">LiveCodeBench</th><td>코딩</td><td>v6만 해당 열 수록</td></tr><tr><th scope=\"row\">SWE-bench Verified</th><td>저장소 수정</td><td>초기 R1 참고값; 에이전트 구성 미확인</td></tr><tr><th scope=\"row\">IFEval</th><td>지시 준수</td><td>Qwen3.5 원문 표</td></tr><tr><th scope=\"row\">MMMU</th><td>멀티모달</td><td>Qwen3.5; Gemma는 별도 MMMU-Pro로 표시</td></tr><tr><th scope=\"row\">BFCL</th><td>도구 호출</td><td>Qwen3.5 BFCL v4</td></tr></tbody></table></div><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"GPT-6.2 시스템 카드 평가 · 일반 API 평가와 구분\"><table><caption>GPT-6.2 시스템 카드 평가 · 일반 API 평가와 구분</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">GPQA Diamond · no tools %</th><th scope=\"col\">공개 조건 / 출처</th></tr></thead><tbody><tr><th scope=\"row\">GPT-6.2 Astra</th><td>97.0</td><td>198문항 · 외부 도구 없음 · production safeguards 제외한 연구 평가. 정확한 추론 예산 미확인 <a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">[2]</a></td></tr><tr><th scope=\"row\">GPT-6.2 Sol</th><td>96.0</td><td>198문항 · 외부 도구 없음 · production safeguards 제외한 연구 평가. 정확한 추론 예산 미확인 <a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">[2]</a></td></tr></tbody></table></div><p>위 점수는 개발사의 Preparedness 평가다. 일반 API 호출 설정이나 다른 개발사의 GPQA 점수와 직접 순위 비교하지 않는다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"Gemma 4 개발사 평가 · 같은 표 안의 모델\"><table><caption>Gemma 4 개발사 평가 · 같은 표 안의 모델</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">MMLU-Pro</th><th scope=\"col\">GPQA Diamond</th><th scope=\"col\">AIME 2026 (도구 없음)</th><th scope=\"col\">LCB v6</th><th scope=\"col\">MMMU-Pro (MMMU와 별개)</th><th scope=\"col\">모드 / 조건</th></tr></thead><tbody><tr><th scope=\"row\">31B</th><td>85.2</td><td>84.3</td><td>89.2</td><td>80</td><td>76.9</td><td>Gemma 4 원문 평가; AIME만 no-tools 명시. 토큰 예산/기타 도구 조건 미확인 <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a></td></tr><tr><th scope=\"row\">26B A4B</th><td>82.6</td><td>82.3</td><td>88.3</td><td>77.1</td><td>73.8</td><td>Gemma 4 원문 평가; AIME만 no-tools 명시. 토큰 예산/기타 도구 조건 미확인 <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a></td></tr><tr><th scope=\"row\">12B</th><td>77.2</td><td>78.8</td><td>77.5</td><td>72</td><td>69.1</td><td>Gemma 4 원문 평가; AIME만 no-tools 명시. 토큰 예산/기타 도구 조건 미확인 <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a></td></tr><tr><th scope=\"row\">E4B</th><td>69.4</td><td>58.6</td><td>42.5</td><td>52</td><td>52.6</td><td>Gemma 4 원문 평가; AIME만 no-tools 명시. 토큰 예산/기타 도구 조건 미확인 <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a></td></tr><tr><th scope=\"row\">E2B</th><td>60</td><td>43.4</td><td>37.5</td><td>44</td><td>44.2</td><td>Gemma 4 원문 평가; AIME만 no-tools 명시. 토큰 예산/기타 도구 조건 미확인 <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a></td></tr></tbody></table></div><p>Gemma 4 추론 모드 관련 설명은 원문을 참고한다. 표에 없는 개별 벤치마크의 Thinking 설정·샘플 수를 임의로 통일하지 않았으며, 다른 개발사 수치와 직접 우열 비교는 유보한다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"Qwen3.5 개발사 평가 · 27B는 별도 원문 표\"><table><caption>Qwen3.5 개발사 평가 · 27B는 별도 원문 표</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">MMLU-Pro</th><th scope=\"col\">GPQA Diamond</th><th scope=\"col\">IFEval</th><th scope=\"col\">LCB v6</th><th scope=\"col\">BFCL v4</th><th scope=\"col\">MMMU</th><th scope=\"col\">모드 / 도구 / 출처</th></tr></thead><tbody><tr><th scope=\"row\">4B</th><td>79.1</td><td>76.2</td><td>89.8</td><td>55.8</td><td>50.3</td><td>77.6</td><td>해당 표 모드·도구·추론 예산 미확인; 참고 수치 <a href=\"https://huggingface.co/Qwen/Qwen3.5-4B\">[32]</a></td></tr><tr><th scope=\"row\">9B</th><td>82.5</td><td>81.7</td><td>91.5</td><td>65.6</td><td>66.1</td><td>78.4</td><td>해당 표 모드·도구·추론 예산 미확인; 참고 수치 <a href=\"https://huggingface.co/Qwen/Qwen3.5-9B\">[33]</a></td></tr><tr><th scope=\"row\">27B</th><td>86.1</td><td>85.5</td><td>95</td><td>80.7</td><td>68.5</td><td>82.3</td><td>해당 표 모드·도구·추론 예산 미확인; 참고 수치 <a href=\"https://huggingface.co/Qwen/Qwen3.5-27B\">[34]</a></td></tr></tbody></table></div><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"Qwen3.5 소형 모드 구분 · 개발사 평가\"><table><caption>Qwen3.5 소형 모드 구분 · 개발사 평가</caption><thead><tr><th scope=\"col\">모델 / 모드</th><th scope=\"col\">MMLU-Pro</th><th scope=\"col\">IFEval</th><th scope=\"col\">BFCL v4</th><th scope=\"col\">조건 / 출처</th></tr></thead><tbody><tr><th scope=\"row\">0.8B / Non-Thinking</th><td>29.7</td><td>52.1</td><td>N/A</td><td>모드 분리. 도구 조건·예산 추가 확인 필요 <a href=\"https://huggingface.co/Qwen/Qwen3.5-0.8B\">[29]</a></td></tr><tr><th scope=\"row\">0.8B / Thinking</th><td>42.3</td><td>44</td><td>25.3</td><td>모드 분리. 도구 조건·예산 추가 확인 필요 <a href=\"https://huggingface.co/Qwen/Qwen3.5-0.8B\">[29]</a></td></tr><tr><th scope=\"row\">2B / Non-Thinking</th><td>55.3</td><td>61.2</td><td>N/A</td><td>모드 분리. 도구 조건·예산 추가 확인 필요 <a href=\"https://huggingface.co/Qwen/Qwen3.5-2B\">[31]</a></td></tr><tr><th scope=\"row\">2B / Thinking</th><td>66.5</td><td>78.6</td><td>43.6</td><td>모드 분리. 도구 조건·예산 추가 확인 필요 <a href=\"https://huggingface.co/Qwen/Qwen3.5-2B\">[31]</a></td></tr></tbody></table></div><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"DeepSeek-R1 초기판·원본 Distill 개발사 평가\"><table><caption>DeepSeek-R1 초기판·원본 Distill 개발사 평가</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">AIME 2024 pass@1</th><th scope=\"col\">MATH-500</th><th scope=\"col\">GPQA Diamond</th><th scope=\"col\">평가 조건 / 출처</th></tr></thead><tbody><tr><th scope=\"row\">R1 초기판</th><td>79.8</td><td>97.3</td><td>71.5</td><td>최대 출력 32,768 · T=0.6 · top-p=0.95 · 문제당 64 응답으로 pass@1 추정 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">Distill-Qwen-1.5B</th><td>28.9</td><td>83.9</td><td>33.8</td><td>최대 출력 32,768 · T=0.6 · top-p=0.95 · 문제당 64 응답으로 pass@1 추정 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">Distill-Qwen-7B</th><td>55.5</td><td>92.8</td><td>49.1</td><td>최대 출력 32,768 · T=0.6 · top-p=0.95 · 문제당 64 응답으로 pass@1 추정 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">Distill-Qwen-14B</th><td>69.7</td><td>93.9</td><td>59.1</td><td>최대 출력 32,768 · T=0.6 · top-p=0.95 · 문제당 64 응답으로 pass@1 추정 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">Distill-Qwen-32B</th><td>72.6</td><td>94.3</td><td>62.1</td><td>최대 출력 32,768 · T=0.6 · top-p=0.95 · 문제당 64 응답으로 pass@1 추정 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">Distill-Llama-70B</th><td>70</td><td>94.5</td><td>65.2</td><td>최대 출력 32,768 · T=0.6 · top-p=0.95 · 문제당 64 응답으로 pass@1 추정 <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr></tbody></table></div><p>cons@64는 pass@1이 아니므로 위 표에서 제외했다. 아래 그림은 위와 같은 원본 Qwen Distill 네 모델의 AIME 2024 pass@1만 시각화했다. 파라미터 수 증가만으로 모든 업무 성능이 증가한다는 의미는 아니다.</p><figure class=\"llm-figure\"><svg viewBox=\"0 0 700 245\" role=\"img\" aria-labelledby=\"llm-chart-title\"><text id=\"llm-chart-title\" x=\"12\" y=\"22\" font-size=\"16\" fill=\"currentColor\">원본 R1-Distill-Qwen · AIME 2024 pass@1 (%)</text><text x=\"12\" y=\"65\" font-size=\"14\" fill=\"currentColor\">1.5B</text><rect x=\"76\" y=\"44\" width=\"144.5\" height=\"29\" rx=\"4\" fill=\"#607fa0\"></rect><text x=\"230.5\" y=\"65\" font-size=\"14\" fill=\"currentColor\">28.9%</text><text x=\"12\" y=\"113\" font-size=\"14\" fill=\"currentColor\">7B</text><rect x=\"76\" y=\"92\" width=\"277.5\" height=\"29\" rx=\"4\" fill=\"#607fa0\"></rect><text x=\"363.5\" y=\"113\" font-size=\"14\" fill=\"currentColor\">55.5%</text><text x=\"12\" y=\"161\" font-size=\"14\" fill=\"currentColor\">14B</text><rect x=\"76\" y=\"140\" width=\"348.5\" height=\"29\" rx=\"4\" fill=\"#607fa0\"></rect><text x=\"434.5\" y=\"161\" font-size=\"14\" fill=\"currentColor\">69.7%</text><text x=\"12\" y=\"209\" font-size=\"14\" fill=\"currentColor\">32B</text><rect x=\"76\" y=\"188\" width=\"363\" height=\"29\" rx=\"4\" fill=\"#607fa0\"></rect><text x=\"449\" y=\"209\" font-size=\"14\" fill=\"currentColor\">72.6%</text></svg><figcaption>개발사 평가 · 동일 출처·동일 공개 프로토콜. 수치는 위 표에서도 확인 가능.</figcaption></figure><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"추가 지표 · 서로 직접 비교하지 않는 참고값\"><table><caption>추가 지표 · 서로 직접 비교하지 않는 참고값</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">지표</th><th scope=\"col\">점수 %</th><th scope=\"col\">모드 / 도구 / 한계</th><th scope=\"col\">출처</th></tr></thead><tbody><tr><th scope=\"row\">Phi-4</th><td>HumanEval</td><td>82.6</td><td>Microsoft simple-evals; 세부 샘플링 미확인</td><td><a href=\"https://huggingface.co/microsoft/phi-4\">[14]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1 초기판</th><td>SWE-bench Verified</td><td>49.2</td><td>에이전트/도구 사용 평가. scaffold 상세 미확인; 재현 비교 유보</td><td><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr></tbody></table></div><p>이 표에 없는 모델·지표 조합은 N/A(동일 조건 미확인)다. 조건을 확인하지 못한 최신 API 모델의 홍보 지표나 독립기관 종합지수를 위 10개 벤치마크 점수로 변환하지 않았다. Artificial Analysis와 Arena는 독립 참고 자료지만 평가 대상·날짜·모드가 달라 개발사 백분율과 합산하지 않는다. <a href=\"https://artificialanalysis.ai/models\">[18]</a> <a href=\"https://arena.ai/leaderboard\">[19]</a></p><h2 id=\"llm-6\">6. 업무별 활용 적합성 · 편집자 정성 평가</h2><p><strong>5 매우 우수 / 4 우수 / 3 보통 / 2 제한적 / 1 활용 난이도 높음.</strong> 실측 성능이나 공인 등급이 아니다. 공개된 입력 지원, 도구 호출, 문맥, 배포 난이도, 모델 역할을 바탕으로 첫 후보를 고르는 잠정 점수다. 같은 계열·규모는 공통 역할 기준을 적용했고 미실측 한국어 점수는 특히 보수적으로 보아야 한다. 텍스트 전용 모델의 이미지 1점과 상용 API의 로컬 1점은 지원 방식의 제약을 뜻한다.</p><p>Agent·Multi-Agent 점수는 내장된 자율 협업 기능의 존재를 뜻하지 않는다. 도구 API, 오케스트레이터, 권한 관리, 작업 검증이 별도로 필요하다. 공학 점수는 문서/코드 지원의 적합성이며 Solver 대체 정확도가 아니다. 비용·속도·한국어·도구 신뢰성은 실제 업무 샘플로 재평가한다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"모델별 정성 적합성 · 1–5점\"><table><caption>모델별 정성 적합성 · 1–5점</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">대화</th><th scope=\"col\">한국어</th><th scope=\"col\">작성</th><th scope=\"col\">장문 분석</th><th scope=\"col\">코딩</th><th scope=\"col\">수학·수치</th><th scope=\"col\">공학 문서</th><th scope=\"col\">이미지</th><th scope=\"col\">RAG</th><th scope=\"col\">Agent</th><th scope=\"col\">Multi-Agent</th><th scope=\"col\">자동화</th><th scope=\"col\">로컬</th><th scope=\"col\">판단 근거 / 적용 한계</th></tr></thead><tbody><tr><th scope=\"row\">GPT-6.2 Astra</th><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>장기 추론·코딩 후보. 입력/출력 예산과 reasoning 설정 확인. <a href=\"https://developers.openai.com/api/docs/models\">[1]</a> <a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">[2]</a></td></tr><tr><th scope=\"row\">GPT-6.2 Sol</th><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>지연·비용과 성능의 균형. Astra와 별도 정책/가격 확인. <a href=\"https://developers.openai.com/api/docs/models\">[1]</a> <a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">[2]</a></td></tr><tr><th scope=\"row\">GPT-6 Luna</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>고처리량·경량 작업. 복잡한 기술 추론은 상위 모델로 재검토. <a href=\"https://developers.openai.com/api/docs/models\">[1]</a></td></tr><tr><th scope=\"row\">Claude Fable 5.2</th><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>고난도 추론·복잡한 에이전트 <a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/claude-fable-and-mythos-5-2\">[4]</a></td></tr><tr><th scope=\"row\">Claude Mythos 5.2</th><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>검증된 사이버/생명과학 프로그램 접근 제한. 일반 API와 구분 <a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/claude-fable-and-mythos-5-2\">[4]</a></td></tr><tr><th scope=\"row\">Claude Opus 5.5</th><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>장문·코딩·깊은 추론 <a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/news/models\">[5]</a></td></tr><tr><th scope=\"row\">Claude Sonnet 5.5</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>업무용 코딩·문서 처리의 균형 <a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/news/models\">[5]</a></td></tr><tr><th scope=\"row\">Claude Haiku 5.5</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>저지연 분류·추출·자동화 <a href=\"https://platform.claude.com/docs/en/models/overview\">[3]</a> <a href=\"https://www.anthropic.com/news/models\">[5]</a></td></tr><tr><th scope=\"row\">Gemini 4 Carbon</th><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개. <a href=\"https://aistudio.google.com/docs/models\">[6]</a> <a href=\"https://aistudio.google.com/docs/models/gemini-4-carbon\">[7]</a></td></tr><tr><th scope=\"row\">Gemini 4 Neon</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개. <a href=\"https://aistudio.google.com/docs/models\">[6]</a></td></tr><tr><th scope=\"row\">Gemini 4 Hydrogen</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개. <a href=\"https://aistudio.google.com/docs/models\">[6]</a></td></tr><tr><th scope=\"row\">Gemini 4 Argon</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개. <a href=\"https://aistudio.google.com/docs/models\">[6]</a></td></tr><tr><th scope=\"row\">Gemini 3.8 Flash</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>이전 주요 Flash 계열. 대량 문서·멀티모달 전처리 후보. <a href=\"https://aistudio.google.com/docs/models/gemini-3.8-flash\">[8]</a></td></tr><tr><th scope=\"row\">gpt-oss-20b</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>공식 16GB 메모리 실행 설명. Harmony·지원 커널 필요. <a href=\"https://huggingface.co/openai/gpt-oss-20b\">[20]</a> <a href=\"https://openai.com/index/introducing-gpt-oss/\">[21]</a> <a href=\"https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json\">[22]</a> <a href=\"https://ollama.com/library/gpt-oss:20b\">[23]</a></td></tr><tr><th scope=\"row\">gpt-oss-120b</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td>공식 단일 80GB GPU 실행 설명. 전체 가중치는 117B 규모. <a href=\"https://huggingface.co/openai/gpt-oss-120b\">[24]</a> <a href=\"https://openai.com/index/introducing-gpt-oss/\">[21]</a> <a href=\"https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json\">[25]</a> <a href=\"https://ollama.com/library/gpt-oss:120b\">[26]</a></td></tr><tr><th scope=\"row\">Gemma 4 E2B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록. <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 E4B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록. <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 12B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록. <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 26B A4B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록. <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 4 31B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록. <a href=\"https://gemma.ai/models/gemma-4/\">[9]</a> <a href=\"https://huggingface.co/google/gemma-4-31B-it\">[10]</a> <a href=\"https://ollama.com/library/gemma4\">[27]</a></td></tr><tr><th scope=\"row\">Gemma 3 1B</th><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름. <a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 3 4B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름. <a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 3 12B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름. <a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 3 27B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름. <a href=\"https://huggingface.co/google/gemma-3-4b-it\">[11]</a> <a href=\"https://ollama.com/library/gemma3\">[28]</a></td></tr><tr><th scope=\"row\">Gemma 2 2B</th><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적. <a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Gemma 2 9B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적. <a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Gemma 2 27B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적. <a href=\"https://ollama.com/library/gemma2\">[12]</a></td></tr><tr><th scope=\"row\">Qwen3.5-0.8B</th><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준. <a href=\"https://huggingface.co/Qwen/Qwen3.5-0.8B\">[29]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-2B</th><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준. <a href=\"https://huggingface.co/Qwen/Qwen3.5-2B\">[31]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-4B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준. <a href=\"https://huggingface.co/Qwen/Qwen3.5-4B\">[32]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-9B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준. <a href=\"https://huggingface.co/Qwen/Qwen3.5-9B\">[33]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.5-27B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준. <a href=\"https://huggingface.co/Qwen/Qwen3.5-27B\">[34]</a> <a href=\"https://ollama.com/library/qwen3.5\">[30]</a></td></tr><tr><th scope=\"row\">Qwen3.8-2.4T-A95B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>텍스트 공개 가중치와 비전 지원 API 대응 모델을 구별. 대규모 서버 대상. <a href=\"https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B\">[15]</a></td></tr><tr><th scope=\"row\">Llama 4 Scout</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>공식 12개 지원 언어에 한국어 미포함. MoE 활성 17B가 전체 메모리 17B라는 뜻은 아님. <a href=\"https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct\">[35]</a> <a href=\"https://ollama.com/library/llama4\">[36]</a></td></tr><tr><th scope=\"row\">Llama 4 Maverick</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>공식 12개 지원 언어에 한국어 미포함. MoE 활성 17B가 전체 메모리 17B라는 뜻은 아님. <a href=\"https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct\">[37]</a> <a href=\"https://ollama.com/library/llama4\">[36]</a></td></tr><tr><th scope=\"row\">Llama 3.1 8B Instruct</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>이전 Dense 계열. 다국어·상업 이용 세부 조건 재확인. <a href=\"https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct\">[38]</a> <a href=\"https://ollama.com/library/llama3.1:8b\">[39]</a></td></tr><tr><th scope=\"row\">Llama 3.1 70B Instruct</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td>이전 Dense 계열. 다국어·상업 이용 세부 조건 재확인. <a href=\"https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct\">[40]</a> <a href=\"https://ollama.com/library/llama3.1:70b\">[41]</a></td></tr><tr><th scope=\"row\">DeepSeek-V4.1-Flash-1017</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>1017 갱신판. 기반 카드의 하위 구성 수치를 전체/활성 파라미터로 대체하지 않음. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017\">[42]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash\">[43]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1 (초기판)</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>추론 중심 초기판. R1-0528 및 Distill과 평가값을 섞지 않음. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-1.5B</th><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B\">[44]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-7B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B\">[45]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-14B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B\">[46]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-32B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B\">[47]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Llama-70B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td>Llama 기반 증류. MIT만으로 원본 조건이 없어지지 않음. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">[13]</a> <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B\">[48]</a></td></tr><tr><th scope=\"row\">DeepSeek-R1-0528-Qwen3-8B</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>현재 Ollama :8b는 Qwen3 기반. 원본 Distill-Llama-8B 점수를 이 태그에 대입하지 않음. <a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B\">[49]</a> <a href=\"https://ollama.com/library/deepseek-r1:8b\">[50]</a></td></tr><tr><th scope=\"row\">Mistral Large 4</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>가중치 공개 확인. 공개 가중치와 무제약 오픈소스를 동일시하지 않음. <a href=\"https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B\">[16]</a> <a href=\"https://mistral.ai/news/mistral-large-4/\">[17]</a></td></tr><tr><th scope=\"row\">Mistral Small 4</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td>이름은 Small이지만 전체 가중치는 119B. 비전·추론·도구 활용 통합. <a href=\"https://huggingface.co/mistralai/Mistral-Small-4-119B-2603\">[51]</a> <a href=\"https://mistral.ai/news/mistral-small-4/\">[52]</a></td></tr><tr><th scope=\"row\">Ministral 3 8B Instruct</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>엣지 배포·함수 호출. 원문 한국어 지원 명시; 품질 실측은 없음. <a href=\"https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512\">[53]</a> <a href=\"https://ollama.com/library/ministral-3\">[54]</a></td></tr><tr><th scope=\"row\">Codestral-22B-v0.1</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>이전 코딩/FIM 전문 모델. 일반 상용 배포 전 별도 라이선스 확인. <a href=\"https://huggingface.co/mistralai/Codestral-22B-v0.1\">[55]</a></td></tr><tr><th scope=\"row\">Phi-4-mini-instruct</th><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-5\">5</span></td><td>소형 추론·도구 연계 후보. 장문 한도와 실사용 메모리는 별개. <a href=\"https://huggingface.co/microsoft/Phi-4-mini-instruct\">[56]</a> <a href=\"https://ollama.com/library/phi4-mini\">[57]</a></td></tr><tr><th scope=\"row\">Phi-4</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>영어 중심·수학/코딩. 비영어 품질 제한을 공식 카드가 안내. <a href=\"https://huggingface.co/microsoft/phi-4\">[14]</a> <a href=\"https://ollama.com/library/phi4\">[58]</a></td></tr><tr><th scope=\"row\">Phi-4-reasoning-vision-15B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-2\">2</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>Thinking/Non-Thinking 비전 추론. 영어 중심, Ollama 태그 미확인. <a href=\"https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B\">[59]</a></td></tr><tr><th scope=\"row\">EXAONE-4.5-33B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-3\">3</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td>한국어·영어 기술 문서 후보. 256K 예시는 단일 H200 또는 A100 40GB 4장; Q4 단문 조건과 구별. <a href=\"https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B\">[60]</a></td></tr><tr><th scope=\"row\">K-EXAONE-2.0-750B-A37B</th><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-4\">4</span></td><td><span class=\"llm-score llm-score-1\">1</span></td><td>한국어 포함 10개 언어. 대규모 서버형 모델, 로컬 노트북 후보와 구별. <a href=\"https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B\">[61]</a></td></tr></tbody></table></div><h2 id=\"llm-7\">7. 모델별 특징·장점·단점·권장 분야</h2><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"모델별 활용 요약\"><table><caption>모델별 활용 요약</caption><thead><tr><th scope=\"col\">모델</th><th scope=\"col\">주요 특징</th><th scope=\"col\">장점</th><th scope=\"col\">단점 / 확인할 조건</th><th scope=\"col\">권장 분야</th></tr></thead><tbody><tr><th scope=\"row\">GPT-6.2 Astra</th><td>API 생태계·추론 / OSS는 로컬 추론<br>장기 추론·코딩 후보. 입력/출력 예산과 reasoning 설정 확인.</td><td>상용은 서버 운영 부담 적음; OSS는 자체 배포</td><td>상용 내부 사양 비공개; OSS 형식·커널 제약</td><td>코딩·문서·도구 연계</td></tr><tr><th scope=\"row\">GPT-6.2 Sol</th><td>API 생태계·추론 / OSS는 로컬 추론<br>지연·비용과 성능의 균형. Astra와 별도 정책/가격 확인.</td><td>상용은 서버 운영 부담 적음; OSS는 자체 배포</td><td>상용 내부 사양 비공개; OSS 형식·커널 제약</td><td>코딩·문서·도구 연계</td></tr><tr><th scope=\"row\">GPT-6 Luna</th><td>API 생태계·추론 / OSS는 로컬 추론<br>고처리량·경량 작업. 복잡한 기술 추론은 상위 모델로 재검토.</td><td>상용은 서버 운영 부담 적음; OSS는 자체 배포</td><td>상용 내부 사양 비공개; OSS 형식·커널 제약</td><td>코딩·문서·도구 연계</td></tr><tr><th scope=\"row\">Claude Fable 5.2</th><td>장문·코딩·에이전트 지향 API<br>고난도 추론·복잡한 에이전트</td><td>상위/속도 모델 선택 폭</td><td>가중치 비공개; 모델별 접근·지연·가격 확인</td><td>문서 작성·코드 수정·복합 업무</td></tr><tr><th scope=\"row\">Claude Mythos 5.2</th><td>장문·코딩·에이전트 지향 API<br>검증된 사이버/생명과학 프로그램 접근 제한. 일반 API와 구분</td><td>상위/속도 모델 선택 폭</td><td>가중치 비공개; 모델별 접근·지연·가격 확인</td><td>문서 작성·코드 수정·복합 업무</td></tr><tr><th scope=\"row\">Claude Opus 5.5</th><td>장문·코딩·에이전트 지향 API<br>장문·코딩·깊은 추론</td><td>상위/속도 모델 선택 폭</td><td>가중치 비공개; 모델별 접근·지연·가격 확인</td><td>문서 작성·코드 수정·복합 업무</td></tr><tr><th scope=\"row\">Claude Sonnet 5.5</th><td>장문·코딩·에이전트 지향 API<br>업무용 코딩·문서 처리의 균형</td><td>상위/속도 모델 선택 폭</td><td>가중치 비공개; 모델별 접근·지연·가격 확인</td><td>문서 작성·코드 수정·복합 업무</td></tr><tr><th scope=\"row\">Claude Haiku 5.5</th><td>장문·코딩·에이전트 지향 API<br>저지연 분류·추출·자동화</td><td>상위/속도 모델 선택 폭</td><td>가중치 비공개; 모델별 접근·지연·가격 확인</td><td>문서 작성·코드 수정·복합 업무</td></tr><tr><th scope=\"row\">Gemini 4 Carbon</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemini 4 Neon</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemini 4 Hydrogen</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemini 4 Argon</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>모델별 지연·가격·접근 상태 확인. 최대 문맥과 최대 출력은 별개.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemini 3.8 Flash</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 주요 Flash 계열. 대량 문서·멀티모달 전처리 후보.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">gpt-oss-20b</th><td>API 생태계·추론 / OSS는 로컬 추론<br>공식 16GB 메모리 실행 설명. Harmony·지원 커널 필요.</td><td>상용은 서버 운영 부담 적음; OSS는 자체 배포</td><td>상용 내부 사양 비공개; OSS 형식·커널 제약</td><td>코딩·문서·도구 연계</td></tr><tr><th scope=\"row\">gpt-oss-120b</th><td>API 생태계·추론 / OSS는 로컬 추론<br>공식 단일 80GB GPU 실행 설명. 전체 가중치는 117B 규모.</td><td>상용은 서버 운영 부담 적음; OSS는 자체 배포</td><td>상용 내부 사양 비공개; OSS 형식·커널 제약</td><td>코딩·문서·도구 연계</td></tr><tr><th scope=\"row\">Gemma 4 E2B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 4 E4B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 4 12B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 4 26B A4B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 4 31B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>표시 파라미터와 전체 파일 구성 차이 주의. 공식 로딩 메모리 표 별도 수록.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 3 1B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 3 4B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 3 12B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 3 27B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 세대. Gemma 4의 Apache-2.0과 라이선스가 다름.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 2 2B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 2 9B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Gemma 2 27B</th><td>Gemini 멀티모달 API / Gemma 공개 가중치<br>이전 텍스트 세대. 짧은 문맥·기존 배포 호환 목적.</td><td>크기·입력 유형·실행 방식 선택 폭</td><td>세대별 라이선스·인코더 메모리·문맥 차이</td><td>문서/이미지 분석·로컬 RAG</td></tr><tr><th scope=\"row\">Qwen3.5-0.8B</th><td>Qwen 다국어·추론·비전 계열<br>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.</td><td>경량부터 초대형까지 선택</td><td>명목 LM 규모와 파일 용량 차이; 최신 대형 독자 약관</td><td>로컬 RAG·코딩·함수 호출</td></tr><tr><th scope=\"row\">Qwen3.5-2B</th><td>Qwen 다국어·추론·비전 계열<br>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.</td><td>경량부터 초대형까지 선택</td><td>명목 LM 규모와 파일 용량 차이; 최신 대형 독자 약관</td><td>로컬 RAG·코딩·함수 호출</td></tr><tr><th scope=\"row\">Qwen3.5-4B</th><td>Qwen 다국어·추론·비전 계열<br>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.</td><td>경량부터 초대형까지 선택</td><td>명목 LM 규모와 파일 용량 차이; 최신 대형 독자 약관</td><td>로컬 RAG·코딩·함수 호출</td></tr><tr><th scope=\"row\">Qwen3.5-9B</th><td>Qwen 다국어·추론·비전 계열<br>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.</td><td>경량부터 초대형까지 선택</td><td>명목 LM 규모와 파일 용량 차이; 최신 대형 독자 약관</td><td>로컬 RAG·코딩·함수 호출</td></tr><tr><th scope=\"row\">Qwen3.5-27B</th><td>Qwen 다국어·추론·비전 계열<br>Thinking/Non-Thinking 및 백엔드별 배포 차이. 공식 모델명은 LM 규모 기준.</td><td>경량부터 초대형까지 선택</td><td>명목 LM 규모와 파일 용량 차이; 최신 대형 독자 약관</td><td>로컬 RAG·코딩·함수 호출</td></tr><tr><th scope=\"row\">Qwen3.8-2.4T-A95B</th><td>Qwen 다국어·추론·비전 계열<br>텍스트 공개 가중치와 비전 지원 API 대응 모델을 구별. 대규모 서버 대상.</td><td>경량부터 초대형까지 선택</td><td>명목 LM 규모와 파일 용량 차이; 최신 대형 독자 약관</td><td>로컬 RAG·코딩·함수 호출</td></tr><tr><th scope=\"row\">Llama 4 Scout</th><td>Llama Dense / MoE 생태계<br>공식 12개 지원 언어에 한국어 미포함. MoE 활성 17B가 전체 메모리 17B라는 뜻은 아님.</td><td>자체 배포·이전 세대 도구 다양</td><td>독자 약관; 한국어 공식 지원 범위 제한</td><td>영어 RAG·기존 Llama 배포</td></tr><tr><th scope=\"row\">Llama 4 Maverick</th><td>Llama Dense / MoE 생태계<br>공식 12개 지원 언어에 한국어 미포함. MoE 활성 17B가 전체 메모리 17B라는 뜻은 아님.</td><td>자체 배포·이전 세대 도구 다양</td><td>독자 약관; 한국어 공식 지원 범위 제한</td><td>영어 RAG·기존 Llama 배포</td></tr><tr><th scope=\"row\">Llama 3.1 8B Instruct</th><td>Llama Dense / MoE 생태계<br>이전 Dense 계열. 다국어·상업 이용 세부 조건 재확인.</td><td>자체 배포·이전 세대 도구 다양</td><td>독자 약관; 한국어 공식 지원 범위 제한</td><td>영어 RAG·기존 Llama 배포</td></tr><tr><th scope=\"row\">Llama 3.1 70B Instruct</th><td>Llama Dense / MoE 생태계<br>이전 Dense 계열. 다국어·상업 이용 세부 조건 재확인.</td><td>자체 배포·이전 세대 도구 다양</td><td>독자 약관; 한국어 공식 지원 범위 제한</td><td>영어 RAG·기존 Llama 배포</td></tr><tr><th scope=\"row\">DeepSeek-V4.1-Flash-1017</th><td>추론·증류·대형 MoE<br>1017 갱신판. 기반 카드의 하위 구성 수치를 전체/활성 파라미터로 대체하지 않음.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1 (초기판)</th><td>추론·증류·대형 MoE<br>추론 중심 초기판. R1-0528 및 Distill과 평가값을 섞지 않음.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-1.5B</th><td>추론·증류·대형 MoE<br>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-7B</th><td>추론·증류·대형 MoE<br>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-14B</th><td>추론·증류·대형 MoE<br>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Qwen-32B</th><td>추론·증류·대형 MoE<br>원본 R1 증류판. 0528 갱신판·다른 기본 모델과 구분.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1-Distill-Llama-70B</th><td>추론·증류·대형 MoE<br>Llama 기반 증류. MIT만으로 원본 조건이 없어지지 않음.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">DeepSeek-R1-0528-Qwen3-8B</th><td>추론·증류·대형 MoE<br>현재 Ollama :8b는 Qwen3 기반. 원본 Distill-Llama-8B 점수를 이 태그에 대입하지 않음.</td><td>원본/증류 크기 선택</td><td>세대/기본 모델/추론 토큰 혼동 주의</td><td>수학·코딩·추론 실험</td></tr><tr><th scope=\"row\">Mistral Large 4</th><td>범용·멀티모달·코딩 특화<br>가중치 공개 확인. 공개 가중치와 무제약 오픈소스를 동일시하지 않음.</td><td>Apache 모델과 엣지 선택지</td><td>Large4·Codestral은 라이선스 조건 별도</td><td>로컬 자동화·코딩·문서 분석</td></tr><tr><th scope=\"row\">Mistral Small 4</th><td>범용·멀티모달·코딩 특화<br>이름은 Small이지만 전체 가중치는 119B. 비전·추론·도구 활용 통합.</td><td>Apache 모델과 엣지 선택지</td><td>Large4·Codestral은 라이선스 조건 별도</td><td>로컬 자동화·코딩·문서 분석</td></tr><tr><th scope=\"row\">Ministral 3 8B Instruct</th><td>범용·멀티모달·코딩 특화<br>엣지 배포·함수 호출. 원문 한국어 지원 명시; 품질 실측은 없음.</td><td>Apache 모델과 엣지 선택지</td><td>Large4·Codestral은 라이선스 조건 별도</td><td>로컬 자동화·코딩·문서 분석</td></tr><tr><th scope=\"row\">Codestral-22B-v0.1</th><td>범용·멀티모달·코딩 특화<br>이전 코딩/FIM 전문 모델. 일반 상용 배포 전 별도 라이선스 확인.</td><td>Apache 모델과 엣지 선택지</td><td>Large4·Codestral은 라이선스 조건 별도</td><td>로컬 자동화·코딩·문서 분석</td></tr><tr><th scope=\"row\">Phi-4-mini-instruct</th><td>소형·수학·비전 추론 Phi<br>소형 추론·도구 연계 후보. 장문 한도와 실사용 메모리는 별개.</td><td>MIT·작은 Dense 선택지</td><td>일부 영어 중심; 비전 모델 문맥 제한</td><td>영어 코드·수학·소형 추론</td></tr><tr><th scope=\"row\">Phi-4</th><td>소형·수학·비전 추론 Phi<br>영어 중심·수학/코딩. 비영어 품질 제한을 공식 카드가 안내.</td><td>MIT·작은 Dense 선택지</td><td>일부 영어 중심; 비전 모델 문맥 제한</td><td>영어 코드·수학·소형 추론</td></tr><tr><th scope=\"row\">Phi-4-reasoning-vision-15B</th><td>소형·수학·비전 추론 Phi<br>Thinking/Non-Thinking 비전 추론. 영어 중심, Ollama 태그 미확인.</td><td>MIT·작은 Dense 선택지</td><td>일부 영어 중심; 비전 모델 문맥 제한</td><td>영어 코드·수학·소형 추론</td></tr><tr><th scope=\"row\">EXAONE-4.5-33B</th><td>한국어 기반·비전·대형 MoE<br>한국어·영어 기술 문서 후보. 256K 예시는 단일 H200 또는 A100 40GB 4장; Q4 단문 조건과 구별.</td><td>국내 언어 업무 후보</td><td>33B 상업 약관; 장문·대형 메모리 부담</td><td>한국어 기술 문서·사내 지식 검색</td></tr><tr><th scope=\"row\">K-EXAONE-2.0-750B-A37B</th><td>한국어 기반·비전·대형 MoE<br>한국어 포함 10개 언어. 대규모 서버형 모델, 로컬 노트북 후보와 구별.</td><td>국내 언어 업무 후보</td><td>33B 상업 약관; 장문·대형 메모리 부담</td><td>한국어 기술 문서·사내 지식 검색</td></tr></tbody></table></div><h2 id=\"llm-8\">8. 파라미터 규모·하드웨어별 선택 가이드</h2><p>아래 규모 구간은 경험적 출발점이며 절대적인 성능 기준이 아니다. 세대·데이터·학습 방식·추론 예산이 크기보다 중요할 수 있다. MoE 전체 크기는 메모리, 활성 크기는 계산량의 일부를 설명한다. 양자화·긴 문맥·동시 사용자 수를 함께 결정한다.</p><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"파라미터 규모별 일반 가이드\"><table><caption>파라미터 규모별 일반 가이드</caption><thead><tr><th scope=\"col\">전체 규모</th><th scope=\"col\">권장 출발 업무</th><th scope=\"col\">주의</th></tr></thead><tbody><tr><th scope=\"row\">1B 미만</th><td>명령어 분류·키워드 추출</td><td>복합 추론·장문 신뢰도 제한</td></tr><tr><th scope=\"row\">1–3B</th><td>기초 질의응답·짧은 요약</td><td>기술 답변 검증 필요</td></tr><tr><th scope=\"row\">4–9B</th><td>요약·RAG·기초 코딩</td><td>개인 PC의 현실적인 출발점</td></tr><tr><th scope=\"row\">10–32B</th><td>전문 문서·코딩·Agent</td><td>단문/장문 메모리 예산 구분</td></tr><tr><th scope=\"row\">33–70B</th><td>복합 추론·기술 분석 지원</td><td>고용량 RAM/VRAM 또는 오프로딩</td></tr><tr><th scope=\"row\">71–120B</th><td>고성능 자체 AI 서비스</td><td>일반 PC보다 워크스테이션/서버</td></tr><tr><th scope=\"row\">120B 초과</th><td>다중 GPU·전문 서비스</td><td>활성 수만 보고 하드웨어 산정 금지</td></tr></tbody></table></div><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"환경별 실행 후보와 실용 권장 · 실측 보장 아님\"><table><caption>환경별 실행 후보와 실용 권장 · 실측 보장 아님</caption><thead><tr><th scope=\"col\">하드웨어</th><th scope=\"col\">실행 후보</th><th scope=\"col\">실질 업무 권장</th><th scope=\"col\">조건</th></tr></thead><tbody><tr><th scope=\"row\">RAM 8GB 일반 PC</th><td>Qwen3.5-0.8B/2B, Gemma 3 1B</td><td>2B 이하·짧은 RAG</td><td>OS 메모리 확보. 대형은 제외</td></tr><tr><th scope=\"row\">RAM 16GB 일반 PC</th><td>Qwen3.5-4B, Phi-4-mini</td><td>4B 전후·짧은 문서</td><td>9B는 가능한 구성도 있으나 여유·속도 제한</td></tr><tr><th scope=\"row\">RAM 32GB 일반 PC</th><td>Qwen3.5-9B, Phi-4, gpt-oss-20b(지원 경로)</td><td>9B 우선; 14/21B는 지연 검토</td><td>CPU 속도·메모리 대역폭 실측 필요</td></tr><tr><th scope=\"row\">RAM 64GB 워크스테이션</th><td>Qwen3.5-27B, EXAONE33B(약관 확인)</td><td>27–33B Q4·단일 작업</td><td>70B는 실행 가능 구성이어도 CPU 지연 큼; OSS120 파일65GB보다 RAM 작음</td></tr><tr><th scope=\"row\">VRAM 8GB</th><td>Qwen3.5-4B, Phi-4-mini</td><td>4B 전후 Q4</td><td>9B 배포는 KV/인코더 때문에 빡빡</td></tr><tr><th scope=\"row\">VRAM 12GB</th><td>Qwen3.5-9B, Gemma 3 4B</td><td>4–9B 단문</td><td>지원 엔진·문맥 제한 확인</td></tr><tr><th scope=\"row\">VRAM 16GB</th><td>Qwen3.5-9B, gpt-oss-20b(공식 지원 조건)</td><td>9B 안정 배포 우선</td><td>OSS20 공식16GB는 특정 커널/형식 조건</td></tr><tr><th scope=\"row\">VRAM 24GB</th><td>Phi-4, gpt-oss-20b; 27B Q4 조건부</td><td>14–21B 여유 또는27B 단문</td><td>Gemma31B19–20GB 파일도 KV·OS/표시 사용량 별도</td></tr><tr><th scope=\"row\">VRAM 48GB 이상</th><td>27–33B Q4 여유; 70B Q4 조건부</td><td>27–33B 중심</td><td>48GB와80GB는 별개. OSS120은 공식80GB급 경로</td></tr><tr><th scope=\"row\">Apple 통합 16GB</th><td>Qwen3.5-2B/4B</td><td>4B 이하 단문</td><td>OS+GPU 공유. 파일16GB를 올릴 수 있다는 뜻 아님</td></tr><tr><th scope=\"row\">Apple 통합 24GB</th><td>Qwen3.5-9B, Phi-4-mini</td><td>9B 전후</td><td>지원 Metal/MLX 태그 확인</td></tr><tr><th scope=\"row\">Apple 통합 32GB</th><td>Qwen3.5-9B; OSS20/27B Q4 조건부</td><td>9B 또는 단문 중형</td><td>시스템 여유·속도 실측 후 중형 확대</td></tr><tr><th scope=\"row\">Apple 통합 64GB 이상</th><td>Qwen3.5-27B, EXAONE33B Q4</td><td>27–33B 자체 문서·코드</td><td>OSS120은65GB 파일+여유 필요:96/128GB급 별도 검토</td></tr></tbody></table></div><p>일반 PC의 CPU-only는 가능 여부와 응답 속도를 분리해야 한다. 2K–4K 단일 요청부터 시작해 토큰/초, 첫 토큰 지연, 메모리, 동일한 한국어 업무 샘플의 정확도를 측정한 뒤 확장한다. Ollama 지원 여부는 모델 선택 표의 공식 태그 링크로 확인한다.</p><h2 id=\"llm-9\">9. Simulation·엔지니어링 업무 활용</h2><div class=\"llm-table\" tabindex=\"0\" role=\"region\" aria-label=\"공학 업무 연결 방식\"><table><caption>공학 업무 연결 방식</caption><thead><tr><th scope=\"col\">업무</th><th scope=\"col\">LLM 역할</th><th scope=\"col\">계산·검증 주체</th><th scope=\"col\">권장 구성</th></tr></thead><tbody><tr><th scope=\"row\">모델링·Keyword 작성</th><td>LS-DYNA/Ansys/Abaqus 입력 초안·매뉴얼 탐색</td><td>Solver 버전·단위·재료·접촉·경계조건 검토</td><td>코딩 모델 + 버전별 매뉴얼 RAG</td></tr><tr><th scope=\"row\">Python 전·후처리</th><td>메시/결과 파일 처리 스크립트 초안</td><td>Python 테스트·원본 결과 대조</td><td>로컬 코드 모델 또는 상용 코드 API</td></tr><tr><th scope=\"row\">결과 분석·비교</th><td>표/그래프 설명·변경 요약</td><td>Python 통계·추출 값·수렴성/에너지 검사</td><td>수치 도구 + 문서 모델</td></tr><tr><th scope=\"row\">해석 사례 RAG</th><td>과거 사례 검색·근거 인용</td><td>권한·문서 버전·출처 일치</td><td>임베딩/검색기 + 생성 모델</td></tr><tr><th scope=\"row\">엔지니어링 지식 관리</th><td>분류·검색·보고서 초안</td><td>도메인 전문가 확인</td><td>사내 저장소 + 감사 가능한 인용</td></tr><tr><th scope=\"row\">조건·설계 변경 영향</th><td>가설·실험 계획·비교 기준 제안</td><td>실제 재해석·실험 또는 검증된 예측 모델</td><td>LLM + DOE + Solver</td></tr><tr><th scope=\"row\">Agent 기반 Solver 연계</th><td>작업 준비·파일 생성·실행 결과 요약</td><td>실행 권한·자원 제한·결과 검증</td><td>제한 도구 API + 승인 가능한 워크플로</td></tr><tr><th scope=\"row\">Multi-Agent 기술 연계</th><td>구조/충돌/진동 검토 역할 분담</td><td>중복/모순 검증·공유 단위/좌표계</td><td>오케스트레이터 + 분야별 검증 규칙</td></tr><tr><th scope=\"row\">ROM·Surrogate 연계</th><td>입력 정리·모델 선택 설명·결과 보고</td><td>별도 학습된 ROM/예측 모델과 오차 검증</td><td>수치 예측기 + LLM 인터페이스</td></tr></tbody></table></div><p><strong>LLM의 문장 생성·수치 추론은 검증된 수치해석 계산이 아니다.</strong> 응력·변형·충돌·피로 수명 등 정량 결과는 Python, Solver, 실험 또는 검증된 ROM/Surrogate로 산출한다. 모델이 만든 설명이 물리 검증을 통과했다는 뜻은 아니다. 사내 데이터 반출 가능 여부에 따라 로컬/사내 서버와 상용 API를 선택한다.</p><h2 id=\"llm-10\">10. 출처·미확인 항목·갱신 방법</h2><p>정보 기준일·최종 업데이트: <strong>2026-12-02 (Asia/Seoul)</strong>. 최신 공식 모델 문서·모델 카드·Ollama 라이브러리에서 확인한 스냅샷이며, 가격/가용성/태그는 이후 바뀔 수 있다. 출시일 미확인, 사전학습 토큰 미공개, 일부 API의 동일 조건 벤치마크 N/A, 실행 메모리 최소값 및 한국어 실측 부재를 남겨 두었다.</p><p>공식 모델 카드가 있어도 게이트된 파일이나 읽지 못한 상세 문서를 무리하게 보완하지 않았다. 모델별 업무 점수와 메모리 예산은 편집 제안이다. 비교 실험을 추가할 때는 정확한 모델 ID·revision/digest·날짜·양자화·런타임·문맥·추론 모드·토큰 예산·도구/scaffold·데이터셋 버전·채점기를 함께 기록한다. 새 버전은 같은 이름의 기존 모델 수치를 덮어 섞지 말고 별도 행으로 관리한다.</p><ol class=\"llm-sources\"><li id=\"llm-source-1\"><a href=\"https://developers.openai.com/api/docs/models\">OpenAI 모델 목록</a> · 확인 2026-12-02</li><li id=\"llm-source-2\"><a href=\"https://deploymentsafety.openai.com/gpt-6-2-astra-sol\">GPT-6.2 Astra / Sol 시스템 카드·2026-11-17</a> · 확인 2026-12-02</li><li id=\"llm-source-3\"><a href=\"https://platform.claude.com/docs/en/models/overview\">Claude 모델 개요</a> · 확인 2026-12-02</li><li id=\"llm-source-4\"><a href=\"https://www.anthropic.com/claude-fable-and-mythos-5-2\">Claude Fable / Mythos 5.2 발표</a> · 확인 2026-12-02</li><li id=\"llm-source-5\"><a href=\"https://www.anthropic.com/news/models\">Anthropic 모델 발표 목록</a> · 확인 2026-12-02</li><li id=\"llm-source-6\"><a href=\"https://aistudio.google.com/docs/models\">Gemini 모델 문서</a> · 확인 2026-12-02</li><li id=\"llm-source-7\"><a href=\"https://aistudio.google.com/docs/models/gemini-4-carbon\">Gemini 4 Carbon 사양</a> · 확인 2026-12-02</li><li id=\"llm-source-8\"><a href=\"https://aistudio.google.com/docs/models/gemini-3.8-flash\">Gemini 3.8 Flash 사양</a> · 확인 2026-12-02</li><li id=\"llm-source-9\"><a href=\"https://gemma.ai/models/gemma-4/\">Gemma 4 모델·로딩 메모리</a> · 확인 2026-12-02</li><li id=\"llm-source-10\"><a href=\"https://huggingface.co/google/gemma-4-31B-it\">google/gemma-4-31B-it</a> · 확인 2026-12-02</li><li id=\"llm-source-11\"><a href=\"https://huggingface.co/google/gemma-3-4b-it\">google/gemma-3-4b-it</a> · 확인 2026-12-02</li><li id=\"llm-source-12\"><a href=\"https://ollama.com/library/gemma2\">Ollama gemma2</a> · 확인 2026-12-02</li><li id=\"llm-source-13\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1\">deepseek-ai/DeepSeek-R1</a> · 확인 2026-12-02</li><li id=\"llm-source-14\"><a href=\"https://huggingface.co/microsoft/phi-4\">microsoft/phi-4</a> · 확인 2026-12-02</li><li id=\"llm-source-15\"><a href=\"https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B\">Qwen/Qwen3.8-2.4T-A95B</a> · 확인 2026-12-02</li><li id=\"llm-source-16\"><a href=\"https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B\">mistralai/Mistral-Large-4-1T-A52B</a> · 확인 2026-12-02</li><li id=\"llm-source-17\"><a href=\"https://mistral.ai/news/mistral-large-4/\">Mistral Large 4 API preview 발표</a> · 확인 2026-12-02</li><li id=\"llm-source-18\"><a href=\"https://artificialanalysis.ai/models\">Artificial Analysis 독립 평가</a> · 확인 2026-12-02</li><li id=\"llm-source-19\"><a href=\"https://arena.ai/leaderboard\">Arena 독립 평가</a> · 확인 2026-12-02</li><li id=\"llm-source-20\"><a href=\"https://huggingface.co/openai/gpt-oss-20b\">openai/gpt-oss-20b</a> · 확인 2026-12-02</li><li id=\"llm-source-21\"><a href=\"https://openai.com/index/introducing-gpt-oss/\">GPT-OSS 공식 출시</a> · 확인 2026-12-02</li><li id=\"llm-source-22\"><a href=\"https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json\">GPT-OSS 설정·문맥</a> · 확인 2026-12-02</li><li id=\"llm-source-23\"><a href=\"https://ollama.com/library/gpt-oss:20b\">Ollama gpt-oss:20b</a> · 확인 2026-12-02</li><li id=\"llm-source-24\"><a href=\"https://huggingface.co/openai/gpt-oss-120b\">openai/gpt-oss-120b</a> · 확인 2026-12-02</li><li id=\"llm-source-25\"><a href=\"https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json\">GPT-OSS 설정·문맥</a> · 확인 2026-12-02</li><li id=\"llm-source-26\"><a href=\"https://ollama.com/library/gpt-oss:120b\">Ollama gpt-oss:120b</a> · 확인 2026-12-02</li><li id=\"llm-source-27\"><a href=\"https://ollama.com/library/gemma4\">Ollama gemma4</a> · 확인 2026-12-02</li><li id=\"llm-source-28\"><a href=\"https://ollama.com/library/gemma3\">Ollama gemma3</a> · 확인 2026-12-02</li><li id=\"llm-source-29\"><a href=\"https://huggingface.co/Qwen/Qwen3.5-0.8B\">Qwen/Qwen3.5-0.8B</a> · 확인 2026-12-02</li><li id=\"llm-source-30\"><a href=\"https://ollama.com/library/qwen3.5\">Ollama qwen3.5</a> · 확인 2026-12-02</li><li id=\"llm-source-31\"><a href=\"https://huggingface.co/Qwen/Qwen3.5-2B\">Qwen/Qwen3.5-2B</a> · 확인 2026-12-02</li><li id=\"llm-source-32\"><a href=\"https://huggingface.co/Qwen/Qwen3.5-4B\">Qwen/Qwen3.5-4B</a> · 확인 2026-12-02</li><li id=\"llm-source-33\"><a href=\"https://huggingface.co/Qwen/Qwen3.5-9B\">Qwen/Qwen3.5-9B</a> · 확인 2026-12-02</li><li id=\"llm-source-34\"><a href=\"https://huggingface.co/Qwen/Qwen3.5-27B\">Qwen/Qwen3.5-27B</a> · 확인 2026-12-02</li><li id=\"llm-source-35\"><a href=\"https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct\">meta-llama/Llama-4-Scout-17B-16E-Instruct</a> · 확인 2026-12-02</li><li id=\"llm-source-36\"><a href=\"https://ollama.com/library/llama4\">Ollama llama4</a> · 확인 2026-12-02</li><li id=\"llm-source-37\"><a href=\"https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct\">meta-llama/Llama-4-Maverick-17B-128E-Instruct</a> · 확인 2026-12-02</li><li id=\"llm-source-38\"><a href=\"https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct\">meta-llama/Llama-3.1-8B-Instruct</a> · 확인 2026-12-02</li><li id=\"llm-source-39\"><a href=\"https://ollama.com/library/llama3.1:8b\">Ollama llama3.1:8b</a> · 확인 2026-12-02</li><li id=\"llm-source-40\"><a href=\"https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct\">meta-llama/Llama-3.1-70B-Instruct</a> · 확인 2026-12-02</li><li id=\"llm-source-41\"><a href=\"https://ollama.com/library/llama3.1:70b\">Ollama llama3.1:70b</a> · 확인 2026-12-02</li><li id=\"llm-source-42\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017\">deepseek-ai/DeepSeek-V4.1-Flash-1017</a> · 확인 2026-12-02</li><li id=\"llm-source-43\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash\">deepseek-ai/DeepSeek-V4.1-Flash</a> · 확인 2026-12-02</li><li id=\"llm-source-44\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B\">deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B</a> · 확인 2026-12-02</li><li id=\"llm-source-45\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B\">deepseek-ai/DeepSeek-R1-Distill-Qwen-7B</a> · 확인 2026-12-02</li><li id=\"llm-source-46\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B\">deepseek-ai/DeepSeek-R1-Distill-Qwen-14B</a> · 확인 2026-12-02</li><li id=\"llm-source-47\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B\">deepseek-ai/DeepSeek-R1-Distill-Qwen-32B</a> · 확인 2026-12-02</li><li id=\"llm-source-48\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B\">deepseek-ai/DeepSeek-R1-Distill-Llama-70B</a> · 확인 2026-12-02</li><li id=\"llm-source-49\"><a href=\"https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B\">deepseek-ai/DeepSeek-R1-0528-Qwen3-8B</a> · 확인 2026-12-02</li><li id=\"llm-source-50\"><a href=\"https://ollama.com/library/deepseek-r1:8b\">Ollama deepseek-r1:8b</a> · 확인 2026-12-02</li><li id=\"llm-source-51\"><a href=\"https://huggingface.co/mistralai/Mistral-Small-4-119B-2603\">mistralai/Mistral-Small-4-119B-2603</a> · 확인 2026-12-02</li><li id=\"llm-source-52\"><a href=\"https://mistral.ai/news/mistral-small-4/\">Mistral Small 4 발표</a> · 확인 2026-12-02</li><li id=\"llm-source-53\"><a href=\"https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512\">mistralai/Ministral-3-8B-Instruct-2512</a> · 확인 2026-12-02</li><li id=\"llm-source-54\"><a href=\"https://ollama.com/library/ministral-3\">Ollama ministral-3</a> · 확인 2026-12-02</li><li id=\"llm-source-55\"><a href=\"https://huggingface.co/mistralai/Codestral-22B-v0.1\">mistralai/Codestral-22B-v0.1</a> · 확인 2026-12-02</li><li id=\"llm-source-56\"><a href=\"https://huggingface.co/microsoft/Phi-4-mini-instruct\">microsoft/Phi-4-mini-instruct</a> · 확인 2026-12-02</li><li id=\"llm-source-57\"><a href=\"https://ollama.com/library/phi4-mini\">Ollama phi4-mini</a> · 확인 2026-12-02</li><li id=\"llm-source-58\"><a href=\"https://ollama.com/library/phi4\">Ollama phi4</a> · 확인 2026-12-02</li><li id=\"llm-source-59\"><a href=\"https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B\">microsoft/Phi-4-reasoning-vision-15B</a> · 확인 2026-12-02</li><li id=\"llm-source-60\"><a href=\"https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B\">LGAI-EXAONE/EXAONE-4.5-33B</a> · 확인 2026-12-02</li><li id=\"llm-source-61\"><a href=\"https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B\">LGAI-EXAONE/K-EXAONE-2.0-750B-A37B</a> · 확인 2026-12-02</li></ol></div>"
+  }
+}
