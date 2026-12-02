@@ -3,33 +3,34 @@ const storageKey = 'mydesk.home.read.v1';
 let read = new Set();
 try { read = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
 const groups = new Map();
+const errors = new Set();
 function render() {
- for (const [id, items] of groups) {
-  const list = document.getElementById(id);
-  list.replaceChildren();
-  for (const item of items.filter(item => !read.has(item.key))) {
-   const row = document.createElement('li');
-   const link = document.createElement('a');
-   link.href = item.url;
-   link.textContent = item.title;
-   link.addEventListener('click', () => {
-    read.add(item.key);
-    try { localStorage.setItem(storageKey, JSON.stringify([...read])); } catch {}
-    setTimeout(render, 0);
-   });
-   row.append(link);
-   list.append(row);
-  }
-  if (!list.children.length) {
-   const empty = document.createElement('li');
-   empty.textContent = '새 글이 없습니다.';
-   list.append(empty);
-  }
+ const list = document.getElementById('home-updates-list');
+ list.replaceChildren();
+ const items = [...groups.values()].flat().filter(item => !read.has(item.key)).sort((a,b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key));
+ for (const item of items) {
+  const row = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = item.url;
+  link.textContent = item.title;
+  link.addEventListener('click', () => {
+   read.add(item.key);
+   try { localStorage.setItem(storageKey, JSON.stringify([...read])); } catch {}
+   setTimeout(render, 0);
+  });
+  row.append(link);
+  list.append(row);
+ }
+ if (!items.length || errors.size) {
+  const message = document.createElement('li');
+  message.textContent = errors.size ? '일부 글을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.' : '새 글이 없습니다.';
+  list.append(message);
  }
 }
 async function loadGroup(id, load) {
- try { groups.set(id, await load()); render(); }
- catch { document.getElementById(id).textContent = '목록을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'; }
+ try { groups.set(id, await load()); errors.delete(id); }
+ catch { errors.add(id); }
+ render();
 }
 async function refresh() {
  await Promise.allSettled([
@@ -40,14 +41,14 @@ async function refresh() {
    return [...data.articles].sort((a,b) => b.publishedDate.localeCompare(a.publishedDate)).map(article => {
     const url = new URL(article.url);
     if (url.protocol !== 'https:') throw Error('Invalid URL');
-    return {key:'news:' + (article.storyKey || url.href), title:article.title, url:url.href};
+    return {key:'news:' + (article.storyKey || url.href), title:article.title, date:article.publishedDate, url:url.href};
    });
   }),
   loadGroup('home-job-updates', async () => {
    const endpoint = SHARED_MODEL_URL.replace(/robot_shared_model$/, 'blog_posts');
-   const response = await fetch(endpoint + '?select=id,title&menu_id=eq.experienced-jobs&order=created_at.desc,id.asc', {cache:'no-store',headers:{apikey:SHARED_MODEL_KEY}});
+   const response = await fetch(endpoint + '?select=id,title,created_at&menu_id=eq.experienced-jobs&order=created_at.desc,id.asc', {cache:'no-store',headers:{apikey:SHARED_MODEL_KEY}});
    if (!response.ok) throw Error('Unavailable');
-   return (await response.json()).map(post => ({key:'job:' + post.id,title:post.title,url:'blog.html?post=' + encodeURIComponent(post.id)}));
+   return (await response.json()).map(post => ({key:'job:' + post.id,title:post.title,date:post.created_at,url:'blog.html?post=' + encodeURIComponent(post.id)}));
   })
  ]);
 }
