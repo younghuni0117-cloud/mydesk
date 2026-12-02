@@ -50,7 +50,20 @@ const connectionBar = document.createElement('div');
 connectionBar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;padding:8px 0';
 const connectButton = node('button', '기기 연결');
 connectButton.type = 'button';
-connectionBar.append(connectButton);
+const fitNotes = node('button', '메모 모아보기');
+fitNotes.type = 'button';
+fitNotes.onclick = () => {
+ const notes = store.notes.filter(note => note.status === 'active');
+ if (!notes.length) return;
+ const left = Math.min(...notes.map(note => note.x));
+ const top = Math.min(...notes.map(note => note.y));
+ const right = Math.max(...notes.map(note => note.x + note.width));
+ const bottom = Math.max(...notes.map(note => note.y + note.height));
+ const z = clamp(Math.min((board.clientWidth - 60) / Math.max(160, right-left), (board.clientHeight - 100) / Math.max(150, bottom-top)), .1, 1);
+ view = {x:30-left*z,y:30-top*z,z};
+ applyView();
+};
+connectionBar.append(connectButton, fitNotes);
 $('sticky-home-board').prepend(connectionBar);
 const connectionDialog = document.createElement('dialog');
 const connectionTitle = node('h2', '포스트잇 기기 연결');
@@ -65,6 +78,12 @@ copyConnection.type = 'button';
 const connectionFeedback = node('p', '');
 connectionFeedback.setAttribute('role', 'status');
 copyConnection.onclick = async () => {
+ await store.flush();
+ await store.poll();
+ if (!store.ready || store.pending.size) {
+  connectionFeedback.textContent = '메모가 아직 웹에 저장되지 않았습니다. 인터넷 연결을 확인한 뒤 다시 복사해 주세요.';
+  return;
+ }
  try { await navigator.clipboard.writeText(connectionURL.value); connectionFeedback.textContent = '링크를 복사했습니다. 다른 기기에서 이 링크를 여세요.'; }
  catch { connectionURL.select(); connectionFeedback.textContent = '선택된 링크를 복사해 주세요.'; }
 };
@@ -93,9 +112,14 @@ closeConnection.type = 'button';
 closeConnection.onclick = () => connectionDialog.close();
 connectionDialog.append(connectionTitle, connectionHelp, connectionURL, copyConnection, importLabel, importConnection, applyConnection, closeConnection, connectionFeedback);
 document.body.append(connectionDialog);
-connectButton.onclick = () => {
+connectButton.onclick = async () => {
  const share = new URL('index.html', location.href);
  share.hash = 'board=' + key;
  connectionURL.value = share.href;
  connectionDialog.showModal();
+ await store.flush();
+ await store.poll();
+ connectionFeedback.textContent = store.ready && !store.pending.size ? '웹에 저장된 메모 ' + store.notes.filter(note => note.status === 'active').length + '개 · 이 링크를 다른 기기에서 여세요.' : '웹 연결을 확인해 주세요. 아직 연결 링크를 전달하지 마세요.';
 };
+
+if (incoming) fitNotes.click();
