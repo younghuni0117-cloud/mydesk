@@ -1,9 +1,9 @@
-import {HammerEffect} from './robotdog-hammer.mjs?v=dog31';
-import {RewardOverlay} from './robotdog-reward-view.mjs?v=dog31';
-import {spotGraph,loadSpotVisuals} from './robotdog-spot-view.mjs?v=dog31';
+import {HammerEffect} from './robotdog-hammer.mjs?v=dog32';
+import {RewardOverlay} from './robotdog-reward-view.mjs?v=dog32';
+import {spotGraph,loadSpotVisuals} from './robotdog-spot-view.mjs?v=dog32';
 import * as T from './vendor/three-0.160.1.module.js';
-import {DOG,LEGS,clearanceCorrection} from './robotdog-core.mjs?v=dog31';
-import {surface,baseSurface,terrainRocks,terrainStyle,terrainKind,groundShade} from './robotdog-terrain.mjs?v=dog31';
+import {DOG,LEGS,clearanceCorrection} from './robotdog-core.mjs?v=dog32';
+import {surface,baseSurface,terrainRocks,terrainStyle,terrainKind,groundShade} from './robotdog-terrain.mjs?v=dog32';
 const Y=new T.Vector3(0,1,0),vec=p=>new T.Vector3(...p);
 export class DogView{
  constructor(canvas){this.canvas=canvas;this.needsRender=true;this.frameCount=0;this.terrain='flat';this.terrainCenter=[0,0];this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});this.renderer.setPixelRatio(devicePixelRatio||1);this.renderer.setClearColor('#dce8e6');this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.02;this.scene=new T.Scene();this.scene.fog=new T.Fog('#dce8e6',10,22);this.camera=new T.PerspectiveCamera(38,1,.02,45);this.focus=new T.Vector3(0,.53,0);this.viewMode='terrain';this.fixedFocus=this.focus.clone();this.yaw=.78;this.pitch=.29;this.distance=2.8;this.pan=new T.Vector3();this.scene.add(new T.HemisphereLight('#f7fcff','#74818b',2.4));const sun=new T.DirectionalLight('#fff4db',2.5);sun.position.set(3,6,4);this.scene.add(sun);const fill=new T.DirectionalLight('#d3e3ec',.9);fill.position.set(-3,2,-2);this.scene.add(fill);

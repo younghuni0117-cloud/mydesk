@@ -1,10 +1,10 @@
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog31';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog31';
-import {randomConfig,frictionRange} from './robotdog-environment.mjs?v=dog31';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog31';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog31';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog31';
-import {POLICY_IDS,FAMILY_GOALS,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog31';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog32';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog32';
+import {randomConfig,frictionRange} from './robotdog-environment.mjs?v=dog32';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog32';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog32';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog32';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog32';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MODEL_KEY='mydesk.robotdog.ppo.v2',LEGACY_KEY='mydesk.robotdog.v1';
@@ -44,7 +44,7 @@ export class DogTrainer{
  checkpoint(){for(const id of POLICY_IDS){this.model.policies[id].learner=this.engines[id].snapshot();this.model.policies[id].metrics={...this.engines[id].last};}return mirrorPolicy(this.model,this.activeId);}
  async baseline(id){if(!this.evaluations[id]){if(id==='recovery')prepareRecovery(this.model.policies[id]);this.evaluations[id]=await this.evaluateScheduled(this.model.policies[id].weights,id);this.model.policies[id].best=this.evaluations[id].score;this.model.policies[id].evaluation=this.evaluations[id];await pause();}this.bestEvaluation=this.evaluations[id];this.best=this.bestEvaluation.score;}
  async update(id=this.activeId){const buffer=this.buffers[id];if(buffer.length<32)return false;await this.baseline(id);const ppo=this.engines[id];for(const _ of ppo.update(buffer))await pause();this.buffers[id]=[];
-  if(ppo.updates%(id==='recovery'?8:2)===0){const candidate=await this.evaluateScheduled(ppo.actor.w,id),old=this.evaluations[id],retained=Object.entries(old.skills).every(([g,v])=>candidate.skills[g].score>=v.score-2);if(candidate.score>old.score&&retained){this.evaluations[id]=candidate;this.model.policies[id].weights=[...ppo.actor.w];}this.model.policies[id].best=this.evaluations[id].score;this.model.policies[id].evaluation=this.evaluations[id];}
+  if(ppo.updates%(id==='recovery'?8:2)===0){const candidate=await this.evaluateScheduled(ppo.actor.w,id),old=this.evaluations[id],retained=improvesEvaluation(candidate,old);if(retained){this.evaluations[id]=candidate;this.model.policies[id].weights=[...ppo.actor.w];}this.model.policies[id].best=this.evaluations[id].score;this.model.policies[id].evaluation=this.evaluations[id];}
   this.bestEvaluation=this.evaluations[id];this.best=this.bestEvaluation.score;this.checkpoint();return true;
  }
  async trial(record=false){const id=this.options.mixed?POLICY_IDS[this.model.attempts%POLICY_IDS.length]:policyId(this.options.goal);this.activeId=id;this.ppo=this.engines[id];const p=this.model.policies[id];await this.baseline(id);const config=trainingCase(this.model,{...this.settings(id),terrains:TERRAINS},id,()=>this.ppo.random.uniform()),replayPool=(p.failures||[]).filter(c=>FAMILY_GOALS[id].includes(c.goal)&&terrainKind(c.terrain)===config.terrain&&(id!=='recovery'||c.protocol===RECOVERY_PROTOCOL&&(c.recoveryLevel??0)<=p.curriculum.level)),replay=this.options.curriculum!==false&&replayPool.length&&this.ppo.random.uniform()<.25?replayPool[Math.floor(this.ppo.random.uniform()*replayPool.length)]:null,trialConfig=replay?{...config,...replay,terrain:config.terrain}:config,goal=trialConfig.goal,world=new DogWorld({...trialConfig,seed:replay?.seed??(1001+this.model.attempts),jitter:true}),trace=[],startStep=this.ppo.steps;

@@ -2,7 +2,17 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog31 — replace the procedural robot with the public Spot model
+## Current release: dog32 — public heightmaps and safer policy selection
+
+The terrain selector adds three choices: MuJoCo Barkour, a gentler Barkour variant and the MuJoCo heightfield fixture. The original seven procedural terrains remain available. Public PNGs are pinned to MuJoCo revision `c2975e2f37b98f902c24e281518788cc1dd812fe` with Apache-2.0 licence, exact source paths, transformations and attribution in [assets/terrain/PROVENANCE.md](../assets/terrain/PROVENANCE.md). These are adapted simulation heightmaps, not real-world survey data or a reproduction of the Barkour benchmark course.
+
+Local numeric modules provide the same smooth height and derivatives to physical collision, terrain probes, terrain-relative reward assessment and rendering in both the main thread and training Worker. Mirrored boundaries avoid height discontinuities on long runs. Imported terrains do not receive additional procedural stones. The rendered mesh approximates the smooth surface at roughly 10 cm resolution. No runtime network fetch or extra dependency is required for terrain data. Regenerate the numeric module with `python3 scripts/build-robotdog-heightmaps.py` after installing Pillow.
+
+PPO's tanh-Gaussian Jacobian now uses a symmetric, numerically stable expression: saturated negative actions previously overflowed the exponential, potentially producing infinite log probabilities/entropy. Policy adoption still requires improved fixed-condition reward and bounded per-skill reward regression; it now also rejects any measured per-skill success-rate regression. Reward amounts, physics, rig epoch, stored actors and optimizers are retained. This change does not claim that existing policies have mastered the new terrain.
+
+Validation covers source-height derivatives, finite normals and rewards, mirrored boundaries, both Barkour scales, all imported terrains × five goals, reward accounting, extreme PPO actions and policy success regression. `scripts/verify-robotdog-public-terrain.cjs` tests all three selectors and live physics, a real Worker training trial and fixed evaluation, mobile width and reload persistence; database requests are intercepted so QA does not change shared checkpoints.
+
+## dog31 — replace the procedural robot with the public Spot model — replace the procedural robot with the public Spot model
 
 Source: Google DeepMind MuJoCo Menagerie, `boston_dynamics_spot`, commit `370c43965323c0944b433b202aac5058b5f907a9`. Original source, BSD-3-Clause licence and conversion notes are shipped in [assets/spot](../assets/spot/PROVENANCE.md). The earlier request to remove the arm is retained: this imports the quadruped `spot.xml`, not the separate arm model. Legacy shell/arm files are not imported by the application.
 

@@ -1,7 +1,7 @@
-import {terrainKind} from './robotdog-terrain.mjs?v=dog31';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog31';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog31';
-import {WEIGHTS} from './robotdog-rig.mjs?v=dog31';
+import {terrainKind} from './robotdog-terrain.mjs?v=dog32';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog32';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog32';
+import {WEIGHTS} from './robotdog-rig.mjs?v=dog32';
 export const POLICY_IDS=['balance','forward','backward','turn','recovery'];
 export const POLICY_LABELS={balance:'균형',forward:'전진',backward:'후진',turn:'제자리 회전',recovery:'일어나기'};
 export const FAMILY_GOALS={balance:['stand'],forward:['move'],backward:['backward'],turn:['turn'],recovery:['recover']};
@@ -34,3 +34,6 @@ export function evaluationCases(id){
 // A changed task protocol never changes or deletes the saved actor/critic/optimizer.
 export function prepareRecovery(p){if(p.recoveryProtocol===RECOVERY_PROTOCOL)return false;p.previousRecoverySummary={best:p.best,evaluation:p.evaluation,recent:[...p.recent],failures:structuredClone(p.failures||[]),reward:p.reward,success:p.success,curriculum:structuredClone(p.curriculum)};p.recoveryProtocol=RECOVERY_PROTOCOL;p.protocolAttempts=0;p.best=null;p.evaluation=null;p.recent=[];p.reward=0;p.success=0;p.curriculum={level:0,window:[],history:[...p.curriculum.history],stale:0,poseWindows:{}};return true;}
 export function advanceRecoveryCurriculum(p,stage,success,evaluation,enabled,attempt){const c=p.curriculum,key=Math.max(0,Math.min(3,stage??0));c.poseWindows??={};const window=c.poseWindows[key]??=[];window.push(Number(success));c.poseWindows[key]=window.slice(-20);if(!enabled||c.level>=3||key!==c.level||window.length<12)return false;const rate=window.slice(-20).reduce((s,v)=>s+v,0)/Math.min(20,window.length),check=evaluation?.skills?.[['crouch','side','nearInverted','supine'][key]];if(rate<.7||!check||check.success<.5)return false;const previous=c.level;c.level++;c.history.push({attempt,previous,level:c.level,reason:'현재 시작 자세의 최근 성공률 70% 이상·해당 자세 고정 검증 50% 이상'});return true;}
+
+// A higher reward cannot compensate for losing a previously successful skill.
+export function improvesEvaluation(candidate,previous){return Number.isFinite(candidate?.score)&&candidate.score>previous.score&&Object.entries(previous.skills).every(([key,old])=>{const next=candidate.skills?.[key];return next&&Number.isFinite(next.score)&&Number.isFinite(next.success)&&next.score>=old.score-2&&next.success>=old.success;});}

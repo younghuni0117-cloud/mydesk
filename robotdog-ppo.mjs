@@ -1,14 +1,16 @@
 // Independent 12-action CPU PPO. Actual backpropagation, clipped ratios, GAE and Adam.
-import {OBS,HIDDEN,clamp} from './robotdog-core.mjs?v=dog31';
+import {OBS,HIDDEN,clamp} from './robotdog-core.mjs?v=dog32';
 export class Random{constructor(state=83){this.state=state>>>0;}uniform(){this.state=(Math.imul(this.state,1664525)+1013904223)>>>0;return (this.state+.5)/4294967296;}normal(){return Math.sqrt(-2*Math.log(this.uniform()))*Math.cos(2*Math.PI*this.uniform());}}
 export class Network{
  constructor(input,output,random,scale=.01){this.input=input;this.output=output;this.hidden=HIDDEN;this.w=[];for(let h=0;h<HIDDEN;h++){this.w.push(0);for(let i=0;i<input;i++)this.w.push((random.uniform()*2-1)*Math.sqrt(6/(input+HIDDEN)));}for(let o=0;o<output;o++){this.w.push(0);for(let h=0;h<HIDDEN;h++)this.w.push((random.uniform()*2-1)*scale);}}
  forward(x){let p=0;const h=[];for(let k=0;k<this.hidden;k++){let s=this.w[p++];for(let i=0;i<this.input;i++)s+=this.w[p++]*x[i];h.push(Math.tanh(s));}const y=[];for(let o=0;o<this.output;o++){let s=this.w[p++];for(let k=0;k<this.hidden;k++)s+=this.w[p++]*h[k];y.push(s);}return{x,h,y};}
  gradient(cache,dy,g){const{input,hidden,output}=this,offset=(input+1)*hidden,dh=Array(hidden).fill(0);let p=offset;for(let o=0;o<output;o++){g[p++]+=dy[o];for(let h=0;h<hidden;h++){dh[h]+=dy[o]*this.w[p];g[p++]+=dy[o]*cache.h[h];}}p=0;for(let h=0;h<hidden;h++){const d=dh[h]*(1-cache.h[h]**2);g[p++]+=d;for(let i=0;i<input;i++)g[p++]+=d*cache.x[i];}}
 }
-export const logProbability=(z,mean,logStd)=>{let s=0;for(let i=0;i<z.length;i++){const diff=(z[i]-mean[i])/Math.exp(logStd[i]),correction=2*(Math.log(2)-z[i]-Math.log1p(Math.exp(-2*z[i])));s+=-.5*diff*diff-logStd[i]-.5*Math.log(2*Math.PI)-correction;}return s;};
+// Stable log(1 - tanh(z)^2), including saturated negative actions.
+export const logTanhJacobian=z=>2*(Math.log(2)-Math.abs(z)-Math.log1p(Math.exp(-2*Math.abs(z))));
+export const logProbability=(z,mean,logStd)=>{let s=0;for(let i=0;i<z.length;i++){const diff=(z[i]-mean[i])/Math.exp(logStd[i]),correction=logTanhJacobian(z[i]);s+=-.5*diff*diff-logStd[i]-.5*Math.log(2*Math.PI)-correction;}return s;};
 const GH=[[-2.8569700138728056,.01125741132772069],[-1.355626179974266,.2220759220056126],[0,.5333333333333333],[1.355626179974266,.2220759220056126],[2.8569700138728056,.01125741132772069]];
-export function entropy(mean,logStd){let value=logStd+.5*Math.log(2*Math.PI*Math.E),dm=0,ds=1;const sigma=Math.exp(logStd);for(const[e,w]of GH){const z=mean+sigma*e;value+=w*2*(Math.log(2)-z-Math.log1p(Math.exp(-2*z)));dm-=2*w*Math.tanh(z);ds-=2*w*Math.tanh(z)*sigma*e;}return{value,dm,ds};}
+export function entropy(mean,logStd){let value=logStd+.5*Math.log(2*Math.PI*Math.E),dm=0,ds=1;const sigma=Math.exp(logStd);for(const[e,w]of GH){const z=mean+sigma*e;value+=w*logTanhJacobian(z);dm-=2*w*Math.tanh(z);ds-=2*w*Math.tanh(z)*sigma*e;}return{value,dm,ds};}
 export function clippedObjective(logp,old,adv,clip=.2){const ratio=Math.exp(clamp(logp-old,-30,30)),active=adv>=0?ratio<=1+clip:ratio>=1-clip;return{loss:-Math.min(ratio*adv,clamp(ratio,1-clip,1+clip)*adv),gradient:active?-adv*ratio:0,ratio,clipped:Math.abs(ratio-1)>clip};}
 export function gae(rows,gamma=.99,lambda=.95){let next=0;const advantages=Array(rows.length),returns=Array(rows.length);for(let i=rows.length-1;i>=0;i--){const r=rows[i],delta=r.reward+gamma*(r.terminated?0:r.nextValue)-r.value;next=delta+gamma*lambda*(r.terminated||r.truncated?0:1)*next;advantages[i]=next;returns[i]=next+r.value;}return{advantages,returns};}
 export class Adam{
