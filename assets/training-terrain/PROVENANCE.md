@@ -1,3 +1,7 @@
+# Current presentation (dog37)
+
+At the user’s request, Legged districts now use Mydesk’s original meadow colour, grass texture and decorative grass. This replaces the dog35 teal bands. Only appearance changes; the native heights, independent 8×8 m districts and source attribution below remain unchanged.
+
 # Current delivery: three standalone training districts (dog35)
 
 The 200-tile arena is removed. Only native row-1 stairs (column 9), slope (column 1) and obstacles (column 17) are shipped, 80×80 samples each, with local 8×8 m coordinates. The builder still evaluates the upstream seeded sequence at build time to preserve the exact previously used random obstacle heights, then discards all other tiles. No full-arena geometry or height data is downloaded or rendered. Teal height bands and side lighting are a requested visibility adaptation, not upstream material colours. Original heights and the BSD source/licence files below are retained.

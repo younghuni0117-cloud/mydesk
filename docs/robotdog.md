@@ -2,7 +2,11 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog36 — one ground layer and natural public terrain colours
+## Current release: dog37 — meadow presentation for Legged districts
+
+The three Legged districts now reuse the original meadow green ground colour, grass texture, decorative grass and meadow lighting/background. Steep risers omit grass blades for readability. Tile and surrounding border textures share the same meadow density. The blue bands are removed. Native terrain heights, physical contacts, rewards, policies, the single ground layer and the removal of the full arena are preserved. Barkour/MuJoCo retain their dog36 natural presentation.
+
+## dog36 — one ground layer and natural public terrain colours
 
 The extra 200×200 m background plane below the heightfield is removed entirely. Public Barkour and MuJoCo surfaces use a muted earth/stone palette driven by elevation and slope rather than the MuJoCo diagnostic PNG's RGB channels. Directional lighting remains; the public-map background is softened and the strong artificial contour modulation is removed.
 
