@@ -1,7 +1,7 @@
-import {terrainKind} from './robotdog-terrain.mjs?v=dog33';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog33';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog33';
-import {WEIGHTS} from './robotdog-rig.mjs?v=dog33';
+import {terrainKind} from './robotdog-terrain.mjs?v=dog34';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog34';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog34';
+import {WEIGHTS} from './robotdog-rig.mjs?v=dog34';
 export const POLICY_IDS=['balance','forward','backward','turn','recovery'];
 export const POLICY_LABELS={balance:'균형',forward:'전진',backward:'후진',turn:'제자리 회전',recovery:'일어나기'};
 export const FAMILY_GOALS={balance:['stand'],forward:['move'],backward:['backward'],turn:['turn'],recovery:['recover']};

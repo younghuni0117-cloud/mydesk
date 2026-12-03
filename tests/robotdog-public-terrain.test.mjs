@@ -11,13 +11,13 @@ test('public heightfields have finite normalized normals, matching analytic grad
   for(const x of [-100,-14,-8,-.373,0,.413,8,14,100])for(const z of [-35,-.287,0,.619,35]){
    const s=surface(kind,x,z),e=1e-6;
    assert.ok(Object.values(s).flat().every(Number.isFinite));near(Math.hypot(...s.normal),1);
-   near(s.height,publicSurface(kind,x,z).height);assert.ok(Math.abs(s.height)<=spec.amplitude/2+1e-6);
+   near(s.height,publicSurface(kind,x,z).height);assert.ok(Math.abs(s.height)<=spec.amplitude+1e-6);
    near(s.dx,(surface(kind,x+e,z).height-surface(kind,x-e,z).height)/(2*e),2e-5);
    near(s.dz,(surface(kind,x,z+e).height-surface(kind,x,z-e).height)/(2*e),2e-5);
   }
  }
 });
-test('Barkour easy variant retains source shape at lower height',()=>{for(let i=-20;i<20;i++){const a=surface('barkour',i*.33,i*.19),b=surface('barkourEasy',i*.33,i*.19);for(const k of ['height','dx','dz'])near(b[k],a[k]*.22/.65);}});
+test('Barkour easy variant retains source shape at lower height',()=>{for(let i=-20;i<20;i++){const a=surface('barkour',i*.33,i*.19),b=surface('barkourEasy',i*.33,i*.19);for(const k of ['height','dx','dz'])near(b[k],a[k]*.02/.05);}});
 test('every imported terrain runs real physics with finite rewards and observations',()=>{
  for(const terrain of Object.keys(PUBLIC_TERRAINS))for(const goal of ['stand','move','backward','turn','recover']){
   const w=new DogWorld({terrain,goal,seconds:.3,seed:491,jitter:true});

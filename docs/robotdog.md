@@ -2,7 +2,15 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog33 — angular momentum and coupled motor integration
+## Current release: dog34 — source terrain appearance and public curriculum arena
+
+Public terrains no longer inherit meadow grass, meadow texture, green ground/horizon colours or procedural stones. Barkour uses its original 280×240 samples and 40.2×40×0.05 m heightfield settings; the MuJoCo fixture uses its original 1×1×0.05 m dimensions and PNG colours. The optional Barkour easy variant remains explicitly adapted. These replace the previous artistic resizing/recolouring.
+
+A public legged_gym-style 80×160 m curriculum arena adds 200 8 m square tiles with slopes, rough slopes, descending/ascending pyramid stairs and discrete obstacles. Original upstream Isaac Lab Python generator bodies execute unchanged at build time, using legged_gym default layout/parameter ranges and fixed seed. Native integer heights are losslessly bundled; physics, probes and near-field triangle geometry share them. See [pinned sources, licences and differences](../assets/training-terrain/PROVENANCE.md). The arena is a current Isaac Lab generation of the legged_gym layout; it is not claimed to be the exact unlinked video or a bit-identical proprietary Isaac Gym export.
+
+The selector includes the full arena and three districts. Full-arena view shows the layout; a visible button switches between overview and the actual robot. Distant geometry uses LOD. Nearby rendering uses native .1 m samples; vertical risers are still approximated by .1 m transition strips in the lightweight heightfield solver. No decorative robots are added: this browser continues to train one real robot rather than pretending to run thousands of GPU-parallel environments. All existing learned policies and storage are retained.
+
+## dog33 — angular momentum and coupled motor integration
 
 Airborne reproduction with sinusoidal joint targets revealed nonphysical world angular momentum growth (about `[12.33, 10.09, -1.02]` kg·m²/s after 0.5 s from rest) and root angular velocity hitting the old ±9 rad/s clamp. The solver did not transport angular momentum when articulated inertia changed; per-joint diagonal damping also produced unstable oscillations in the tightly coupled, lightweight source links.
 
