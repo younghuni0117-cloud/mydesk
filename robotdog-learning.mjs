@@ -1,10 +1,10 @@
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog32';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog32';
-import {randomConfig,frictionRange} from './robotdog-environment.mjs?v=dog32';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog32';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog32';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog32';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog32';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog33';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog33';
+import {randomConfig,frictionRange} from './robotdog-environment.mjs?v=dog33';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog33';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog33';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog33';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog33';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MODEL_KEY='mydesk.robotdog.ppo.v2',LEGACY_KEY='mydesk.robotdog.v1';
@@ -25,7 +25,7 @@ export function upgradeModel(value){
 }
 export function loadModel(storage=globalThis.localStorage){removeLegacyModel(storage);let m=null;try{m=JSON.parse(storage?.getItem(MODEL_KEY)||'null');if(m&&(m.rigVersion!==RIG_VERSION||m.trainingEpoch!==TRAINING_EPOCH))storage?.removeItem?.('mydesk.robotdog.sync.v1');const upgraded=upgradeModel(m);if(upgraded){validateLearners(upgraded);if(upgraded!==m)saveModel(upgraded,storage);return mirrorPolicy(upgraded,policyId(upgraded.goal));}storage?.removeItem?.(MODEL_KEY);let meta=null;try{meta=JSON.parse(storage?.getItem('mydesk.robotdog.sync.v1')||'null');}catch{}if(!meta?.pending||meta.pending.rigVersion!==RIG_VERSION||meta.pending.trainingEpoch!==TRAINING_EPOCH||!upgradeModel(meta.pending))storage?.removeItem?.('mydesk.robotdog.sync.v1');return resetModel(m);}catch{return resetModel(m);}}
 export function saveModel(model,storage=globalThis.localStorage){try{if(!validModel(model))return false;storage?.setItem(MODEL_KEY,JSON.stringify(model));return !!storage;}catch{return false;}}
-export const trainingContext=(target,seconds,terrain,goal='stand',mixed=false,randomization={},frictionBounds=null)=>JSON.stringify([RIG_VERSION,policyId(goal)==='recovery'?RECOVERY_PROTOCOL:'PPO-5',Number(target),Number(seconds),terrainKind(terrain),policyId(goal),!!mixed,randomConfig(randomization),...(frictionRange(frictionBounds)?[frictionRange(frictionBounds)]:[])]);
+export const trainingContext=(target,seconds,terrain,goal='stand',mixed=false,randomization={},frictionBounds=null)=>JSON.stringify([RIG_VERSION,policyId(goal)==='recovery'?RECOVERY_PROTOCOL:'PPO-6-planar',Number(target),Number(seconds),terrainKind(terrain),policyId(goal),!!mixed,randomConfig(randomization),...(frictionRange(frictionBounds)?[frictionRange(frictionBounds)]:[])]);
 export class DogTrainer{
  constructor(model=freshModel(),options={}){
   this.model=structuredClone(model);this.options={target:.4,seconds:6,terrain:'flat',goal:'stand',mixed:false,curriculum:true,...options};this.options.randomization=randomConfig(this.options.randomization);this.options.frictionRange=frictionRange(this.options.frictionRange);this.options.goal=familyGoal(policyId(this.options.goal));this.options.terrain=terrainKind(this.options.terrain);

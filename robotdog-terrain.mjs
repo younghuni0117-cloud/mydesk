@@ -1,4 +1,4 @@
-import {PUBLIC_TERRAINS,publicSurface} from './robotdog-heightfield.mjs?v=dog32';
+import {PUBLIC_TERRAINS,publicSurface} from './robotdog-heightfield.mjs?v=dog33';
 // Named terrain shape, rocks and rendering share these deterministic SI-unit functions.
 export const TERRAINS={flat:'초원 평지',hills:'완만한 언덕',rough:'잔돌 초원',uphill:'오르막',downhill:'내리막',steps:'낮은 계단',ridge:'능선 길',...Object.fromEntries(Object.entries(PUBLIC_TERRAINS).map(([k,v])=>[k,v.label]))};
 export const terrainKind=value=>Object.hasOwn(TERRAINS,value)?value:'flat';

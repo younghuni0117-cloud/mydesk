@@ -1,4 +1,4 @@
-import {HEIGHTMAPS} from './assets/terrain/heightmaps.mjs?v=dog32';
+import {HEIGHTMAPS} from './assets/terrain/heightmaps.mjs?v=dog33';
 export const PUBLIC_TERRAINS={
  barkour:{label:'공개 · Barkour 지형',map:'barkour',span:28,amplitude:.65,ground:'#8c9474',soil:'#8d8673',grass:180},
  barkourEasy:{label:'공개 · Barkour 완만형',map:'barkour',span:28,amplitude:.22,ground:'#809861',soil:'#a99b7a',grass:550},

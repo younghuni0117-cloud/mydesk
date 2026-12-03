@@ -1,5 +1,5 @@
-import {yieldToMessages} from './robotdog-scheduler.mjs?v=dog32';
-import {DogTrainer,validModel,freshModel,POLICY_IDS} from './robotdog-learning.mjs?v=dog32';
+import {yieldToMessages} from './robotdog-scheduler.mjs?v=dog33';
+import {DogTrainer,validModel,freshModel,POLICY_IDS} from './robotdog-learning.mjs?v=dog33';
 let generation=0,trainer=null,paused=false;
 self.onmessage=async({data})=>{
  if(data.type==='kick'){trainer?.queueKick(data.strength);return;}

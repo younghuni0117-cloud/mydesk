@@ -2,7 +2,17 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog32 — public heightmaps and safer policy selection
+## Current release: dog33 — angular momentum and coupled motor integration
+
+Airborne reproduction with sinusoidal joint targets revealed nonphysical world angular momentum growth (about `[12.33, 10.09, -1.02]` kg·m²/s after 0.5 s from rest) and root angular velocity hitting the old ±9 rad/s clamp. The solver did not transport angular momentum when articulated inertia changed; per-joint diagonal damping also produced unstable oscillations in the tightly coupled, lightweight source links.
+
+Motor PD now uses a coupled backward-Euler solve with an active set for torque saturation. World angular momentum is preserved across internal motor integration and transported through orientation/joint integration and split position corrections. External point torques and contact impulses still change momentum. The arbitrary root spin clamp and unmodelled root angular drag are removed. Joint speed/position limits remain impulse constraints. The exact same sinusoidal reproduction now has angular momentum near numerical zero and root angular velocity about `[-0.030, -0.138, 0.122]` rad/s after 0.5 s; this is a diagnostic, not a guarantee against physically possible falls or flips.
+
+Task rewards and distance now use horizontal heading coordinates, excluding vertical displacement during pitch/roll. Turning integrates world-up angular velocity rather than the rotating body-up axis. This closes a somersault-related reward loophole. Training contexts are versioned so old reward conditions are distinguishable.
+
+Airborne conservation, free fall, fixed-target settling and the existing contact/impulse/reward/PPO suites cover the change. Robotdog model weights and shared storage are preserved. Fixed evaluations are recomputed when training resumes; existing policies may need further training under corrected physics. This remains a reduced browser solver, without full articulated joint Coriolis dynamics or hardware calibration, not the MuJoCo engine.
+
+## dog32 — public heightmaps and safer policy selection
 
 The terrain selector adds three choices: MuJoCo Barkour, a gentler Barkour variant and the MuJoCo heightfield fixture. The original seven procedural terrains remain available. Public PNGs are pinned to MuJoCo revision `c2975e2f37b98f902c24e281518788cc1dd812fe` with Apache-2.0 licence, exact source paths, transformations and attribution in [assets/terrain/PROVENANCE.md](../assets/terrain/PROVENANCE.md). These are adapted simulation heightmaps, not real-world survey data or a reproduction of the Barkour benchmark course.
 
