@@ -1,5 +1,5 @@
 import * as T from './vendor/three-0.160.1.module.js';
-import {arenaSurface} from './robotdog-arena.mjs?v=dog35';
+import {arenaSurface} from './robotdog-arena.mjs?v=dog36';
 export function makeArena(kind){const group=new T.Group(),material=new T.MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:1,metalness:0,flatShading:true});
  {
   const x=0,z=0,lod=new T.LOD();lod.position.set(x,0,z);

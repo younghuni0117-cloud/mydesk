@@ -1,3 +1,7 @@
+# Current visual adaptation (dog36)
+
+The MuJoCo diagnostic PNG's RGB colours are no longer displayed on the floor. A user-requested muted earth/stone palette based on original height/slope replaces the unnatural colours. Barkour uses the same natural palette. Geometry, native dimensions and physical heights remain as documented below. Render sampling is finer to capture the small MuJoCo features. The extra background ground plane is removed; this presentation is an adaptation, not a claim of pixel-identical MuJoCo rendering.
+
 # Public heightmaps for Mydesk Robotdog
 
 Source: Google DeepMind, [MuJoCo](https://github.com/google-deepmind/mujoco/tree/c2975e2f37b98f902c24e281518788cc1dd812fe), revision `c2975e2f37b98f902c24e281518788cc1dd812fe`.

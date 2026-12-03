@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog35';
+import {DOG} from './robotdog-rig.mjs?v=dog36';
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
 export function supportAssessment(support,feet,potential,up,goal){const foot=Math.max(0,support?.foot||0),other=Math.max(0,support?.other||0),sum=foot+other,fraction=sum>1?foot/sum:0,count=feet.filter(Boolean).length,recovering=goal==='recover'&&(potential<.55||up<.55),gate=recovering?1:.15+.85*fraction;return{fraction,count,gate,quality:fraction*Math.min(1,count/2),bonus:potential*fraction,penalty:recovering?0:4*Math.min(1,other/(DOG.mass*DOG.gravity))};}
 export class RewardLedger{

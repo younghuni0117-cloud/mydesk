@@ -2,7 +2,13 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog35 — standalone districts and terrain contrast
+## Current release: dog36 — one ground layer and natural public terrain colours
+
+The extra 200×200 m background plane below the heightfield is removed entirely. Public Barkour and MuJoCo surfaces use a muted earth/stone palette driven by elevation and slope rather than the MuJoCo diagnostic PNG's RGB channels. Directional lighting remains; the public-map background is softened and the strong artificial contour modulation is removed.
+
+Rendered sampling increases to 192×160 segments for Barkour and 384×320 for the small MuJoCo features, which the former roughly 10 cm render grid undersampled. This only changes visual sampling, colours and camera framing; physical heights, contact, observations, rewards and saved policies are unchanged.
+
+## dog35 — standalone districts and terrain contrast
 
 The full 200-tile arena, its selector, overview mode and overview button are removed. Only the three native 8×8 m stairs/slope/obstacle districts are retained and loaded; bundled terrain samples fall from 1,280,000 to 19,200 (about 14 KB encoded). Saved `gym` selections migrate to stairs without resetting policies. Each district now has its own physically matching flat border.
 
