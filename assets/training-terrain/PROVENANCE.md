@@ -1,3 +1,9 @@
+# Current delivery: three standalone training districts (dog35)
+
+The 200-tile arena is removed. Only native row-1 stairs (column 9), slope (column 1) and obstacles (column 17) are shipped, 80×80 samples each, with local 8×8 m coordinates. The builder still evaluates the upstream seeded sequence at build time to preserve the exact previously used random obstacle heights, then discards all other tiles. No full-arena geometry or height data is downloaded or rendered. Teal height bands and side lighting are a requested visibility adaptation, not upstream material colours. Original heights and the BSD source/licence files below are retained.
+
+## Original source attribution and generation history
+
 # Public rough-terrain training arena
 
 Layout: ETH Zurich / NVIDIA [legged_gym](https://github.com/leggedrobotics/legged_gym/tree/8fa29acc6fd1910c3d9659eef6310bdd301cde0a), BSD-3-Clause. Source `terrain.py` and `legged_robot_config.py` are retained unchanged in source/. Copyright and redistribution terms: LEG_GYM_LICENSE and the source headers.

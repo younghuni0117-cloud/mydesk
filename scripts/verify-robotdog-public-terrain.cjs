@@ -8,13 +8,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await page.route('**/rest/v1/**',r=>r.fulfill({json:[]}));
   await page.goto((process.env.DOG_BASE||'http://127.0.0.1:3000')+'/robotdog.html');
   await page.waitForFunction(()=>window.robotDogStudy?.graphics?.assetReady&&!document.querySelector('#dog-train').disabled,{},{timeout:60000});
-  for(const terrain of ['gym','gymStairs','gymSlope','gymObstacles','barkour','barkourEasy','mujoco']){
+  assert.equal(await page.locator('#dog-terrain option[value="gym"]').count(),0);assert.equal(await page.locator('#dog-arena-view').count(),0);
+  for(const terrain of ['gymStairs','gymSlope','gymObstacles','barkour','barkourEasy','mujoco']){
    await page.selectOption('#dog-terrain',terrain);
    await page.waitForFunction(t=>robotDogStudy.frame.terrain===t&&robotDogStudy.graphics.terrain===t,terrain);
    assert.equal(await page.evaluate(()=>robotDogStudy.graphics.terrainDetails.rocks),0);
    assert.equal(await page.evaluate(()=>robotDogStudy.graphics.terrainDetails.grass),0);
    assert.equal(await page.evaluate(()=>robotDogStudy.graphics.grass),false);
-   if(terrain==='gym'){assert.equal(await page.evaluate(()=>robotDogStudy.graphics.terrainDetails.arenaTiles),200);await page.screenshot({path:'/tmp/robotdog-arena-overview.png'});await page.click('#dog-arena-view');assert.equal(await page.evaluate(()=>robotDogStudy.graphics.viewMode),'robot');}
    if(terrain==='gymStairs')await page.screenshot({path:'/tmp/robotdog-arena-stairs.png'});
    await page.click('#dog-run');
    await page.waitForFunction(()=>robotDogStudy.frame.time>.15);
@@ -34,6 +34,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>robotDogStudy.model.attempts),1);
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'/tmp/robotdog-public-terrain.png'});
-  console.log(JSON.stringify({passed:true,terrains:7,workerTrial:true,fixedEvaluation:true,mobile:true,persistence:true,errors}));
+  console.log(JSON.stringify({passed:true,terrains:6,workerTrial:true,fixedEvaluation:true,mobile:true,persistence:true,errors}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
