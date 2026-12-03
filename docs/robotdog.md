@@ -2,7 +2,15 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog37 — meadow presentation for Legged districts
+## Current release: dog38 — stream actual training and evaluation observations
+
+Previously the Worker recorded only every other completed trial and sent it after the full trial/update returned. Fixed evaluations (particularly the 20 s recovery cases) supplied no observations. Playback reached its last frame and held there while learning continued, and initial baseline evaluation left the starting pose frozen.
+
+DogTrainer now exposes optional, side-effect-free observations during every training trial and every fixed evaluation, including initial/final states. The Worker throttles delivery to about 12.5 messages/s with forced episode boundaries; model checkpoints remain separate. Evaluation and training yield more frequently so pause/stop messages remain responsive. The page interpolates a bounded queue of these actual frames, slows modestly during buffer shortage and catches up when behind. It does not loop recorded motion or run a fabricated display robot. Weight updates and actual observation waits are labelled explicitly; arithmetic-only PPO updates can still produce a brief wait.
+
+The existing recorded traces remain available for replay/manual-strike history. Streaming does not alter physics, rewards, RNG, actor/critic gradients, policy selection, weights or checkpoint compatibility. Tests compare a streamed/unstreamed trial's exact score and optimizer/RNG snapshot and cover bounded buffering, continuation, evaluation transitions and terminal-frame handling. Browser QA verifies movement before the first completed trial, four streamed training trials including formerly unrecorded ones, streamed evaluations, actual PPO update phases and pause/resume without touching shared checkpoints.
+
+## dog37 — meadow presentation for Legged districts
 
 The three Legged districts now reuse the original meadow green ground colour, grass texture, decorative grass and meadow lighting/background. Steep risers omit grass blades for readability. Tile and surrounding border textures share the same meadow density. The blue bands are removed. Native terrain heights, physical contacts, rewards, policies, the single ground layer and the removal of the full arena are preserved. Barkour/MuJoCo retain their dog36 natural presentation.
 
