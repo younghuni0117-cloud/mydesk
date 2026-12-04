@@ -1,10 +1,10 @@
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog41';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog41';
-import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds} from './robotdog-environment.mjs?v=dog41';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog41';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog41';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog41';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog41';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog42';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog42';
+import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds} from './robotdog-environment.mjs?v=dog42';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog42';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog42';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog42';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog42';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MODEL_KEY='mydesk.robotdog.ppo.v2',LEGACY_KEY='mydesk.robotdog.v1';

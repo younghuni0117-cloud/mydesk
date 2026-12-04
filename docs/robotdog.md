@@ -2,7 +2,13 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog41 — remove observation throttling and variable playback speed
+## Current release: dog42 — show complete episodes at their actual duration
+
+Removed the playback queue's old 120-frame trimming and three-episode eviction. At 30 Hz, that trimming discarded the beginning of episodes longer than four seconds, and eviction could skip whole attempts when training ran ahead. All watched episodes now play from their first frame at 1× simulated time. A producer flow-control message pauses Worker computation when more than .8 seconds of observations are buffered, resuming below .25 seconds. This bounds memory without skipping actual motion. Switching explicitly to model execution releases display backpressure and ignores unobserved frames.
+
+Playback also uses full elapsed wall time rather than the old 50 ms render-delta clamp, so slow rendering does not stretch episode duration; returning from a hidden tab resets that wall clock. The live physics catch-up clamp remains separate. A six-second time-limit episode therefore takes approximately six seconds to display (slower only if computation/rendering cannot keep up). A genuinely early-terminated episode remains shorter and its real time/reason is reported; no artificial motion or frozen padding is inserted. Terminal interpolation now uses the final frame's metadata. Saved policies and physical termination settings are unchanged.
+
+## dog41 — remove observation throttling and variable playback speed
 
 All actual control-step training/evaluation observations now reach the page. The former 80 ms Worker transmission throttle and 4-control-step sampling are removed; observations are sampled every 30 Hz policy/control step (physics remains 120 Hz), and the browser interpolates at its native requestAnimationFrame rate without an application FPS cap. Playback stays at a consistent 1× simulation-time speed, removing the old .5×/up-to-3× buffer-based speed jumps.
 

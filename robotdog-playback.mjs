@@ -3,10 +3,9 @@ export class ObservationPlayback{
  constructor(){this.clear();}
  clear(){this.groups=[];this.time=null;this.received=0;this.phase='training';}
  push({stream,phase,frame}){this.received++;let group=this.groups.at(-1);if(!group||group.stream!==stream){group={stream,phase,frames:[]};this.groups.push(group);}const last=group.frames.at(-1);if(!last||frame.time>last.time)group.frames.push(frame);
- // Prefer recent real observations to accumulating minutes of stale playback.
- while(this.groups.length>3){this.groups.shift();this.time=null;}
- if(group.frames.length>120){group.frames.splice(0,group.frames.length-120);if(this.groups[0]===group)this.time=Math.max(this.time??0,group.frames[0].time);}
  }
+ get bufferedSeconds(){return this.groups.reduce((sum,g,i)=>sum+Math.max(0,g.frames.at(-1).time-(i===0?(this.time??g.frames[0].time):g.frames[0].time)),0);}
+
  sample(dt){let g=this.groups[0];if(!g?.frames.length)return null;this.time=Math.max(this.time??g.frames[0].time,g.frames[0].time);let end=g.frames.at(-1).time;
  // A steady simulation-time clock avoids visible half-speed / fast-forward changes.
  this.time+=dt;
