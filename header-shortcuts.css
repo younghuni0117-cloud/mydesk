@@ -17,3 +17,5 @@ body .topbar .menu-toggle{box-sizing:border-box;width:26px;height:32px;flex-shri
 body .topbar .menu-toggle svg{display:block;width:20px;height:20px}
 body .topbar .menu-toggle:focus-visible{outline:2px solid #7892ad;outline-offset:3px}
 body[data-page=mindmap]:not(.menu-open) .sidebar{box-shadow:none}
+
+@media(max-width:440px){.header-shortcuts{gap:4px}.header-shortcuts a{width:36px;height:36px;padding:7px}.header-shortcuts svg{width:21px;height:21px}}
