@@ -2,7 +2,15 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog39 — selectable chart history range
+## Current release: dog40 — adjustable episode duration and fall grace
+
+Details adds maximum episode duration (1–60 seconds, including custom values) and fall-termination grace (0–5 seconds). Duration stays synchronized with the existing episode selector and remains per-policy; fall grace is a shared training setting. Both persist in the existing checkpoint without resetting learners. Controls are locked while training. Existing defaults remain 6 seconds / zero grace unless already configured differently.
+
+The previous severe-tilt condition (world up component below .15, after the first second) now requires continuous failure for the selected grace. Recovering above the threshold clears the timer. Zero grace reproduces the previous condition. Recovery/push and live execution remain exempt from fall termination. The maximum time limit still applies even if grace has not expired. Frames report actual time, configured duration/grace and `fall` versus `time_limit`; Details displays the last completed training trial's reason and actual simulated duration. Time-limit truncation is not additionally set on an episode already terminated by falling.
+
+Training and fixed evaluation receive the grace setting, and training context distinguishes it. Fixed evaluation retains its original 4-second horizon (20 seconds for get-up), explicitly stated in the UI. Physics and rewards are otherwise unchanged. Tests cover continuous timers, reset after recovery, initial protection, physical duration and termination flags, recovery/live exemptions, saved weights and settings, and actual Worker configuration/end reasons in the browser.
+
+## dog39 — selectable chart history range
 
 Details now offers 1,000 / 2,000 / 5,000 / 10,000 / All for the selected policy's attempt axis. Selection immediately redraws both reward series and persists as a device-local display preference. All means all retained data; numeric ranges are rolling attempt windows ending at the latest recorded attempt for that policy. Missing earlier records are not fabricated.
 
