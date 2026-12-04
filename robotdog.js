@@ -11,7 +11,7 @@ import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} 
 import {loadModel,saveModel,freshModel,validModel,trainingContext} from './robotdog-learning.mjs?v=dog44';
 import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog44';
 import {DogView} from './robotdog-view.mjs?v=dog44';
-if(document.body.dataset.dogRelease!=='dog47'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog47'){url.searchParams.set('dog-update','dog47');location.replace(url.href);}}else{
+if(document.body.dataset.dogRelease!=='dog48'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog48'){url.searchParams.set('dog-update','dog48');location.replace(url.href);}}else{
 const playback=new ObservationPlayback();let observing=false,computePhase='training',observationWaiting=false,displayStream=null,previewRequested=false,pipeline={};
 const $=id=>document.getElementById('dog-'+id);let model=loadModel(),terrain=terrainKind(model.terrain),world=new DogWorld({terrain,goal:model.goal,target:model.target}),view=null,mode='idle',training=false,paused=false,trace=null,pendingTrace=null,traceTime=0,last=0,accumulator=0,previousLive=null,lastHud=0,lastSaved=0,lastChart=0,lastChartPolicy=null,shown=world.frame();
 let connecting=true,conflictRow=null,sceneSequence=0,execution=new DogExecution(),trainingPaused=false,latestTrace=null,formPolicy=policyId(model.goal);const shared=new DogSharedStore();shared.onstatus=text=>{$('save-note').textContent=text;};
@@ -48,7 +48,7 @@ function pipelineUI(next={}){
  $('pipeline').dataset.phase=phase;$('pipeline').dataset.collected=String(p.collected||0);$('cycle').textContent=String(p.cycle||1);
  $('pipeline-state').textContent=phase==='evaluation'?(done?'고정 검증':'초기 기준 검증'):phase==='update'?'PPO 갱신 중':phase==='decision'?'채택 판단':phase==='done'?'이번 학습 완료':phase==='waiting'?'대기':'경험 수집 중';
  $('cycle-steps').replaceChildren(...Array.from({length:5},(_,i)=>{const node=document.createElement('div');node.className='dog-cycle-step';const complete=i<done,active=i===done;node.dataset.active=String(active&&phase!=='done');
- const title=document.createElement('strong');title.textContent=String(i+1);const stageName=document.createElement('span');stageName.className='dog-stage-name';stageName.textContent=' 수집·PPO';title.append(stageName);
+ const title=document.createElement('strong');title.textContent='PPO';title.setAttribute('aria-label',String(i+1)+'차 PPO');
  const label=document.createElement('span');label.textContent=complete?'완료':active?(p.collected||0)+'/512':'0/512';
  const collect=document.createElement('progress');collect.max=512;collect.value=complete?512:active?p.collected||0:0;collect.setAttribute('aria-label',String(i+1)+'차 경험 수집');
  const update=document.createElement('progress');update.max=1;update.value=complete?1:active&&phase==='update'?((Math.max(1,p.epoch)-1)+(p.batch||0)/(p.batches||8))/4:0;update.setAttribute('aria-label',String(i+1)+'차 PPO 갱신');
