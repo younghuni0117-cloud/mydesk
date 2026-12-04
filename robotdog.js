@@ -11,7 +11,7 @@ import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} 
 import {loadModel,saveModel,freshModel,validModel,trainingContext} from './robotdog-learning.mjs?v=dog44';
 import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog44';
 import {DogView} from './robotdog-view.mjs?v=dog44';
-if(document.body.dataset.dogRelease!=='dog44'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog44'){url.searchParams.set('dog-update','dog44');location.replace(url.href);}}else{
+if(document.body.dataset.dogRelease!=='dog45'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog45'){url.searchParams.set('dog-update','dog45');location.replace(url.href);}}else{
 const playback=new ObservationPlayback();let observing=false,computePhase='training',observationWaiting=false,displayStream=null,previewRequested=false,pipeline={};
 const $=id=>document.getElementById('dog-'+id);let model=loadModel(),terrain=terrainKind(model.terrain),world=new DogWorld({terrain,goal:model.goal,target:model.target}),view=null,mode='idle',training=false,paused=false,trace=null,pendingTrace=null,traceTime=0,last=0,accumulator=0,previousLive=null,lastHud=0,lastSaved=0,lastChart=0,lastChartPolicy=null,shown=world.frame();
 let connecting=true,conflictRow=null,sceneSequence=0,execution=new DogExecution(),trainingPaused=false,latestTrace=null,formPolicy=policyId(model.goal);const shared=new DogSharedStore();shared.onstatus=text=>{$('save-note').textContent=text;};
@@ -48,15 +48,17 @@ function pipelineUI(next={}){
  $('pipeline').dataset.phase=phase;$('pipeline').dataset.collected=String(p.collected||0);$('cycle').textContent=String(p.cycle||1);
  $('pipeline-state').textContent=phase==='evaluation'?(done?'고정 검증':'초기 기준 검증'):phase==='update'?'PPO 갱신 중':phase==='decision'?'채택 판단':phase==='done'?'이번 학습 완료':phase==='waiting'?'대기':'경험 수집 중';
  $('cycle-steps').replaceChildren(...Array.from({length:5},(_,i)=>{const node=document.createElement('div');node.className='dog-cycle-step';const complete=i<done,active=i===done;node.dataset.active=String(active&&phase!=='done');
- const title=document.createElement('strong');title.textContent=String(i+1)+'차 수집 → PPO';
- const label=document.createElement('span');label.textContent=complete?'수집 완료':active?'경험 '+(p.collected||0)+' / 512':'경험 512개';
+ const title=document.createElement('strong');title.textContent=String(i+1)+' 수집·PPO';
+ const label=document.createElement('span');label.textContent=complete?'완료':active?(p.collected||0)+'/512':'0/512';
  const collect=document.createElement('progress');collect.max=512;collect.value=complete?512:active?p.collected||0:0;collect.setAttribute('aria-label',String(i+1)+'차 경험 수집');
  const update=document.createElement('progress');update.max=1;update.value=complete?1:active&&phase==='update'?((Math.max(1,p.epoch)-1)+(p.batch||0)/(p.batches||8))/4:0;update.setAttribute('aria-label',String(i+1)+'차 PPO 갱신');
- const detail=document.createElement('small');detail.textContent=active&&phase==='update'?'갱신 '+p.epoch+'/4 · 배치 '+p.batch+'/'+p.batches:'시도 ≤ '+(p.seconds||Number($('seconds').value)||6)+'초 · 최대 4회';node.append(title,label,collect,update,detail);return node;}));
+ const detail=document.createElement('small');detail.textContent=active&&phase==='update'?'갱신 '+p.epoch+'/4 · 배치 '+p.batch+'/'+p.batches:'시도 ≤ '+(p.seconds||Number($('seconds').value)||6)+'초 · 최대 4회';const meter=document.createElement('div');meter.className='dog-cycle-meter';meter.append(collect,update);node.title=String(i+1)+'차 경험 수집 → PPO · '+detail.textContent;node.append(title,label,meter,detail);return node;}));
  const evalActive=phase==='evaluation',total=p.evaluationTotal||4,idx=p.evaluationIndex||0,sec=p.evaluationSeconds||6;
- $('eval-label').textContent=evalActive?(done?'고정':'초기 기준')+' 검증 · '+(idx+1)+'/'+total+' · '+(p.evaluationTime||0).toFixed(1)+'/'+sec+'초':'고정 검증 · '+total+'조건 × '+sec+'초';
+ $('eval-label').title=evalActive?(done?'고정':'초기 기준')+' 검증 · '+(idx+1)+'/'+total+' · '+(p.evaluationTime||0).toFixed(1)+'/'+sec+'초':'고정 검증 · '+total+'조건 × '+sec+'초';
+ $('eval-label').textContent=evalActive?(idx+1)+'/'+total+' · '+(p.evaluationTime||0).toFixed(1)+'초':total+'×'+sec+'초';
  $('eval-progress').value=p.baseline&&!evalActive?0:evalActive?(idx+(p.evaluationDone?1:Math.min(1,(p.evaluationTime||0)/sec)))/total:phase==='decision'||p.evaluationComplete?1:0;
- $('decision-label').textContent=p.retained===undefined?'채택 여부 · 검증 후 결정':p.retained?'최근 판단 · 새 모델 채택':'최근 판단 · 기존 모델 유지';$('decision-progress').value=p.retained===undefined?0:1;
+ $('decision-label').textContent=p.retained===undefined?'대기':p.retained?'채택':'유지';$('decision-label').title=p.retained===undefined?'검증 후 채택 여부 결정':p.retained?'최근 판단 · 새 모델 채택':'최근 판단 · 기존 모델 유지';$('decision-progress').value=p.retained===undefined?0:1;
+ $('pipeline-note').textContent='시도 ≤ '+(p.seconds||Number($('seconds').value)||6)+'초 · 수집 512개 · '+(phase==='update'?'PPO '+p.epoch+'/4회 · 배치 '+p.batch+'/'+p.batches:'PPO 최대 4회')+' · 검증 '+total+'×'+sec+'초';
 }
 pipelineUI();
 worker.onmessage=({data:d})=>{
