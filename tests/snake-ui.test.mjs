@@ -1,13 +1,15 @@
 // DOM adapter checks exercise the real controller/renderer glue without claiming browser layout QA.
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
+import {MAPS,mapFor} from '../snake/maps.mjs';
+import {SHOP_ITEMS,SHOP_CHARACTERS,readWallet,earnCoins,buyItem,equipItem,clearShopCharacter,unlockMap} from '../snake/shop.mjs';
 import {readRankings,recordRanking} from '../snake/rankings.mjs';
 import {SnakeGame,DIRECTIONS} from '../snake/model.mjs';import {CHARACTERS,unlockedCharacters,readCharacter,saveCharacter} from '../snake/characters.mjs';import {TouchController,readBest,writeBest,BEST_KEY} from '../snake/controller.mjs';
 function mount({canvasRect}={}){const drawing=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>k in o?o[k]:()=>{}}),els=new Map(),frames=new Map(),store=new Map(),events=new EventTarget();let number=0;
  class Element extends EventTarget{constructor(){super();this.hidden=false;this.textContent='';this.open=false;this.classList={add(){},remove(){}};}showModal(){this.open=true;}close(){this.open=false;}getBoundingClientRect(){return this===document.getElementById('snake-canvas')&&canvasRect?canvasRect:{left:0,top:0,width:420,height:600};}getContext(){return drawing;}setPointerCapture(){}focus(){}matches(){return false;}}
  const document={hidden:false,activeElement:null,body:{classList:{contains:()=>false}},getElementById(id){if(!els.has(id))els.set(id,new Element());return els.get(id);},addEventListener:events.addEventListener.bind(events)};
- const window=new EventTarget();window.devicePixelRatio=2;window.screen={orientation:new EventTarget()};
+ const window=new EventTarget();window.confirm=()=>true;window.devicePixelRatio=2;window.screen={orientation:new EventTarget()};
  const localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
- const context=vm.createContext({readRankings,recordRanking,CHARACTERS,unlockedCharacters,readCharacter,saveCharacter,SnakeGame,DIRECTIONS,TouchController,readBest,writeBest,document,window,localStorage,matchMedia:()=>({matches:false}),MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},performance:{now:()=>0},requestAnimationFrame:cb=>{frames.set(++number,cb);return number;},cancelAnimationFrame:id=>frames.delete(id),console});
+ const context=vm.createContext({MAPS,mapFor,SHOP_ITEMS,SHOP_CHARACTERS,readWallet,earnCoins,buyItem,equipItem,clearShopCharacter,unlockMap,readRankings,recordRanking,CHARACTERS,unlockedCharacters,readCharacter,saveCharacter,SnakeGame,DIRECTIONS,TouchController,readBest,writeBest,document,window,localStorage,matchMedia:()=>({matches:false}),MutationObserver:class{observe(){}},ResizeObserver:class{observe(){}},performance:{now:()=>0},requestAnimationFrame:cb=>{frames.set(++number,cb);return number;},cancelAnimationFrame:id=>frames.delete(id),console});
  vm.runInContext(readFileSync(new URL('../snake/game.mjs',import.meta.url),'utf8').replace(/^import .*\n/gm,''),context);
  const get=expression=>vm.runInContext(expression,context),canvas=document.getElementById('snake-canvas');
  const pointer=(type,id,x,y)=>{const e=new Event(type,{cancelable:true});Object.assign(e,{pointerId:id,clientX:x,clientY:y,button:0});canvas.dispatchEvent(e);return e;};
@@ -53,4 +55,27 @@ test('desktop and Fold viewport changes resize the backing buffer from the host 
   assert.equal(a.el('canvas').width,w*2);assert.equal(a.el('canvas').height,h*2);assert.equal(JSON.stringify(a.game.snake),state);
   const b=a.get('board');assert.ok(b.cell*24<=w&&b.cell*24<=h);assert.ok(b.x>=0&&b.y>=0);
  }
+});
+
+test('collected coins credit the visible wallet exactly once and survive a game restart',()=>{
+ const a=mount();a.el('play').onclick();a.game.food={x:0,y:0};a.game.coins=[{x:13,y:12}];a.game.step();a.get('sync()');a.get('sync()');
+ assert.equal(a.el('coins').textContent,1);assert.equal(a.get('wallet.coins'),1);assert.equal(JSON.parse(a.store.get('mydesk.snake.shop.v1')).coins,1);
+ a.el('reset').onclick();assert.equal(a.el('coins').textContent,1);assert.equal(a.game.coinsEarned,0);
+ a.el('play').onclick();a.game.coins=[{x:13,y:12}];a.game.step();a.get('sync()');assert.equal(a.el('coins').textContent,2);
+});
+test('top-bar shop pauses play, refuses unaffordable purchases and applies owned cosmetics',()=>{
+ const a=mount();a.el('play').onclick();a.el('shop').onclick();assert.ok(a.game.paused);assert.ok(a.el('shop-dialog').open);
+ a.get("useShopItem('mint')");assert.equal(a.get('wallet.coins'),0);assert.equal(a.get('wallet.owned.length'),0);
+ a.game.coinsEarned=100;a.get('sync()');a.get("useShopItem('mint')");assert.equal(a.get('wallet.coins'),50);assert.equal(a.get('character.id'),'sprout');
+ a.get("useShopItem('mint')");assert.equal(a.get('character.id'),'mint');a.get("useShopItem('bow')");a.get("useShopItem('bow')");assert.equal(a.get('wallet.accessory'),'bow');assert.equal(a.get('wallet.coins'),35);
+ a.get("selectCharacter('sprout')");assert.equal(a.get('wallet.character'),null);assert.equal(a.get('wallet.accessory'),'bow');assert.equal(a.get('character.id'),'sprout');
+ a.el('shop-close').onclick();assert.ok(!a.el('shop-dialog').open);assert.ok(a.game.paused);
+});
+test('map picker locks later maps, persists real unlocks and confirms before abandoning a run',()=>{
+ const a=mount();a.el('play').onclick();a.el('maps').onclick();assert.ok(a.el('map-dialog').open);assert.ok(a.game.paused);
+ a.get('chooseMap(3)');assert.equal(a.game.stage,1);
+ a.game.score=100;a.game.ensureBoss();const b=a.game.boss;b.collected=2;a.game.bombFlights=[{boss:b,start:{...a.game.snake[0]},elapsed:0,duration:.7}];a.game.advanceBombs(.7);a.get('sync()');
+ assert.equal(a.get('wallet.unlockedStage'),2);assert.equal(JSON.parse(a.store.get('mydesk.snake.shop.v1')).unlockedStage,2);
+ a.window.confirm=()=>false;a.get('chooseMap(2)');assert.equal(a.game.stage,1);assert.equal(a.game.phase,'stageclear');
+ a.window.confirm=()=>true;a.get('chooseMap(2)');assert.equal(a.game.stage,2);assert.equal(a.game.phase,'running');assert.equal(a.game.score,0);assert.ok(!a.el('map-dialog').open);assert.match(a.el('map-label').textContent,/풀밭/);
 });
