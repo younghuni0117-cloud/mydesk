@@ -11,7 +11,7 @@ import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} 
 import {loadModel,saveModel,freshModel,validModel,trainingContext} from './robotdog-learning.mjs?v=dog44';
 import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog44';
 import {DogView} from './robotdog-view.mjs?v=dog44';
-if(document.body.dataset.dogRelease!=='dog48'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog48'){url.searchParams.set('dog-update','dog48');location.replace(url.href);}}else{
+if(document.body.dataset.dogRelease!=='dog49'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog49'){url.searchParams.set('dog-update','dog49');location.replace(url.href);}}else{
 const playback=new ObservationPlayback();let observing=false,computePhase='training',observationWaiting=false,displayStream=null,previewRequested=false,pipeline={};
 const $=id=>document.getElementById('dog-'+id);let model=loadModel(),terrain=terrainKind(model.terrain),world=new DogWorld({terrain,goal:model.goal,target:model.target}),view=null,mode='idle',training=false,paused=false,trace=null,pendingTrace=null,traceTime=0,last=0,accumulator=0,previousLive=null,lastHud=0,lastSaved=0,lastChart=0,lastChartPolicy=null,shown=world.frame();
 let connecting=true,conflictRow=null,sceneSequence=0,execution=new DogExecution(),trainingPaused=false,latestTrace=null,formPolicy=policyId(model.goal);const shared=new DogSharedStore();shared.onstatus=text=>{$('save-note').textContent=text;};
