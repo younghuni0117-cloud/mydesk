@@ -23,25 +23,24 @@ test('coin spawn probability uses active time and insufficient space cannot prod
  const g=new SnakeGame({coinCooldown:0},()=>0);g.start();g.advanceEvents(.1);assert.equal(g.coins.length,2);
  const h=new SnakeGame({columns:8,rows:8},()=>.2);h.snake=Array.from({length:62},(_,i)=>({x:i%8,y:Math.floor(i/8)}));h.food={x:6,y:7};h.spawnCoins();assert.equal(h.coins.length,0);
 });
-test('all hazard maps leave connected walking lanes and a safe respawn corridor',()=>{
+test('all themed maps have no obstacles and every walking cell is connected',()=>{
  for(const map of MAPS.slice(1,4)){
   const hazards=mapObstacles(map.id,24,24,()=>.2),blocked=new Set(hazards.map(p=>p.y*24+p.x));
-  assert.equal(hazards.length,5);assert.equal(hazards.length,map.count);assert.ok(hazards.every((p,i)=>hazards.slice(i+1).every(q=>Math.hypot(p.x-q.x,p.y-q.y)>=6)));assert.equal(blocked.size,hazards.length);assert.ok(hazards.every(p=>p.kind===map.hazard&&Math.abs(p.y-12)>2));
+  assert.equal(hazards.length,0);assert.equal(hazards.length,map.count);assert.ok(hazards.every((p,i)=>hazards.slice(i+1).every(q=>Math.hypot(p.x-q.x,p.y-q.y)>=6)));assert.equal(blocked.size,hazards.length);assert.ok(hazards.every(p=>p.kind===map.hazard&&Math.abs(p.y-12)>2));
   const seen=new Set([0]),queue=[0];for(let i=0;i<queue.length;i++){const n=queue[i],x=n%24,y=Math.floor(n/24);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=ny*24+nx;if(nx>=0&&nx<24&&ny>=0&&ny<24&&!seen.has(k)&&!blocked.has(k)){seen.add(k);queue.push(k);}}}
   assert.equal(seen.size,576-hazards.length);
  }
 });
-test('grass, crabs and rocks each cost one life and items never spawn inside hazards',()=>{
+test('former grass, crab and rock cells can be crossed without losing a life',()=>{
  for(let stage=2;stage<=4;stage++){
-  const g=fresh();g.reset(stage);g.start();const p=g.obstacles[0];g.snake=[{x:p.x-1,y:p.y},{x:p.x-2,y:p.y}];g.direction='right';g.step();assert.equal(g.lives,2);assert.equal(g.phase,'respawning');g.step();assert.equal(g.lives,2);
-  g.update(1);assert.ok(g.snake.every(n=>!g.obstacles.some(o=>sameCell(o,n))));g.spawnCoins();g.startFrenzy();
-  assert.ok([g.food,...g.coins,...g.bonusApples].every(n=>!g.obstacles.some(o=>sameCell(o,n))));
+  const g=fresh();g.reset(stage);g.start();g.food={x:0,y:0};g.snake=[{x:1,y:2},{x:0,y:2}];g.direction='right';g.step();
+  assert.equal(g.lives,3);assert.equal(g.phase,'running');assert.deepEqual(g.snake[0],{x:2,y:2});assert.equal(g.obstacles.length,0);
  }
 });
 test('boss defeat unlocks the next stage and advancing preserves score, lives and earned coins',()=>{
  const g=fresh();g.score=100;g.coinsEarned=7;g.lives=2;g.ensureBoss();const b=g.boss;b.collected=2;g.bombFlights=[{boss:b,start:{...g.snake[0]},elapsed:0,duration:.7}];g.advanceBombs(.7);
  assert.equal(g.phase,'stageclear');assert.equal(g.pendingStage,2);const snake=JSON.stringify(g.snake);g.update(10);assert.equal(JSON.stringify(g.snake),snake);
- assert.ok(g.advanceStage());assert.equal(g.stage,2);assert.equal(g.score,100);assert.equal(g.lives,2);assert.equal(g.coinsEarned,7);assert.equal(g.obstacles.length,5);assert.equal(g.boss,null);assert.equal(g.advanceStage(),false);
+ assert.ok(g.advanceStage());assert.equal(g.stage,2);assert.equal(g.score,100);assert.equal(g.lives,2);assert.equal(g.coinsEarned,7);assert.equal(g.obstacles.length,0);assert.equal(g.boss,null);assert.equal(g.advanceStage(),false);
  g.score=200;g.ensureBoss();assert.equal(g.boss.required,6);
 });
 test('giant worm has moving collision segments and thirty actual bomb impacts are required',()=>{
