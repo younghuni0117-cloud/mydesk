@@ -1,8 +1,8 @@
-import {surface} from './robotdog-terrain.mjs?v=dog43';
-import {SPOT} from './assets/spot/definition.mjs?v=dog43';
+import {surface} from './robotdog-terrain.mjs?v=dog44';
+import {SPOT} from './assets/spot/definition.mjs?v=dog44';
 export {SPOT};
 export const RIG_VERSION=9;
-export const TRAINING_EPOCH='menagerie-spot-20261122';
+export const TRAINING_EPOCH='mobile-ppo-20261204';
 const node=name=>SPOT.nodes.find(n=>n.name===name),body=node('body'),bounds=SPOT.collisions.body_collision.bounds;
 export const DOG={mass:SPOT.nodes.reduce((s,n)=>s+n.inertial.mass,0),chassisMass:body.inertial.mass,armMass:0,partMasses:{body:body.inertial.mass,hip:node('fl_hip').inertial.mass,upper:node('fl_uleg').inertial.mass,lower:node('fl_lleg').inertial.mass,foot:0},body:bounds[1].map((v,i)=>v-bounds[0][i]),upper:Math.hypot(...node('fl_lleg').pos),upperOffset:node('fl_lleg').pos,lower:Math.hypot(...SPOT.footOffset),hipOffset:Math.hypot(...node('fl_uleg').pos),footRadius:SPOT.footRadius,gravity:9.81,dt:1/120,controlSteps:4,motorKp:SPOT.actuator.kp,motorKd:SPOT.actuator.kd};
 export const LEGS=[['FL','앞 왼쪽','fl'],['FR','앞 오른쪽','fr'],['RL','뒤 왼쪽','hl'],['RR','뒤 오른쪽','hr']].map(([id,label,prefix])=>{const parts=['hip','uleg','lleg'].map(p=>node(prefix+'_'+p)),[x,y,z]=parts[0].pos;return{id,label,prefix,x,y,z,side:Math.sign(z),parts,ranges:parts.map(n=>n.joint.range)};});
