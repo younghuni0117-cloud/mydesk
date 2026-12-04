@@ -2,7 +2,7 @@
 export class ObservationPlayback{
  constructor(){this.clear();}
  clear(){this.groups=[];this.time=null;this.received=0;this.phase='training';}
- push({stream,phase,frame}){this.received++;let group=this.groups.at(-1);if(!group||group.stream!==stream){group={stream,phase,frames:[]};this.groups.push(group);}const last=group.frames.at(-1);if(!last||frame.time>last.time)group.frames.push(frame);
+ push({stream,phase,frame}){this.received++;let group=this.groups.at(-1);if(!group||group.stream!==stream){if(this.groups.length>1)this.groups.splice(1);group={stream,phase,frames:[]};this.groups.push(group);}const last=group.frames.at(-1);if(!last||frame.time>last.time)group.frames.push(frame);
  }
  get bufferedSeconds(){return this.groups.reduce((sum,g,i)=>sum+Math.max(0,g.frames.at(-1).time-(i===0?(this.time??g.frames[0].time):g.frames[0].time)),0);}
 

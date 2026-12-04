@@ -1,6 +1,6 @@
-import {DOG} from './robotdog-rig.mjs?v=dog42';
+import {DOG} from './robotdog-rig.mjs?v=dog43';
 // Task assessment only. This module never supplies actions, forces or pose corrections.
-import {clamp} from './robotdog-rig.mjs?v=dog42';
+import {clamp} from './robotdog-rig.mjs?v=dog43';
 export const RECOVERY_PROTOCOL='roll-to-stand-v1';
 export const RECOVERY_HOLD=1.2;
 export const RECOVERY_LABELS=['웅크린 자세','옆으로 누운 자세','거의 뒤집힌 자세','완전히 뒤집힌 자세'];

@@ -2,7 +2,13 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog42 — show complete episodes at their actual duration
+## Current release: dog43 — accelerated learning independent of observation
+
+Removed display-flow backpressure entirely. Training never waits for playback; explicit user pause still pauses it. Hiding the document no longer explicitly pauses training, although browsers can apply their own background scheduling. Closing/leaving the page retains the existing save-and-stop lifecycle.
+
+Playback retains only the active episode and the newest candidate episode, replacing pending candidates while never trimming or replacing the active episode. The active clip plays from its first frame at 1× simulation speed. At its end, the newest available actual episode starts from its own first frame. Thus multiple learning attempts may complete while a six-second clip is displayed; counters reflect actual background progress. Memory remains bounded to two episodes and the existing selected episode-duration limit. Early-terminated episodes retain their real shorter duration and reason. Physics, rewards, saved weights and timing settings are unchanged.
+
+## dog42 — show complete episodes at their actual duration
 
 Removed the playback queue's old 120-frame trimming and three-episode eviction. At 30 Hz, that trimming discarded the beginning of episodes longer than four seconds, and eviction could skip whole attempts when training ran ahead. All watched episodes now play from their first frame at 1× simulated time. A producer flow-control message pauses Worker computation when more than .8 seconds of observations are buffered, resuming below .25 seconds. This bounds memory without skipping actual motion. Switching explicitly to model execution releases display backpressure and ignores unobserved frames.
 
