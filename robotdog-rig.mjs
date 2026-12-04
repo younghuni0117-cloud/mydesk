@@ -1,5 +1,5 @@
-import {surface} from './robotdog-terrain.mjs?v=dog38';
-import {SPOT} from './assets/spot/definition.mjs?v=dog38';
+import {surface} from './robotdog-terrain.mjs?v=dog39';
+import {SPOT} from './assets/spot/definition.mjs?v=dog39';
 export {SPOT};
 export const RIG_VERSION=9;
 export const TRAINING_EPOCH='menagerie-spot-20261122';

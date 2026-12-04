@@ -2,7 +2,13 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog38 — stream actual training and evaluation observations
+## Current release: dog39 — selectable chart history range
+
+Details now offers 1,000 / 2,000 / 5,000 / 10,000 / All for the selected policy's attempt axis. Selection immediately redraws both reward series and persists as a device-local display preference. All means all retained data; numeric ranges are rolling attempt windows ending at the latest recorded attempt for that policy. Missing earlier records are not fabricated.
+
+History retention increases from 1,000 to 10,000 total records without resetting weights or existing history. Beyond the most recent 1,000 rows, graph points retain attempts, policy, rewards, terrain and recovery protocol, with rewards rounded to six decimal places, instead of retaining large repeated context strings. Records already discarded by older releases cannot be recovered.
+
+## dog38 — stream actual training and evaluation observations
 
 Previously the Worker recorded only every other completed trial and sent it after the full trial/update returned. Fixed evaluations (particularly the 20 s recovery cases) supplied no observations. Playback reached its last frame and held there while learning continued, and initial baseline evaluation left the starting pose frozen.
 
