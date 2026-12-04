@@ -52,7 +52,7 @@ async function refresh() {
   }),
   loadGroup('home-job-updates', async () => {
    const endpoint = SHARED_MODEL_URL.replace(/robot_shared_model$/, 'blog_posts');
-   const response = await fetch(endpoint + '?select=id,title,created_at&menu_id=eq.experienced-jobs&order=created_at.desc,id.asc', {cache:'no-store',headers:{apikey:SHARED_MODEL_KEY}});
+   const response = await fetch(endpoint + '?select=id,title,created_at&menu_id=in.(experienced-jobs,social-hourly-jobs)&order=created_at.desc,id.asc', {cache:'no-store',headers:{apikey:SHARED_MODEL_KEY}});
    if (!response.ok) throw Error('Unavailable');
    return (await response.json()).map(post => ({key:'job:' + post.id,kind:'채용',displayDate:jobDate(post),title:post.title,date:post.created_at,url:'blog.html?post=' + encodeURIComponent(post.id)}));
   })
