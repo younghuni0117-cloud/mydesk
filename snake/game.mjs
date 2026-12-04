@@ -1,8 +1,8 @@
-import {MAPS,mapFor} from './maps.mjs?v=coinsMaps1';
-import {SHOP_ITEMS,SHOP_CHARACTERS,readWallet,earnCoins,buyItem,equipItem,clearShopCharacter,unlockMap} from './shop.mjs?v=coinsMaps1';
+import {MAPS,mapFor} from './maps.mjs?v=sparseMaps1';
+import {SHOP_ITEMS,SHOP_CHARACTERS,readWallet,earnCoins,buyItem,equipItem,clearShopCharacter,unlockMap} from './shop.mjs?v=sparseMaps1';
 import {readRankings,recordRanking} from './rankings.mjs?v=boss1';
 import {CHARACTERS,unlockedCharacters,readCharacter,saveCharacter} from './characters.mjs?v=characters1';
-import {SnakeGame,DIRECTIONS} from './model.mjs?v=coinsMaps1';
+import {SnakeGame,DIRECTIONS} from './model.mjs?v=sparseMaps1';
 import {TouchController,readBest,writeBest} from './controller.mjs?v=1';
 const $=id=>document.getElementById('snake-'+id),canvas=$('canvas'),ctx=canvas.getContext('2d'),game=new SnakeGame(),controller=new TouchController();
 let width=0,height=0,board=null,frame=0,lastTime=null,best=0,lastScore=-1,lastPhase='',lastPaused=null,foodFlash=null,lastDeaths=0,lastBossHits=0,lastDefeatedBosses=0;

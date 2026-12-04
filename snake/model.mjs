@@ -1,4 +1,4 @@
-import {mapFor,mapObstacles} from './maps.mjs?v=coinsMaps1';
+import {mapFor,mapObstacles} from './maps.mjs?v=sparseMaps1';
 export const GAME_CONFIG=Object.freeze({columns:24,rows:24,initialLength:4,lives:3,stepsPerSecond:6,maxStepsPerSecond:12,foodsPerSpeedUp:5,speedIncrement:.5,pointsPerFood:10,respawnSeconds:1,frenzySeconds:5,frenzyApples:12,frenzyRate:.035,frenzyCooldown:12,bombInterval:2,bombFlightSeconds:.7,bombImpactSeconds:.3,coinRate:.08,coinCooldown:6,finalBossHealth:30});
 export const DIRECTIONS=Object.freeze({up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}});
 export const sameCell=(a,b)=>a?.x===b?.x&&a?.y===b?.y;
