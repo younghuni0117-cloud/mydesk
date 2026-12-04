@@ -70,7 +70,7 @@ function cellPoint(p){return{x:board.x+(p.x+.5)*board.cell,y:board.y+(p.y+.5)*bo
 function render(){const equipped=SHOP_CHARACTERS.find(c=>c.id===wallet.character);if(equipped)character=equipped;if(!board||width<1||height<1)return;ctx.clearRect(0,0,width,height);const c=board.cell,bw=c*game.config.columns,bh=c*game.config.rows;
  const theme=mapFor(game.stage),bg=ctx.createLinearGradient(0,0,width,height);bg.addColorStop(0,theme.background[0]);bg.addColorStop(1,theme.background[1]);ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
  ctx.fillStyle=theme.ground;round(board.x,board.y,bw,bh,Math.min(12,c*.6));ctx.fill();ctx.strokeStyle=theme.line;ctx.lineWidth=2;ctx.stroke();
- ctx.fillStyle='#dce7d6';for(let y=0;y<game.config.rows;y++)for(let x=0;x<game.config.columns;x++){const p=cellPoint({x,y});ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.6,c*.035),0,Math.PI*2);ctx.fill();}
+ if(game.stage===3)drawBeach(bw,bh,c);else{ctx.fillStyle='#dce7d6';for(let y=0;y<game.config.rows;y++)for(let x=0;x<game.config.columns;x++){const p=cellPoint({x,y});ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.6,c*.035),0,Math.PI*2);ctx.fill();}}
  drawMapObjects(c);
  for(const apple of [...(game.food?[game.food]:[]),...game.bonusApples])drawApple(apple,c);drawBossAndBomb(c);
  const alpha=motion.matches?1:Math.min(1,game.accumulator*game.stepsPerSecond),positions=game.snake.map((p,i)=>{const prev=game.previous[i]||game.previous.at(-1)||p;return cellPoint({x:prev.x+(p.x-prev.x)*alpha,y:prev.y+(p.y-prev.y)*alpha});});
@@ -81,6 +81,23 @@ function render(){const equipped=SHOP_CHARACTERS.find(c=>c.id===wallet.character
  if(foodFlash&&!motion.matches){const age=(performance.now()-foodFlash.time)/500;if(age<1){const p=cellPoint(foodFlash);ctx.strokeStyle=`rgba(96,155,85,${1-age})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,c*(.45+age),0,Math.PI*2);ctx.stroke();}else foodFlash=null;}
  if(game.phase==='respawning'){ctx.fillStyle='#ffffffd9';round(width/2-94,20,188,36,10);ctx.fill();ctx.fillStyle='#5c735e';ctx.font='500 14px sans-serif';ctx.textAlign='center';ctx.fillText('다시 출발할 준비 중…',width/2,43);}
  if(controller.pointer!==null)drawController();
+}
+// Decorative coastline only: sea and sand share the same walkable grid.
+function drawBeach(w,h,c){
+ ctx.save();round(board.x,board.y,w,h,Math.min(12,c*.6));ctx.clip();ctx.translate(board.x,board.y);
+ const sand=ctx.createLinearGradient(0,h, w,0);sand.addColorStop(0,'#f6dfad');sand.addColorStop(.55,'#fff0cf');sand.addColorStop(1,'#f3dbab');ctx.fillStyle=sand;ctx.fillRect(0,0,w,h);
+ const coast=t=>w*(.52+.1*Math.sin(t*Math.PI*1.7-.6)+.025*Math.sin(t*Math.PI*5));
+ const trace=offset=>{ctx.beginPath();for(let i=0;i<=72;i++){const t=i/72,x=coast(t)+offset,y=t*h;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}};
+ // Warm damp sand, turquoise shallows and a pale foam edge follow one shoreline.
+ trace(-c*.6);ctx.lineTo(w,h);ctx.lineTo(w,0);ctx.closePath();ctx.fillStyle='#e6d1a4';ctx.fill();
+ const sea=ctx.createLinearGradient(w*.4,0,w,h*.4);sea.addColorStop(0,'#b9ece3');sea.addColorStop(.4,'#8edbdc');sea.addColorStop(1,'#65bfcf');
+ trace(0);ctx.lineTo(w,h);ctx.lineTo(w,0);ctx.closePath();ctx.fillStyle=sea;ctx.fill();
+ trace(c*.65);ctx.strokeStyle='#cdf5e9';ctx.lineWidth=c*1.35;ctx.stroke();
+ trace(0);ctx.strokeStyle='#fffdf1';ctx.lineWidth=Math.max(1.4,c*.18);ctx.lineCap='round';ctx.stroke();
+ for(let i=0;i<130;i++){const x=((i*73+19)%997)/997*w,y=((i*137+31)%991)/991*h;if(x<coast(y/h)-c){ctx.fillStyle=i%3?'#c7a87535':'#ffffff88';ctx.beginPath();ctx.ellipse(x,y,Math.max(.55,c*.035),Math.max(.4,c*.024),.3,0,Math.PI*2);ctx.fill();}}
+ ctx.strokeStyle='#e5fff16b';ctx.lineWidth=Math.max(1,c*.065);
+ for(let row=0;row<9;row++){const y=(row+.5)/9*h;for(let col=0;col<3;col++){const x=coast(y/h)+c*(2+col*2.8)+(row%2)*c;if(x+c>w)continue;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+c*.5,y-c*.16,x+c,y);ctx.stroke();}}
+ ctx.restore();
 }
 function drawMapObjects(c){
  for(const obstacle of game.obstacles){const p=cellPoint(obstacle);ctx.save();ctx.translate(p.x,p.y);

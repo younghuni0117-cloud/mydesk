@@ -49,7 +49,7 @@ test('initial Canvas sizing uses the stage even when the absolute Canvas has no 
  assert.ok(a.get('board.cell')>1);a.el('play').onclick();a.tick(0);a.tick(200);assert.equal(a.game.phase,'running');assert.ok(a.game.snake[0].x>12);
 });
 test('desktop and Fold viewport changes resize the backing buffer from the host without resetting play',()=>{
- const a=mount();a.el('play').onclick();a.tick(0);a.tick(200);const state=JSON.stringify(a.game.snake);
+ const a=mount();a.el('play').onclick();a.tick(0);a.tick(200);const state=JSON.stringify(a.game.snake);a.game.stage=3;
  for(const [w,h] of [[1600,760],[1200,600],[350,650],[780,750],[1000,400]]){
   a.el('stage').clientWidth=w;a.el('stage').clientHeight=h;a.window.dispatchEvent(new Event('resize'));
   assert.equal(a.el('canvas').width,w*2);assert.equal(a.el('canvas').height,h*2);assert.equal(JSON.stringify(a.game.snake),state);
