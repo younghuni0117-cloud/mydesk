@@ -2,7 +2,13 @@
 
 `robotdog.html` remains independent of the existing 2D robot, evolution lab, swing, calendar, mindmap, resume and blogs. The requested learning reset affects only the robotdog checkpoint and its local pending uploads; other apps, menus, permissions and storage are unchanged.
 
-## Current release: dog40 — adjustable episode duration and fall grace
+## Current release: dog41 — remove observation throttling and variable playback speed
+
+All actual control-step training/evaluation observations now reach the page. The former 80 ms Worker transmission throttle and 4-control-step sampling are removed; observations are sampled every 30 Hz policy/control step (physics remains 120 Hz), and the browser interpolates at its native requestAnimationFrame rate without an application FPS cap. Playback stays at a consistent 1× simulation-time speed, removing the old .5×/up-to-3× buffer-based speed jumps.
+
+Live model execution also interpolates the most recent physical states using the fixed-step accumulator, avoiding duplicate poses on displays faster than the 120 Hz solver. Existing finite queue bounds and physics catch-up safeguards remain to prevent unbounded memory/backlogs. No future poses are fabricated. Very slow producers or arithmetic-only weight updates may still leave genuine data waits; performance remains device-dependent. Learned policies, physics/control timesteps and reward rules are unchanged.
+
+## dog40 — adjustable episode duration and fall grace
 
 Details adds maximum episode duration (1–60 seconds, including custom values) and fall-termination grace (0–5 seconds). Duration stays synchronized with the existing episode selector and remains per-policy; fall grace is a shared training setting. Both persist in the existing checkpoint without resetting learners. Controls are locked while training. Existing defaults remain 6 seconds / zero grace unless already configured differently.
 
