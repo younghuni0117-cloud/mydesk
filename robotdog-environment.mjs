@@ -7,3 +7,5 @@ export function frictionRange(value){if(!value||!Number.isFinite(Number(value.mi
 export function episodeSeconds(value,fallback=6){const n=Number(value);return Number.isFinite(n)&&n>0?Math.max(1,Math.min(60,n)):fallback;}
 export function fallGraceSeconds(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(5,n)):0;}
 export function fallTimer(previous,eligible,dt,grace){const elapsed=eligible?previous+dt:0;return{elapsed,terminate:eligible&&elapsed+1e-9>=fallGraceSeconds(grace)};}
+
+export function hammerConfig(value={}){const c=value||{},interval=Number(c.interval??3),strength=Number(c.strength??4.5);return{enabled:c.enabled===true,interval:Number.isFinite(interval)?Math.max(.5,Math.min(60,interval)):3,strength:Number.isFinite(strength)?Math.max(0,Math.min(100,strength)):4.5};}
