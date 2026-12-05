@@ -1,21 +1,21 @@
-import {chartRange,chartWindow} from './robotdog-chart.mjs?v=dog50';
-import {ObservationPlayback} from './robotdog-playback.mjs?v=dog50';
-import {RECOVERY_PROTOCOL,RECOVERY_LABELS} from './robotdog-recovery.mjs?v=dog50';
-import {DogExecution} from './robotdog-execution.mjs?v=dog50';
-import {POLICY_IDS,POLICY_LABELS,evaluationCases,policyId,familyGoal,mirrorPolicy} from './robotdog-policies.mjs?v=dog50';
-import {interpolateStrike} from './robotdog-strike.mjs?v=dog50';
-import {DogSharedStore} from './robotdog-shared.mjs?v=dog50';
-import {randomConfig,RANDOM_DEFAULTS,frictionRange,episodeSeconds,fallGraceSeconds} from './robotdog-environment.mjs?v=dog50';
-import {TERRAINS,terrainKind,surface} from './robotdog-terrain.mjs?v=dog50';
-import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} from './robotdog-core.mjs?v=dog50';
-import {loadModel,saveModel,freshModel,validModel,trainingContext,rolloutSteps} from './robotdog-learning.mjs?v=dog50';
-import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog50';
-import {DogView} from './robotdog-view.mjs?v=dog50';
-if(document.body.dataset.dogRelease!=='dog50'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog50'){url.searchParams.set('dog-update','dog50');location.replace(url.href);}}else{
+import {chartRange,chartWindow} from './robotdog-chart.mjs?v=dog51';
+import {ObservationPlayback} from './robotdog-playback.mjs?v=dog51';
+import {RECOVERY_PROTOCOL,RECOVERY_LABELS} from './robotdog-recovery.mjs?v=dog51';
+import {DogExecution} from './robotdog-execution.mjs?v=dog51';
+import {POLICY_IDS,POLICY_LABELS,evaluationCases,policyId,familyGoal,mirrorPolicy} from './robotdog-policies.mjs?v=dog51';
+import {interpolateStrike} from './robotdog-strike.mjs?v=dog51';
+import {DogSharedStore} from './robotdog-shared.mjs?v=dog51';
+import {randomConfig,RANDOM_DEFAULTS,frictionRange,episodeSeconds,fallGraceSeconds} from './robotdog-environment.mjs?v=dog51';
+import {TERRAINS,terrainKind,surface} from './robotdog-terrain.mjs?v=dog51';
+import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} from './robotdog-core.mjs?v=dog51';
+import {loadModel,saveModel,freshModel,validModel,trainingContext,rolloutSteps} from './robotdog-learning.mjs?v=dog51';
+import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog51';
+import {DogView} from './robotdog-view.mjs?v=dog51';
+if(document.body.dataset.dogRelease!=='dog51'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog51'){url.searchParams.set('dog-update','dog51');location.replace(url.href);}}else{
 const playback=new ObservationPlayback();let observing=false,computePhase='training',observationWaiting=false,displayStream=null,previewRequested=false,pipeline={};
 const $=id=>document.getElementById('dog-'+id);let model=loadModel(),terrain=terrainKind(model.terrain),world=new DogWorld({terrain,goal:model.goal,target:model.target}),view=null,mode='idle',training=false,paused=false,trace=null,pendingTrace=null,traceTime=0,last=0,accumulator=0,previousLive=null,lastHud=0,lastSaved=0,lastChart=0,lastChartPolicy=null,shown=world.frame();
-let connecting=true,conflictRow=null,sceneSequence=0,execution=new DogExecution(),trainingPaused=false,latestTrace=null,formPolicy=policyId(model.goal);const shared=new DogSharedStore();shared.onstatus=text=>{$('save-note').textContent=text;};
-const worker=new Worker(new URL('./robotdog-worker.mjs?v=dog50',import.meta.url),{type:'module'}),state=text=>{$('status').textContent=text;},options=()=>({terrain,goal:goalKind($('goal').value),target:Number($('target').value),seconds:Number($('seconds').value),rolloutSteps:rolloutSteps($('rollout-steps').value),fallGrace:fallGraceSeconds($('fall-grace').value),mixed:$('mixed').checked,curriculum:$('curriculum').checked,randomization:readEnvironment(),frictionRange:readFriction()});
+let connecting=true,saving=false,saveSequence=0,conflictRow=null,sceneSequence=0,execution=new DogExecution(),trainingPaused=false,latestTrace=null,formPolicy=policyId(model.goal);const shared=new DogSharedStore();shared.onstatus=text=>{$('save-note').textContent=text;};
+const worker=new Worker(new URL('./robotdog-worker.mjs?v=dog51',import.meta.url),{type:'module'}),state=text=>{$('status').textContent=text;},options=()=>({terrain,goal:goalKind($('goal').value),target:Number($('target').value),seconds:Number($('seconds').value),rolloutSteps:rolloutSteps($('rollout-steps').value),fallGrace:fallGraceSeconds($('fall-grace').value),mixed:$('mixed').checked,curriculum:$('curriculum').checked,randomization:readEnvironment(),frictionRange:readFriction()});
 try{view=new DogView($('canvas'));view.update(shown);view.render();view.ready.then(()=>{$('model-loading').hidden=true;controls();}).catch(error=>{$('model-loading').textContent=error.message+' 새로고침해 다시 시도해 주세요.';state('Spot 모델 연결 오류');controls();});}catch(error){$('webgl-error').hidden=false;$('webgl-error').textContent='3D 화면을 시작하지 못했습니다. 브라우저의 하드웨어 가속을 확인해 주세요.';state('3D 화면 연결 오류');}
 const commandPanel=$('command-panel');try{commandPanel.open=localStorage.getItem('mydesk.robotdog.commands.open')==='true';}catch{}commandPanel.addEventListener('toggle',()=>{try{localStorage.setItem('mydesk.robotdog.commands.open',String(commandPanel.open));}catch{}});
 const envKeys=Object.keys(RANDOM_DEFAULTS);
@@ -27,10 +27,10 @@ function fillFriction(value){const range=frictionRange(value);$('friction-enable
 for(const id of ['friction-min','friction-max'])$(id).onchange=()=>{$('friction-enabled').checked=true;fillFriction(readFriction());updateGoal();};$('friction-enabled').onchange=()=>{updateGoal();};
 function fillEnvironment(config){const c=randomConfig(config);for(const k of envKeys){const el=$('env-'+k);if(el.type==='checkbox')el.checked=c[k];else el.value=String(c[k]);}environmentUI();}
 function environmentUI(){$('env-fields').hidden=!$('env-enabled').checked;const load=$('env-kind').value==='load';$('duration-fields').hidden=!load;for(const el of document.querySelectorAll('.dog-force-unit'))el.textContent=load?'N':'N·s';for(const k of ['forceMin','forceMax'])$('env-'+k).max=load?'1000':'100';}
-const storage=(publish=false)=>{Object.assign(model,options());model.policySettings[policyId(model.goal)]={target:model.target,seconds:model.seconds};const saved=saveModel(model);if(publish){shared.queue(model);if(!saved)$('save-note').textContent='기기 저장 공간 부족 · 웹 저장 재시도';}else if(!saved)$('save-note').textContent='기기 저장 공간을 확인해 주세요.';};
+const storage=(publish=false)=>{Object.assign(model,options());model.policySettings[policyId(model.goal)]={target:model.target,seconds:model.seconds};const saved=saveModel(model);if(publish){shared.queue(model);if(!saved)$('save-note').textContent='기기 저장 공간 부족 · 웹 저장 재시도';}else if(!saved)$('save-note').textContent='기기 저장 공간을 확인해 주세요.';return saved;};
 for(const k of envKeys)$('env-'+k).onchange=()=>{fillEnvironment(readEnvironment());chart();storage();};
 $('view-mode').value=localStorage.getItem('mydesk.robotdog.view')==='robot'?'robot':'terrain';view?.setViewMode($('view-mode').value);$('view-mode').onchange=()=>{view?.setViewMode($('view-mode').value);localStorage.setItem('mydesk.robotdog.view',$('view-mode').value);};
-function controls(){for(const id of['goal','terrain','target','episode-seconds','fall-grace','rollout-steps','mixed','curriculum','count','seconds','reset','friction-enabled','friction-min','friction-max',...envKeys.map(k=>'env-'+k)])$(id).disabled=connecting||training||!view?.assetReady;$('train').disabled=$('run').disabled=$('push').disabled=connecting||!view?.assetReady;if(!training)$('target').disabled=!$('mixed').checked&&!['move','backward'].includes($('goal').value);$('train').textContent=training?'학습 중지':'학습 시작';$('run').textContent=mode==='live'&&(training||latestTrace)?'학습 화면으로':'모델 실행';$('run').setAttribute('aria-pressed',String(mode==='live'));for(const el of document.querySelectorAll('[data-dog-command],#dog-command-speed,#dog-command-yaw'))el.disabled=connecting||!view?.assetReady||mode!=='live';$('recovery-guide').hidden=$('goal').value!=='recover';$('pause').textContent=paused?'재개':'일시정지';$('mode').textContent=(mode==='idle'?'대기':mode==='live'?'모델 실행':'학습 관찰')+(paused?' · 정지':'');}
+function controls(){for(const id of['goal','terrain','target','episode-seconds','fall-grace','rollout-steps','mixed','curriculum','count','seconds','reset','friction-enabled','friction-min','friction-max',...envKeys.map(k=>'env-'+k)])$(id).disabled=connecting||training||saving||!view?.assetReady;$('train').disabled=$('run').disabled=$('push').disabled=connecting||!view?.assetReady;if(!training&&!saving)$('target').disabled=!$('mixed').checked&&!['move','backward'].includes($('goal').value);if(saving)$('train').disabled=true;$('train').textContent=saving?'저장 중':training?'학습 중지':'학습 시작';$('run').textContent=mode==='live'&&(training||latestTrace)?'학습 화면으로':'모델 실행';$('run').setAttribute('aria-pressed',String(mode==='live'));for(const el of document.querySelectorAll('[data-dog-command],#dog-command-speed,#dog-command-yaw'))el.disabled=connecting||!view?.assetReady||mode!=='live';$('recovery-guide').hidden=$('goal').value!=='recover';$('pause').textContent=paused?'재개':'일시정지';$('mode').textContent=(mode==='idle'?'대기':mode==='live'?'모델 실행':'학습 관찰')+(paused?' · 정지':'');}
 function selectedPolicy(){return mode==='live'?execution.active:mode==='learning'?policyId(shown.goal):policyId($('goal').value);}
 function totalUpdates(){return (model.previousGait?.policy.learner.updates||0)+POLICY_IDS.reduce((sum,id)=>sum+(model.policies[id].learner.updates||0),0);}
 function metrics(){const id=selectedPolicy(),p=model.policies[id],values=p.metrics||{};$('updates').textContent=String(totalUpdates());$('curriculum-level').textContent=POLICY_LABELS[id]+' · 단계 '+(p.curriculum.level+1)+' / 4'+(id==='recovery'?' · '+RECOVERY_LABELS[p.curriculum.level]:'');$('ppo-metrics').replaceChildren(...[['Policy loss',values.policyLoss],['Value loss',values.valueLoss],['Entropy',values.entropy],['KL',values.kl],['Clip fraction',values.clipFraction],['Env steps',p.learner.steps||0]].map(([label,value])=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=Number.isFinite(value)?Math.abs(value)>=100?value.toFixed(0):value.toFixed(4):'—';row.append(dt,dd);return row;}));$('skills').replaceChildren(...POLICY_IDS.map(key=>{const p=model.policies[key],tr=document.createElement('tr');for(const text of[POLICY_LABELS[key],p.attempts.toLocaleString(),p.attempts?p.reward.toFixed(1):'—']){const td=document.createElement('td');td.textContent=text;tr.append(td);}return tr;}));}
@@ -58,10 +58,16 @@ function pipelineUI(next={}){
  $('eval-label').title=evalActive?(done?'고정':'초기 기준')+' 검증 · '+(idx+1)+'/'+total+' · '+(p.evaluationTime||0).toFixed(1)+'/'+sec+'초':'고정 검증 · '+total+'조건 × '+sec+'초';
  $('eval-label').textContent=evalActive?(idx+1)+'/'+total+' · '+(p.evaluationTime||0).toFixed(1)+'초':total+'×'+sec+'초';
  $('eval-progress').value=p.baseline&&!evalActive?0:evalActive?(idx+(p.evaluationDone?1:Math.min(1,(p.evaluationTime||0)/sec)))/total:phase==='decision'||p.evaluationComplete?1:0;
- $('decision-label').textContent=p.retained===undefined?'대기':p.retained?'채택':'유지';$('decision-label').title=p.retained===undefined?'검증 후 채택 여부 결정':p.retained?'최근 판단 · 새 모델 채택':'최근 판단 · 기존 모델 유지';$('decision-progress').value=p.retained===undefined?0:1;
+ $('decision-label').dataset.result=p.retained===undefined?'pending':p.retained?'adopted':'retained';$('decision-label').textContent=p.retained===undefined?'대기':p.retained?'채택':'유지';$('decision-label').title=p.retained===undefined?'검증 후 채택 여부 결정':p.retained?'최근 판단 · 새 모델 채택':'최근 판단 · 기존 모델 유지';$('decision-progress').value=p.retained===undefined?0:1;
  $('pipeline-note').textContent='(시도 ≤ '+(p.seconds||Number($('seconds').value)||6)+'초 · 수집 '+target+'개 · '+'PPO 최대 4회'+' · 검증 '+total+'×'+sec+'초)';
 }
 pipelineUI();
+async function saveTrainingEnd(){
+ const sequence=++saveSequence;saving=true;const localSaved=storage(true);controls();state(localSaved?'기기에 저장됨 · 웹에 자동 저장 중':'학습 결과 자동 저장 중');
+ let result;try{result=await shared.flushLatest();}catch{result={ok:false};}
+ if(sequence!==saveSequence)return;saving=false;
+ state(result.conflict?'다른 기기의 최신 학습 결과를 적용했습니다.':result.ok?'학습 자동 저장 완료 · 모델 실행으로 확인':localSaved?'기기에 자동 저장됨 · 웹은 연결 후 재시도':'저장 확인 필요 · 저장 공간과 연결을 확인해 주세요.');controls();
+}
 worker.onmessage=({data:d})=>{
  if(d.model&&validModel(d.model))model=d.model;
  if(d.type==='pipeline'){pipelineUI(d);}
@@ -70,7 +76,7 @@ worker.onmessage=({data:d})=>{
  else if(d.type==='phase'){computePhase=d.phase;if(training&&mode==='learning'&&!paused)state(POLICY_LABELS[d.policy]+' · '+(d.phase==='evaluation'?TERRAINS[d.terrain]+' · '+d.cases+'종 시작 조건 · '+d.seconds+'초 고정 평가':d.phase==='update'?'PPO 가중치 갱신 중':'PPO 경험 수집'));}
  else if(d.type==='progress'){if(d.delta){model.attempts=d.attempts;Object.assign(model.policies[d.policy],d.delta.policy);Object.assign(model.policies[d.policy].learner,{steps:d.metrics.steps,updates:d.metrics.updates});model.policies[d.policy].metrics=d.metrics;model.skills=d.delta.skills;model.history.push(d.delta.history);if(model.history.length>10000)model.history.shift();}showEpisodeEnd(d.result.frame);$('progress').value=d.completed/d.count*100;$('progress-text').textContent=d.completed.toLocaleString()+'/'+d.count.toLocaleString();if(d.result.trace?.length)latestTrace=d.result.trace;if(mode==='learning'&&!observing)useTrace(d.result.trace);if(performance.now()-lastChart>180){chart();lastChart=performance.now();}if(!paused&&mode==='learning')state(POLICY_LABELS[d.policy]+' · 단계 '+(d.difficulty+1)+' · PPO '+d.metrics.updates+'회 갱신');}
  else if(d.type==='checkpoint'){storage(true);shared.flush();chart();}
- else if(d.type==='done'){pipelineUI({phase:'done'});training=false;if(conflictRow){acceptShared(conflictRow.model);shared.revision=String(conflictRow.revision);shared.base=shared.revision;shared.pending=null;shared.blocked=false;shared.persist();conflictRow=null;state('다른 기기의 최신 학습 결과를 적용했습니다.');}else{storage(true);shared.flush();state('학습 저장 완료 · 모델 실행으로 확인');}controls();chart();}
+ else if(d.type==='done'){pipelineUI({phase:'done'});training=false;if(conflictRow){acceptShared(conflictRow.model);shared.revision=String(conflictRow.revision);shared.base=shared.revision;shared.pending=null;shared.blocked=false;shared.persist();conflictRow=null;state('다른 기기의 최신 학습 결과를 적용했습니다.');}else{void saveTrainingEnd();}controls();chart();}
  else if(d.type==='error'){training=false;storage(true);shared.flush();controls();state('학습 정지 · '+d.message);}
 };worker.onerror=()=>{training=false;controls();state('학습 워커 오류 · 새로고침해 주세요.');};
 $('train').onclick=()=>{if(!view)return;if(training){worker.postMessage({type:'stop'});return;}training=true;trainingPaused=false;paused=false;mode='learning';trace=pendingTrace=latestTrace=null;traceTime=0;playback.clear();observing=false;computePhase='training';observationWaiting=false;displayStream=null;previewRequested=false;pipeline={};pipelineUI({phase:'training',seconds:options().seconds,target:options().rolloutSteps});$('progress').value=0;$('progress-text').textContent='0/'+Number($('count').value).toLocaleString();worker.postMessage({type:'train',model,options:options(),count:Number($('count').value)});controls();state('PPO 경험 수집');};

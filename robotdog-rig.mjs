@@ -1,5 +1,5 @@
-import {surface} from './robotdog-terrain.mjs?v=dog50';
-import {SPOT} from './assets/spot/definition.mjs?v=dog50';
+import {surface} from './robotdog-terrain.mjs?v=dog51';
+import {SPOT} from './assets/spot/definition.mjs?v=dog51';
 export {SPOT};
 export const RIG_VERSION=9;
 export const TRAINING_EPOCH='mobile-ppo-20261204';

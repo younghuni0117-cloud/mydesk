@@ -71,3 +71,5 @@ body[data-page=robotdog]{height:100dvh;overflow:hidden}body[data-page=robotdog] 
 
 @media(max-width:760px),(min-width:761px) and (max-width:900px) and (orientation:portrait){#dog-cycle-steps .dog-cycle-heading{position:relative;display:block;min-height:11px}#dog-cycle-steps .dog-cycle-heading strong{display:block;width:max-content;overflow:visible}#dog-cycle-steps .dog-cycle-heading>span{position:absolute;right:0;top:0;transform:scaleX(.73);transform-origin:right center;font-size:6.5px}}
 @media(max-width:350px){#dog-cycle-steps .dog-cycle-heading>span{font-size:5.5px;letter-spacing:-.25px;transform:scaleX(.68)}}
+
+#dog-decision-label[data-result=retained]{color:#c93737}#dog-decision-label[data-result=adopted]{color:#2469c7}
