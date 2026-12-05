@@ -43,6 +43,17 @@ test('boss defeat unlocks the next stage and advancing preserves score, lives an
  assert.ok(g.advanceStage());assert.equal(g.stage,2);assert.equal(g.score,100);assert.equal(g.lives,2);assert.equal(g.coinsEarned,7);assert.equal(g.obstacles.length,0);assert.equal(g.boss,null);assert.equal(g.advanceStage(),false);
  g.score=200;g.ensureBoss();assert.equal(g.boss.required,6);
 });
+test('every next map keeps a long snake, its direction and safe movement; deaths still reset length',()=>{
+ const g=fresh(),path=Array.from({length:100},(_,i)=>({x:Math.floor(i/24)%2?23-i%24:i%24,y:Math.floor(i/24)}));
+ g.snake=path.reverse();g.direction='right';g.foods=96;
+ for(let stage=2;stage<=5;stage++){
+  const before=JSON.stringify(g.snake);g.phase='stageclear';g.pendingStage=stage;assert.ok(g.advanceStage());
+  assert.equal(g.snake.length,100);assert.equal(JSON.stringify(g.snake),before);assert.equal(g.direction,'right');assert.deepEqual(g.previous,g.snake);
+  assert.ok(!g.snake.some(p=>sameCell(p,g.food)));assert.ok(!g.bossCells().some(p=>g.snake.some(n=>sameCell(n,p))));
+ }
+ g.boss=null;g.completed=true;g.food={x:23,y:23};g.step();assert.equal(g.snake.length,100);assert.equal(g.lives,3);
+ g.crash('test');g.update(1);assert.equal(g.snake.length,g.config.initialLength);
+});
 test('giant worm has moving collision segments and thirty actual bomb impacts are required',()=>{
  const g=fresh();g.reset(5);g.start();const b=g.boss;assert.equal(b.kind,'giant');assert.equal(b.required,30);assert.equal(b.segments.length,7);
  const oldHead={x:b.x,y:b.y};b.ticks=b.moveEvery-1;g.moveBoss();assert.deepEqual(b.segments[0],oldHead);
