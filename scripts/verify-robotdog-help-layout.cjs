@@ -1,0 +1,15 @@
+const{chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});try{const p=await b.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/rest/v1/**',r=>r.fulfill({json:[]}));const results=[];
+ const measure=()=>p.evaluate(()=>{const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom};};return{stage:rect('.dog-stage'),control:rect('.dog-control'),help:rect('#dog-help-panel'),body:rect('#dog-help-panel>.dog-help'),actions:rect('.dog-main-actions'),controlScroll:document.querySelector('.dog-control').scrollTop,mainScroll:document.querySelector('main').scrollTop,overflow:document.documentElement.scrollWidth>innerWidth,bodyScrollable:document.querySelector('.dog-help').scrollHeight>document.querySelector('.dog-help').clientHeight};});
+ for(const[width,height]of[[1280,800],[390,844],[320,568],[800,600]]){
+ await p.setViewportSize({width,height});await p.goto((process.env.DOG_BASE||'http://127.0.0.1:3000')+'/robotdog.html');await p.waitForFunction(()=>!document.querySelector('#dog-rollout-steps').disabled,{},{timeout:60000});const before=await measure();await p.locator('#dog-help-panel>summary').click();await p.waitForTimeout(150);const open=await measure();
+ assert.deepEqual(open.stage,before.stage);assert.equal(open.mainScroll,0);assert.equal(open.overflow,false);assert.ok(open.help.height<=open.control.height-open.actions.height+1);assert.ok(open.help.bottom<=open.control.bottom+1);assert.ok(open.body.y>=open.actions.bottom-1);assert.ok(open.body.height>=40);assert.equal(open.bodyScrollable,true);
+ await p.selectOption('#dog-rollout-steps','1024');assert.equal(await p.locator('#dog-rollout-steps').inputValue(),'1024');assert.equal((await measure()).mainScroll,0);
+ await p.locator('.dog-help').evaluate(e=>e.scrollTop=e.scrollHeight);const atEnd=await measure();const reset=await p.locator('#dog-reset').boundingBox();assert.ok(reset.y>=atEnd.body.y&&reset.y+reset.height<=atEnd.body.bottom+1);
+ await p.mouse.move(atEnd.body.x+atEnd.body.width/2,atEnd.body.y+atEnd.body.height/2);await p.mouse.wheel(0,500);await p.waitForTimeout(100);assert.equal((await measure()).controlScroll,atEnd.controlScroll);assert.deepEqual((await measure()).stage,before.stage);
+ await p.locator('#dog-help-panel>summary').click();await p.waitForTimeout(100);assert.equal(await p.locator('#dog-help-panel').getAttribute('open'),null);assert.ok((await measure()).help.height<42);
+ await p.locator('#dog-help-panel>summary').click();await p.waitForTimeout(100);assert.ok((await measure()).body.height>=40);assert.equal((await measure()).mainScroll,0);
+ results.push({width,height,bodyHeight:open.body.height,sceneStable:true,scrollsToLastControl:true,closeAndReopen:true});
+ }
+ assert.deepEqual(errors,[]);await p.screenshot({path:'/tmp/robotdog-help-fixed.png'});console.log(JSON.stringify({passed:true,results,errors}));
+ }finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1)});
