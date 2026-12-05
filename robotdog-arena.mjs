@@ -1,4 +1,4 @@
-import {ARENA_HEIGHTS} from './assets/training-terrain/arena.mjs?v=dog51';
+import {ARENA_HEIGHTS} from './assets/training-terrain/arena.mjs?v=dog52';
 export const ARENA={rows:1,columns:1,tile:8,scale:.1,vertical:.005,minX:-4,minZ:-4,maxX:4,maxZ:4};
 export const ARENA_KINDS={gymStairs:'legged_gym · 계단 구역',gymSlope:'legged_gym · 경사 구역',gymObstacles:'legged_gym · 장애물 구역'};
 export function arenaSurface(kind,x,z){if(!Object.hasOwn(ARENA_KINDS,kind))return null;if(x< -4||x>=4||z< -4||z>=4)return {height:0,dx:0,dz:0};const a=(x+4)*10,b=(z+4)*10,i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j,at=(r,c)=>ARENA_HEIGHTS[kind][Math.min(79,r)*80+Math.min(79,c)]*.005,h00=at(i,j),h10=at(i+1,j),h01=at(i,j+1),h11=at(i+1,j+1);

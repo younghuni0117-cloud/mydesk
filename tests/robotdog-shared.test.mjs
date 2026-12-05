@@ -25,6 +25,22 @@ test('automatic final save waits for an in-flight checkpoint and then uploads th
 });
 test('automatic final save preserves an offline pending model and retries it after reconnection',async()=>{
  const s=server(),storage=local(),a=make(s,storage);await a.connect(freshModel());const m=freshModel();m.attempts=12;a.queue(m);s.offline(true);
- assert.equal((await a.flushLatest()).ok,false);assert.equal(JSON.parse(storage.getItem('mydesk.robotdog.sync.v1')).pending.attempts,12);assert.equal(s.row.model.attempts,0);
+ assert.equal((await a.flushLatest()).ok,false);assert.equal(JSON.parse(storage.getItem('mydesk.robotdog.ppo.v2')).attempts,12);assert.equal(s.row.model.attempts,0);
  s.offline(false);assert.equal((await a.flushLatest()).ok,true);assert.equal(s.row.model.attempts,12);assert.equal(a.pending,null);
+});
+
+test('leaving during an earlier upload cannot discard the newer final save on re-entry',async()=>{
+ const s=server(),storage=local(),a=make(s,storage);await a.connect(freshModel());const base=a.fetcher;let received;
+ a.fetcher=async(url,o={})=>{const response=await base(url,o);if(o.method==='PATCH'){received?.();throw Error('page left after server committed');}return response;};
+ const older=freshModel();older.attempts=4;a.queue(older);const entered=new Promise(r=>received=r),flight=a.flush();await entered;
+ const final=freshModel();final.attempts=5;a.queue(final);await flight;
+ assert.equal(s.row.model.attempts,4);const reopened=make(s,storage),restored=await reopened.connect(freshModel());assert.equal(restored.attempts,5);assert.equal(s.row.model.attempts,5);assert.equal(reopened.pending,null);
+});
+
+test('same-page retry after an unacknowledged successful write rebases only its own checkpoint',async()=>{
+ const s=server(),storage=local(),a=make(s,storage);await a.connect(freshModel());const base=a.fetcher;let fail=true;
+ a.fetcher=async(url,o={})=>{const response=await base(url,o);if(o.method==='PATCH'&&fail){fail=false;throw Error('response lost');}return response;};
+ const old=freshModel();old.attempts=7;a.queue(old);assert.equal((await a.flush()).ok,false);
+ const latest=freshModel();latest.attempts=8;a.queue(latest);assert.equal((await a.flush()).ok,true);assert.ok(a.pending);assert.equal(a.blocked,false);
+ const restored=await make(s,storage).connect(freshModel());assert.equal(restored.attempts,8);assert.equal(s.row.model.attempts,8);
 });

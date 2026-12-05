@@ -1,10 +1,11 @@
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog51';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog51';
-import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds} from './robotdog-environment.mjs?v=dog51';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog51';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog51';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog51';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog51';
+import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog52';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog52';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog52';
+import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds} from './robotdog-environment.mjs?v=dog52';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog52';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog52';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog52';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog52';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MOBILE_PPO={rolloutSteps:512,evaluationEvery:5,evaluationSeeds:[917,991,1063,1109],evaluationSeconds:6};
@@ -18,6 +19,7 @@ export function resetModel(previous={}){const m=freshModel();m.rolloutSteps=roll
 export function validateLearners(model){for(const id of POLICY_IDS)new DogPPO().restore(model.policies[id].learner);return model;}
 // The former shared gait seeds independent learners; historical rewards are never relabelled as new-policy evidence.
 export function upgradeModel(value){
+ value=unpackModel(value);
  if(validModel(value))return value;
  if(value?.version===2&&value.algorithm==='PPO'&&Number.isInteger(value.rigVersion)&&value.rigVersion<=RIG_VERSION&&typeof value.trainingEpoch==='string'&&value.trainingEpoch!==TRAINING_EPOCH)return resetModel(value);
  if(value?.bundleVersion!==1||value.version!==2||value.trainingEpoch!==TRAINING_EPOCH||value.rigVersion!==RIG_VERSION||value.algorithm!=='PPO'||!['balance','gait','recovery'].every(id=>validPolicy(value.policies?.[id]))||!Array.isArray(value.history)||!Number.isSafeInteger(value.attempts)||value.attempts<0)return null;
@@ -27,7 +29,7 @@ export function upgradeModel(value){
  m.policySettings={...defaults.policySettings,...settings,forward:structuredClone(settings.gait||defaults.policySettings.forward)};delete m.policySettings.gait;m.migration={fromBundle:1,legacyGaitAttempts:old.attempts};m.mixed=false;m.goal=familyGoal(policyId(m.goal));mirrorPolicy(m,policyId(m.goal));return validModel(m)?m:null;
 }
 export function loadModel(storage=globalThis.localStorage){removeLegacyModel(storage);let m=null;try{m=JSON.parse(storage?.getItem(MODEL_KEY)||'null');if(m&&(m.rigVersion!==RIG_VERSION||m.trainingEpoch!==TRAINING_EPOCH))storage?.removeItem?.('mydesk.robotdog.sync.v1');const upgraded=upgradeModel(m);if(upgraded){validateLearners(upgraded);if(upgraded!==m)saveModel(upgraded,storage);return mirrorPolicy(upgraded,policyId(upgraded.goal));}storage?.removeItem?.(MODEL_KEY);let meta=null;try{meta=JSON.parse(storage?.getItem('mydesk.robotdog.sync.v1')||'null');}catch{}if(!meta?.pending||meta.pending.rigVersion!==RIG_VERSION||meta.pending.trainingEpoch!==TRAINING_EPOCH||!upgradeModel(meta.pending))storage?.removeItem?.('mydesk.robotdog.sync.v1');return resetModel(m);}catch{return resetModel(m);}}
-export function saveModel(model,storage=globalThis.localStorage){try{if(!validModel(model))return false;storage?.setItem(MODEL_KEY,JSON.stringify(model));return !!storage;}catch{return false;}}
+export function saveModel(model,storage=globalThis.localStorage){try{if(!validModel(model))return false;storage?.setItem(MODEL_KEY,JSON.stringify(packModel(model)));return !!storage;}catch{return false;}}
 export const trainingContext=(target,seconds,terrain,goal='stand',mixed=false,randomization={},frictionBounds=null,fallGrace=0)=>JSON.stringify([RIG_VERSION,fallGraceSeconds(fallGrace),policyId(goal)==='recovery'?RECOVERY_PROTOCOL:'PPO-6-planar',Number(target),Number(seconds),terrainKind(terrain),policyId(goal),!!mixed,randomConfig(randomization),...(frictionRange(frictionBounds)?[frictionRange(frictionBounds)]:[])]);
 export class DogTrainer{
  constructor(model=freshModel(),options={}){
@@ -50,7 +52,7 @@ export class DogTrainer{
  async baseline(id){if(!this.evaluations[id]){this.report({baseline:true});if(id==='recovery')prepareRecovery(this.model.policies[id]);this.evaluations[id]=await this.evaluateScheduled(this.model.policies[id].weights,id);this.model.policies[id].best=this.evaluations[id].score;this.model.policies[id].evaluation=this.evaluations[id];await pause();}this.bestEvaluation=this.evaluations[id];this.best=this.bestEvaluation.score;}
  async update(id=this.activeId){const buffer=this.buffers[id];if(buffer.length<this.options.rolloutSteps)return false;await this.baseline(id);const ppo=this.engines[id];this.onPhase?.({phase:'update',policy:id});this.report({phase:'update',policy:id,collected:buffer.length,batch:0,epoch:0});for(const progress of ppo.update(buffer)){this.report({phase:'update',...progress});await pause();if(this.isCancelled?.())throw Error('학습 중지');while(this.isPaused?.()){if(this.isCancelled?.())throw Error('학습 중지');await new Promise(r=>setTimeout(r,30));}}this.buffers[id]=[];this.onPhase?.({phase:'training',policy:id});
   this.report({updates:ppo.updates,cycle:Math.ceil(ppo.updates/MOBILE_PPO.evaluationEvery),completedUpdates:(ppo.updates-1)%MOBILE_PPO.evaluationEvery+1});
-  if(ppo.updates%MOBILE_PPO.evaluationEvery===0){this.report({baseline:false});const candidate=await this.evaluateScheduled(ppo.actor.w,id),old=this.evaluations[id],retained=improvesEvaluation(candidate,old);this.report({phase:'decision',retained,candidateScore:candidate.score,retainedScore:old.score});await pause();if(retained){this.evaluations[id]=candidate;this.model.policies[id].weights=[...ppo.actor.w];}this.model.policies[id].best=this.evaluations[id].score;this.model.policies[id].evaluation=this.evaluations[id];}
+  if(ppo.updates%MOBILE_PPO.evaluationEvery===0){this.report({baseline:false});const candidate=await this.evaluateScheduled(ppo.actor.w,id),old=this.evaluations[id],retained=improvesEvaluation(candidate,old);this.model.policies[id].lastDecision={retained,updates:ppo.updates};this.report({phase:'decision',retained,candidateScore:candidate.score,retainedScore:old.score});await pause();if(retained){this.evaluations[id]=candidate;this.model.policies[id].weights=[...ppo.actor.w];}this.model.policies[id].best=this.evaluations[id].score;this.model.policies[id].evaluation=this.evaluations[id];}
   this.bestEvaluation=this.evaluations[id];this.best=this.bestEvaluation.score;this.report({phase:"training",collected:0,completedUpdates:ppo.updates%MOBILE_PPO.evaluationEvery,cycle:Math.floor(ppo.updates/MOBILE_PPO.evaluationEvery)+1});return true;
  }
  async trial(record=false){const id=this.options.mixed?POLICY_IDS[this.model.attempts%POLICY_IDS.length]:policyId(this.options.goal);this.activeId=id;this.ppo=this.engines[id];this.report({phase:'training',policy:id,collected:this.buffers[id].length,updates:this.ppo.updates,completedUpdates:this.ppo.updates%MOBILE_PPO.evaluationEvery,cycle:Math.floor(this.ppo.updates/MOBILE_PPO.evaluationEvery)+1,seconds:this.settings(id).seconds});const p=this.model.policies[id];await this.baseline(id);this.report({phase:'training',collected:this.buffers[id].length});const config=trainingCase(this.model,{...this.settings(id),terrains:TERRAINS},id,()=>this.ppo.random.uniform()),replayPool=(p.failures||[]).filter(c=>FAMILY_GOALS[id].includes(c.goal)&&terrainKind(c.terrain)===config.terrain&&(id!=='recovery'||c.protocol===RECOVERY_PROTOCOL&&(c.recoveryLevel??0)<=p.curriculum.level)),replay=this.options.curriculum!==false&&replayPool.length&&this.ppo.random.uniform()<.25?replayPool[Math.floor(this.ppo.random.uniform()*replayPool.length)]:null,trialConfig=replay?{...config,...replay,terrain:config.terrain}:config,goal=trialConfig.goal,world=new DogWorld({...trialConfig,seed:replay?.seed??(1001+this.model.attempts),jitter:true}),trace=[],startStep=this.ppo.steps;this.observe(world,'training',id);

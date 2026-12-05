@@ -1,5 +1,5 @@
-import {yieldToMessages} from './robotdog-scheduler.mjs?v=dog51';
-import {DogTrainer,validModel,freshModel,POLICY_IDS} from './robotdog-learning.mjs?v=dog51';
+import {yieldToMessages} from './robotdog-scheduler.mjs?v=dog52';
+import {DogTrainer,validModel,freshModel,POLICY_IDS} from './robotdog-learning.mjs?v=dog52';
 let generation=0,trainer=null,paused=false,previewCredit=0,latestClip=null,lastSent=null,clip=null,lastCheckpoint=0,sessionOptions=null;
 function sendPreview(){if(previewCredit&&latestClip&&latestClip.stream!==lastSent){postMessage({type:'preview',...latestClip});lastSent=latestClip.stream;previewCredit--;}}
 self.onmessage=async({data})=>{
@@ -24,7 +24,7 @@ self.onmessage=async({data})=>{
    const result=await trainer.trial(false);if(current!==generation)return;
    postMessage({type:'pipeline',...trainer.pipelineState});
    const p=trainer.model.policies[result.policy],{learner,weights,...policy}=p;
-   postMessage({type:'progress',completed:i+1,count,...result,delta:{policy,skills:trainer.model.skills,history:trainer.model.history.at(-1)}});
+   postMessage({type:'progress',completed:i+1,count,...result,delta:{policy,skills:trainer.model.skills,history:trainer.model.history.at(-1),learnerState:{random:trainer.engines[result.policy].random.state,steps:trainer.engines[result.policy].steps,updates:trainer.engines[result.policy].updates},...(result.updated?{learner:trainer.engines[result.policy].snapshot(),weights:[...p.weights]}:{})}});
    if(performance.now()-lastCheckpoint>=15000){postMessage({type:'checkpoint',model:trainer.checkpoint()});lastCheckpoint=performance.now();}
    await yieldToMessages();
   }
