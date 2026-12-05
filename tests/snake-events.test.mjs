@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {SnakeGame,sameCell} from '../snake/model.mjs';import {readRankings,recordRanking,RANKING_KEY} from '../snake/rankings.mjs';
 const fresh=()=>{const g=new SnakeGame({},()=>.2);g.start();return g;};
-test('apple frenzy adds twelve unique unoccupied apples and ends after five active seconds',()=>{const g=fresh();g.startFrenzy();assert.equal(g.frenzyLeft,5);assert.equal(g.bonusApples.length,12);assert.equal(new Set(g.bonusApples.map(p=>p.x+','+p.y)).size,12);assert.ok(g.bonusApples.every(p=>!sameCell(p,g.food)&&!g.snake.some(n=>sameCell(n,p))));g.advanceEvents(4.9);assert.ok(g.frenzyLeft>0);g.advanceEvents(.11);assert.equal(g.frenzyLeft,0);assert.equal(g.bonusApples.length,0);});
-test('random frenzy uses active time and pauses cannot consume bonus time',()=>{const g=new SnakeGame({frenzyCooldown:0},()=>0);g.start();g.advanceEvents(.1);assert.equal(g.frenzyLeft,5);g.pause();g.update(10);assert.equal(g.frenzyLeft,5);});
+test('apple frenzy adds twelve unique unoccupied apples and ends after ten active seconds',()=>{const g=fresh();g.startFrenzy();assert.equal(g.frenzyLeft,10);assert.equal(g.bonusApples.length,12);assert.equal(new Set(g.bonusApples.map(p=>p.x+','+p.y)).size,12);assert.ok(g.bonusApples.every(p=>!sameCell(p,g.food)&&!g.snake.some(n=>sameCell(n,p))));g.advanceEvents(9.9);assert.ok(g.frenzyLeft>0);g.advanceEvents(.11);assert.equal(g.frenzyLeft,0);assert.equal(g.bonusApples.length,0);});
+test('random frenzy uses active time and pauses cannot consume bonus time',()=>{const g=new SnakeGame({frenzyCooldown:0},()=>0);g.start();g.advanceEvents(.1);assert.equal(g.frenzyLeft,10);g.pause();g.update(10);assert.equal(g.frenzyLeft,10);});
 test('bonus apples award the normal ten points and growth without eating bombs',()=>{const g=fresh();g.startFrenzy();g.bonusApples[0]={x:g.snake[0].x+1,y:g.snake[0].y};g.step();assert.equal(g.score,10);assert.equal(g.snake.length,5);assert.equal(g.bonusApples.length,12);});
 test('100/200/300 point bosses require 3/6/9 bombs, get faster, and spawn away from the snake',()=>{const g=fresh(),intervals=[];for(let level=1;level<=3;level++){g.boss=null;g.stage=level;g.nextBossScore=level*100;g.score=level*100;g.ensureBoss();assert.equal(g.boss.level,level);assert.equal(g.boss.required,level*3);intervals.push(g.boss.moveEvery);assert.ok(!g.bossCells().some(p=>g.snake.some(n=>sameCell(n,p))));assert.ok(Math.abs(g.boss.x-g.snake[0].x)+Math.abs(g.boss.y-g.snake[0].y)>=7);}assert.ok(intervals[0]>intervals[1]&&intervals[1]>intervals[2]);});
 test('only one boss exists at a time and crossing further thresholds queues fights',()=>{const g=fresh();g.score=100;g.ensureBoss();const boss=g.boss;g.score=300;g.ensureBoss();assert.equal(g.boss,boss);assert.equal(g.nextBossScore,200);});
@@ -36,4 +36,19 @@ test('overlapping finishing hits defeat once, remove leftover bombs and cannot d
 });
 test('the final in-flight bomb reserves its hit instead of spawning surplus ammunition',()=>{
  const g=fighting();g.boss.collected=2;g.bombTimer=0;g.advanceEvents(.1);assert.equal(g.bomb,null);
+});
+
+const nextStage=()=>{const g=fresh();g.phase='stageclear';g.pendingStage=2;g.advanceStage();return g;};
+test('next-stage immunity lasts five active seconds and reset does not grant it',()=>{
+ const g=nextStage();assert.equal(g.invincibleLeft,5);g.pause();g.update(30);assert.equal(g.invincibleLeft,5);g.resume();
+ for(let i=0;i<19;i++)g.update(.25);assert.equal(g.invincibleLeft,.25);assert.equal(g.lives,3);
+ g.update(.25);assert.equal(g.invincible,false);g.snake=[{x:23,y:5},{x:22,y:5}];g.direction='right';g.step();assert.equal(g.lives,2);assert.equal(g.deathRecords.length,1);
+ g.reset(3);g.start();assert.equal(g.invincibleLeft,0);
+});
+test('immunity protects all collisions, keeps wall wrapping in bounds and preserves food growth',()=>{
+ const g=nextStage();g.snake=[{x:23,y:5},{x:22,y:5},{x:21,y:5},{x:20,y:5}];g.food={x:0,y:5};g.step();
+ assert.deepEqual(g.snake[0],{x:0,y:5});assert.equal(g.snake.length,5);assert.equal(g.score,10);assert.equal(g.lives,3);
+ g.snake=[{x:5,y:5},{x:5,y:6},{x:6,y:6},{x:6,y:5},{x:6,y:4}];g.food={x:0,y:0};g.step();assert.deepEqual(g.snake[0],{x:6,y:5});assert.equal(g.lives,3);
+ g.boss={x:7,y:5,size:2,ticks:0,moveEvery:1};g.step();g.crash('보스 충돌');assert.equal(g.lives,3);assert.equal(g.deathRecords.length,0);
+ g.advanceEvents(5);g.crash('보스 충돌');assert.equal(g.lives,2);
 });
