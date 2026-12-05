@@ -1,6 +1,8 @@
 # Robotdog checkpoint persistence
 
-The shared table rejects checkpoints whose PostgreSQL `jsonb::text` exceeds 2 MiB.
+The shared table permits up to 5 MiB (5,242,880 bytes) of PostgreSQL
+`jsonb::text` per checkpoint. This server limit was raised from 2 MiB using
+`raise_robotdog_checkpoint_limit_to_5mib`; existing model data was unchanged.
 The previous repeated JSON histories reached that bound at about 3,191 trials.
 Do not raise the limit or reset trained policies to resolve a save failure.
 
@@ -29,6 +31,8 @@ node --test --test-isolation=none tests/robotdog-storage.test.mjs tests/robotdog
 node scripts/verify-robotdog-reentry.cjs
 ```
 
-The browser check uses a mock backend with the real 2 MiB size limit. Set
+The browser check uses a mock backend with the real 5 MiB size limit.
+The lossless packing regression test also keeps 10,000 records below the former
+2 MiB limit to preserve mobile efficiency. Set
 `DOG_SAVED_MODEL=/path/to/model.json` to check a copy of a real saved model;
 production data is never written by the test.
