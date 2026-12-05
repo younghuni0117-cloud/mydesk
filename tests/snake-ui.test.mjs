@@ -79,3 +79,12 @@ test('map picker locks later maps, persists real unlocks and confirms before aba
  a.window.confirm=()=>false;a.get('chooseMap(2)');assert.equal(a.game.stage,1);assert.equal(a.game.phase,'stageclear');
  a.window.confirm=()=>true;a.get('chooseMap(2)');assert.equal(a.game.stage,2);assert.equal(a.game.phase,'running');assert.equal(a.game.score,0);assert.ok(!a.el('map-dialog').open);assert.match(a.el('map-label').textContent,/풀밭/);
 });
+
+test('next-map countdown and ten-second apple timer display together and pause together',()=>{
+ const a=mount();a.el('play').onclick();a.game.phase='stageclear';a.game.pendingStage=2;a.el('play').onclick();
+ assert.match(a.el('frenzy').textContent,/무적 · 5.0초/);assert.equal(a.el('frenzy').hidden,false);
+ a.game.startFrenzy();a.get('sync()');assert.match(a.el('frenzy').textContent,/사과 타임 · 10.0초/);
+ a.el('toggle').onclick();a.game.update(30);assert.equal(a.game.invincibleLeft,5);assert.equal(a.game.frenzyLeft,10);
+ a.el('play').onclick();a.game.advanceEvents(5);a.get('sync()');assert.doesNotMatch(a.el('frenzy').textContent,/무적/);assert.match(a.el('frenzy').textContent,/사과 타임 · 5.0초/);
+ a.game.advanceEvents(5);a.get('sync()');assert.equal(a.el('frenzy').hidden,true);
+});
