@@ -1,12 +1,12 @@
-import {TRAVEL_REWARD_VERSION,averageGaitMetrics,averageMotionMetrics} from './robotdog-rewards.mjs?v=dog64';
-import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog64';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog64';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog64';
-import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog64';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog64';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog64';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog64';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog64';
+import {TRAVEL_REWARD_VERSION,averageGaitMetrics,averageMotionMetrics} from './robotdog-rewards.mjs?v=dog65';
+import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog65';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog65';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog65';
+import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog65';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog65';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog65';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog65';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog65';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MOBILE_PPO={rolloutSteps:512,evaluationEvery:5,evaluationSeeds:[917,991,1063,1109],evaluationSeconds:6};

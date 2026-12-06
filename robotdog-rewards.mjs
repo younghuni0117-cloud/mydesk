@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog64';
+import {DOG} from './robotdog-rig.mjs?v=dog65';
 export const visibleReward=value=>Number.isFinite(value)&&Math.abs(value)>=.05;
 export const formatRewardValue=value=>(value>0?'+':'−')+Math.abs(value).toFixed(1);
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
@@ -25,7 +25,7 @@ export function standAssessment({goal,q,referenceQ,height,referenceHeight,kneeGa
 }
 
 // Travel rewards distinguish a stopped robot even for slow commands. No physical controller.
-export const TRAVEL_REWARD_VERSION='travel-rewards-v6';
+export const TRAVEL_REWARD_VERSION='travel-rewards-v7';
 export function travelAssessment(speed,lateral,target){
  const command=Math.max(.05,Math.abs(target)),forward=speed*Math.sign(target||1),width=Math.max(.08,Math.min(.5,command*.5));
  return{tracking:Math.exp(-(((speed-target)/width)**2)-lateral*lateral),idle:2*Math.max(0,Math.min(2,1-forward/(command*.5)))};
@@ -83,3 +83,22 @@ export function averageMotionMetrics(results){
  const rows=results.map(r=>r.motion).filter(Boolean),n=rows.reduce((s,r)=>s+r.seconds,0);if(!n)return{seconds:0};const out={seconds:n/results.length};for(const key of ['headingError','headingBadRate','wrongTurnRate'])out[key]=rows.reduce((s,r)=>s+r[key]*r.seconds,0)/n;for(const key of ['yawRateRMSE','crossTrackRMS'])out[key]=Math.sqrt(rows.reduce((s,r)=>s+r[key]**2*r.seconds,0)/n);return out;
 }
 export function directionDoesNotRegress(next,old){return !old||old.seconds<1||!!next&&next.seconds>=old.seconds*.8&&next.headingError<=old.headingError+5*Math.PI/180&&next.yawRateRMSE<=old.yawRateRMSE+.1&&next.crossTrackRMS<=old.crossTrackRMS+.1&&next.wrongTurnRate<=old.wrongTurnRate+.05;}
+
+// Credits are tied to intervals of net commanded progress. Retreat removes those exact
+// credits, regardless of the current posture or speed, so a closed excursion earns zero.
+export class NetProgressReward{
+ constructor(target){this.scale=target>0?6:3;this.net=0;this.reward=0;this.intervals=[];}
+ step({displacement,target,dt,quality=1}){
+  const delta=displacement*Math.sign(target||1);if(!delta)return 0;let value=0,remaining=Math.abs(delta);
+  if(delta>0){
+   if(this.net<0){const recovered=Math.min(remaining,-this.net);value+=this.scale*recovered;remaining-=recovered;}
+   if(remaining>1e-12){const limit=Math.max(.05,Math.abs(target))*dt,rate=this.scale*Math.max(0,Math.min(1,quality))*Math.min(1,limit/delta),last=this.intervals.at(-1);value+=rate*remaining;if(last&&Math.abs(last.rate-rate)<1e-12)last.distance+=remaining;else this.intervals.push({distance:remaining,rate});if(this.intervals.length>512){const [a,b]=this.intervals,distance=a.distance+b.distance;this.intervals.splice(0,2,{distance,rate:(a.distance*a.rate+b.distance*b.rate)/distance});}}
+  }else{
+   let undo=Math.min(remaining,Math.max(0,this.net));remaining-=undo;
+   while(undo>1e-12&&this.intervals.length){const last=this.intervals.at(-1),distance=Math.min(undo,last.distance);value-=distance*last.rate;last.distance-=distance;undo-=distance;if(last.distance<1e-12)this.intervals.pop();}
+   value-=remaining*this.scale;
+  }
+  this.net+=delta;if(Math.abs(this.net)<1e-10){this.net=0;this.intervals=[];value=-this.reward;}
+  this.reward+=value;return value;
+ }
+}

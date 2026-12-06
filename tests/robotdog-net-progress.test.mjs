@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {NetProgressReward,CommandPath} from '../robotdog-rewards.mjs';
+import {DogWorld,DOG} from '../robotdog-core.mjs';
+const near=(a,b,e=1e-8)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
+function move(bank,delta,{quality=1,target=.4,dt=1}={}){return bank.step({displacement:delta,quality,target,dt});}
+test('correct half-metre progress still earns three points and returning cancels it even with a different posture and much faster retreat',()=>{const b=new NetProgressReward(.4);for(let i=0;i<150;i++)move(b,.4*DOG.dt,{dt:DOG.dt});near(b.reward,3);near(b.net,.5);near(move(b,-.5,{quality:0,dt:DOG.dt}),-3);near(b.reward,0);near(b.net,0);});
+test('partial retreat refunds the actual credits for the traversed sections, not current eligibility',()=>{const b=new NetProgressReward(.4);move(b,.2);move(b,.2,{quality:.25});near(b.reward,1.5);near(move(b,-.2,{quality:1}),-.3);near(b.reward,1.2);near(move(b,-.2,{quality:0}),-1.2);near(b.reward,0);});
+test('overspeed clipping cannot leave points after a fast return; excursions behind origin cannot manufacture rewards',()=>{for(const quality of [0,.3,1]){const b=new NetProgressReward(.4);move(b,1,{dt:.1,quality});assert.ok(b.reward<=.24+1e-9);move(b,-1,{dt:.001,quality:0});near(b.reward,0);move(b,-.5,{dt:.001,quality:0});near(b.reward,-3);move(b,.5,{dt:.001,quality});near(b.reward,0);}});
+test('a circle or side-only detour under a straight command has zero net displayed distance and zero distance reward',()=>{
+ const p=new CommandPath([0,0,0],0),b=new NetProgressReward(.4);let previous=[0,0,0];for(let i=1;i<=1000;i++){const angle=i*2*Math.PI/1000,position=[.4*Math.sin(angle),0,.4*(Math.cos(angle)-1)],r=p.step({position,previous,heading:angle,speed:.4,yawRate:0,dt:2*Math.PI/1000});move(b,r.projected,{quality:r.gate,dt:2*Math.PI/1000});previous=position;}near(p.progress,0);near(b.reward,0);near(b.net,0);
+ const side=new CommandPath([0,0,0],0),r=side.step({position:[0,0,1],previous:[0,0,0],heading:0,speed:.4,yawRate:0,dt:1});near(r.projected,0);
+});
+test('deliberately commanded curves retain arc progress and backward retains its original scale',()=>{const p=new CommandPath([0,0,0],0),b=new NetProgressReward(.4);let previous=[0,0,0];for(let i=1;i<=600;i++){const t=i*.01,a=.5*t,position=[.8*Math.sin(a),0,.8*(Math.cos(a)-1)],r=p.step({position,previous,heading:a,speed:.4,yawRate:.5,dt:.01});move(b,r.projected,{dt:.01,quality:r.gate});previous=position;}assert.ok(p.progress>2.39);assert.ok(b.reward>14);const backward=new NetProgressReward(-.4);move(backward,-.4,{target:-.4});near(backward.reward,1.2);move(backward,.4,{target:-.4,quality:0});near(backward.reward,0);});
+test('long live execution keeps bounded credit history and a complete rollback remains exact',()=>{const b=new NetProgressReward(.4);for(let i=0;i<2000;i++)move(b,.001,{dt:.01,quality:i%3/2});assert.ok(b.intervals.length<=512);move(b,-2,{quality:0,dt:.001});near(b.reward,0);near(b.net,0);assert.equal(b.intervals.length,0);});
+test('real simulator uses the same commanded net distance for HUD and credits, and reward ledger receives the refundable delta directly',()=>{
+ const w=new DogWorld({goal:'move',seconds:1});let progress=0;const add=w.ledger.add.bind(w.ledger);w.ledger.add=(key,label,value,...rest)=>{if(key==='progress')progress+=value;return add(key,label,value,...rest);};
+ while(!w.done)w.stepAction(Array(12).fill(0));near(progress,w.progressCredit.reward);near(w.frame().distance,w.commandPath.progress);near(w.frame().distance,w.progressCredit.net);near(w.frame().distanceReward,progress);near(w.reward,w.ledger.total);
+});
