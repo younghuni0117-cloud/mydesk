@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog59';
+import {DOG} from './robotdog-rig.mjs?v=dog60';
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
 export function supportAssessment(support,feet,potential,up,goal){const foot=Math.max(0,support?.foot||0),other=Math.max(0,support?.other||0),sum=foot+other,fraction=sum>1?foot/sum:0,count=feet.filter(Boolean).length,recovering=goal==='recover'&&(potential<.55||up<.55),gate=recovering?1:.15+.85*fraction;return{fraction,count,gate,quality:fraction*Math.min(1,count/2),bonus:potential*fraction,penalty:recovering?0:4*Math.min(1,other/(DOG.mass*DOG.gravity))};}
 export class RewardLedger{
@@ -23,7 +23,7 @@ export function standAssessment({goal,q,referenceQ,height,referenceHeight,kneeGa
 }
 
 // Travel rewards distinguish a stopped robot even for slow commands. No physical controller.
-export const TRAVEL_REWARD_VERSION='travel-rewards-v3';
+export const TRAVEL_REWARD_VERSION='travel-rewards-v4';
 export function travelAssessment(speed,lateral,target){
  const command=Math.max(.05,Math.abs(target)),forward=speed*Math.sign(target||1),width=Math.max(.08,Math.min(.5,command*.5));
  return{tracking:Math.exp(-(((speed-target)/width)**2)-lateral*lateral),idle:2*Math.max(0,Math.min(2,1-forward/(command*.5)))};
@@ -37,3 +37,28 @@ export function travelEffortCost(torques){return .02*torques.reduce((s,t)=>s+Mat
 
 // Excess speed must not buy unlimited progress reward at the expense of command tracking.
 export function travelProgress(displacement,target,dt){const limit=Math.max(.05,Math.abs(target))*dt;return 3*Math.max(-limit,Math.min(limit,displacement*Math.sign(target||1)));}
+
+// One-second impulse window: a normal swing never requires every foot to stay down.
+export class TravelPosture{
+ constructor(){this.window=[];this.clock=0;this.frontImpulse=0;this.totalImpulse=0;this.windowTime=0;this.tilt=0;this.low=0;this.front=0;this.totals={seconds:0,tiltSeconds:0,lowSeconds:0,frontDeficitSeconds:0,trackingError:0,torqueSaturation:0,jointLimit:0,frontTrackingError:0,frontTorqueSaturation:0,frontJointLimit:0};}
+ step({dt,enabled,forces=[0,0,0,0],pitch=0,height=0,referenceHeight=0,trackingError=0,torqueSaturation=0,jointLimit=0,frontTrackingError=0,frontTorqueSaturation=0,frontJointLimit=0}){
+  this.clock+=dt;
+  if(!enabled){this.window=[];this.windowTime=0;this.frontImpulse=this.totalImpulse=0;this.tilt=this.low=this.front=0;return{enabled:false,frontFraction:null,tiltCost:0,heightCost:0,frontCost:0,totalCost:0,tiltDuration:0,lowDuration:0,frontDuration:0};}
+  const front=(forces[0]+forces[1])*dt,total=forces.reduce((a,b)=>a+b,0)*dt;this.window.push({end:this.clock,front,total,dt});this.frontImpulse+=front;this.totalImpulse+=total;this.windowTime+=dt;
+  while(this.window.length&&this.window[0].end<=this.clock-1+1e-9){const old=this.window.shift();this.frontImpulse-=old.front;this.totalImpulse-=old.total;this.windowTime-=old.dt;}
+  const fraction=this.totalImpulse>1e-6?Math.max(0,Math.min(1,this.frontImpulse/this.totalImpulse)):null,frontBad=this.windowTime>=1-1e-8&&this.totalImpulse> DOG.mass*DOG.gravity*.2&&fraction<.2,tiltBad=Math.abs(pitch)>10*Math.PI/180+1e-9,drop=referenceHeight-height,lowBad=drop>.08+1e-9;
+  this.tilt=tiltBad?this.tilt+dt:0;this.low=lowBad?this.low+dt:0;this.front=frontBad?this.front+dt:0;
+  const ramp=t=>Math.max(0,Math.min(1,(t-.5)/.5)),tiltCost=.4*ramp(this.tilt)*Math.min(1,Math.max(0,(Math.abs(pitch)*180/Math.PI-10)/15)),heightCost=.3*ramp(this.low)*Math.min(1,Math.max(0,(drop-.08)/.12)),frontCost=.3*ramp(this.front)*Math.min(1,Math.max(0,(.2-(fraction??.2))/.2));
+  const t=this.totals;t.seconds+=dt;t.tiltSeconds+=this.tilt>.5+1e-9?dt:0;t.lowSeconds+=this.low>.5+1e-9?dt:0;t.frontDeficitSeconds+=this.front>.5+1e-9?dt:0;t.trackingError+=trackingError*dt;t.torqueSaturation+=torqueSaturation*dt;t.jointLimit+=jointLimit*dt;t.frontTrackingError+=frontTrackingError*dt;t.frontTorqueSaturation+=frontTorqueSaturation*dt;t.frontJointLimit+=frontJointLimit*dt;
+  return{enabled:true,frontFraction:fraction,tiltDuration:this.tilt,lowDuration:this.low,frontDuration:this.front,tiltCost,heightCost,frontCost,totalCost:Math.min(1,tiltCost+heightCost+frontCost)};
+ }
+ summary(){const t=this.totals,n=Math.max(1e-9,t.seconds);return{...t,tiltRate:t.tiltSeconds/n,lowRate:t.lowSeconds/n,frontDeficitRate:t.frontDeficitSeconds/n,trackingError:t.trackingError/n,torqueSaturation:t.torqueSaturation/n,jointLimit:t.jointLimit/n,frontTrackingError:t.frontTrackingError/n,frontTorqueSaturation:t.frontTorqueSaturation/n,frontJointLimit:t.frontJointLimit/n};}
+}
+export function averageGaitMetrics(results){
+ const rows=results.map(r=>r.gait).filter(Boolean),seconds=rows.reduce((s,r)=>s+r.seconds,0);if(!seconds)return{seconds:0};
+ const out={seconds:seconds/results.length};for(const key of ['tiltRate','lowRate','frontDeficitRate','trackingError','torqueSaturation','jointLimit','frontTrackingError','frontTorqueSaturation','frontJointLimit'])out[key]=rows.reduce((s,r)=>s+(r[key]||0)*r.seconds,0)/seconds;return out;
+}
+export function gaitDoesNotRegress(next,old){
+ if(!old||old.seconds<1)return true;
+ return !!next&&next.seconds>=old.seconds*.8&&['tiltRate','lowRate','frontDeficitRate'].every(key=>Number.isFinite(next[key])&&next[key]<=old[key]+.05);
+}

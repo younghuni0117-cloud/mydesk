@@ -1,12 +1,12 @@
-import {publicColor} from './robotdog-heightfield.mjs?v=dog59';
-import {ARENA_KINDS} from './robotdog-arena.mjs?v=dog59';
-import {makeArena,disposeArena} from './robotdog-arena-view.mjs?v=dog59';
-import {HammerEffect} from './robotdog-hammer.mjs?v=dog59';
-import {RewardOverlay} from './robotdog-reward-view.mjs?v=dog59';
-import {spotGraph,loadSpotVisuals} from './robotdog-spot-view.mjs?v=dog59';
+import {publicColor} from './robotdog-heightfield.mjs?v=dog60';
+import {ARENA_KINDS} from './robotdog-arena.mjs?v=dog60';
+import {makeArena,disposeArena} from './robotdog-arena-view.mjs?v=dog60';
+import {HammerEffect} from './robotdog-hammer.mjs?v=dog60';
+import {RewardOverlay} from './robotdog-reward-view.mjs?v=dog60';
+import {spotGraph,loadSpotVisuals} from './robotdog-spot-view.mjs?v=dog60';
 import * as T from './vendor/three-0.160.1.module.js';
-import {DOG,LEGS,clearanceCorrection} from './robotdog-core.mjs?v=dog59';
-import {surface,baseSurface,terrainRocks,terrainStyle,terrainKind,groundShade} from './robotdog-terrain.mjs?v=dog59';
+import {DOG,LEGS,clearanceCorrection} from './robotdog-core.mjs?v=dog60';
+import {surface,baseSurface,terrainRocks,terrainStyle,terrainKind,groundShade} from './robotdog-terrain.mjs?v=dog60';
 const Y=new T.Vector3(0,1,0),vec=p=>new T.Vector3(...p);
 export class DogView{
  constructor(canvas){this.canvas=canvas;this.needsRender=true;this.frameCount=0;this.terrain='flat';this.terrainCenter=[0,0];this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});this.maxPixelRatio=Math.max(1,Math.min(1.5,devicePixelRatio||1));this.renderer.setPixelRatio(this.maxPixelRatio);this.renderCost=0;this.ratioChecked=0;this.renderer.setClearColor('#dce8e6');this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.02;this.scene=new T.Scene();this.scene.fog=new T.Fog('#dce8e6',10,22);this.camera=new T.PerspectiveCamera(38,1,.02,400);this.focus=new T.Vector3(0,.53,0);this.viewMode='terrain';this.fixedFocus=this.focus.clone();this.yaw=.78;this.pitch=.29;this.distance=2.8;this.pan=new T.Vector3();this.ambient=new T.HemisphereLight('#f7fcff','#74818b',2.4);this.scene.add(this.ambient);const sun=new T.DirectionalLight('#fff4db',2.5);sun.position.set(3,6,4);this.scene.add(sun);this.sun=sun;const fill=new T.DirectionalLight('#d3e3ec',.9);fill.position.set(-3,2,-2);this.scene.add(fill);this.fill=fill;
