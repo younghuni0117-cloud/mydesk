@@ -1,4 +1,4 @@
-import {visibleReward,formatRewardValue} from './robotdog-rewards.mjs?v=dog62';
+import {visibleReward,formatRewardValue} from './robotdog-rewards.mjs?v=dog63';
 import * as T from './vendor/three-0.160.1.module.js';
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 export class RewardOverlay{

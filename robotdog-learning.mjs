@@ -1,12 +1,12 @@
-import {TRAVEL_REWARD_VERSION,averageGaitMetrics} from './robotdog-rewards.mjs?v=dog62';
-import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog62';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog62';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog62';
-import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog62';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog62';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog62';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog62';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog62';
+import {TRAVEL_REWARD_VERSION,averageGaitMetrics,averageMotionMetrics} from './robotdog-rewards.mjs?v=dog63';
+import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog63';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog63';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog63';
+import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog63';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog63';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog63';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog63';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog63';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MOBILE_PPO={rolloutSteps:512,evaluationEvery:5,evaluationSeeds:[917,991,1063,1109],evaluationSeconds:6};
@@ -47,8 +47,8 @@ export class DogTrainer{
  settings(id){const selected=id===policyId(this.options.goal),saved=this.model.policySettings?.[id]||{};return{...this.options,...(!selected?{target:saved.target??.4,seconds:saved.seconds??6}:{}),goal:familyGoal(id)};}
  plan(id=this.activeId){return evaluationPlan(id,this.engines[id].updates,this.options.evaluationSeconds);}
  *evaluationRollouts(weights,id=this.activeId,plan=this.plan(id)){const config=this.settings(id),cases=evaluationCases(id),skills={};let score=0,success=0;
-  for(const c of cases){const results=[];for(const [seedIndex,seed] of plan.seeds.entries()){this.lastEvalReport=-1;this.report({phase:'evaluation',evaluationIndex:cases.indexOf(c)*plan.seeds.length+seedIndex,evaluationTotal:cases.length*plan.seeds.length,evaluationTime:0,evaluationDone:false});const world=new DogWorld({...config,...c,seconds:plan.seconds,terrain:config.terrain,seed,jitter:true,hammer:{enabled:false},randomization:{enabled:false},frictionRange:{min:.85,max:.85}});let step=0;this.observe(world,'evaluation',id);while(!world.done){world.step(weights);if(++step%DOG.controlSteps===0||world.done){this.observe(world,'evaluation',id);yield null;}}const passed=worldSuccess(world);results.push({score:world.reward,success:passed,standing:world.standing,...(id==='forward'?{gait:world.travelPosture.summary()}:{}),recoveryTime:passed?world.recoveryProgress?.recoveredAt??null:null});yield null;}
-   const passed=results.filter(r=>r.success&&r.recoveryTime!=null),result={score:results.reduce((s,r)=>s+r.score,0)/results.length,success:results.reduce((s,r)=>s+Number(r.success),0)/results.length,standing:results.reduce((s,r)=>s+r.standing,0)/results.length,...(id==='forward'?{gait:averageGaitMetrics(results)}:{}),...(id==='recovery'?{recoveryTime:passed.length?passed.reduce((s,r)=>s+r.recoveryTime,0)/passed.length:null}:{})};skills[c.key]={label:c.label,...result};score+=result.score;success+=result.success;
+  for(const c of cases){const results=[];for(const [seedIndex,seed] of plan.seeds.entries()){this.lastEvalReport=-1;this.report({phase:'evaluation',evaluationIndex:cases.indexOf(c)*plan.seeds.length+seedIndex,evaluationTotal:cases.length*plan.seeds.length,evaluationTime:0,evaluationDone:false});const world=new DogWorld({...config,...c,seconds:plan.seconds,terrain:config.terrain,seed,jitter:true,hammer:{enabled:false},randomization:{enabled:false},frictionRange:{min:.85,max:.85}});let step=0;this.observe(world,'evaluation',id);while(!world.done){world.step(weights);if(++step%DOG.controlSteps===0||world.done){this.observe(world,'evaluation',id);yield null;}}const passed=worldSuccess(world);results.push({score:world.reward,success:passed,standing:world.standing,...(['forward','backward'].includes(id)?{motion:world.commandPath?.summary()}:{}),...(id==='forward'?{gait:world.travelPosture.summary()}:{}),recoveryTime:passed?world.recoveryProgress?.recoveredAt??null:null});yield null;}
+   const passed=results.filter(r=>r.success&&r.recoveryTime!=null),result={score:results.reduce((s,r)=>s+r.score,0)/results.length,success:results.reduce((s,r)=>s+Number(r.success),0)/results.length,standing:results.reduce((s,r)=>s+r.standing,0)/results.length,...(['forward','backward'].includes(id)?{motion:averageMotionMetrics(results)}:{}),...(id==='forward'?{gait:averageGaitMetrics(results)}:{}),...(id==='recovery'?{recoveryTime:passed.length?passed.reduce((s,r)=>s+r.recoveryTime,0)/passed.length:null}:{})};skills[c.key]={label:c.label,...result};score+=result.score;success+=result.success;
   }
   return{validation:{...plan,total:cases.length*plan.seeds.length},terrain:config.terrain,score:score/cases.length,success:success/cases.length,skills,...(id==='recovery'?{protocol:RECOVERY_PROTOCOL,horizon:this.options.evaluationSeconds??20}:{})};
  }

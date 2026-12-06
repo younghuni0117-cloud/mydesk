@@ -1,4 +1,4 @@
-import {LEGS,rotate,inverseRotate,collisionSamples,SPOT,legPoints,linkPoint,DOG} from './robotdog-rig.mjs?v=dog62';
+import {LEGS,rotate,inverseRotate,collisionSamples,SPOT,legPoints,linkPoint,DOG} from './robotdog-rig.mjs?v=dog63';
 
 // First physical surface along the incoming ray. Never strike through a nearer limb to reach an inner target.
 export function strikeSurface(world,target,direction){

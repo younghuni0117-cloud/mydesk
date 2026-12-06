@@ -1,8 +1,8 @@
-import {gaitDoesNotRegress} from './robotdog-rewards.mjs?v=dog62';
-import {terrainKind} from './robotdog-terrain.mjs?v=dog62';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog62';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog62';
-import {WEIGHTS} from './robotdog-rig.mjs?v=dog62';
+import {gaitDoesNotRegress,directionDoesNotRegress} from './robotdog-rewards.mjs?v=dog63';
+import {terrainKind} from './robotdog-terrain.mjs?v=dog63';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog63';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog63';
+import {WEIGHTS} from './robotdog-rig.mjs?v=dog63';
 export const POLICY_IDS=['balance','forward','backward','turn','recovery'];
 export const POLICY_LABELS={balance:'균형',forward:'전진',backward:'후진',turn:'제자리 회전',recovery:'일어나기'};
 export const FAMILY_GOALS={balance:['stand'],forward:['move'],backward:['backward'],turn:['turn'],recovery:['recover']};
@@ -38,4 +38,4 @@ export function advanceRecoveryCurriculum(p,stage,success,evaluation,enabled,att
 
 // Quality regression checks protect established walking (success >= 50%); early policies may still learn their first steps.
 // A higher reward cannot compensate for losing a previously successful skill.
-export function improvesEvaluation(candidate,previous){return Number.isFinite(candidate?.score)&&candidate.score>previous.score&&Object.entries(previous.skills).every(([key,old])=>{const next=candidate.skills?.[key];return next&&Number.isFinite(next.score)&&Number.isFinite(next.success)&&next.score>=old.score-2&&next.success>=old.success&&(old.success<.5||gaitDoesNotRegress(next.gait,old.gait));});}
+export function improvesEvaluation(candidate,previous){return Number.isFinite(candidate?.score)&&candidate.score>previous.score&&Object.entries(previous.skills).every(([key,old])=>{const next=candidate.skills?.[key];return next&&Number.isFinite(next.score)&&Number.isFinite(next.success)&&next.score>=old.score-2&&next.success>=old.success&&(old.success<.5||gaitDoesNotRegress(next.gait,old.gait)&&directionDoesNotRegress(next.motion,old.motion));});}
