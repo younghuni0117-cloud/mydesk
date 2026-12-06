@@ -1,12 +1,12 @@
-import {TRAVEL_REWARD_VERSION,averageGaitMetrics} from './robotdog-rewards.mjs?v=dog60';
-import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog60';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog60';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog60';
-import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog60';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog60';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog60';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog60';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog60';
+import {TRAVEL_REWARD_VERSION,averageGaitMetrics} from './robotdog-rewards.mjs?v=dog61';
+import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog61';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog61';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog61';
+import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog61';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog61';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog61';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog61';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog61';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MOBILE_PPO={rolloutSteps:512,evaluationEvery:5,evaluationSeeds:[917,991,1063,1109],evaluationSeconds:6};

@@ -1,21 +1,21 @@
-import {chartRange,chartWindow} from './robotdog-chart.mjs?v=dog60';
-import {ObservationPlayback} from './robotdog-playback.mjs?v=dog60';
-import {RECOVERY_PROTOCOL,RECOVERY_LABELS} from './robotdog-recovery.mjs?v=dog60';
-import {DogExecution} from './robotdog-execution.mjs?v=dog60';
-import {POLICY_IDS,POLICY_LABELS,evaluationCases,policyId,familyGoal,mirrorPolicy} from './robotdog-policies.mjs?v=dog60';
-import {interpolateStrike} from './robotdog-strike.mjs?v=dog60';
-import {DogSharedStore} from './robotdog-shared.mjs?v=dog60';
-import {randomConfig,RANDOM_DEFAULTS,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog60';
-import {TERRAINS,terrainKind,surface} from './robotdog-terrain.mjs?v=dog60';
-import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} from './robotdog-core.mjs?v=dog60';
-import {loadModel,saveModel,freshModel,validModel,trainingContext,rolloutSteps} from './robotdog-learning.mjs?v=dog60';
-import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog60';
-import {DogView} from './robotdog-view.mjs?v=dog60';
-if(document.body.dataset.dogRelease!=='dog60'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog60'){url.searchParams.set('dog-update','dog60');location.replace(url.href);}}else{
+import {chartRange,chartWindow} from './robotdog-chart.mjs?v=dog61';
+import {ObservationPlayback} from './robotdog-playback.mjs?v=dog61';
+import {RECOVERY_PROTOCOL,RECOVERY_LABELS} from './robotdog-recovery.mjs?v=dog61';
+import {DogExecution} from './robotdog-execution.mjs?v=dog61';
+import {POLICY_IDS,POLICY_LABELS,evaluationCases,policyId,familyGoal,mirrorPolicy} from './robotdog-policies.mjs?v=dog61';
+import {interpolateStrike} from './robotdog-strike.mjs?v=dog61';
+import {DogSharedStore} from './robotdog-shared.mjs?v=dog61';
+import {randomConfig,RANDOM_DEFAULTS,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig} from './robotdog-environment.mjs?v=dog61';
+import {TERRAINS,terrainKind,surface} from './robotdog-terrain.mjs?v=dog61';
+import {DogWorld,DOG,GOALS,GOAL_IDS,goalKind,legPoints,rotate,collisionSamples} from './robotdog-core.mjs?v=dog61';
+import {loadModel,saveModel,freshModel,validModel,trainingContext,rolloutSteps} from './robotdog-learning.mjs?v=dog61';
+import {slerpOrientation,eulerFromQuaternion} from './robotdog-dynamics.mjs?v=dog61';
+import {DogView} from './robotdog-view.mjs?v=dog61';
+if(document.body.dataset.dogRelease!=='dog61'){const url=new URL(location.href);if(url.searchParams.get('dog-update')!=='dog61'){url.searchParams.set('dog-update','dog61');location.replace(url.href);}}else{
 const playback=new ObservationPlayback();let observing=false,computePhase='training',observationWaiting=false,displayStream=null,previewRequested=false,pipeline={};
 const $=id=>document.getElementById('dog-'+id);let model=loadModel(),terrain=terrainKind(model.terrain),world=new DogWorld({terrain,goal:model.goal,target:model.target}),view=null,mode='idle',training=false,paused=false,trace=null,pendingTrace=null,traceTime=0,last=0,accumulator=0,previousLive=null,lastHud=0,lastSaved=0,lastChart=0,lastChartPolicy=null,shown=world.frame();
 let connecting=true,saving=false,saveSequence=0,conflictRow=null,sceneSequence=0,execution=new DogExecution(),trainingPaused=false,latestTrace=null,formPolicy=policyId(model.goal);const shared=new DogSharedStore();shared.onstatus=text=>{$('save-note').textContent=text;};
-const worker=new Worker(new URL('./robotdog-worker.mjs?v=dog60',import.meta.url),{type:'module'}),state=text=>{$('status').textContent=text;},options=()=>({terrain,goal:goalKind($('goal').value),target:Number($('target').value),seconds:Number($('seconds').value),rolloutSteps:rolloutSteps($('rollout-steps').value),fallGrace:fallGraceSeconds($('fall-grace').value),mixed:$('mixed').checked,curriculum:$('curriculum').checked,randomization:readEnvironment(),hammer:readHammer(),frictionRange:readFriction()});
+const worker=new Worker(new URL('./robotdog-worker.mjs?v=dog61',import.meta.url),{type:'module'}),state=text=>{$('status').textContent=text;},options=()=>({terrain,goal:goalKind($('goal').value),target:Number($('target').value),seconds:Number($('seconds').value),rolloutSteps:rolloutSteps($('rollout-steps').value),fallGrace:fallGraceSeconds($('fall-grace').value),mixed:$('mixed').checked,curriculum:$('curriculum').checked,randomization:readEnvironment(),hammer:readHammer(),frictionRange:readFriction()});
 try{view=new DogView($('canvas'));view.update(shown);view.render();view.ready.then(()=>{$('model-loading').hidden=true;controls();}).catch(error=>{$('model-loading').textContent=error.message+' 새로고침해 다시 시도해 주세요.';state('Spot 모델 연결 오류');controls();});}catch(error){$('webgl-error').hidden=false;$('webgl-error').textContent='3D 화면을 시작하지 못했습니다. 브라우저의 하드웨어 가속을 확인해 주세요.';state('3D 화면 연결 오류');}
 const commandPanel=$('command-panel');try{commandPanel.open=localStorage.getItem('mydesk.robotdog.commands.open')==='true';}catch{}commandPanel.addEventListener('toggle',()=>{try{localStorage.setItem('mydesk.robotdog.commands.open',String(commandPanel.open));}catch{}});
 const controlPanel=document.querySelector('.dog-control'),helpPanel=$('help-panel'),mainActions=document.querySelector('.dog-main-actions');let helpPreviousScroll=0;

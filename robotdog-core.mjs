@@ -1,11 +1,11 @@
-import {recoveryPose,recoveryAssessment,RecoveryProgress,RECOVERY_HOLD,RECOVERY_LABELS} from './robotdog-recovery.mjs?v=dog60';
-import {strikeSurface,inwardDirection} from './robotdog-strike.mjs?v=dog60';
-import {supportAssessment,levelAssessment,standAssessment,RewardLedger,travelAssessment,footSlipCost,travelEffortCost,travelProgress,TravelPosture} from './robotdog-rewards.mjs?v=dog60';
-import {randomConfig,frictionRange,fallGraceSeconds,fallTimer,hammerConfig} from './robotdog-environment.mjs?v=dog60';
-import {surface,baseSurface,terrainKind} from './robotdog-terrain.mjs?v=dog60';
-import {DOG,LEGS,REST,TORQUES,GOAL_IDS,goalKind,clamp,rng,legPoints,rotate,inverseRotate,policy,jointLimits,clearanceCorrection,actionTarget} from './robotdog-rig.mjs?v=dog60';
-import {initializeDynamics,advanceDynamics,applyPointImpulse,kickTargets} from './robotdog-dynamics.mjs?v=dog60';
-export * from './robotdog-rig.mjs?v=dog60';
+import {recoveryPose,recoveryAssessment,RecoveryProgress,RECOVERY_HOLD,RECOVERY_LABELS} from './robotdog-recovery.mjs?v=dog61';
+import {strikeSurface,inwardDirection} from './robotdog-strike.mjs?v=dog61';
+import {supportAssessment,levelAssessment,standAssessment,RewardLedger,travelAssessment,footSlipCost,travelEffortCost,travelProgress,TravelPosture} from './robotdog-rewards.mjs?v=dog61';
+import {randomConfig,frictionRange,fallGraceSeconds,fallTimer,hammerConfig} from './robotdog-environment.mjs?v=dog61';
+import {surface,baseSurface,terrainKind} from './robotdog-terrain.mjs?v=dog61';
+import {DOG,LEGS,REST,TORQUES,GOAL_IDS,goalKind,clamp,rng,legPoints,rotate,inverseRotate,policy,jointLimits,clearanceCorrection,actionTarget} from './robotdog-rig.mjs?v=dog61';
+import {initializeDynamics,advanceDynamics,applyPointImpulse,kickTargets} from './robotdog-dynamics.mjs?v=dog61';
+export * from './robotdog-rig.mjs?v=dog61';
 // Ground-plane progress excludes vertical motion and body roll/pitch.
 export function headingVelocity(v,a){const forward=rotate([1,0,0],a),length=Math.hypot(forward[0],forward[2]);const x=length>1e-6?forward[0]/length:Math.cos(a[1]),z=length>1e-6?forward[2]/length:-Math.sin(a[1]);return[v[0]*x+v[2]*z,v[1],-v[0]*z+v[2]*x];}
 export class DogWorld{
