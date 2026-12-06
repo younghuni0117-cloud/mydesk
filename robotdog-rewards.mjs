@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog63';
+import {DOG} from './robotdog-rig.mjs?v=dog64';
 export const visibleReward=value=>Number.isFinite(value)&&Math.abs(value)>=.05;
 export const formatRewardValue=value=>(value>0?'+':'−')+Math.abs(value).toFixed(1);
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
@@ -25,7 +25,7 @@ export function standAssessment({goal,q,referenceQ,height,referenceHeight,kneeGa
 }
 
 // Travel rewards distinguish a stopped robot even for slow commands. No physical controller.
-export const TRAVEL_REWARD_VERSION='travel-rewards-v5';
+export const TRAVEL_REWARD_VERSION='travel-rewards-v6';
 export function travelAssessment(speed,lateral,target){
  const command=Math.max(.05,Math.abs(target)),forward=speed*Math.sign(target||1),width=Math.max(.08,Math.min(.5,command*.5));
  return{tracking:Math.exp(-(((speed-target)/width)**2)-lateral*lateral),idle:2*Math.max(0,Math.min(2,1-forward/(command*.5)))};
@@ -38,7 +38,7 @@ export function footSlipCost(before,after,previousContacts,contacts,normals,dt){
 export function travelEffortCost(torques){return .02*torques.reduce((s,t)=>s+Math.min(4,(t/80)**2),0)/torques.length;}
 
 // Excess speed must not buy unlimited progress reward at the expense of command tracking.
-export function travelProgress(displacement,target,dt){const limit=Math.max(.05,Math.abs(target))*dt;return 3*Math.max(-limit,Math.min(limit,displacement*Math.sign(target||1)));}
+export function travelProgress(displacement,target,dt){const limit=Math.max(.05,Math.abs(target))*dt;return (target>0?6:3)*Math.max(-limit,Math.min(limit,displacement*Math.sign(target||1)));}
 
 // One-second impulse window: a normal swing never requires every foot to stay down.
 export class TravelPosture{

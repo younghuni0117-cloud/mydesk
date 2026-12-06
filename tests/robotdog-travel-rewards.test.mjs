@@ -41,3 +41,8 @@ test('reward protocol archives old score summaries while preserving policies, op
 test('travel progress cannot prefer uncontrolled overspeed and reverse movement remains a cost',()=>{
  for(const command of [.1,.4,2,-.1,-.4]){const dt=DOG.dt,exact=travelProgress(command*dt,command,dt),fast=travelProgress(command*10*dt,command,dt),reverse=travelProgress(-command*dt,command,dt);near(exact,fast);assert.ok(exact>0);assert.ok(reverse<0);}
 });
+
+test('forward earns up to three points per half metre while backward scale and speed cap are preserved',()=>{
+ let half=0,reverse=0,backward=0;for(let i=0;i<150;i++){half+=travelProgress(.4*DOG.dt,.4,DOG.dt);reverse+=travelProgress(-.4*DOG.dt,.4,DOG.dt);backward+=travelProgress(-.4*DOG.dt,-.4,DOG.dt);}near(half,3);near(half*2,6);near(reverse,-3);near(backward,1.5);
+ near(travelProgress(.4*DOG.dt*10,.4,DOG.dt),travelProgress(.4*DOG.dt,.4,DOG.dt));
+});
