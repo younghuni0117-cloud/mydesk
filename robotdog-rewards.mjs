@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog61';
+import {DOG} from './robotdog-rig.mjs?v=dog62';
 export const visibleReward=value=>Number.isFinite(value)&&Math.abs(value)>=.01;
 export function formatRewardValue(value){const magnitude=Math.abs(value),number=(magnitude<.1?magnitude.toFixed(2):magnitude<10?magnitude.toFixed(1):magnitude.toFixed(0)).replace(/\.0$/,'');return(value>0?'+':'−')+number;}
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
