@@ -201,7 +201,7 @@ test('CAD cut partitions share conforming interior edges and preserve boundary a
   const {cutCandidates}=await import('../rl-mesh/cuts.mjs');
   for(const name of ['Filleted L-Shape','Multi Hole Plate']){
     const geometry=library.find(g=>g.name===name);
-    const cuts=cutCandidates(geometry,defaults).filter(plan=>plan.ends);
+    const cuts=cutCandidates(geometry,defaults);
     assert.ok(cuts.length,name);
     for(const cut of cuts){
       const env=new MeshEnvironment(geometry,defaults,cut);
@@ -242,4 +242,26 @@ test('each simultaneous smoothing batch moves several nodes without shared eleme
   }
   assert.ok(maxBatch>4);
   assert.ok(Math.abs(env.validate().coverage-1)<1e-8);
+});
+
+test('multiple CAD-point cuts and detected symmetry axes can constrain one conforming quad mesh',async()=>{
+  const {cutCandidates}=await import('../rl-mesh/cuts.mjs');
+  const geometry=library.find(g=>g.name==='Cross Shape');
+  const candidates=cutCandidates(geometry,defaults);
+  assert.ok(candidates.length<=8);
+  const cad=candidates.find(plan=>plan.segments.length>=2&&plan.anchors.length>=2);
+  const symmetric=candidates.find(plan=>plan.sources.includes('대칭축'));
+  assert.ok(cad&&symmetric);
+  for(const anchor of cad.anchors)assert.ok(cad.segments.some(segment=>segment.includes(anchor)));
+  for(const plan of [cad,symmetric]){
+    assert.equal(plan.regions.length,plan.segments.length+1);
+    const env=new MeshEnvironment(geometry,defaults,plan);
+    let actions;
+    while((actions=env.candidates()).length)env.step(actions[baseline(actions)]);
+    const m=env.validate();
+    assert.ok(Math.abs(m.coverage-1)<1e-8);
+    assert.ok(m.minJac>.999999);
+    assert.ok([...env.seamEdges].every(key=>env.edges.get(key)===2));
+  }
+  assert.ok(cutCandidates(geometry,{...defaults,maxCutSegments:1}).every(plan=>plan.segments.length===1));
 });

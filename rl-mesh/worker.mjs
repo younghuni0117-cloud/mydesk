@@ -1,7 +1,7 @@
-import {cutCandidates} from './cuts.mjs?v=batch6';
+import {cutCandidates} from './cuts.mjs?v=multicut7';
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs?v=batch6';
-import {DQN,baseline,observation} from './agent.mjs?v=batch6';
+import {MeshEnvironment} from './mesh.mjs?v=multicut7';
+import {DQN,baseline,observation} from './agent.mjs?v=multicut7';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -107,7 +107,7 @@ function meetsTarget(result){
 async function fitWithCuts(data,job,agent){
   const {settings,geometry}=data,index=(data.completed||0)+1;
   const cutter=new DQN({...settings,seed:(settings.seed+137)>>>0},data.cutCheckpoint);
-  const cuts=settings.cutting?cutCandidates(geometry,settings).filter(plan=>plan.ends):[];
+  const cuts=settings.cutting?cutCandidates(geometry,settings):[];
   const limit=cuts.length?Math.max(1,Math.min(cuts.length,settings.cutAttempts)):1;
   const remaining=new Set(cuts.keys()),trials=[];
   let best=null,bestScore=-Infinity,fallback=null;
@@ -118,7 +118,7 @@ async function fitWithCuts(data,job,agent){
     if(cuts.length&&choice<0)break;
     const plan=cuts[choice]??null,label=plan?.label??'절단선 없음 · 원형상 유지';
     remaining.delete(choice);
-    publish('cut-attempt',{attempt,limit,label,cut:plan?.ends??null,regions:plan?.regions??null});
+    publish('cut-attempt',{attempt,limit,label,cuts:plan?.segments??[],cutAnchors:plan?.anchors??[],regions:plan?.regions??null});
     await sleep(job.speed<2?720:250);
     if(!await ready(job))break;
     const {frame,...result}=await episode(geometry,settings,job,agent,'DQN Fitting',index,true,plan,attempt);
@@ -126,7 +126,7 @@ async function fitWithCuts(data,job,agent){
     if(job.stopped)break;
     const score=cutScore(result);
     if(plan)cutter.learn(state,choice,score,observation([]),true,1);
-    trials.push({attempt,label,score,success:result.success,metrics:result.metrics});
+    trials.push({attempt,label,score,success:result.success,metrics:result.metrics,segments:plan?.segments.length??0});
     publish('cut-trial',{trials});
     if(result.success&&score>bestScore){best={frame,result,attempt,label};bestScore=score;}
     if(meetsTarget(result))break;

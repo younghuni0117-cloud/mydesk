@@ -133,13 +133,19 @@ export class Viewport {
       }
     }
     if(frame?.regions){
+      const regionColors=['#293c58','#392f57','#214b46','#503747','#51442a'];
       for(const [i,region] of frame.regions.entries()){
         ctx.beginPath();for(const loop of region)trace(loop);
-        ctx.fillStyle=i%2?'#392f57':'#293c58';ctx.fill('evenodd');
+        ctx.fillStyle=regionColors[i%regionColors.length];ctx.fill('evenodd');
       }
     }
-    if(frame?.cut){
-      ctx.beginPath();trace(frame.cut,false);ctx.setLineDash([5,4]);ctx.strokeStyle='#bf9bff';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+    const cuts=frame?.cuts??(frame?.cut?[frame.cut]:[]);
+    if(cuts.length){
+      ctx.beginPath();for(const cut of cuts)trace(cut,false);ctx.setLineDash([5,4]);ctx.strokeStyle='#bf9bff';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.fillStyle='#dfc5ff';
+    for(const anchor of frame?.cutAnchors??[]){
+      const [x,y]=px(anchor);ctx.fillRect(x-3,y-3,6,6);
     }
     ctx.beginPath();for(const loop of cad)trace(loop);
     ctx.lineWidth=1.45;ctx.strokeStyle='#bfccdb';ctx.stroke();

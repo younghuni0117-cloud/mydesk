@@ -1,9 +1,9 @@
 import {library,discretize,randomGeometry} from './geometry.mjs';
-import {defaults} from './mesh.mjs?v=batch6';
-import {validateCheckpoint} from './agent.mjs?v=batch6';
-import {Viewport,previewPath,chart} from './view.mjs?v=batch6';
-import {restore,persist} from './storage.mjs?v=batch6';
-import {serialize,download} from './export.mjs?v=batch6';
+import {defaults} from './mesh.mjs?v=multicut7';
+import {validateCheckpoint} from './agent.mjs?v=multicut7';
+import {Viewport,previewPath,chart} from './view.mjs?v=multicut7';
+import {restore,persist} from './storage.mjs?v=multicut7';
+import {serialize,download} from './export.mjs?v=multicut7';
 import {parseDXF,validateGeometry} from './import.mjs';
 
 const by=id=>document.getElementById(id);
@@ -11,7 +11,7 @@ const status=text=>{by('status').textContent=text;};
 const fields={
   'mesh-settings':[
     ['minSize','Minimum Element Size',1,60,.5],['maxSize','Maximum Element Size',1,60,.5],
-    ['tolerance','Boundary Tolerance',.035,2,.001],['curvature','Curvature Refinement'],['local','Local Refinement'],['remesh','국부 재메쉬'],['cutting','CAD 절단 탐색'],['cutAttempts','절단·메쉬 최대 시도',1,5,1],
+    ['tolerance','Boundary Tolerance',.035,2,.001],['curvature','Curvature Refinement'],['local','Local Refinement'],['remesh','국부 재메쉬'],['cutting','CAD 절단 탐색'],['cutAttempts','절단·메쉬 최대 시도',1,5,1],['maxCutSegments','한 시도당 최대 절단선',1,4,1],
     ['maxElements','Maximum Element Count',3,18000,1],['smoothing','Smoothing Iteration',0,6,1],
     ['maxSteps','Maximum Generation / RL Step',1,12000,1],['backtracks','Maximum Backtracking Count',0,80,1]
   ],
@@ -34,7 +34,7 @@ for(const [group,items] of Object.entries(fields))for(const [key,title,min,max,s
 }
 const dataFields=Object.values(fields).flat();
 const viewport=new Viewport(by('canvas'),by('contour'));
-const worker=new Worker(new URL('./worker.mjs?v=batch6',import.meta.url),{type:'module'});
+const worker=new Worker(new URL('./worker.mjs?v=multicut7',import.meta.url),{type:'module'});
 let settings={...defaults},geometry=library.find(item=>item.name==='Filleted L-Shape'),frame=null,exportFrame=null;
 let checkpoint=null,cutCheckpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
 const options=['scope','benchmark-scope','random-level','speed','view-mode'];
@@ -183,13 +183,13 @@ worker.addEventListener('message',({data})=>{
   }else if(data.type==='cut-attempt'){
     phase='CAD 절단선 준비 '+data.attempt+'/'+data.limit;
     frame=null;viewport.setGeometry(preview(geometry));
-    if(data.cut)viewport.setFrame({loops:preview(geometry),quads:[],boundary:[],latest:[],points:[],cut:data.cut,regions:data.regions});
-    status(data.cut?data.label+' · 이어서 분할 영역에 Quad를 생성합니다.':data.label);monitoring();
+    if(data.cuts.length)viewport.setFrame({loops:preview(geometry),quads:[],boundary:[],latest:[],points:[],cuts:data.cuts,cutAnchors:data.cutAnchors,regions:data.regions});
+    status(data.cuts.length?data.label+' · 이어서 분할 영역에 Quad를 생성합니다.':data.label);monitoring();
   }else if(data.type==='cut-trial'){
     by('cut-results').hidden=false;
     by('cut-trials').replaceChildren(...data.trials.map(trial=>{
       const item=document.createElement('li'),m=trial.metrics;
-      item.textContent=trial.attempt+'회 · '+trial.label+' · '+(trial.success?'검증 통과':'검증 실패')
+      item.textContent=trial.attempt+'회 · '+trial.label+' · 절단선 '+trial.segments+'개 · '+(trial.success?'검증 통과':'검증 실패')
         +(m?' · 평균 Jacobian '+number(m.jac,3)+' · 종횡비 '+number(m.aspect):'');
       return item;
     }));
