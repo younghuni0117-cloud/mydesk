@@ -196,3 +196,27 @@ test('local remesh changes interior connectivity while preserving nodes, patch q
   assert.equal(env.validate().remeshCount,applied);
   assert.equal(run(geometry,{...defaults,remesh:false}).metrics.remeshCount,0);
 });
+
+test('CAD cut partitions share conforming interior edges and preserve boundary and coverage',async()=>{
+  const {cutCandidates}=await import('../rl-mesh/cuts.mjs');
+  for(const name of ['Filleted L-Shape','Multi Hole Plate']){
+    const geometry=library.find(g=>g.name===name);
+    const cuts=cutCandidates(geometry,defaults).filter(plan=>plan.ends);
+    assert.ok(cuts.length,name);
+    for(const cut of cuts){
+      const env=new MeshEnvironment(geometry,defaults,cut);
+      let actions;
+      while((actions=env.candidates()).length)env.step(actions[baseline(actions)]);
+      assert.ok(Math.abs(env.validate().coverage-1)<1e-8);
+      assert.ok(env.seamEdges.size>0);
+      for(const key of env.seamEdges){
+        assert.equal(env.edges.get(key),2);
+        assert.ok(!env.boundaryEdges.has(key));
+      }
+      assert.ok([...env.seamNodes].every(id=>!env.movedNodes.has(id)));
+      const mesh=JSON.parse(serialize('json',env.snapshot(),geometry,'CPS4')[0]);
+      assert.equal(mesh.cutEdges.length,env.seamEdges.size);
+      assert.ok(mesh.cutEdges.flat().every(Number.isInteger));
+    }
+  }
+});

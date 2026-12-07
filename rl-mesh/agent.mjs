@@ -1,5 +1,5 @@
 import {seeded} from './geometry.mjs';
-import {ACTIONS,FEATURES} from './mesh.mjs?v=remesh4';
+import {ACTIONS,FEATURES} from './mesh.mjs?v=cut5';
 
 const hidden=24;
 export function observation(candidates){
@@ -28,18 +28,19 @@ export class DQN {
       if(checkpoint.randomState!==undefined)this.random=seeded(checkpoint.randomState);
     }
   }
-  select(state, exploration=0, net=this.net){
+  select(state, exploration=0, net=this.net, prior=null){
     const valid=state.flatMap((features,i)=>features?[i]:[]);
     if(!valid.length)return -1;
     if(exploration>0&&this.random()<exploration)return valid[Math.floor(this.random()*valid.length)];
-    return valid.reduce((best,i)=>forward(net,state[i]).value>forward(net,state[best]).value?i:best);
+    const score=i=>forward(net,state[i]).value+(prior?.[i]??0);
+    return valid.reduce((best,i)=>score(i)>score(best)?i:best);
   }
-  learn(state,index,reward,next,terminal){
+  learn(state,index,reward,next,terminal,minReplay=16){
     const limit=this.settings.buffer;
     const experience={x:state[index],reward,next,terminal};
     if(this.replay.length<limit)this.replay.push(experience);
     else{this.replay[this.cursor]=experience;this.cursor=(this.cursor+1)%limit;}
-    if(this.replay.length<16)return;
+    if(this.replay.length<minReplay)return;
     for(let i=0;i<6;i++){
       const item=this.replay[Math.floor(this.random()*this.replay.length)];
       const best=item.terminal?-1:this.select(item.next,0,this.target);

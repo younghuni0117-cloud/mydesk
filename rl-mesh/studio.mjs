@@ -1,9 +1,9 @@
 import {library,discretize,randomGeometry} from './geometry.mjs';
-import {defaults} from './mesh.mjs?v=remesh4';
-import {validateCheckpoint} from './agent.mjs?v=remesh4';
-import {Viewport,previewPath,chart} from './view.mjs?v=remesh4';
-import {restore,persist} from './storage.mjs?v=remesh4';
-import {serialize,download} from './export.mjs';
+import {defaults} from './mesh.mjs?v=cut5';
+import {validateCheckpoint} from './agent.mjs?v=cut5';
+import {Viewport,previewPath,chart} from './view.mjs?v=cut5';
+import {restore,persist} from './storage.mjs?v=cut5';
+import {serialize,download} from './export.mjs?v=cut5';
 import {parseDXF,validateGeometry} from './import.mjs';
 
 const by=id=>document.getElementById(id);
@@ -11,7 +11,7 @@ const status=text=>{by('status').textContent=text;};
 const fields={
   'mesh-settings':[
     ['minSize','Minimum Element Size',1,60,.5],['maxSize','Maximum Element Size',1,60,.5],
-    ['tolerance','Boundary Tolerance',.035,2,.001],['curvature','Curvature Refinement'],['local','Local Refinement'],['remesh','국부 재메쉬'],
+    ['tolerance','Boundary Tolerance',.035,2,.001],['curvature','Curvature Refinement'],['local','Local Refinement'],['remesh','국부 재메쉬'],['cutting','CAD 절단 탐색'],['cutAttempts','절단·메쉬 최대 시도',1,5,1],
     ['maxElements','Maximum Element Count',3,18000,1],['smoothing','Smoothing Iteration',0,6,1],
     ['maxSteps','Maximum Generation / RL Step',1,12000,1],['backtracks','Maximum Backtracking Count',0,80,1]
   ],
@@ -34,9 +34,9 @@ for(const [group,items] of Object.entries(fields))for(const [key,title,min,max,s
 }
 const dataFields=Object.values(fields).flat();
 const viewport=new Viewport(by('canvas'),by('contour'));
-const worker=new Worker(new URL('./worker.mjs?v=remesh4',import.meta.url),{type:'module'});
+const worker=new Worker(new URL('./worker.mjs?v=cut5',import.meta.url),{type:'module'});
 let settings={...defaults},geometry=library.find(item=>item.name==='Circular Hole Plate'),frame=null,exportFrame=null;
-let checkpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
+let checkpoint=null,cutCheckpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
 const options=['scope','benchmark-scope','random-level','speed','view-mode'];
 const initialSettings={scope:'selected','benchmark-scope':'selected','random-level':'1',speed:1,'view-mode':'filled',visual:false,theme:''};
 let preferences={...initialSettings};
@@ -61,7 +61,7 @@ function monitoring(){
     ['Nodes',m?.nodeCount??0],['Elements',m?.count??0],['Quad 비율',m?.count?percent(m.quadRate):'—'],
     ['정사각형에 가까운 비율',m?.count?percent(m.nearSquareRate):'—'],['평균 Aspect Ratio',number(m?.count?m.aspect:undefined)],['평균 Scaled Jacobian',number(m?.count?m.jac:undefined,3)],
     ['최소 Scaled Jacobian',number(m?.count?m.minJac:undefined,3)],['이동한 노드',m?.movedNodes??0],['국부 재메쉬',m?.remeshCount??0],['품질 기준 미달',m?.bad??0],['Episode',episode],
-    ['Step',step],['Reward',number(reward)],['실행 시간',number(elapsed,1)+' s'],['DQN 업데이트',checkpoint?.updates??0]
+    ['Step',step],['Reward',number(reward)],['실행 시간',number(elapsed,1)+' s'],['메쉬 모델 업데이트',checkpoint?.updates??0],['절단 모델 업데이트',cutCheckpoint?.updates??0]
   ]);
   list(by('ranges'),[['Jacobian 최소–최대',m?.count?number(m.minJac,3)+'–'+number(m.maxJac,3):'—'],['Aspect 최소–최대',m?.count?number(m.minAspect)+'–'+number(m.maxAspect):'—'],['각도 최소–최대',m?.count?number(m.minAngle,1)+'°–'+number(m.maxAngle,1)+'°':'—'],['반전 요소',m?.folded??0],['경계 오차 상한',number(m?.boundaryError,4)]]);
   by('histogram').textContent=m?.count?'Jacobian 구간별 요소 수 (0.2 간격) · '+m.distribution.join(' / '):'';
@@ -94,7 +94,7 @@ function policy(id='DQN'){
 }
 function save(){
   if(!ready)return;
-  const session={version:2,settings,geometry,preferences,checkpoint,history,completed,frame:exportFrame};
+  const session={version:2,settings,geometry,preferences,checkpoint,cutCheckpoint,history,completed,frame:exportFrame};
   persist(session).then(()=>{by('storage-status').textContent='이 브라우저에 저장됨';}).catch(()=>{by('storage-status').textContent='브라우저 저장 실패';});
 }
 function syncFields(){
@@ -123,7 +123,7 @@ function start(nextMode){
   if(mode||!ready)return;
   try{settings=settingsFromControls();}catch(error){status(error.message);return;}
   if(settings.minSize>settings.size||settings.maxSize<settings.size){status('Minimum ≤ Target ≤ Maximum 범위에서 Mesh Size를 설정하세요.');return;}
-  if(nextMode==='generation')exportFrame=null;
+  if(nextMode==='generation'){exportFrame=null;by('cut-trials').replaceChildren();by('cut-results').hidden=true;}
   if(nextMode!=='benchmark'){frame=null;viewport.setGeometry(preview(geometry));}
   mode=nextMode;paused=false;episode=step=reward=elapsed=0;
   phase=nextMode==='generation'?'CAD 경계 분석':nextMode==='training'?'DQN 학습':'Benchmark';
@@ -132,7 +132,7 @@ function start(nextMode){
     ?'CAD 경계에 맞게 요소를 배치하고 내부 노드를 최적화합니다.'
     :phase+' 실행 중');
   buttons();monitoring();save();
-  worker.postMessage({type:'run',mode,settings,geometry,checkpoint,completed,
+  worker.postMessage({type:'run',mode,settings,geometry,checkpoint,cutCheckpoint,completed,
     scope:preferences[nextMode==='benchmark'?'benchmark-scope':'scope'],speed:preferences.speed,visual:preferences.visual});
 }
 function compare(rows,stopped){
@@ -169,7 +169,7 @@ worker.addEventListener('message',({data})=>{
     if(result.success)exportFrame=frame;
     const moved=result.metrics?.movedNodes??0;
     const remeshed=result.metrics?.remeshCount??0;
-    status(result.success?result.message+' · 내부 노드 '+moved+'개 이동 · 국부 재메쉬 '+remeshed+'회':result.message);
+    status(result.success?(result.qualityTarget===false?'품질 목표 미달 · 검증된 후보 중 최고 점수':result.message)+' · 채택: '+(result.cutLabel??'원형상 유지')+' · '+(result.cutTrials??1)+'회 비교 · 노드 '+moved+'개 이동 · 재메쉬 '+remeshed+'회':result.message);
     monitoring();save();
   }else if(data.type==='episode'){
     completed=data.index;episode=data.index;step=data.result.step;reward=data.result.reward;elapsed=data.elapsed;
@@ -180,10 +180,23 @@ worker.addEventListener('message',({data})=>{
     if(history.length>1000)history.shift();
     if(mode==='training')status(data.result.geometry+' · Episode '+episode+' · '+data.result.message);
     charts();monitoring();
+  }else if(data.type==='cut-attempt'){
+    phase='절단 비교 '+data.attempt+'/'+data.limit;
+    frame=null;viewport.setGeometry(preview(geometry));
+    if(data.cut)viewport.setFrame({loops:preview(geometry),quads:[],boundary:[],latest:[],points:[],cut:data.cut});
+    status(data.label+' · 메쉬 작성 중');monitoring();
+  }else if(data.type==='cut-trial'){
+    by('cut-results').hidden=false;
+    by('cut-trials').replaceChildren(...data.trials.map(trial=>{
+      const item=document.createElement('li'),m=trial.metrics;
+      item.textContent=trial.attempt+'회 · '+trial.label+' · '+(trial.success?'검증 통과':'검증 실패')
+        +(m?' · 평균 Jacobian '+number(m.jac,3)+' · 종횡비 '+number(m.aspect):'');
+      return item;
+    }));
   }else if(data.type==='stage'){
     phase=data.phase;monitoring();
   }else if(data.type==='checkpoint'){
-    checkpoint=data.checkpoint;save();monitoring();
+    checkpoint=data.checkpoint;cutCheckpoint=data.cutCheckpoint??cutCheckpoint;save();monitoring();
   }else if(data.type==='benchmark'){
     phase=data.stopped?'Benchmark 중지':'Benchmark 완료';compare(data.rows,data.stopped);
     status(phase);monitoring();
@@ -205,7 +218,7 @@ action('reset-mesh',()=>{updateGeometry(geometry);status('메쉬를 초기화했
 action('reset-training',()=>{
   if(!checkpoint?.updates&&!history.length)return;
   if(!window.confirm('학습 모델과 이력을 초기화하시겠습니까?'))return;
-  checkpoint=null;history=[];completed=0;episode=0;step=0;reward=0;
+  checkpoint=null;cutCheckpoint=null;history=[];completed=0;episode=0;step=0;reward=0;
   policy();charts();monitoring();buttons();status('학습 모델과 이력을 초기화했습니다.');save();
 });
 action('theme',()=>{preferences.theme=document.body.dataset.meshTheme==='dark'?'light':'dark';applyTheme();save();});
@@ -288,7 +301,7 @@ by('export-form').addEventListener('submit',e=>{
     download('rl-mesh.'+format,content,mime);by('export-dialog').close();
   }catch(error){status(error.message);}
 });
-action('save-model',()=>download('rl-mesh-dqn.json',JSON.stringify({version:2,checkpoint,history,completed}),'application/json'));
+action('save-model',()=>download('rl-mesh-dqn.json',JSON.stringify({version:2,checkpoint,cutCheckpoint,history,completed}),'application/json'));
 action('load-model',()=>by('model-file').click());
 by('model-file').addEventListener('change',async e=>{
   const file=e.target.files[0];e.target.value='';
@@ -299,7 +312,7 @@ by('model-file').addEventListener('change',async e=>{
     if(model.version!==2)throw Error('이전 메쉬 엔진의 모델입니다. 현재 엔진에서 AI 학습을 시작하세요.');
     const next=validateCheckpoint(model.checkpoint);
     if(mode)return;
-    checkpoint=next;
+    checkpoint=next;cutCheckpoint=model.cutCheckpoint?validateCheckpoint(model.cutCheckpoint):null;
     history=Array.isArray(model.history)?model.history.filter(h=>Number.isSafeInteger(h?.index)&&Number.isFinite(h.reward)&&(!h.metrics||Number.isFinite(h.metrics.jac))).slice(-1000):[];
     completed=Math.max(Number.isSafeInteger(model.completed)&&model.completed>=0?model.completed:0,history.at(-1)?.index??0);
     policy();charts();monitoring();buttons();status('DQN 모델을 불러왔습니다.');save();
@@ -312,6 +325,7 @@ try{
     settings={...defaults,...stored.settings};preferences={...initialSettings,...stored.preferences};
     const current=stored.version===2;
     checkpoint=current&&stored.checkpoint?validateCheckpoint(stored.checkpoint):null;
+    cutCheckpoint=current&&stored.cutCheckpoint?validateCheckpoint(stored.cutCheckpoint):null;
     history=current?stored.history??[]:[];completed=current?stored.completed??0:0;episode=completed;
     if(stored.geometry){validateGeometry(stored.geometry);updateGeometry(stored.geometry,current?stored.frame:null);episode=completed;}
     syncFields();

@@ -2,7 +2,7 @@ import earcut,{refine} from './earcut.mjs';
 import {ellipseBlocks,mappedQuadrilateral} from './blocks.mjs?v=square2';
 import {area,cross,distance,discretize,mix,contains,validateLoops} from './geometry.mjs';
 
-export const defaults={size:12,minSize:2,maxSize:28,tolerance:.25,curvature:true,local:true,remesh:true,maxElements:9500,smoothing:2,maxSteps:3800,backtracks:10,rate:.002,episodes:15,epsilon:.24,gamma:.95,buffer:2400,seed:42,coverageWeight:2,qualityWeight:1,sizeWeight:.3,finishWeight:1,angleWeight:.35,aspectWeight:.2,uniformWeight:.2,boundaryWeight:.15,penaltyWeight:.5};
+export const defaults={size:12,minSize:2,maxSize:28,tolerance:.25,curvature:true,local:true,remesh:true,cutting:true,cutAttempts:3,maxElements:9500,smoothing:2,maxSteps:3800,backtracks:10,rate:.002,episodes:15,epsilon:.24,gamma:.95,buffer:2400,seed:42,coverageWeight:2,qualityWeight:1,sizeWeight:.3,finishWeight:1,angleWeight:.35,aspectWeight:.2,uniformWeight:.2,boundaryWeight:.15,penaltyWeight:.5};
 export const edge=(a,b)=>a<b?a+':'+b:b+':'+a;
 const pairs=ids=>ids.map((id,i)=>[id,ids[(i+1)%ids.length]]);
 const mean=pts=>pts[0].map((_,i)=>pts.reduce((sum,p)=>sum+p[i],0)/pts.length);
@@ -68,10 +68,11 @@ function squareFit(q){
   return angleFit(q)**2/q.aspect;
 }
 
-function pairTriangles(triangles,points){
+function pairTriangles(triangles,points,seam){
   const edgeOwners=new Map(), candidates=[];
   for(const [id,tri] of triangles.entries())for(const [a,b] of pairs(tri)){
     const key=edge(a,b), previous=edgeOwners.get(key);
+    if(seam?.has(key))continue;
     if(previous===undefined){edgeOwners.set(key,id);continue;}
     const c=tri.find(v=>v!==a&&v!==b),d=triangles[previous].find(v=>v!==a&&v!==b);
     const quad=[a,d,b,c],coords=quad.map(i=>points[i]),q=quality(coords);
@@ -128,46 +129,56 @@ function seedInterior(triangles,points,loops,settings){
   return triangles.map((_,i)=>refined.slice(i*3,i*3+3));
 }
 
-function triangulate(loops,settings,useLattice=false){
-  const points=loops.flat(), holes=[],boundary=new Map();
-  let start=0;
-  for(const loop of loops){
-    if(start)holes.push(start);
-    loop.forEach((_,i)=>{
-      const a=start+i,b=start+(i+1)%loop.length;
-      boundary.set(edge(a,b),[a,b]);
-    });
-    start+=loop.length;
+function triangulate(loops,settings,useLattice=false,cut=null){
+  const points=[],ids=new Map(),boundary=new Map(),seam=new Map(),triangles=[];
+  const get=p=>{
+    if(!ids.has(p))ids.set(p,points.push(p)-1);
+    return ids.get(p);
+  };
+  if(cut){
+    const [a,b]=cut.ends.map(get);seam.set(edge(a,b),[a,b]);
   }
-  const values=points.flat(),indices=earcut(values,holes);
-  refine(indices,values);
-  let triangles=[];
-  for(let i=0;i<indices.length;i+=3){
-    const [a,b,c]=indices.slice(i,i+3),sign=cross(points[a],points[b],points[c]);
-    if(Math.abs(sign)>1e-10)triangles.push(sign>0?[a,b,c]:[a,c,b]);
+  for(const region of cut?.regions??[loops]){
+    const vertices=[],holes=[];
+    for(const loop of region){
+      if(vertices.length)holes.push(vertices.length);
+      for(const [a,b] of pairs(loop)){
+        const u=get(a),v=get(b),key=edge(u,v);
+        if(!seam.has(key))boundary.set(key,[u,v]);
+        vertices.push(u);
+      }
+    }
+    const values=vertices.flatMap(i=>points[i]),indices=earcut(values,holes);
+    refine(indices,values);
+    for(let i=0;i<indices.length;i+=3){
+      const [a,b,c]=indices.slice(i,i+3).map(k=>vertices[k]),sign=cross(points[a],points[b],points[c]);
+      if(Math.abs(sign)>1e-10)triangles.push(sign>0?[a,b,c]:[a,c,b]);
+    }
   }
-  if(useLattice)triangles=seedInterior(triangles,points,loops,settings);
+  let working=triangles;
+  if(useLattice&&!cut)working=seedInterior(working,points,loops,settings);
   const domain=loops.reduce((sum,loop)=>sum+area(loop),0);
   const mid=(a,b)=>{const id=points.push(mix(points[a],points[b],.5))-1;return id;};
   const threshold=Math.min(settings.maxSize*2,Math.max(settings.minSize*2,settings.size*2.15));
   for(let round=0;round<18;round++){
-    if(triangles.length*3>settings.maxElements)throw Error('Maximum Element Count를 초과했습니다.');
+    if(working.length*3>settings.maxElements)throw Error('Maximum Element Count를 초과했습니다.');
     const splits=new Map();
-    for(const tri of triangles){
+    for(const tri of working){
       const sides=pairs(tri).map(([a,b])=>({a,b,len:distance(points[a],points[b])})).sort((a,b)=>b.len-a.len);
       const {a,b,len}=sides[0];
       const target=settings.local && sides.some(s=>boundary.has(edge(s.a,s.b))) ? Math.max(settings.minSize*2,threshold*.8):threshold;
       if(len<=target||splits.has(edge(a,b)))continue;
       const key=edge(a,b),id=mid(a,b);
       splits.set(key,id);
-      if(boundary.has(key)){
-        const [u,v]=boundary.get(key);
-        boundary.delete(key);
-        boundary.set(edge(u,id),[u,id]);boundary.set(edge(id,v),[id,v]);
+      const constraint=boundary.has(key)?boundary:seam.has(key)?seam:null;
+      if(constraint){
+        const [u,v]=constraint.get(key);
+        constraint.delete(key);
+        constraint.set(edge(u,id),[u,id]);constraint.set(edge(id,v),[id,v]);
       }
     }
     if(!splits.size)break;
-    triangles=triangles.flatMap(tri=>{
+    working=working.flatMap(tri=>{
       const m=pairs(tri).map(([a,b])=>splits.get(edge(a,b)));
       const count=m.filter(x=>x!==undefined).length;
       if(!count)return [tri];
@@ -180,21 +191,33 @@ function triangulate(loops,settings,useLattice=false){
       return count===1?[[a,x,c],[x,b,c]]:[[c,z,y],[a,b,y],[a,y,z]];
     });
     // Reconnect interior diagonals after adding points while holding every CAD edge fixed.
-    const refined=triangles.flat();
-    refine(refined,points.flat());
-    triangles=triangles.map((_,i)=>refined.slice(i*3,i*3+3));
+    if(cut){
+      const [a,b]=cut.ends, side=[[],[]];
+      for(const tri of working){
+        const center=mean(tri.map(i=>points[i]));
+        side[cross(a,b,center)>0?0:1].push(...tri);
+      }
+      const values=points.flat();
+      side.forEach(indices=>refine(indices,values));
+      const refined=side.flat();
+      working=working.map((_,i)=>refined.slice(i*3,i*3+3));
+    }else{
+      const refined=working.flat();
+      refine(refined,points.flat());
+      working=working.map((_,i)=>refined.slice(i*3,i*3+3));
+    }
   }
-  const patches=pairTriangles(triangles,points);
+  const patches=pairTriangles(working,points,seam);
   if(patches.reduce((sum,patch)=>sum+patch.length,0)>settings.maxElements)throw Error('Maximum Element Count를 초과했습니다.');
   const counts=new Map();
   let sum=0;
-  for(const tri of triangles){
+  for(const tri of working){
     sum+=area(tri.map(id=>points[id]));
     for(const [a,b] of pairs(tri)){const key=edge(a,b);counts.set(key,(counts.get(key)||0)+1);}
   }
-  if(!triangles.length||Math.abs(sum-domain)>domain*1e-7||[...counts].some(([k,v])=>v!==(boundary.has(k)?1:2))||
-    [...boundary.keys()].some(k=>counts.get(k)!==1))throw Error('경계와 일치하는 초기 분할을 구성하지 못했습니다.');
-  return {points,patches,boundary,domain,structured:false};
+  if(!working.length||Math.abs(sum-domain)>domain*1e-7||[...counts].some(([k,v])=>v!==(boundary.has(k)?1:2))||
+    [...boundary.keys()].some(k=>counts.get(k)!==1)||[...seam.keys()].some(k=>counts.get(k)!==2))throw Error('경계와 일치하는 초기 분할을 구성하지 못했습니다.');
+  return {points,patches,boundary,seam,domain,structured:false};
 }
 function generalGrid(loops,settings){
   const standard=triangulate(loops,settings);
@@ -217,13 +240,14 @@ function generalGrid(loops,settings){
 export const ACTIONS=8;
 export const FEATURES=14;
 export class MeshEnvironment {
-  constructor(geometry,settings){
+  constructor(geometry,settings,cut=null){
     this.settings=settings;
     this.boundaryError=0;
     this.loops=discretize(geometry,settings.size,settings.tolerance,settings.curvature,error=>{this.boundaryError=Math.max(this.boundaryError,error);});
     if(this.boundaryError>settings.tolerance)throw Error('Boundary Tolerance를 만족하지 못했습니다.');
     validateLoops(this.loops);
-    const grid=rectilinear(this.loops,settings)??mappedQuadrilateral(this.loops,settings,edge,quality)
+    this.cut=cut?.ends??null;
+    const grid=this.cut?triangulate(this.loops,settings,false,cut):rectilinear(this.loops,settings)??mappedQuadrilateral(this.loops,settings,edge,quality)
       ??ellipseBlocks(geometry,this.loops,settings,edge,quality)??generalGrid(this.loops,settings);
     const {points,patches,boundary,domain,structured}=grid;
     if(grid.loops){this.loops=grid.loops;this.boundaryError=grid.boundaryError;}
@@ -233,6 +257,12 @@ export class MeshEnvironment {
     this.patches=[];this.rejected=new Map();this.mids=new Map();this.pending=new Set(patches.keys());this.ready=new Set();this.neighbors=new Map();
     this.covered=0;this.steps=0;this.reward=0;this.backtracks=0;this.latest=[];this.smoothPass=0;
     this.adjacency=Array.from({length:points.length},()=>[]);
+    this.seamEdges=new Set();this.seamNodes=new Set();
+    for(const [a,b] of grid.seam?.values()??[]){
+      const mid=this.midpoint(a,b);
+      this.seamEdges.add(edge(a,mid));this.seamEdges.add(edge(mid,b));
+      for(const node of [a,b,mid])this.seamNodes.add(node);
+    }
     for(const [a,b] of boundary.values()){
       this.boundary.add(a);this.boundary.add(b);
       if(structured)this.boundaryEdges.add(edge(a,b));
@@ -309,7 +339,7 @@ export class MeshEnvironment {
     while(this.smoothPass<this.settings.smoothing){
       if(!this.smoothQueue)this.smoothQueue=this.points.keys();
       for(const id of this.smoothQueue){
-        if(this.boundary.has(id)||this.adjacency[id].length<2)continue;
+        if(this.boundary.has(id)||this.seamNodes.has(id)||this.adjacency[id].length<2)continue;
         const quads=this.adjacency[id].map(i=>this.quads[i]), original=this.points[id];
         const neighbors=new Set();
         for(const q of quads){const i=q.indexOf(id);neighbors.add(q[(i+1)%4]);neighbors.add(q[(i+3)%4]);}
@@ -352,6 +382,7 @@ export class MeshEnvironment {
           const before=[beforeFirst,quality(neighbor.map(node=>this.points[node]))];
           if(before.every(q=>squareFit(q)>.84))continue;
           const oldEdge=edge(a,b),rim=new Map();
+          if(this.seamEdges.has(oldEdge))continue;
           for(const [u,v] of [...pairs(current),...pairs(neighbor)])if(edge(u,v)!==oldEdge)rim.set(u,v);
           if(rim.size!==6)continue;
           const loop=[a];
@@ -507,7 +538,7 @@ export class MeshEnvironment {
         record.count++;record.balance+=a<b?1:-1;incidence.set(k,record);
       }
     }
-    if([...this.boundaryEdges].some(k=>incidence.get(k)?.count!==1))fail();
+    if([...this.boundaryEdges].some(k=>incidence.get(k)?.count!==1)||[...this.seamEdges].some(k=>incidence.get(k)?.count!==2))fail();
     for(const [k,{count,balance}] of incidence){
       if(!this.boundaryEdges.has(k)&&(count!==2||balance!==0))fail();
     }
@@ -516,7 +547,7 @@ export class MeshEnvironment {
   }
   snapshot(candidates=[]){
     return {points:this.points,quads:this.quads,boundary:[...this.boundary],front:[...this.front].map(k=>k.split(':').map(Number)),
-      loops:this.loops,latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,reconnection:this.reconnection,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
+      loops:this.loops,cut:this.cut,cutEdges:[...this.seamEdges].map(k=>k.split(':').map(Number)),latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,reconnection:this.reconnection,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
       step:this.steps,reward:this.reward,phase:this.removed?'요소 재배치':this.pending.size?'1/4 요소 생성':this.reconnection?'3/4 국부 재메쉬':'2/4 노드 이동·최적화'};
   }
 }

@@ -1,6 +1,7 @@
+import {cutCandidates} from './cuts.mjs?v=cut5';
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs?v=remesh4';
-import {DQN,baseline,observation} from './agent.mjs?v=remesh4';
+import {MeshEnvironment} from './mesh.mjs?v=cut5';
+import {DQN,baseline,observation} from './agent.mjs?v=cut5';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -25,13 +26,13 @@ async function ready(job){
   while(job.paused&&!job.stopped)await sleep(30);
   return !job.stopped;
 }
-async function episode(geometry,settings,job,agent,policy,index,visual){
+async function episode(geometry,settings,job,agent,policy,index,visual,cut=null,attempt=1){
   const started=performance.now();
   const learning=policy==='DQN Training'||policy==='DQN Fitting';
   let env,candidates=[],message='';
-  const snap=()=>publish('frame',{frame:env.snapshot(candidates),episode:index,elapsed:elapsed(job),policy});
+  const snap=()=>publish('frame',{frame:env.snapshot(candidates),episode:index,elapsed:elapsed(job),policy,attempt});
   try{
-    env=new MeshEnvironment(geometry,settings);
+    env=new MeshEnvironment(geometry,settings,cut);
     candidates=env.candidates();
     if(visual)snap();
     let last=performance.now(), batch=0;
@@ -55,8 +56,9 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
       }
       candidates=next;
       batch++;
-      const now=performance.now(),delay=(env.motion||env.reconnection)?([150,75,8,0][job.speed]??75):([100,25,8,0][job.speed]??25);
-      const frameSteps=(env.motion||env.reconnection)?([1,1,5,25][job.speed]??1):([1,3,12,80][job.speed]??3);
+      const speed=attempt>1&&job.speed===1?2:job.speed;
+      const now=performance.now(),delay=(env.motion||env.reconnection)?([150,75,8,0][speed]??75):([100,25,8,0][speed]??25);
+      const frameSteps=(env.motion||env.reconnection)?([1,1,5,25][speed]??1):([1,3,12,80][speed]??3);
       if(visual && (batch>=frameSteps||now-last>70||!next.length)){
         snap();last=performance.now();
         await sleep(delay);batch=0;
@@ -75,7 +77,7 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
   }catch(error){message=error.message;}
   if(visual&&env&&(!env.quads.length||job.stopped||message))snap();
   const success=!!env&&!env.pending.size&&!job.stopped&&(!message||message.startsWith('메쉬 검증 완료'));
-  return {geometry:geometry.name,policy,success,message:message||'메쉬 검증 완료',metrics:env?.metrics(),step:env?.steps||0,reward:env?.reward||0,time:(performance.now()-started)/1000};
+  return {geometry:geometry.name,policy,success,message:message||'메쉬 검증 완료',metrics:env?.metrics(),step:env?.steps||0,reward:env?.reward||0,time:(performance.now()-started)/1000,frame:visual&&env?env.snapshot():null};
 }
 function trainingGeometry(scope,geometry,index,settings){
   if(scope==='random')return randomGeometry(settings.seed+index,1+(index-1)%4);
@@ -87,16 +89,56 @@ function trainingGeometry(scope,geometry,index,settings){
   }
   return geometry;
 }
+function cutScore(result){
+  const m=result.metrics;
+  return result.success?m.jac+.35/m.aspect+.2*m.minJac-.55*m.bad/m.count:-1;
+}
+function meetsTarget(result){
+  const m=result.metrics;
+  return result.success&&m.jac>=.88&&m.minJac>=.45&&m.aspect<=1.85&&m.bad/m.count<=.25;
+}
+async function fitWithCuts(data,job,agent){
+  const {settings,geometry}=data,index=(data.completed||0)+1;
+  const cutter=new DQN({...settings,seed:(settings.seed+137)>>>0},data.cutCheckpoint);
+  const plans=settings.cutting?cutCandidates(geometry,settings):[];
+  const limit=settings.cutting?Math.max(1,Math.min(5,settings.cutAttempts)):1;
+  const remaining=new Set(plans.keys()),trials=[];
+  let best=null,bestScore=-Infinity,fallback=null;
+  for(let attempt=1;attempt<=limit&&await ready(job);attempt++){
+    if(!remaining.size&&attempt>1)break;
+    const state=observation(plans.map((p,i)=>remaining.has(i)?p:null));
+    // Keep an uncut reference on every run, then let the cut policy choose untried seams.
+    const prior=plans.map(plan=>2*plan.score/(1+cutter.updates/16));
+    const choice=attempt===1?0:cutter.select(state,settings.epsilon,cutter.net,prior);
+    if(choice<0)break;
+    const plan=plans[choice]??null,label=plan?.label??'원형상 유지';
+    remaining.delete(choice);
+    publish('cut-attempt',{attempt,limit,label,cut:plan?.ends??null});
+    await sleep(job.speed<2?220:0);
+    const {frame,...result}=await episode(geometry,settings,job,agent,'DQN Fitting',index,true,plan,attempt);
+    if(frame)fallback={frame,result,attempt};
+    if(job.stopped)break;
+    const score=cutScore(result);
+    if(plan&&plans.length>1)cutter.learn(state,choice,score,observation([]),true,1);
+    trials.push({attempt,label,score,success:result.success,metrics:result.metrics});
+    publish('cut-trial',{trials});
+    if(result.success&&score>bestScore){best={frame,result,attempt,label};bestScore=score;}
+    if(meetsTarget(result))break;
+  }
+  const selected=job.stopped?null:best;
+  const final=selected??fallback;
+  if(final?.frame)publish('frame',{frame:final.frame,episode:index,elapsed:elapsed(job),attempt:final.attempt});
+  const result=job.stopped?{...final?.result,success:false,message:'사용자가 중지했습니다.'}:
+    selected?{...selected.result,cutLabel:selected.label,cutAttempt:selected.attempt,cutTrials:trials.length,qualityTarget:meetsTarget(selected.result)}:
+    {success:false,message:'검증을 통과한 메쉬를 만들지 못했습니다.',metrics:final?.result.metrics};
+  if(!job.stopped&&selected)publish('episode',{result,index,elapsed:elapsed(job)});
+  publish('checkpoint',{checkpoint:agent.checkpoint(),cutCheckpoint:cutter.checkpoint()});
+  publish('result',{result});
+}
 async function run(data,job){
   const {settings,geometry,mode,checkpoint,scope}=data;
   const agent=new DQN(settings,checkpoint);
-  if(mode==='generation'){
-    const index=(data.completed||0)+1;
-    const result=await episode(geometry,settings,job,agent,'DQN Fitting',index,true);
-    if(!job.stopped)publish('episode',{result,index,elapsed:elapsed(job)});
-    publish('checkpoint',{checkpoint:agent.checkpoint()});
-    publish('result',{result});return;
-  }
+  if(mode==='generation'){await fitWithCuts(data,job,agent);return;}
   if(mode==='benchmark'){
     const cases=scope==='random'?Array.from({length:4},(_,i)=>randomGeometry(settings.seed+10000+i,i+1)):scope==='all'?library:[geometry];
     const rows=[];
@@ -108,7 +150,7 @@ async function run(data,job){
   }
   for(let i=1;i<=settings.episodes&&await ready(job);i++){
     const index=(data.completed||0)+i, shape=trainingGeometry(scope,geometry,scope==='curriculum'?i:index,settings);
-    const result=await episode(shape,settings,job,agent,'DQN Training',index,job.visual);
+    const {frame,...result}=await episode(shape,settings,job,agent,'DQN Training',index,job.visual);
     if(job.stopped)break;
     publish('episode',{result,index,elapsed:elapsed(job)});
     if(i===settings.episodes||i%5===0)publish('checkpoint',{checkpoint:agent.checkpoint()});

@@ -153,6 +153,9 @@ export class Viewport {
         const [x,y]=px(frame.motion?point(frame.motion.node):frame.highlight);ctx.fillStyle='#ffd575';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
       }
     }
+    if(frame?.cut){
+      ctx.beginPath();trace(frame.cut,false);ctx.setLineDash([5,4]);ctx.strokeStyle='#bf9bff';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+    }
     ctx.beginPath();for(const loop of cad)trace(loop);
     ctx.lineWidth=1.45;ctx.strokeStyle='#bfccdb';ctx.stroke();
     const [left,top]=px([dimensions.minX,dimensions.maxY]);

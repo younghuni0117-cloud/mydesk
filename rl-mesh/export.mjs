@@ -5,11 +5,11 @@ export function exportable(frame){
   const nodes=ids.map(id=>frame.points[id]);
   const elements=frame.quads.map(q=>q.map(id=>numbers.get(id)));
   if(!elements.length||nodes.some(p=>!p||!p.every(Number.isFinite))||elements.some(q=>new Set(q).size!==4||!(quality(q.map(id=>nodes[id-1])).jac>0)))throw Error('유효한 Quad 연결 정보를 확인할 수 없습니다.');
-  return {nodes,elements,boundary:frame.boundary.filter(id=>numbers.has(id)).map(id=>numbers.get(id))};
+  return {nodes,elements,boundary:frame.boundary.filter(id=>numbers.has(id)).map(id=>numbers.get(id)),cutEdges:(frame.cutEdges??[]).map(ids=>ids.map(id=>numbers.get(id)))};
 }
 export function serialize(format,frame,geometry,type){
-  const {nodes,elements,boundary}=exportable(frame);
-  if(format==='json')return [JSON.stringify({geometry,nodes,elements,boundary,indexBase:1,metrics:frame.metrics},null,2),'application/json'];
+  const {nodes,elements,boundary,cutEdges}=exportable(frame);
+  if(format==='json')return [JSON.stringify({geometry,nodes,elements,boundary,cutEdges,indexBase:1,metrics:frame.metrics},null,2),'application/json'];
   if(format==='csv'){
     const onBoundary=new Set(boundary);
     return [['record,id,x,y,n1,n2,n3,n4,boundary',...nodes.map(([x,y],i)=>['node',i+1,x,y,'','','','',Number(onBoundary.has(i+1))].join(',')),...elements.map((q,i)=>['quad',i+1,'','',...q,''].join(','))].join('\n'),'text/csv'];
