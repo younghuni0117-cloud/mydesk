@@ -1,8 +1,8 @@
 import {library,discretize,randomGeometry} from './geometry.mjs';
-import {defaults} from './mesh.mjs?v=fit3';
-import {validateCheckpoint} from './agent.mjs?v=fit3';
-import {Viewport,previewPath,chart} from './view.mjs?v=fit3';
-import {restore,persist} from './storage.mjs?v=fit3';
+import {defaults} from './mesh.mjs?v=remesh4';
+import {validateCheckpoint} from './agent.mjs?v=remesh4';
+import {Viewport,previewPath,chart} from './view.mjs?v=remesh4';
+import {restore,persist} from './storage.mjs?v=remesh4';
 import {serialize,download} from './export.mjs';
 import {parseDXF,validateGeometry} from './import.mjs';
 
@@ -11,7 +11,7 @@ const status=text=>{by('status').textContent=text;};
 const fields={
   'mesh-settings':[
     ['minSize','Minimum Element Size',1,60,.5],['maxSize','Maximum Element Size',1,60,.5],
-    ['tolerance','Boundary Tolerance',.035,2,.001],['curvature','Curvature Refinement'],['local','Local Refinement'],
+    ['tolerance','Boundary Tolerance',.035,2,.001],['curvature','Curvature Refinement'],['local','Local Refinement'],['remesh','국부 재메쉬'],
     ['maxElements','Maximum Element Count',3,18000,1],['smoothing','Smoothing Iteration',0,6,1],
     ['maxSteps','Maximum Generation / RL Step',1,12000,1],['backtracks','Maximum Backtracking Count',0,80,1]
   ],
@@ -34,7 +34,7 @@ for(const [group,items] of Object.entries(fields))for(const [key,title,min,max,s
 }
 const dataFields=Object.values(fields).flat();
 const viewport=new Viewport(by('canvas'),by('contour'));
-const worker=new Worker(new URL('./worker.mjs?v=fit3',import.meta.url),{type:'module'});
+const worker=new Worker(new URL('./worker.mjs?v=remesh4',import.meta.url),{type:'module'});
 let settings={...defaults},geometry=library.find(item=>item.name==='Circular Hole Plate'),frame=null,exportFrame=null;
 let checkpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
 const options=['scope','benchmark-scope','random-level','speed','view-mode'];
@@ -55,11 +55,12 @@ const number=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const percent=n=>number(n*100,1)+'%';
 function monitoring(){
   const m=frame?.metrics,c=m?.coverage??0;
+  by('remesh-legend').hidden=!frame?.reconnection||phase!=='3/4 국부 재메쉬';
   by('coverage').textContent=percent(c);by('coverage-bar').value=c;by('phase').textContent=paused?'일시정지':phase;by('fit-stage').textContent=paused?'일시정지':phase;
   list(by('metrics'),[
     ['Nodes',m?.nodeCount??0],['Elements',m?.count??0],['Quad 비율',m?.count?percent(m.quadRate):'—'],
     ['정사각형에 가까운 비율',m?.count?percent(m.nearSquareRate):'—'],['평균 Aspect Ratio',number(m?.count?m.aspect:undefined)],['평균 Scaled Jacobian',number(m?.count?m.jac:undefined,3)],
-    ['최소 Scaled Jacobian',number(m?.count?m.minJac:undefined,3)],['이동한 노드',m?.movedNodes??0],['품질 기준 미달',m?.bad??0],['Episode',episode],
+    ['최소 Scaled Jacobian',number(m?.count?m.minJac:undefined,3)],['이동한 노드',m?.movedNodes??0],['국부 재메쉬',m?.remeshCount??0],['품질 기준 미달',m?.bad??0],['Episode',episode],
     ['Step',step],['Reward',number(reward)],['실행 시간',number(elapsed,1)+' s'],['DQN 업데이트',checkpoint?.updates??0]
   ]);
   list(by('ranges'),[['Jacobian 최소–최대',m?.count?number(m.minJac,3)+'–'+number(m.maxJac,3):'—'],['Aspect 최소–최대',m?.count?number(m.minAspect)+'–'+number(m.maxAspect):'—'],['각도 최소–최대',m?.count?number(m.minAngle,1)+'°–'+number(m.maxAngle,1)+'°':'—'],['반전 요소',m?.folded??0],['경계 오차 상한',number(m?.boundaryError,4)]]);
@@ -167,7 +168,8 @@ worker.addEventListener('message',({data})=>{
     phase=result.success?'메쉬 완료':'생성 중단';
     if(result.success)exportFrame=frame;
     const moved=result.metrics?.movedNodes??0;
-    status(result.success?result.message+(moved?' · 내부 노드 '+moved+'개 이동':' · 최적화할 내부 노드가 없습니다.'):result.message);
+    const remeshed=result.metrics?.remeshCount??0;
+    status(result.success?result.message+' · 내부 노드 '+moved+'개 이동 · 국부 재메쉬 '+remeshed+'회':result.message);
     monitoring();save();
   }else if(data.type==='episode'){
     completed=data.index;episode=data.index;step=data.result.step;reward=data.result.reward;elapsed=data.elapsed;

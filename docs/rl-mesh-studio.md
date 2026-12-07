@@ -4,13 +4,14 @@ My Desk의 **학습정보 → AI → 강화학습 → RL Mesh Studio**에서 실
 
 ## 사용 방법
 
-1. **CAD 형상**에서 형상을 고르고 **강화학습 기반 메쉬 생성**을 한 번 누릅니다. CAD 경계와 Hole에 정합하는 요소를 배치하고, DQN이 안전한 내부 노드 이동 후보를 고르며, 해석 가능한 연결과 경계 정합성을 검증합니다. 생성 중 모델도 학습합니다.
+1. **CAD 형상**에서 형상을 고르고 **강화학습 기반 메쉬 생성**을 한 번 누릅니다. CAD 경계와 Hole에 정합하는 요소를 배치하고, DQN이 안전한 내부 노드 이동 후보와 국부 재메쉬 후보를 고르며, 해석 가능한 연결과 경계 정합성을 검증합니다. 생성 중 모델도 학습합니다.
 2. Viewport의 노란 화살표는 실제 내부 노드의 이동을 나타냅니다. CAD 경계와 Hole의 노드는 고정됩니다. 이미 직각 격자가 들어맞는 직선 형상은 내부 노드를 움직이지 않을 수 있습니다. 드래그와 휠로 화면을 이동하고 **Fit View**로 초기 화면을 복원할 수 있습니다.
 3. 결과는 같은 실행에서 검증과 내보내기까지 이어집니다. **Pause / Resume**과 **Stop**으로 실행을 제어합니다. 여러 CAD를 연속으로 학습하려면 Advanced Settings의 **적용 후 반복 학습**을 사용합니다.
-4. **Save Model / Load Model**은 가중치, 타깃 네트워크, Replay Buffer, 난수 상태와 진행 이력을 JSON으로 이동할 수 있게 합니다. IndexedDB에서도 복원합니다.
-5. **Benchmark**는 같은 조건에서 Baseline, Initial DQN, 학습 모델을 비교합니다. 미학습 평가에서는 학습 Seed와 10,000만큼 떨어진 Seed로 별도의 Random CAD 4종을 사용합니다. 실측 시간은 기준 형상 분석과 품질 검증을 포함합니다.
-6. 검증 완료한 생성 메쉬를 **Export Mesh**에서 Abaqus INP, JSON, CSV, SVG로 내보냅니다. INP에서 CPS4, CPE4, S4를 선택할 수 있습니다. INP와 데이터 출력은 생성 요소에 실제로 쓰인 Node ID를 연속 번호로 다시 매깁니다. INP는 `CAD_BOUNDARY` Node Set과 `QUADS` Element Set을 제공합니다.
-7. CAD Library의 **Geometry Editor**에서 현재 형상의 매개변수 JSON을 편집할 수 있습니다. **DXF 불러오기**는 ASCII DXF의 닫힌 `LWPOLYLINE` 및 `CIRCLE`을 읽습니다. Bulge 원호와 내부 Hole을 지원합니다. 외곽선 하나가 필요하며, 다른 경계가 그 안에 있는지 확인합니다. 도구는 가져온 형상의 자기 교차, 경계 불연속, 중첩 Hole 및 외부 Hole을 검증합니다.
+4. 국부 재메쉬는 인접한 두 Quad의 외곽과 노드 위치를 보존하면서 내부 연결선을 교체합니다. 새 연결이 품질 점수를 높이고 최소 Jacobian을 떨어뜨리지 않을 때 적용합니다. 화면에서는 빨간 점선으로 이전 연결을, 민트색으로 새 연결을 표시합니다. **Filleted L-Shape**에서 확인할 수 있습니다. Advanced Settings에서 국부 재메쉬를 끌 수 있습니다.
+5. **Save Model / Load Model**은 가중치, 타깃 네트워크, Replay Buffer, 난수 상태와 진행 이력을 JSON으로 이동할 수 있게 합니다. IndexedDB에서도 복원합니다.
+6. **Benchmark**는 같은 조건에서 Baseline, Initial DQN, 학습 모델을 비교합니다. 미학습 평가에서는 학습 Seed와 10,000만큼 떨어진 Seed로 별도의 Random CAD 4종을 사용합니다. 실측 시간은 기준 형상 분석과 품질 검증을 포함합니다.
+7. 검증 완료한 생성 메쉬를 **Export Mesh**에서 Abaqus INP, JSON, CSV, SVG로 내보냅니다. INP에서 CPS4, CPE4, S4를 선택할 수 있습니다. INP와 데이터 출력은 생성 요소에 실제로 쓰인 Node ID를 연속 번호로 다시 매깁니다. INP는 `CAD_BOUNDARY` Node Set과 `QUADS` Element Set을 제공합니다.
+8. CAD Library의 **Geometry Editor**에서 현재 형상의 매개변수 JSON을 편집할 수 있습니다. **DXF 불러오기**는 ASCII DXF의 닫힌 `LWPOLYLINE` 및 `CIRCLE`을 읽습니다. Bulge 원호와 내부 Hole을 지원합니다. 외곽선 하나가 필요하며, 다른 경계가 그 안에 있는지 확인합니다. 도구는 가져온 형상의 자기 교차, 경계 불연속, 중첩 Hole 및 외부 Hole을 검증합니다.
 
 **Reset Mesh**는 현재 생성 메쉬를 초기화합니다. **Reset Training**은 모델과 학습 이력을 초기화합니다. 기존 My Desk의 메뉴 저장, 콘텐츠, 로컬 저장 키에 별도 변경을 적용하지 않습니다.
 

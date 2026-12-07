@@ -2,7 +2,7 @@ import earcut,{refine} from './earcut.mjs';
 import {ellipseBlocks,mappedQuadrilateral} from './blocks.mjs?v=square2';
 import {area,cross,distance,discretize,mix,contains,validateLoops} from './geometry.mjs';
 
-export const defaults={size:12,minSize:2,maxSize:28,tolerance:.25,curvature:true,local:true,maxElements:9500,smoothing:2,maxSteps:3800,backtracks:10,rate:.002,episodes:15,epsilon:.24,gamma:.95,buffer:2400,seed:42,coverageWeight:2,qualityWeight:1,sizeWeight:.3,finishWeight:1,angleWeight:.35,aspectWeight:.2,uniformWeight:.2,boundaryWeight:.15,penaltyWeight:.5};
+export const defaults={size:12,minSize:2,maxSize:28,tolerance:.25,curvature:true,local:true,remesh:true,maxElements:9500,smoothing:2,maxSteps:3800,backtracks:10,rate:.002,episodes:15,epsilon:.24,gamma:.95,buffer:2400,seed:42,coverageWeight:2,qualityWeight:1,sizeWeight:.3,finishWeight:1,angleWeight:.35,aspectWeight:.2,uniformWeight:.2,boundaryWeight:.15,penaltyWeight:.5};
 export const edge=(a,b)=>a<b?a+':'+b:b+':'+a;
 const pairs=ids=>ids.map((id,i)=>[id,ids[(i+1)%ids.length]]);
 const mean=pts=>pts[0].map((_,i)=>pts.reduce((sum,p)=>sum+p[i],0)/pts.length);
@@ -228,7 +228,7 @@ export class MeshEnvironment {
     const {points,patches,boundary,domain,structured}=grid;
     if(grid.loops){this.loops=grid.loops;this.boundaryError=grid.boundaryError;}
     this.points=points;this.regions=patches;this.domain=domain;this.structured=structured;
-    this.fixedGrid=structured&&!grid.loops;this.movedNodes=new Set();
+    this.fixedGrid=structured&&!grid.loops;this.movedNodes=new Set();this.remeshCount=0;this.remeshPass=0;
     this.quads=[];this.boundary=new Set();this.boundaryEdges=new Set();this.front=new Set();this.edges=new Map();
     this.patches=[];this.rejected=new Map();this.mids=new Map();this.pending=new Set(patches.keys());this.ready=new Set();this.neighbors=new Map();
     this.covered=0;this.steps=0;this.reward=0;this.backtracks=0;this.latest=[];this.smoothPass=0;
@@ -266,7 +266,11 @@ export class MeshEnvironment {
     return this.mids.get(k);
   }
   candidates(){
-    if(!this.pending.size)return this.smoothingCandidates();
+    if(!this.pending.size){
+      const smoothing=this.smoothingCandidates();
+      if(smoothing.length)return smoothing;
+      return this.remeshCandidates();
+    }
     const available=[...this.ready].filter(id=>this.pending.has(id)).sort((a,b)=>a-b).slice(0,this.structured?ACTIONS:2);
     if(!available.length)available.push(this.pending.values().next().value);
     return available.flatMap(id=>{
@@ -331,6 +335,67 @@ export class MeshEnvironment {
     }
     return [];
   }
+  remeshCandidates(){
+    if(!this.settings.remesh||this.fixedGrid)return [];
+    const patchScore=metrics=>metrics.reduce((sum,q)=>sum+squareFit(q)+.25*q.jac,0)/metrics.length;
+    while(this.remeshPass<2){
+      if(!this.remeshQueue)this.remeshQueue=this.quads.keys();
+      for(const first of this.remeshQueue){
+        const current=this.quads[first];
+        const beforeFirst=quality(current.map(node=>this.points[node]));
+        const choices=[];
+        for(const [a,b] of pairs(current)){
+          const other=this.adjacency[a].find(id=>id>first&&this.adjacency[b].includes(id)&&
+            pairs(this.quads[id]).some(([u,v])=>u===b&&v===a));
+          if(other===undefined)continue;
+          const neighbor=this.quads[other];
+          const before=[beforeFirst,quality(neighbor.map(node=>this.points[node]))];
+          if(before.every(q=>squareFit(q)>.84))continue;
+          const oldEdge=edge(a,b),rim=new Map();
+          for(const [u,v] of [...pairs(current),...pairs(neighbor)])if(edge(u,v)!==oldEdge)rim.set(u,v);
+          if(rim.size!==6)continue;
+          const loop=[a];
+          for(let i=1;i<6;i++)loop.push(rim.get(loop.at(-1)));
+          if(new Set(loop).size!==6||rim.get(loop.at(-1))!==a)continue;
+          const coords=loop.map(id=>this.points[id]),originalArea=area(coords);
+          if(!(originalArea>0))continue;
+          for(let offset=0;offset<3;offset++){
+            const rotated=loop.slice(offset).concat(loop.slice(0,offset));
+            const [u,,,v]=rotated,newEdge=edge(u,v);
+            if(this.edges.has(newEdge))continue;
+            const cells=[rotated.slice(0,4),rotated.slice(3).concat(rotated[0])];
+            const points=cells.map(cell=>cell.map(node=>this.points[node]));
+            const after=points.map(quality),jac=Math.min(...after.map(q=>q.jac));
+            const previousJac=Math.min(...before.map(q=>q.jac));
+            const score=patchScore(after)-patchScore(before);
+            if(!(jac>1e-8&&jac>=previousJac-1e-9&&score>.012))continue;
+            if(Math.abs(points.reduce((sum,cell)=>sum+area(cell),0)-originalArea)>originalArea*1e-8)continue;
+            const aspect=Math.max(...after.map(q=>q.aspect)),angle=Math.min(...after.map(angleFit));
+            const position=mix(this.points[u],this.points[v],.5);
+            choices.push({remesh:[first,other],cells:points,connectivity:cells,previous:[a,b],next:[u,v],valid:true,score,
+              features:[jac,1/aspect,angle,1,position[0]/this.extent,position[1]/this.extent,0,0,1,0,score,-1,0,0]});
+          }
+        }
+        if(choices.length)return choices.sort((a,b)=>b.score-a.score).slice(0,ACTIONS);
+      }
+      this.remeshQueue=null;this.remeshPass++;
+    }
+    return [];
+  }
+  replaceConnection(action){
+    const previous=action.remesh.map(id=>this.quads[id]);
+    for(const [i,id] of action.remesh.entries()){
+      for(const node of previous[i])this.adjacency[node].splice(this.adjacency[node].indexOf(id),1);
+    }
+    for(const [i,id] of action.remesh.entries()){
+      this.quads[id]=action.connectivity[i];
+      for(const node of this.quads[id])this.adjacency[node].push(id);
+    }
+    this.edges.delete(edge(...action.previous));
+    this.edges.set(edge(...action.next),2);
+    this.reconnection={before:action.previous.map(id=>this.points[id]),after:action.next.map(id=>this.points[id])};
+    this.latest=action.remesh;this.highlight=undefined;this.remeshCount++;
+  }
   rollback(){
     const patch=this.patches.pop();
     if(!patch||!this.pending.size)return false;
@@ -364,8 +429,9 @@ export class MeshEnvironment {
     const {id,move,position}=action;
     const coverage=this.covered/this.domain;
     if(!action.valid)throw Error('유효하지 않은 후보입니다.');
-    this.latest=[];this.removed=undefined;this.motion=undefined;
-    if(move!==undefined){
+    this.latest=[];this.removed=undefined;this.motion=undefined;this.reconnection=undefined;
+    if(action.remesh)this.replaceConnection(action);
+    else if(move!==undefined){
       this.motion={node:move,from:this.points[move],to:position};
       this.movedNodes.add(move);
       this.points[move]=position;
@@ -396,7 +462,7 @@ export class MeshEnvironment {
     }
     this.steps++;
     const gained=this.covered/this.domain-coverage;
-    let reward=move!==undefined
+    let reward=action.remesh?settings.qualityWeight*action.score:move!==undefined
       ? settings.qualityWeight*action.score-(action.score<=1e-7?.01*settings.penaltyWeight:0)
       : settings.coverageWeight*gained+settings.qualityWeight*action.jac+settings.aspectWeight/action.aspect+
         settings.angleWeight*action.angle+action.squareness+settings.sizeWeight*action.sizeFit+
@@ -422,7 +488,7 @@ export class MeshEnvironment {
     }
     const n=values.length||1;
     return {coverage:Math.min(1,Math.max(0,meshArea/this.domain)),nodeCount,count:values.length,quadRate:values.length?1:0,
-      nearSquareRate:nearSquare/n,movedNodes:this.movedNodes.size,meshArea,boundaryError:this.boundaryError,jac:jac/n,minJac:values.length?minJac:0,maxJac,aspect:aspect/n,minAspect:values.length?minAspect:0,maxAspect,
+      nearSquareRate:nearSquare/n,movedNodes:this.movedNodes.size,remeshCount:this.remeshCount,meshArea,boundaryError:this.boundaryError,jac:jac/n,minJac:values.length?minJac:0,maxJac,aspect:aspect/n,minAspect:values.length?minAspect:0,maxAspect,
       minAngle:values.length?minAngle:0,maxAngle,bad,folded,distribution};
   }
   validate(){
@@ -450,8 +516,8 @@ export class MeshEnvironment {
   }
   snapshot(candidates=[]){
     return {points:this.points,quads:this.quads,boundary:[...this.boundary],front:[...this.front].map(k=>k.split(':').map(Number)),
-      loops:this.loops,latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
-      step:this.steps,reward:this.reward,phase:this.removed?'요소 재배치':this.pending.size?'1/3 요소 생성':'2/3 노드 이동·최적화'};
+      loops:this.loops,latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,reconnection:this.reconnection,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
+      step:this.steps,reward:this.reward,phase:this.removed?'요소 재배치':this.pending.size?'1/4 요소 생성':this.reconnection?'3/4 국부 재메쉬':'2/4 노드 이동·최적화'};
   }
 }
 const scoreDistance=(a,b,size)=>distance(a,b)/size;

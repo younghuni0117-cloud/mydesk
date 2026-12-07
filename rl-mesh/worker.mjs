@@ -1,6 +1,6 @@
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs?v=fit3';
-import {DQN,baseline,observation} from './agent.mjs?v=fit3';
+import {MeshEnvironment} from './mesh.mjs?v=remesh4';
+import {DQN,baseline,observation} from './agent.mjs?v=remesh4';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -55,8 +55,8 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
       }
       candidates=next;
       batch++;
-      const now=performance.now(),delay=env.motion?([150,75,8,0][job.speed]??75):([100,25,8,0][job.speed]??25);
-      const frameSteps=env.motion?([1,1,5,25][job.speed]??1):([1,3,12,80][job.speed]??3);
+      const now=performance.now(),delay=(env.motion||env.reconnection)?([150,75,8,0][job.speed]??75):([100,25,8,0][job.speed]??25);
+      const frameSteps=(env.motion||env.reconnection)?([1,1,5,25][job.speed]??1):([1,3,12,80][job.speed]??3);
       if(visual && (batch>=frameSteps||now-last>70||!next.length)){
         snap();last=performance.now();
         await sleep(delay);batch=0;
@@ -68,9 +68,9 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
     if(job.stopped)message='사용자가 중지했습니다.';
     else if(candidates.length&&env.pending.size)message='Maximum Step에 도달했습니다. 미생성 영역이 남았습니다.';
     else {
-      if(visual)publish('stage',{phase:'3/3 경계·요소 검증'});
+      if(visual)publish('stage',{phase:'4/4 경계·요소 검증'});
       env.validate();
-      if(candidates.length)message='메쉬 검증 완료 · Maximum Step에서 Smoothing 종료';
+      if(candidates.length)message='메쉬 검증 완료 · Maximum Step에서 최적화 종료';
     }
   }catch(error){message=error.message;}
   if(visual&&env&&(!env.quads.length||job.stopped||message))snap();

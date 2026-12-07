@@ -136,6 +136,11 @@ export class Viewport {
         for(const cell of frame.removed)trace(cell);
         ctx.stroke();ctx.setLineDash([]);
       }
+      if(frame.reconnection){
+        const {before,after}=frame.reconnection;
+        ctx.setLineDash([5,4]);ctx.beginPath();ctx.strokeStyle='#f8767f';ctx.lineWidth=2;trace(before,false);ctx.stroke();
+        ctx.setLineDash([]);ctx.beginPath();ctx.strokeStyle='#8af6d2';ctx.lineWidth=2.5;trace(after,false);ctx.stroke();
+      }
       if(frame.motion){
         const [x0,y0]=px(frame.motion.from),[x,y]=px(frame.motion.to),angle=Math.atan2(y-y0,x-x0);
         ctx.strokeStyle='#ffe28c';ctx.lineWidth=2;ctx.beginPath();

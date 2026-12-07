@@ -6,7 +6,7 @@
   <meta name="description" content="2D CAD 쿼드 메쉬 생성과 DQN 학습을 관찰하는 My Desk 실험실">
   <title>RL Mesh Studio | My Desk</title>
   <link rel="stylesheet" href="style.css?v=update69">
-  <link rel="stylesheet" href="rl-mesh/studio.css?v=fit3">
+  <link rel="stylesheet" href="rl-mesh/studio.css?v=remesh4">
 </head>
 <body data-page="rl-mesh-studio">
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -28,7 +28,7 @@
         <button id="library-button" class="mesh-geometry" type="button"><svg viewBox="0 0 36 28" aria-hidden="true"><path id="selected-preview" fill-rule="evenodd"/></svg><span><small>CAD 형상</small><strong id="geometry-name">Circular Hole Plate</strong></span><span aria-hidden="true">▾</span></button>
         <label>목표 Mesh Size <input id="size" type="number" min="1" max="60" step=".5" value="12"></label>
         <label>생성 속도 <select id="speed"><option>Slow</option><option selected>Normal</option><option>Fast</option><option>Maximum</option></select></label>
-        <button id="generate" class="mesh-primary" type="button"><strong>강화학습 기반 메쉬 생성</strong><small>요소 생성 → 노드 최적화 → 검증</small></button>
+        <button id="generate" class="mesh-primary" type="button"><strong>강화학습 기반 메쉬 생성</strong><small>요소 생성 → 노드 이동·국부 재메쉬 → 검증</small></button>
       </div>
       <div class="mesh-toolbar mesh-secondary">
         <button id="pause" type="button" disabled>Pause</button><button id="stop" type="button" disabled>Stop</button>
@@ -53,7 +53,7 @@
           <div id="contour" class="mesh-contour" hidden></div>
           <div class="mesh-zoom"><button id="zoom-in" type="button" aria-label="확대">+</button><button id="zoom-out" type="button" aria-label="축소">−</button></div>
         </div>
-        <div class="mesh-legend"><span><i></i>CAD 경계</span><span><i></i>Quad</span><span><i></i>현재 요소</span><span><i></i>품질 기준 미달</span></div>
+        <div class="mesh-legend"><span><i></i>CAD 경계</span><span><i></i>Quad</span><span><i></i>현재 요소</span><span><i></i>품질 기준 미달</span><span id="remesh-legend" hidden>빨간 점선은 이전 연결 · 민트색은 새 연결</span></div>
       </section>
       <details class="mesh-monitor" id="monitor" open>
         <summary>실시간 모니터링 <span id="phase">대기 중</span></summary>
@@ -98,6 +98,6 @@
 </dialog>
 <dialog class="mesh-dialog mesh-export" id="export-dialog"><div class="mesh-dialog-head"><h2>Export Mesh</h2><button data-close="export-dialog" aria-label="닫기">×</button></div><form id="export-form"><label>파일 형식 <select id="format"><option value="inp">Abaqus INP</option><option value="json">JSON</option><option value="csv">CSV</option><option value="svg">SVG</option></select></label><label id="element-label">Abaqus Element Type <select id="element-type"><option>CPS4</option><option>CPE4</option><option>S4</option></select></label><button class="mesh-primary">다운로드</button></form></dialog>
 <script src="shell.js?v=rl-mesh1"></script>
-<script type="module" src="rl-mesh/studio.mjs?v=fit3"></script>
+<script type="module" src="rl-mesh/studio.mjs?v=remesh4"></script>
 </body>
 </html>

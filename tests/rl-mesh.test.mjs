@@ -170,3 +170,29 @@ test('fitting moves real interior nodes while keeping all CAD and hole boundary 
   assert.ok([...env.movedNodes].every(node=>!env.boundary.has(node)));
   assert.ok(Math.abs(metrics.coverage-1)<1e-8);
 });
+
+test('local remesh changes interior connectivity while preserving nodes, patch quality, and CAD boundaries',()=>{
+  const geometry=library.find(g=>g.name==='Filleted L-Shape');
+  const env=new MeshEnvironment(geometry,defaults);
+  let candidates, applied=0;
+  while((candidates=env.candidates()).length){
+    const action=candidates[baseline(candidates)];
+    if(action.remesh){
+      const positions=structuredClone(env.points), boundary=[...env.boundaryEdges], elementCount=env.quads.length;
+      const prior=action.remesh.map(index=>env.quads[index].slice());
+      const before=Math.min(...prior.map(ids=>quality(ids.map(id=>positions[id])).jac));
+      env.step(action);
+      const after=action.remesh.map(index=>env.quads[index]);
+      assert.notDeepEqual(after,prior);
+      assert.ok(Math.min(...after.map(ids=>quality(ids.map(id=>positions[id])).jac))>=before-1e-9);
+      assert.deepEqual(env.points,positions);
+      assert.deepEqual([...env.boundaryEdges],boundary);
+      assert.equal(env.quads.length,elementCount);
+      assert.notDeepEqual(env.reconnection.before,env.reconnection.after);
+      applied++;
+    }else env.step(action);
+  }
+  assert.ok(applied>0);
+  assert.equal(env.validate().remeshCount,applied);
+  assert.equal(run(geometry,{...defaults,remesh:false}).metrics.remeshCount,0);
+});
