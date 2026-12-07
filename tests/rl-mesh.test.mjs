@@ -111,7 +111,13 @@ test('navigation adds Studio to cached menus without changing a customized link'
   const hydrated=withRLMeshMenu(old);
   assert.equal(validateMenus(hydrated).length,old.length+1);
   assert.deepEqual(hydrated.slice(0,-1),old);
-  assert.equal(hydrated.at(-1).parent_id,'experiments');
+  assert.equal(hydrated.at(-1).parent_id,'reinforcement-learning');
+  const previous=hydrated.map(m=>m.id==='rl-mesh-studio'?{...m,parent_id:'experiments'}:m);
+  assert.deepEqual(withRLMeshMenu(previous),hydrated);
+  const customized=hydrated.map(m=>m.id==='rl-mesh-studio'?{...m,parent_id:'ai'}:m);
+  assert.equal(withRLMeshMenu(customized),customized);
+  const withoutLearning=old.filter(m=>m.id!=='reinforcement-learning');
+  assert.equal(withRLMeshMenu(withoutLearning).at(-1).parent_id,'experiments');
   const hidden=hydrated.map(m=>m.id==='rl-mesh-studio'?{...m,hidden:true}:m);
   assert.equal(withRLMeshMenu(hidden),hidden);
   assert.ok(!visibleMenus(hidden).some(m=>m.id==='rl-mesh-studio'));

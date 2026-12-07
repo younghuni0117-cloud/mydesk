@@ -1,6 +1,6 @@
 # RL Mesh Studio
 
-My Desk의 **강화학습 체험 → RL Mesh Studio**에서 실행합니다. 정적 호스팅에서 `rl-mesh-studio.html`을 직접 열 수도 있습니다. 프로젝트 루트에서 `python3 -m http.server 3000 --bind 127.0.0.1`을 실행하면 설치나 빌드 없이 로컬에서 사용할 수 있습니다. Studio의 메쉬, 학습 모델, 설정과 이력은 브라우저에서 관리합니다.
+My Desk의 **학습정보 → AI → 강화학습 → RL Mesh Studio**에서 실행합니다. 정적 호스팅에서 `rl-mesh-studio.html`을 직접 열 수도 있습니다. 프로젝트 루트에서 `python3 -m http.server 3000 --bind 127.0.0.1`을 실행하면 설치나 빌드 없이 로컬에서 사용할 수 있습니다. Studio의 메쉬, 학습 모델, 설정과 이력은 브라우저에서 관리합니다.
 
 ## 사용 방법
 

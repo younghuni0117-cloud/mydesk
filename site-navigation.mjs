@@ -1,5 +1,5 @@
 import {SHARED_MODEL_URL,SHARED_MODEL_KEY} from './robot-shared-config.mjs';
-import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu} from './navigation-data.mjs?v=rl-mesh1';
+import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu} from './navigation-data.mjs?v=rl-mesh-menu2';
 const endpoint=SHARED_MODEL_URL.replace(/robot_shared_model$/,'site_navigation'),key='mydesk.navigation.v1';
 function withNewsMenus(menus) {
  const result = menus.map(menu => ({...menu}));
@@ -31,13 +31,14 @@ export function renderNavigation(){
  const nav=document.querySelector('#sidebar nav');if(!nav)return;
  const open=new Set([...nav.querySelectorAll('details[open]')].map(el=>el.dataset.menuId)),menus=visibleMenus(state.menus).filter(m=>!['maze','cartpole','ai-office'].includes(m.id)&&!['maze.html','cartpole.html','ai-office.html'].includes(m.href?.split(/[?#]/)[0])),query=new URLSearchParams(location.search),selected=selection??legacyMenuId(query,menus),ancestors=new Set(menuPath(menus,selected).map(m=>m.id));
  const currentFile=location.pathname.split('/').pop()||'index.html';
+ const homeStudioAncestors=currentFile==='index.html'?new Set(menuPath(menus,'rl-mesh-studio').map(item=>item.id)):new Set();
  const activeLinkAncestors=new Set(menuPath(menus,menus.find(item=>item.href===currentFile)?.id).map(item=>item.id));
  function build(parent){const fragment=document.createDocumentFragment();for(const m of menus.filter(m=>m.parent_id===parent)){
   const href=m.kind==='folder'?'blog.html?menu='+encodeURIComponent(m.id):m.href;
   if(m.kind==='link'&&!safeMenuHref(href))continue;
   const active=m.kind==='folder'?document.body.dataset.page==='blog'&&selected===m.id:!href.startsWith('https://')&&href.split(/[?#]/)[0]===currentFile;
   if(m.kind==='folder'&&menus.some(c=>c.parent_id===m.id)){
-   const d=document.createElement('details');d.className='nav-group';d.dataset.menuId=m.id;d.open=open.has(m.id)||ancestors.has(m.id)||['learning','experiments'].includes(m.id)||activeLinkAncestors.has(m.id);
+   const d=document.createElement('details');d.className='nav-group';d.dataset.menuId=m.id;d.open=open.has(m.id)||ancestors.has(m.id)||['learning','experiments'].includes(m.id)||activeLinkAncestors.has(m.id)||homeStudioAncestors.has(m.id);
    const summary=document.createElement('summary'),label=document.createElement('a');label.className='nav-folder-link';label.textContent=m.label;label.href=href;if(active)label.setAttribute('aria-current','page');summary.append(['llm-lab','news'].includes(m.id) ? m.label : label);d.append(summary);
    const children=document.createElement('div');children.className='nav-submenu';children.append(build(m.id));d.append(children);fragment.append(d);
   }else{const a=makeLink(m.label,href,active);a.dataset.menuId=m.id;fragment.append(a);}
