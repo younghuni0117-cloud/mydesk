@@ -1,6 +1,6 @@
-import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog66';
+import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog67';
 import {SHARED_MODEL_URL,SHARED_MODEL_KEY} from './robot-shared-config.mjs?v=update88';
-import {validModel,validateLearners,upgradeModel,saveModel,MODEL_KEY} from './robotdog-learning.mjs?v=dog66';
+import {validModel,validateLearners,upgradeModel,saveModel,MODEL_KEY} from './robotdog-learning.mjs?v=dog67';
 const META='mydesk.robotdog.sync.v1';
 const checkpointId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 // A single public checkpoint. CAS prevents an old tab silently overwriting a newer device.

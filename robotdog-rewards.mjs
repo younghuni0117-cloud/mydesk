@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog66';
+import {DOG} from './robotdog-rig.mjs?v=dog67';
 export const visibleReward=value=>Number.isFinite(value)&&Math.abs(value)>=.05;
 export const formatRewardValue=value=>(value>0?'+':'−')+Math.abs(value).toFixed(1);
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
@@ -25,7 +25,7 @@ export function standAssessment({goal,q,referenceQ,height,referenceHeight,kneeGa
 }
 
 // Travel rewards distinguish a stopped robot even for slow commands. No physical controller.
-export const TRAVEL_REWARD_VERSION='travel-rewards-v7';
+export const TRAVEL_REWARD_VERSION='terrain-posture-v8';
 export function travelAssessment(speed,lateral,target){
  const command=Math.max(.05,Math.abs(target)),forward=speed*Math.sign(target||1),width=Math.max(.08,Math.min(.5,command*.5));
  return{tracking:Math.exp(-(((speed-target)/width)**2)-lateral*lateral),idle:2*Math.max(0,Math.min(2,1-forward/(command*.5)))};

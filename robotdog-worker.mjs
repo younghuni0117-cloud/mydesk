@@ -1,5 +1,5 @@
-import {yieldToMessages} from './robotdog-scheduler.mjs?v=dog66';
-import {DogTrainer,validModel,freshModel,POLICY_IDS} from './robotdog-learning.mjs?v=dog66';
+import {yieldToMessages} from './robotdog-scheduler.mjs?v=dog67';
+import {DogTrainer,validModel,freshModel,POLICY_IDS} from './robotdog-learning.mjs?v=dog67';
 let generation=0,trainer=null,paused=false,previewCredit=0,latestClip=null,lastSent=null,clip=null,lastCheckpoint=0,sessionOptions=null;
 function sendPreview(){if(previewCredit&&latestClip&&latestClip.stream!==lastSent){postMessage({type:'preview',...latestClip});lastSent=latestClip.stream;previewCredit--;}}
 self.onmessage=async({data})=>{
