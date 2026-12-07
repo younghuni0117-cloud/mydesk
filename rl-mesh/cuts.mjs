@@ -1,4 +1,4 @@
-import {area,contains,cross,discretize,distance,mix} from './geometry.mjs';
+import {area,contains,cross,meshLoops,meshTolerance,cadDirection,distance,mix} from './geometry.mjs?v=globalsize8';
 
 function segmentDistance(p,a,b){
   const dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy;
@@ -54,12 +54,12 @@ function symmetry(loops,axis,center,tolerance){
     return segments.some(([a,b])=>segmentDistance(mirror,a,b)<=tolerance);
   });
 }
-function coordinates(geometry,outer,axis,lo,hi,epsilon){
+function coordinates(geometry,outer,axis,lo,hi,epsilon,toLocal){
   const nominal=geometry.outer.map(segment=>{
     if(segment.a)return segment.a;
     if(Math.abs(segment.end-segment.start)>=2*Math.PI-1e-9)return null;
     return [segment.x+segment.rx*Math.cos(segment.start),segment.y+segment.ry*Math.sin(segment.start)];
-  }).filter(Boolean);
+  }).filter(Boolean).map(toLocal);
   const cad=[];
   for(const [i,p] of outer.entries()){
     if(p[axis]<=lo+epsilon||p[axis]>=hi-epsilon||!nominal.some(v=>distance(v,p)<=epsilon))continue;
@@ -71,16 +71,27 @@ function coordinates(geometry,outer,axis,lo,hi,epsilon){
 }
 
 export function cutCandidates(geometry,settings){
-  const loops=discretize(geometry,settings.size,settings.tolerance,settings.curvature);
+  // A single round face is already meshed by the conforming ring solver.
+  if(!geometry.holes.length&&geometry.outer.length===1&&['arc','ellipse'].includes(geometry.outer[0].type))return [];
+  const direction=cadDirection(geometry),rotated=Math.abs(direction)>1e-8;
+  const c=Math.cos(direction),s=Math.sin(direction);
+  const toLocal=rotated?([x,y])=>[x*c+y*s,y*c-x*s]:p=>p;
+  const points=new Map();
+  const toWorld=p=>{
+    if(!rotated)return p;
+    if(!points.has(p))points.set(p,[p[0]*c-p[1]*s,p[0]*s+p[1]*c]);
+    return points.get(p);
+  };
+  const loops=meshLoops(geometry,settings).map(loop=>loop.map(toLocal));
   const [outer,...holes]=loops;
   const bounds=[0,1].map(axis=>[Math.min(...outer.map(p=>p[axis])),Math.max(...outer.map(p=>p[axis]))]);
   const span=bounds.map(([lo,hi])=>hi-lo),scale=Math.max(...span),domain=regionArea(loops),epsilon=scale*1e-8;
   const candidates=[];
-  const maxSegments=Math.max(1,Math.min(4,settings.maxCutSegments??3));
+  const maxSegments=Math.max(1,Math.min(12,settings.maxCutSegments??6));
   for(let axis=0;axis<2;axis++){
     const [lo,hi]=bounds[axis],center=(lo+hi)/2;
-    const cad=coordinates(geometry,outer,axis,lo,hi,epsilon);
-    const symmetric=symmetry(loops,axis,center,Math.max(epsilon,settings.tolerance*.65));
+    const cad=coordinates(geometry,outer,axis,lo,hi,epsilon,toLocal);
+    const symmetric=symmetry(loops,axis,center,Math.max(epsilon,meshTolerance(settings)*.65));
     const lines=[...(symmetric?[{axis,position:center,source:'대칭축',priority:2}]:[]),...cad,
       ...[.31,.5,.69].map(t=>({axis,position:lo+span[axis]*t,source:'비율',priority:0}))];
     const valid=[];
@@ -95,14 +106,22 @@ export function cutCandidates(geometry,settings){
       const length=segments.reduce((sum,[a,b])=>sum+distance(a,b),0);
       const fraction=(lines.reduce((sum,line)=>sum+line.position,0)/lines.length-lo)/span[axis];
       const priority=lines.reduce((sum,line)=>sum+line.priority,0)/lines.length;
+      const orthogonality=regions.reduce((sum,[outer])=>{
+        const sides=edges(outer);
+        const perimeter=sides.reduce((length,[a,b])=>length+distance(a,b),0);
+        return sum+sides.reduce((length,[a,b])=>{
+          const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+          return length+distance(a,b)*Math.abs(Math.cos(2*angle));
+        },0)/perimeter;
+      },0)/regions.length;
       const features=[1,span[0]/scale,span[1]/scale,holes.length/16,axis,fraction,balance,length/scale,
         Math.min(settings.size/scale,2),Math.min(1,outer.length/130),geometry.level/4,segments.length/3,
         Number(lines.some(line=>line.source==='CAD 점')),Number(lines.some(line=>line.source==='대칭축'))];
       const sources=[...new Set(lines.map(line=>line.source))].join('·');
       const positions=lines.map(line=>line.position).sort((a,b)=>a-b).map(position=>Math.round(100*(position-lo)/span[axis])+'%').join(' / ');
       candidates.push({valid:true,features,regions,segments,sources,anchors:lines.flatMap(line=>line.anchor?[line.anchor]:[]),
-        label:(axis?'가로':'세로')+' 절단 '+positions+' · '+sources,
-        score:.24*balance-length/(scale*segments.length)+.10*priority+.17*Math.min(2,segments.length-1)});
+        label:(rotated?'CAD ':'')+(axis?'가로':'세로')+' 절단 '+positions+' · '+sources,
+        score:.35*balance-length/(scale*segments.length)+.10*priority+.14*Math.min(2,segments.length-1)+.25*orthogonality});
     }
     for(const {line,split} of valid)add(split.regions,[split.segment],[line]);
     function extend(regions,segments,line){
@@ -115,17 +134,22 @@ export function cutCandidates(geometry,settings){
       if(nextSegments.length===segments.length||nextSegments.length>maxSegments)return null;
       return {regions:nextRegions,segments:nextSegments};
     }
-    for(let i=0;i<valid.length;i++)for(let j=i+1;j<valid.length&&maxSegments>=2;j++){
-      const {line:first,split}=valid[i],{line:second}=valid[j];
+    const seeds=valid.slice(0,10);
+    for(let i=0;i<seeds.length;i++)for(let j=i+1;j<seeds.length&&maxSegments>=2;j++){
+      const {line:first,split}=seeds[i],{line:second}=seeds[j];
       if(Math.abs(first.position-second.position)<settings.minSize)continue;
       const pair=extend(split.regions,[split.segment],second);
       if(!pair)continue;
       add(pair.regions,pair.segments,[first,second]);
-      for(let k=j+1;k<valid.length&&pair.segments.length<maxSegments;k++){
-        const {line:third}=valid[k];
-        if([first,second].some(line=>Math.abs(line.position-third.position)<settings.minSize))continue;
-        const triple=extend(pair.regions,pair.segments,third);
-        if(triple)add(triple.regions,triple.segments,[first,second,third]);
+      let expanded=pair;
+      const selected=[first,second];
+      for(let k=j+1;k<seeds.length&&expanded.segments.length<maxSegments;k++){
+        const {line}=seeds[k];
+        if(selected.some(chosen=>Math.abs(chosen.position-line.position)<Math.max(settings.minSize,settings.size*.75)))continue;
+        const next=extend(expanded.regions,expanded.segments,line);
+        if(!next)continue;
+        expanded=next;selected.push(line);
+        add(expanded.regions,expanded.segments,[...selected]);
       }
     }
   }
@@ -137,5 +161,6 @@ export function cutCandidates(geometry,settings){
     if(plan)ordered.push(plan);
   }
   ordered.push(...candidates.filter(p=>!ordered.includes(p)));
-  return ordered.slice(0,8);
+  return ordered.slice(0,8).map(plan=>({...plan,segments:plan.segments.map(segment=>segment.map(toWorld)),
+    anchors:plan.anchors.map(toWorld),regions:plan.regions.map(region=>region.map(loop=>loop.map(toWorld)))}));
 }

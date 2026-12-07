@@ -6,7 +6,7 @@
   <meta name="description" content="2D CAD 쿼드 메쉬 생성과 DQN 학습을 관찰하는 My Desk 실험실">
   <title>RL Mesh Studio | My Desk</title>
   <link rel="stylesheet" href="style.css?v=update69">
-  <link rel="stylesheet" href="rl-mesh/studio.css?v=multicut7">
+  <link rel="stylesheet" href="rl-mesh/studio.css?v=globalsize8">
 </head>
 <body data-page="rl-mesh-studio">
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -26,7 +26,7 @@
     <section class="mesh-controls" aria-label="프로그램 제어">
       <div class="mesh-toolbar">
         <button id="library-button" class="mesh-geometry" type="button"><svg viewBox="0 0 36 28" aria-hidden="true"><path id="selected-preview" fill-rule="evenodd"/></svg><span><small>CAD 형상</small><strong id="geometry-name">Filleted L-Shape</strong></span><span aria-hidden="true">▾</span></button>
-        <label>목표 Mesh Size <input id="size" type="number" min="1" max="60" step=".5" value="12"></label>
+        <label>Global Size <input id="size" type="number" min="1" max="60" step=".5" value="12"></label>
         <label>생성 속도 <select id="speed"><option>Slow</option><option selected>Normal</option><option>Fast</option><option>Maximum</option></select></label>
         <button id="generate" class="mesh-primary" type="button"><strong>강화학습 기반 메쉬 생성</strong><small>CAD 절단선 → Quad 생성 → 노드 일괄 조정</small></button>
       </div>
@@ -68,7 +68,7 @@
       </details>
     </div>
     <footer class="mesh-status"><span id="status" role="status">강화학습 기반 메쉬 생성을 누르면 최적화와 검증까지 한 번에 실행됩니다.</span><span id="storage-status"></span></footer>
-    <details class="mesh-results" id="cut-results" hidden><summary>CAD 절단 시도 결과</summary><ol id="cut-trials"></ol></details>
+    <details class="mesh-results" id="cut-results" hidden><summary>CAD 분할 결과</summary><ol id="cut-trials"></ol></details>
     <section class="mesh-results" id="benchmark-results" hidden>
       <h2>Benchmark</h2><p id="benchmark-note"></p><div class="mesh-table"><table><thead><tr><th>Policy</th><th>성공률</th><th>Coverage</th><th>평균 / 최소 Jacobian</th><th>평균 Quad 수</th><th>평균 시간</th><th>평균 Reward</th></tr></thead><tbody id="benchmark-body"></tbody></table></div>
       <details><summary>형상별 결과</summary><ul id="benchmark-cases"></ul></details>
@@ -99,6 +99,6 @@
 </dialog>
 <dialog class="mesh-dialog mesh-export" id="export-dialog"><div class="mesh-dialog-head"><h2>Export Mesh</h2><button data-close="export-dialog" aria-label="닫기">×</button></div><form id="export-form"><label>파일 형식 <select id="format"><option value="inp">Abaqus INP</option><option value="json">JSON</option><option value="csv">CSV</option><option value="svg">SVG</option></select></label><label id="element-label">Abaqus Element Type <select id="element-type"><option>CPS4</option><option>CPE4</option><option>S4</option></select></label><button class="mesh-primary">다운로드</button></form></dialog>
 <script src="shell.js?v=rl-mesh1"></script>
-<script type="module" src="rl-mesh/studio.mjs?v=multicut7"></script>
+<script type="module" src="rl-mesh/studio.mjs?v=globalsize8"></script>
 </body>
 </html>

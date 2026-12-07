@@ -1,7 +1,7 @@
-import {cutCandidates} from './cuts.mjs?v=multicut7';
+import {cutCandidates} from './cuts.mjs?v=globalsize8';
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs?v=multicut7';
-import {DQN,baseline,observation} from './agent.mjs?v=multicut7';
+import {MeshEnvironment} from './mesh.mjs?v=globalsize8';
+import {DQN,baseline,observation} from './agent.mjs?v=globalsize8';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -107,39 +107,28 @@ function meetsTarget(result){
 async function fitWithCuts(data,job,agent){
   const {settings,geometry}=data,index=(data.completed||0)+1;
   const cutter=new DQN({...settings,seed:(settings.seed+137)>>>0},data.cutCheckpoint);
-  const cuts=settings.cutting?cutCandidates(geometry,settings):[];
-  const limit=cuts.length?Math.max(1,Math.min(cuts.length,settings.cutAttempts)):1;
-  const remaining=new Set(cuts.keys()),trials=[];
-  let best=null,bestScore=-Infinity,fallback=null;
-  for(let attempt=1;attempt<=limit&&await ready(job);attempt++){
-    const state=observation(cuts.map((p,i)=>remaining.has(i)?p:null));
-    const prior=cuts.map(plan=>2*plan.score/(1+cutter.updates/16));
-    const choice=cuts.length?cutter.select(state,settings.epsilon,cutter.net,prior):-1;
-    if(cuts.length&&choice<0)break;
-    const plan=cuts[choice]??null,label=plan?.label??'절단선 없음 · 원형상 유지';
-    remaining.delete(choice);
-    publish('cut-attempt',{attempt,limit,label,cuts:plan?.segments??[],cutAnchors:plan?.anchors??[],regions:plan?.regions??null});
-    await sleep(job.speed<2?720:250);
-    if(!await ready(job))break;
-    const {frame,...result}=await episode(geometry,settings,job,agent,'DQN Fitting',index,true,plan,attempt);
-    if(frame)fallback={frame,result,attempt};
-    if(job.stopped)break;
-    const score=cutScore(result);
-    if(plan)cutter.learn(state,choice,score,observation([]),true,1);
-    trials.push({attempt,label,score,success:result.success,metrics:result.metrics,segments:plan?.segments.length??0});
-    publish('cut-trial',{trials});
-    if(result.success&&score>bestScore){best={frame,result,attempt,label};bestScore=score;}
-    if(meetsTarget(result))break;
+  const plans=settings.cutting?cutCandidates(geometry,settings):[];
+  const state=observation(plans);
+  const prior=plans.map(plan=>2*plan.score/(1+cutter.updates/16));
+  const choice=cutter.select(state,0,cutter.net,prior),plan=plans[choice]??null;
+  const label=plan?.label??'절단선 없음 · 원형상 유지';
+  publish('cut-attempt',{label,cuts:plan?.segments??[],cutAnchors:plan?.anchors??[],regions:plan?.regions??null});
+  await sleep(job.speed<2?720:250);
+  if(!await ready(job)){
+    publish('result',{result:{success:false,message:'사용자가 중지했습니다.'}});
+    return;
   }
-  const selected=job.stopped?null:best;
-  const final=selected??fallback;
-  if(final?.frame)publish('frame',{frame:final.frame,episode:index,elapsed:elapsed(job),attempt:final.attempt});
-  const result=job.stopped?{...final?.result,success:false,message:'사용자가 중지했습니다.'}:
-    selected?{...selected.result,cutLabel:selected.label,cutAttempt:selected.attempt,cutTrials:trials.length,qualityTarget:meetsTarget(selected.result)}:
-    {success:false,message:'검증을 통과한 메쉬를 만들지 못했습니다.',metrics:final?.result.metrics};
-  if(!job.stopped&&selected)publish('episode',{result,index,elapsed:elapsed(job)});
+  const {frame,...result}=await episode(geometry,settings,job,agent,'DQN Fitting',index,true,plan);
+  const score=cutScore(result);
+  if(plan&&!job.stopped)cutter.learn(state,choice,score,observation([]),true,1);
+  if(frame)publish('frame',{frame,episode:index,elapsed:elapsed(job)});
+  const completed={...result,cutLabel:label,qualityTarget:meetsTarget(result)};
+  if(!job.stopped){
+    publish('cut-trial',{trials:[{label,score,success:result.success,metrics:result.metrics,segments:plan?.segments.length??0}]});
+    if(result.success)publish('episode',{result:completed,index,elapsed:elapsed(job)});
+  }
   publish('checkpoint',{checkpoint:agent.checkpoint(),cutCheckpoint:cutter.checkpoint()});
-  publish('result',{result});
+  publish('result',{result:completed});
 }
 async function run(data,job){
   const {settings,geometry,mode,checkpoint,scope}=data;

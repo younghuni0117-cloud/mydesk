@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {library,randomGeometry,discretize,validateLoops,area,contains} from '../rl-mesh/geometry.mjs';
+import {library,randomGeometry,discretize,meshLoops,meshTolerance,distance,validateLoops,area,contains} from '../rl-mesh/geometry.mjs';
 import {defaults,MeshEnvironment,quality} from '../rl-mesh/mesh.mjs';
 import {baseline,DQN,observation,validateCheckpoint} from '../rl-mesh/agent.mjs';
 import {serialize} from '../rl-mesh/export.mjs';
@@ -153,7 +153,7 @@ test('curved CAD uses conforming O-grids and reaches shape-specific quality floo
     assert.equal(env.structured,true,name);
     assert.ok(metrics.jac>=minAverage,name);
     assert.ok(metrics.aspect<=maxAspect,name);
-    assert.ok(metrics.boundaryError<=defaults.tolerance,name);
+    assert.ok(metrics.boundaryError<=meshTolerance(defaults),name);
   }
 });
 
@@ -172,7 +172,7 @@ test('fitting moves real interior nodes while keeping all CAD and hole boundary 
 });
 
 test('local remesh changes interior connectivity while preserving nodes, patch quality, and CAD boundaries',()=>{
-  const geometry=library.find(g=>g.name==='Filleted L-Shape');
+  const geometry=library.find(g=>g.name==='Multi Branch');
   const env=new MeshEnvironment(geometry,defaults);
   let candidates, applied=0;
   while((candidates=env.candidates()).length){
@@ -264,4 +264,30 @@ test('multiple CAD-point cuts and detected symmetry axes can constrain one confo
     assert.ok([...env.seamEdges].every(key=>env.edges.get(key)===2));
   }
   assert.ok(cutCandidates(geometry,{...defaults,maxCutSegments:1}).every(plan=>plan.segments.length===1));
+});
+
+test('curve segments are sampled at even lengths with fewer edges at a larger Global Size',()=>{
+  const circle=library.find(g=>g.name==='Circle');
+  const fine=meshLoops(circle,{...defaults,size:6})[0],coarse=meshLoops(circle,{...defaults,size:12})[0];
+  assert.ok(fine.length>coarse.length);
+  const chords=coarse.map((p,i)=>distance(p,coarse[(i+1)%coarse.length]));
+  assert.ok(Math.max(...chords)/Math.min(...chords)<1.01);
+  let error=0;
+  meshLoops(circle,{...defaults,size:12,autoTolerance:false,tolerance:.15},value=>{error=Math.max(error,value);});
+  assert.ok(error<=.15);
+});
+
+test('cut rectilinear mesh follows a rotated CAD local axis',async()=>{
+  const rotate=([x,y])=>[x*Math.cos(.35)-y*Math.sin(.35),x*Math.sin(.35)+y*Math.cos(.35)];
+  const original=library.find(g=>g.name==='Cross Shape');
+  const geometry={...original,outer:original.outer.map(segment=>({...segment,a:rotate(segment.a),b:rotate(segment.b)}))};
+  const {cutCandidates}=await import('../rl-mesh/cuts.mjs');
+  const cut=cutCandidates(geometry,defaults).find(plan=>plan.segments.length>=2);
+  assert.ok(cut);
+  const env=new MeshEnvironment(geometry,defaults,cut);
+  let c;while((c=env.candidates()).length)env.step(c[baseline(c)]);
+  const metrics=env.validate();
+  assert.ok(metrics.directionRate>.9999);
+  assert.ok(metrics.minJac>.9999);
+  assert.ok(env.seamEdges.size>0);
 });

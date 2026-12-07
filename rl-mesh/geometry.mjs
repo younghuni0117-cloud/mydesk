@@ -138,3 +138,58 @@ export function randomGeometry(seed,level){
   }
   throw Error('유효한 Random CAD를 생성하지 못했습니다.');
 }
+
+export function meshTolerance(settings){
+  return settings.autoTolerance===false?settings.tolerance:Math.max(.15,settings.size*.08);
+}
+
+// Boundary segments are sampled at equal arc lengths. The linear chord error is still bounded.
+export function meshLoops(geometry,settings,onChord){
+  const tolerance=meshTolerance(settings),target=Math.min(settings.size,settings.maxSize)*2;
+  return [geometry.outer,...geometry.holes].map((loop,index)=>{
+    const nodes=[];
+    for(const segment of loop){
+      if(segment.type==='line'){nodes.push(segment.a);continue;}
+      const samples=128,lengths=[0];
+      let previous=point(segment,0);
+      for(let i=1;i<=samples;i++){
+        const next=point(segment,i/samples);
+        lengths.push(lengths.at(-1)+distance(previous,next));previous=next;
+      }
+      const total=lengths.at(-1);
+      const minimum=distance(point(segment,0),point(segment,1))<1e-8?4:1;
+      let count=Math.min(4096,Math.max(minimum,Math.ceil(total/target)));
+      let parameters;
+      for(;;count++){
+        parameters=[0];let k=1;
+        for(let i=1;i<count;i++){
+          const s=total*i/count;
+          while(lengths[k]<s)k++;
+          parameters.push((k-1+(s-lengths[k-1])/(lengths[k]-lengths[k-1]))/samples);
+        }
+        parameters.push(1);
+        const errors=parameters.slice(1).map((end,i)=>{
+          const start=parameters[i],span=end-start;
+          if(segment.rx!==undefined)return Math.max(segment.rx,segment.ry)*((segment.end-segment.start)*span)**2/8;
+          const a=point(segment,start),b=point(segment,end);
+          return distance(point(segment,(start+end)/2),mix(a,b,.5));
+        });
+        if(errors.every(error=>error<=tolerance)||count>=4096){
+          for(const [i,error] of errors.entries()){nodes.push(point(segment,parameters[i]));onChord?.(error);}
+          break;
+        }
+      }
+    }
+    return (area(nodes)>0)===(index===0)?nodes:nodes.reverse();
+  });
+}
+
+export function cadDirection(geometry){
+  let x=0,y=0,total=0;
+  for(const segment of geometry.outer){
+    if(segment.type!=='line')continue;
+    const length=distance(segment.a,segment.b), angle=Math.atan2(segment.b[1]-segment.a[1],segment.b[0]-segment.a[0]);
+    x+=length**2*Math.cos(4*angle);y+=length**2*Math.sin(4*angle);total+=length**2;
+  }
+  return Math.hypot(x,y)>total*.12?Math.atan2(y,x)/4:0;
+}
