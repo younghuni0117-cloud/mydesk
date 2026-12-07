@@ -6,7 +6,7 @@
   <meta name="description" content="2D CAD 쿼드 메쉬 생성과 DQN 학습을 관찰하는 My Desk 실험실">
   <title>RL Mesh Studio | My Desk</title>
   <link rel="stylesheet" href="style.css?v=update69">
-  <link rel="stylesheet" href="rl-mesh/studio.css?v=square2">
+  <link rel="stylesheet" href="rl-mesh/studio.css?v=fit3">
 </head>
 <body data-page="rl-mesh-studio">
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -22,14 +22,13 @@
     <button class="mesh-theme" id="theme" type="button" aria-pressed="false">다크 모드</button>
   </header>
   <main id="main-content" class="mesh-studio">
-    <div class="mesh-heading"><div><p>강화학습 <span aria-hidden="true">/</span> Simulation</p><h1>RL Mesh Studio</h1></div><div id="policy" class="mesh-policy">규칙 기반 생성</div></div>
+    <div class="mesh-heading"><div><p>강화학습 <span aria-hidden="true">/</span> Simulation</p><h1>RL Mesh Studio</h1></div><div id="policy" class="mesh-policy">DQN</div></div>
     <section class="mesh-controls" aria-label="프로그램 제어">
       <div class="mesh-toolbar">
-        <button id="library-button" class="mesh-geometry" type="button"><svg viewBox="0 0 36 28" aria-hidden="true"><path id="selected-preview" fill-rule="evenodd"/></svg><span><small>CAD 형상</small><strong id="geometry-name">Rectangle</strong></span><span aria-hidden="true">▾</span></button>
+        <button id="library-button" class="mesh-geometry" type="button"><svg viewBox="0 0 36 28" aria-hidden="true"><path id="selected-preview" fill-rule="evenodd"/></svg><span><small>CAD 형상</small><strong id="geometry-name">Circular Hole Plate</strong></span><span aria-hidden="true">▾</span></button>
         <label>목표 Mesh Size <input id="size" type="number" min="1" max="60" step=".5" value="12"></label>
         <label>생성 속도 <select id="speed"><option>Slow</option><option selected>Normal</option><option>Fast</option><option>Maximum</option></select></label>
-        <button id="generate" class="mesh-primary" type="button"><strong>메쉬 생성</strong><small>선택 CAD 1회 · 결과 내보내기</small></button>
-        <button id="train" type="button"><strong>AI 학습 시작</strong><small>여러 회 반복 · 모델 업데이트</small></button>
+        <button id="generate" class="mesh-primary" type="button"><strong>강화학습 기반 메쉬 생성</strong><small>요소 생성 → 노드 최적화 → 검증</small></button>
       </div>
       <div class="mesh-toolbar mesh-secondary">
         <button id="pause" type="button" disabled>Pause</button><button id="stop" type="button" disabled>Stop</button>
@@ -43,7 +42,7 @@
     <div class="mesh-workarea">
       <section class="mesh-viewport" id="viewport" aria-label="Mesh Viewport">
         <div class="mesh-viewbar">
-          <strong>Mesh Viewport</strong>
+          <strong>Mesh Viewport</strong><span id="fit-stage" class="mesh-fit-stage">CAD 선택</span>
           <label class="mesh-sr" for="view-mode">보기 모드</label>
           <select id="view-mode"><option value="filled">Filled Mesh</option><option value="cad">CAD Only</option><option value="wire">Wireframe</option><option value="nodes">Node View</option><option value="front">Meshing Front View</option><option value="jac">Scaled Jacobian Contour</option><option value="aspect">Aspect Ratio Contour</option><option value="angle">Angle Quality Contour</option></select>
           <button id="fit" type="button">Fit View</button>
@@ -68,7 +67,7 @@
         </div>
       </details>
     </div>
-    <footer class="mesh-status"><span id="status" role="status">CAD 형상을 선택하고 Generate Mesh를 누르세요.</span><span id="storage-status"></span></footer>
+    <footer class="mesh-status"><span id="status" role="status">강화학습 기반 메쉬 생성을 누르면 최적화와 검증까지 한 번에 실행됩니다.</span><span id="storage-status"></span></footer>
     <section class="mesh-results" id="benchmark-results" hidden>
       <h2>Benchmark</h2><p id="benchmark-note"></p><div class="mesh-table"><table><thead><tr><th>Policy</th><th>성공률</th><th>Coverage</th><th>평균 / 최소 Jacobian</th><th>평균 Quad 수</th><th>평균 시간</th><th>평균 Reward</th></tr></thead><tbody id="benchmark-body"></tbody></table></div>
       <details><summary>형상별 결과</summary><ul id="benchmark-cases"></ul></details>
@@ -94,11 +93,11 @@
       <label>Random CAD 복잡도 <select id="random-level"><option value="1">Easy</option><option value="2">Normal</option><option value="3">Hard</option><option value="4">Extreme</option></select></label>
       <label>Benchmark 대상 <select id="benchmark-scope"><option value="selected">선택 형상</option><option value="random">별도 Random CAD 4종</option><option value="all">전체 라이브러리</option></select></label>
     </div></details>
-    <p id="settings-error" role="alert"></p><button class="mesh-primary">적용</button>
+    <p id="settings-error" role="alert"></p><button class="mesh-primary">적용</button> <button type="submit" id="train">적용 후 반복 학습</button>
   </form>
 </dialog>
 <dialog class="mesh-dialog mesh-export" id="export-dialog"><div class="mesh-dialog-head"><h2>Export Mesh</h2><button data-close="export-dialog" aria-label="닫기">×</button></div><form id="export-form"><label>파일 형식 <select id="format"><option value="inp">Abaqus INP</option><option value="json">JSON</option><option value="csv">CSV</option><option value="svg">SVG</option></select></label><label id="element-label">Abaqus Element Type <select id="element-type"><option>CPS4</option><option>CPE4</option><option>S4</option></select></label><button class="mesh-primary">다운로드</button></form></dialog>
 <script src="shell.js?v=rl-mesh1"></script>
-<script type="module" src="rl-mesh/studio.mjs?v=square2"></script>
+<script type="module" src="rl-mesh/studio.mjs?v=fit3"></script>
 </body>
 </html>

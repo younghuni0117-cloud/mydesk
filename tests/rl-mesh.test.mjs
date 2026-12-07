@@ -156,3 +156,17 @@ test('curved CAD uses conforming O-grids and reaches shape-specific quality floo
     assert.ok(metrics.boundaryError<=defaults.tolerance,name);
   }
 });
+
+test('fitting moves real interior nodes while keeping all CAD and hole boundary coordinates fixed',()=>{
+  const geometry=library.find(g=>g.name==='Circular Hole Plate');
+  const initial=run(geometry,{...defaults,smoothing:0}).metrics;
+  const {env,metrics}=run(geometry);
+  assert.ok(metrics.movedNodes>20);
+  assert.ok(metrics.jac>initial.jac);
+  assert.ok(metrics.aspect<initial.aspect);
+  assert.ok(env.motion&&env.movedNodes.has(env.motion.node));
+  assert.notDeepEqual(env.motion.from,env.motion.to);
+  assert.deepEqual(env.points[env.motion.node],env.motion.to);
+  assert.ok([...env.movedNodes].every(node=>!env.boundary.has(node)));
+  assert.ok(Math.abs(metrics.coverage-1)<1e-8);
+});

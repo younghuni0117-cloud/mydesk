@@ -228,6 +228,7 @@ export class MeshEnvironment {
     const {points,patches,boundary,domain,structured}=grid;
     if(grid.loops){this.loops=grid.loops;this.boundaryError=grid.boundaryError;}
     this.points=points;this.regions=patches;this.domain=domain;this.structured=structured;
+    this.fixedGrid=structured&&!grid.loops;this.movedNodes=new Set();
     this.quads=[];this.boundary=new Set();this.boundaryEdges=new Set();this.front=new Set();this.edges=new Map();
     this.patches=[];this.rejected=new Map();this.mids=new Map();this.pending=new Set(patches.keys());this.ready=new Set();this.neighbors=new Map();
     this.covered=0;this.steps=0;this.reward=0;this.backtracks=0;this.latest=[];this.smoothPass=0;
@@ -300,7 +301,7 @@ export class MeshEnvironment {
     });
   }
   smoothingCandidates(){
-    if(this.structured||this.smoothPass>=this.settings.smoothing)return [];
+    if(this.fixedGrid||this.smoothPass>=this.settings.smoothing)return [];
     while(this.smoothPass<this.settings.smoothing){
       if(!this.smoothQueue)this.smoothQueue=this.points.keys();
       for(const id of this.smoothQueue){
@@ -310,7 +311,9 @@ export class MeshEnvironment {
         for(const q of quads){const i=q.indexOf(id);neighbors.add(q[(i+1)%4]);neighbors.add(q[(i+3)%4]);}
         const center=mean([...neighbors].map(i=>this.points[i]));
         const before=quads.map(q=>quality(q.map(i=>this.points[i])));
-        const worst=Math.min(...before.map(q=>q.jac)),beforeFit=Math.min(...before.map(squareFit));
+        const worst=Math.min(...before.map(q=>q.jac));
+        const fit=values=>.65*Math.min(...values.map(squareFit))+.35*values.reduce((sum,q)=>sum+squareFit(q),0)/values.length;
+        const beforeFit=fit(before);
         const moves=[0,.25,.5,.85].map(t=>{
           const position=mix(original,center,t);
           const cells=quads.map(q=>q.map(i=>i===id?position:this.points[i]));
@@ -318,8 +321,8 @@ export class MeshEnvironment {
           const aspect=Math.max(...values.map(q=>q.aspect));
           const angle=Math.min(...values.map(q=>Math.min(q.minAngle,180-q.maxAngle)))/90;
           const delta=jac-worst;
-          const improvement=Math.min(...values.map(squareFit))-beforeFit+.25*delta;
-          return {move:id,position,cells,valid:jac>1e-8&&improvement>=-1e-8,score:improvement,jac,angle,aspect,delta,
+          const improvement=fit(values)-beforeFit+.25*delta;
+          return {move:id,position,cells,valid:jac>=worst-1e-9&&improvement>1e-7,score:improvement,jac,angle,aspect,delta,
             features:[jac,1/aspect,angle,scoreDistance(original,position,this.settings.size),position[0]/this.extent,position[1]/this.extent,0,0,1,0,delta,1,0,0]};
         });
         if(moves.slice(1).some(m=>m.valid&&m.score>1e-7)) return moves;
@@ -361,8 +364,10 @@ export class MeshEnvironment {
     const {id,move,position}=action;
     const coverage=this.covered/this.domain;
     if(!action.valid)throw Error('유효하지 않은 후보입니다.');
-    this.latest=[];this.removed=undefined;
+    this.latest=[];this.removed=undefined;this.motion=undefined;
     if(move!==undefined){
+      this.motion={node:move,from:this.points[move],to:position};
+      this.movedNodes.add(move);
       this.points[move]=position;
       this.latest=[...this.adjacency[move]];
       this.highlight=position;
@@ -417,7 +422,7 @@ export class MeshEnvironment {
     }
     const n=values.length||1;
     return {coverage:Math.min(1,Math.max(0,meshArea/this.domain)),nodeCount,count:values.length,quadRate:values.length?1:0,
-      nearSquareRate:nearSquare/n,meshArea,boundaryError:this.boundaryError,jac:jac/n,minJac:values.length?minJac:0,maxJac,aspect:aspect/n,minAspect:values.length?minAspect:0,maxAspect,
+      nearSquareRate:nearSquare/n,movedNodes:this.movedNodes.size,meshArea,boundaryError:this.boundaryError,jac:jac/n,minJac:values.length?minJac:0,maxJac,aspect:aspect/n,minAspect:values.length?minAspect:0,maxAspect,
       minAngle:values.length?minAngle:0,maxAngle,bad,folded,distribution};
   }
   validate(){
@@ -445,8 +450,8 @@ export class MeshEnvironment {
   }
   snapshot(candidates=[]){
     return {points:this.points,quads:this.quads,boundary:[...this.boundary],front:[...this.front].map(k=>k.split(':').map(Number)),
-      loops:this.loops,latest:this.latest,removed:this.removed,highlight:this.highlight,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
-      step:this.steps,reward:this.reward,phase:this.removed?'Backtracking':this.pending.size?'Meshing Front':'Node Smoothing'};
+      loops:this.loops,latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
+      step:this.steps,reward:this.reward,phase:this.removed?'요소 재배치':this.pending.size?'1/3 요소 생성':'2/3 노드 이동·최적화'};
   }
 }
 const scoreDistance=(a,b,size)=>distance(a,b)/size;

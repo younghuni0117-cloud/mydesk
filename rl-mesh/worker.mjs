@@ -1,6 +1,6 @@
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs?v=square2';
-import {DQN,baseline,observation} from './agent.mjs?v=square2';
+import {MeshEnvironment} from './mesh.mjs?v=fit3';
+import {DQN,baseline,observation} from './agent.mjs?v=fit3';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -27,6 +27,7 @@ async function ready(job){
 }
 async function episode(geometry,settings,job,agent,policy,index,visual){
   const started=performance.now();
+  const learning=policy==='DQN Training'||policy==='DQN Fitting';
   let env,candidates=[],message='';
   const snap=()=>publish('frame',{frame:env.snapshot(candidates),episode:index,elapsed:elapsed(job),policy});
   try{
@@ -36,7 +37,7 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
     let last=performance.now(), batch=0;
     while(candidates.length&&env.steps<settings.maxSteps){
       if(!await ready(job))break;
-      const choose=()=>policy==='Baseline'?baseline(candidates):agent.select(observation(candidates),policy==='DQN Training'?settings.epsilon:0,policy==='Initial DQN'?agent.initial:agent.net);
+      const choose=()=>policy==='Baseline'?baseline(candidates):agent.select(observation(candidates),learning?settings.epsilon:0,policy==='Initial DQN'?agent.initial:agent.net);
       let choice=choose();
       while(choice<0&&env.backtracks<settings.backtracks&&env.rollback()){
         if(visual){snap();await sleep(70);}
@@ -46,7 +47,7 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
       if(choice<0)throw Error('현재 Front에서 유효한 Quad 후보가 없습니다.');
       const reward=env.step(candidates[choice]);
       const next=env.candidates();
-      if(policy==='DQN Training'){
+      if(learning){
         const terminal=!next.length||env.steps>=settings.maxSteps;
         const penalty=terminal&&env.pending.size?settings.penaltyWeight:0;
         env.reward-=penalty;
@@ -54,8 +55,8 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
       }
       candidates=next;
       batch++;
-      const now=performance.now(),delay=[100,25,8,0][job.speed]??25;
-      const frameSteps=[1,3,12,80][job.speed]??3;
+      const now=performance.now(),delay=env.motion?([150,75,8,0][job.speed]??75):([100,25,8,0][job.speed]??25);
+      const frameSteps=env.motion?([1,1,5,25][job.speed]??1):([1,3,12,80][job.speed]??3);
       if(visual && (batch>=frameSteps||now-last>70||!next.length)){
         snap();last=performance.now();
         await sleep(delay);batch=0;
@@ -67,11 +68,12 @@ async function episode(geometry,settings,job,agent,policy,index,visual){
     if(job.stopped)message='사용자가 중지했습니다.';
     else if(candidates.length&&env.pending.size)message='Maximum Step에 도달했습니다. 미생성 영역이 남았습니다.';
     else {
+      if(visual)publish('stage',{phase:'3/3 경계·요소 검증'});
       env.validate();
       if(candidates.length)message='메쉬 검증 완료 · Maximum Step에서 Smoothing 종료';
     }
   }catch(error){message=error.message;}
-  if(visual&&env)snap();
+  if(visual&&env&&(!env.quads.length||job.stopped||message))snap();
   const success=!!env&&!env.pending.size&&!job.stopped&&(!message||message.startsWith('메쉬 검증 완료'));
   return {geometry:geometry.name,policy,success,message:message||'메쉬 검증 완료',metrics:env?.metrics(),step:env?.steps||0,reward:env?.reward||0,time:(performance.now()-started)/1000};
 }
@@ -89,7 +91,10 @@ async function run(data,job){
   const {settings,geometry,mode,checkpoint,scope}=data;
   const agent=new DQN(settings,checkpoint);
   if(mode==='generation'){
-    const result=await episode(geometry,settings,job,agent,agent.updates?'DQN Inference':'Baseline',1,true);
+    const index=(data.completed||0)+1;
+    const result=await episode(geometry,settings,job,agent,'DQN Fitting',index,true);
+    if(!job.stopped)publish('episode',{result,index,elapsed:elapsed(job)});
+    publish('checkpoint',{checkpoint:agent.checkpoint()});
     publish('result',{result});return;
   }
   if(mode==='benchmark'){

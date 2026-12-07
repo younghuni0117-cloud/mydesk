@@ -1,8 +1,8 @@
 import {library,discretize,randomGeometry} from './geometry.mjs';
-import {defaults} from './mesh.mjs?v=square2';
-import {validateCheckpoint} from './agent.mjs?v=square2';
-import {Viewport,previewPath,chart} from './view.mjs';
-import {restore,persist} from './storage.mjs?v=square2';
+import {defaults} from './mesh.mjs?v=fit3';
+import {validateCheckpoint} from './agent.mjs?v=fit3';
+import {Viewport,previewPath,chart} from './view.mjs?v=fit3';
+import {restore,persist} from './storage.mjs?v=fit3';
 import {serialize,download} from './export.mjs';
 import {parseDXF,validateGeometry} from './import.mjs';
 
@@ -34,8 +34,8 @@ for(const [group,items] of Object.entries(fields))for(const [key,title,min,max,s
 }
 const dataFields=Object.values(fields).flat();
 const viewport=new Viewport(by('canvas'),by('contour'));
-const worker=new Worker(new URL('./worker.mjs?v=square2',import.meta.url),{type:'module'});
-let settings={...defaults},geometry=library[0],frame=null,exportFrame=null;
+const worker=new Worker(new URL('./worker.mjs?v=fit3',import.meta.url),{type:'module'});
+let settings={...defaults},geometry=library.find(item=>item.name==='Circular Hole Plate'),frame=null,exportFrame=null;
 let checkpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
 const options=['scope','benchmark-scope','random-level','speed','view-mode'];
 const initialSettings={scope:'selected','benchmark-scope':'selected','random-level':'1',speed:1,'view-mode':'filled',visual:false,theme:''};
@@ -55,11 +55,11 @@ const number=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const percent=n=>number(n*100,1)+'%';
 function monitoring(){
   const m=frame?.metrics,c=m?.coverage??0;
-  by('coverage').textContent=percent(c);by('coverage-bar').value=c;by('phase').textContent=paused?'일시정지':phase;
+  by('coverage').textContent=percent(c);by('coverage-bar').value=c;by('phase').textContent=paused?'일시정지':phase;by('fit-stage').textContent=paused?'일시정지':phase;
   list(by('metrics'),[
     ['Nodes',m?.nodeCount??0],['Elements',m?.count??0],['Quad 비율',m?.count?percent(m.quadRate):'—'],
     ['정사각형에 가까운 비율',m?.count?percent(m.nearSquareRate):'—'],['평균 Aspect Ratio',number(m?.count?m.aspect:undefined)],['평균 Scaled Jacobian',number(m?.count?m.jac:undefined,3)],
-    ['최소 Scaled Jacobian',number(m?.count?m.minJac:undefined,3)],['품질 기준 미달',m?.bad??0],['Episode',episode],
+    ['최소 Scaled Jacobian',number(m?.count?m.minJac:undefined,3)],['이동한 노드',m?.movedNodes??0],['품질 기준 미달',m?.bad??0],['Episode',episode],
     ['Step',step],['Reward',number(reward)],['실행 시간',number(elapsed,1)+' s'],['DQN 업데이트',checkpoint?.updates??0]
   ]);
   list(by('ranges'),[['Jacobian 최소–최대',m?.count?number(m.minJac,3)+'–'+number(m.maxJac,3):'—'],['Aspect 최소–최대',m?.count?number(m.minAspect)+'–'+number(m.maxAspect):'—'],['각도 최소–최대',m?.count?number(m.minAngle,1)+'°–'+number(m.maxAngle,1)+'°':'—'],['반전 요소',m?.folded??0],['경계 오차 상한',number(m?.boundaryError,4)]]);
@@ -88,7 +88,7 @@ function updateGeometry(next,stored=null){
   by('selected-preview').setAttribute('d',previewPath(loops,36,28));
   viewport.setGeometry(loops,stored);monitoring();buttons();
 }
-function policy(id=checkpoint?.updates?'학습 모델로 생성':'규칙 기반 생성'){
+function policy(id='DQN'){
   by('policy').textContent=id;
 }
 function save(){
@@ -125,10 +125,10 @@ function start(nextMode){
   if(nextMode==='generation')exportFrame=null;
   if(nextMode!=='benchmark'){frame=null;viewport.setGeometry(preview(geometry));}
   mode=nextMode;paused=false;episode=step=reward=elapsed=0;
-  phase=nextMode==='generation'?'CAD 분석':nextMode==='training'?'DQN 학습':'Benchmark';
-  policy(nextMode==='training'?'AI 학습 중':nextMode==='benchmark'?'Benchmark':undefined);
+  phase=nextMode==='generation'?'CAD 경계 분석':nextMode==='training'?'DQN 학습':'Benchmark';
+  policy(nextMode==='training'?'DQN 반복 학습':nextMode==='benchmark'?'Benchmark':'DQN 최적화');
   status(nextMode==='training'?'메쉬 생성을 반복해 모델을 업데이트합니다.':nextMode==='generation'
-    ?(checkpoint?.updates?'학습 모델로 선택한 CAD의 메쉬를 생성합니다.':'규칙 기반으로 선택한 CAD의 메쉬를 생성합니다.')
+    ?'CAD 경계에 맞게 요소를 배치하고 내부 노드를 최적화합니다.'
     :phase+' 실행 중');
   buttons();monitoring();save();
   worker.postMessage({type:'run',mode,settings,geometry,checkpoint,completed,
@@ -152,12 +152,12 @@ function compare(rows,stopped){
     li.textContent=row.geometry+' · '+row.policy+' · '+(row.success?'성공':'실패')+' · '+percent(row.metrics?.coverage||0)+' · '+row.message;details.append(li);
   }
   by('benchmark-results').hidden=false;
-  by('benchmark-note').textContent=(stopped?'중지 · ':'')+rows.length+'회 실행'+(checkpoint?.updates?'':' · 학습 후 모델을 비교하려면 AI 학습 시작을 누르세요.');
+  by('benchmark-note').textContent=(stopped?'중지 · ':'')+rows.length+'회 실행'+(checkpoint?.updates?'':' · 메쉬를 한 번 생성하면 학습된 모델도 비교할 수 있습니다.');
 }
 worker.addEventListener('message',({data})=>{
   if(data.type==='frame'){
     frame=data.frame;
-    if(mode==='training'&&episode!==data.episode)viewport.setGeometry(frame.loops,frame);else viewport.setFrame(frame);
+    if(mode==='training'&&episode!==data.episode)viewport.setGeometry(frame.loops,frame);else viewport.setFrame(frame,preferences.speed<2);
     phase=frame.phase;step=frame.step;reward=frame.reward;
     episode=data.episode;elapsed=data.elapsed;monitoring();
   }else if(data.type==='progress'){
@@ -166,16 +166,20 @@ worker.addEventListener('message',({data})=>{
     const {result}=data;
     phase=result.success?'메쉬 완료':'생성 중단';
     if(result.success)exportFrame=frame;
-    status(result.message);monitoring();save();
+    const moved=result.metrics?.movedNodes??0;
+    status(result.success?result.message+(moved?' · 내부 노드 '+moved+'개 이동':' · 최적화할 내부 노드가 없습니다.'):result.message);
+    monitoring();save();
   }else if(data.type==='episode'){
     completed=data.index;episode=data.index;step=data.result.step;reward=data.result.reward;elapsed=data.elapsed;
-    if(!preferences.visual){
+    if(mode==='training'&&!preferences.visual){
       frame=data.result.metrics?{metrics:data.result.metrics}:null;
     }
     history.push({index:data.index,...data.result});
     if(history.length>1000)history.shift();
-    status(data.result.geometry+' · Episode '+episode+' · '+data.result.message);
+    if(mode==='training')status(data.result.geometry+' · Episode '+episode+' · '+data.result.message);
     charts();monitoring();
+  }else if(data.type==='stage'){
+    phase=data.phase;monitoring();
   }else if(data.type==='checkpoint'){
     checkpoint=data.checkpoint;save();monitoring();
   }else if(data.type==='benchmark'){
@@ -183,7 +187,7 @@ worker.addEventListener('message',({data})=>{
     status(phase);monitoring();
   }else if(data.type==='training-end'){
     elapsed=data.elapsed;phase=data.stopped?'학습 중지':'학습 완료';if(exportFrame){frame=exportFrame;viewport.setGeometry(preview(geometry),exportFrame);}
-    status(phase+' · 모델 업데이트 '+(checkpoint?.updates??0)+'회 · 결과물을 만들려면 메쉬 생성을 누르세요.');monitoring();
+    status(phase+' · 모델 업데이트 '+(checkpoint?.updates??0)+'회 · 결과물을 만들려면 강화학습 기반 메쉬 생성을 누르세요.');monitoring();
   }else if(data.type==='error'){
     phase='실행 실패';status(data.message);monitoring();
   }else if(data.type==='idle'){
@@ -192,7 +196,7 @@ worker.addEventListener('message',({data})=>{
 });
 worker.addEventListener('error',e=>{mode=null;paused=false;phase='Worker 오류';status(e.message||'연산 Worker를 시작할 수 없습니다.');buttons();monitoring();});
 const action=(id,fn)=>by(id).addEventListener('click',fn);
-action('generate',()=>start('generation'));action('train',()=>start('training'));action('benchmark',()=>start('benchmark'));
+action('generate',()=>start('generation'));action('benchmark',()=>start('benchmark'));
 action('pause',()=>{paused=!paused;worker.postMessage({type:paused?'pause':'resume'});buttons();monitoring();});
 action('stop',()=>{worker.postMessage({type:'stop'});status('현재 연산이 끝나면 중지합니다.');});
 action('reset-mesh',()=>{updateGeometry(geometry);status('메쉬를 초기화했습니다.');save();});
@@ -260,6 +264,7 @@ by('settings-form').addEventListener('submit',e=>{
     for(const key of ['scope','benchmark-scope','random-level'])preferences[key]=by(key).value;
     preferences.visual=by('visual').checked;
     by('settings-dialog').close();save();
+    if(e.submitter?.id==='train')start('training');
   }catch(error){by('settings-error').textContent=error.message;}
 });
 by('size').addEventListener('change',()=>{try{settings=settingsFromControls();save();}catch(error){status(error.message);}});
