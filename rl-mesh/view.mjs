@@ -1,4 +1,3 @@
-import {mix} from './geometry.mjs';
 import {quality} from './mesh.mjs';
 
 export function previewPath(loops,w,h){
@@ -47,19 +46,7 @@ export class Viewport {
   setGeometry(loops,frame=null){
     this.loops=loops;this.dimensions=bounds(loops);this.setFrame(frame);this.fit();
   }
-  setFrame(frame,animate=false){
-    cancelAnimationFrame(this.animationId);
-    this.frame=frame;this.interpolated=null;
-    if(!frame?.motion||!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){this.draw();return;}
-    const {node,from,to}=frame.motion,start=performance.now();
-    const advance=now=>{
-      const t=Math.min(1,Math.max(0,(now-start)/68));
-      this.interpolated=t<1?{node,position:mix(from,to,t)}:null;
-      this.draw();
-      if(t<1)this.animationId=requestAnimationFrame(advance);
-    };
-    advance(start);
-  }
+  setFrame(frame){this.frame=frame;this.draw();}
   setMode(mode){
     this.mode=mode;
     const info=contours[mode];
@@ -102,9 +89,9 @@ export class Viewport {
     ctx.fillStyle='#213446';ctx.fill('evenodd');
     if(frame&&mode!=='cad'){
       const contour=contours[mode],latest=new Set(frame.latest);
-      const point=id=>this.interpolated?.node===id?this.interpolated.position:frame.points[id];
+      const point=id=>frame.points[id];
       for(const [i,ids] of frame.quads.entries()){
-        const points=ids.map(point),q=quality(points),active=latest.has(i);
+        const points=ids.map(point),q=quality(points),active=!frame.smoothBatch&&!frame.motion&&!frame.reconnection&&latest.has(i);
         ctx.beginPath();trace(points);ctx.lineWidth=active&&!contour?1.4:.65;
         if(mode==='filled'||contour){
           ctx.fillStyle=contour?contour.value(q):active?'#6f5b37':q.bad?'#563744':'#164d55';
@@ -141,16 +128,14 @@ export class Viewport {
         ctx.setLineDash([5,4]);ctx.beginPath();ctx.strokeStyle='#f8767f';ctx.lineWidth=2;trace(before,false);ctx.stroke();
         ctx.setLineDash([]);ctx.beginPath();ctx.strokeStyle='#8af6d2';ctx.lineWidth=2.5;trace(after,false);ctx.stroke();
       }
-      if(frame.motion){
-        const [x0,y0]=px(frame.motion.from),[x,y]=px(frame.motion.to),angle=Math.atan2(y-y0,x-x0);
-        ctx.strokeStyle='#ffe28c';ctx.lineWidth=2;ctx.beginPath();
-        ctx.moveTo(x0,y0);ctx.lineTo(x,y);
-        for(const d of [-.6,.6]){ctx.moveTo(x,y);ctx.lineTo(x-7*Math.cos(angle+d),y-7*Math.sin(angle+d));}
-        ctx.stroke();
-        ctx.beginPath();ctx.arc(x0,y0,2.5,0,Math.PI*2);ctx.stroke();
+      if(frame.highlight&&!frame.motion&&!frame.reconnection&&!contour){
+        const [x,y]=px(frame.highlight);ctx.fillStyle='#ffd575';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
       }
-      if(frame.highlight&&!contour){
-        const [x,y]=px(frame.motion?point(frame.motion.node):frame.highlight);ctx.fillStyle='#ffd575';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
+    }
+    if(frame?.regions){
+      for(const [i,region] of frame.regions.entries()){
+        ctx.beginPath();for(const loop of region)trace(loop);
+        ctx.fillStyle=i%2?'#392f57':'#293c58';ctx.fill('evenodd');
       }
     }
     if(frame?.cut){

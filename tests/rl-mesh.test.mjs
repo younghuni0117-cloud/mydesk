@@ -220,3 +220,26 @@ test('CAD cut partitions share conforming interior edges and preserve boundary a
     }
   }
 });
+
+test('each simultaneous smoothing batch moves several nodes without shared element conflicts',()=>{
+  const geometry=library.find(g=>g.name==='Circular Hole Plate');
+  const env=new MeshEnvironment(geometry,defaults);
+  let candidates,maxBatch=0;
+  while((candidates=env.candidates()).length){
+    if(candidates[0].move===undefined){env.step(candidates[baseline(candidates)]);continue;}
+    const batch=env.collectSmoothingBatch(candidates,32,baseline);
+    const visited=new Set();
+    for(const {candidates:options,choice} of batch){
+      const moving=options[choice].move;
+      assert.ok(!env.boundary.has(moving)&&!env.seamNodes.has(moving));
+      for(const quad of env.adjacency[moving]){
+        assert.ok(!visited.has(quad));
+        visited.add(quad);
+      }
+    }
+    for(const {candidates:options,choice} of batch)env.step(options[choice]);
+    maxBatch=Math.max(maxBatch,batch.length);
+  }
+  assert.ok(maxBatch>4);
+  assert.ok(Math.abs(env.validate().coverage-1)<1e-8);
+});

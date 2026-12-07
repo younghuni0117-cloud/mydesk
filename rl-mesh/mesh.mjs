@@ -334,11 +334,26 @@ export class MeshEnvironment {
       return choices;
     });
   }
-  smoothingCandidates(){
+  smoothNodeOrder(){
+    if(this.smoothOrder)return this.smoothOrder;
+    const groups=[],colors=new Map();
+    for(const [id,quads] of this.adjacency.entries()){
+      if(this.boundary.has(id)||this.seamNodes.has(id)||quads.length<2)continue;
+      const used=new Set(quads.flatMap(i=>this.quads[i].map(node=>colors.get(node))));
+      let color=0;
+      while(used.has(color))color++;
+      colors.set(id,color);
+      (groups[color]??=[]).push(id);
+    }
+    this.smoothOrder=groups.flat();
+    return this.smoothOrder;
+  }
+  smoothingCandidates(blocked=null){
     if(this.fixedGrid||this.smoothPass>=this.settings.smoothing)return [];
     while(this.smoothPass<this.settings.smoothing){
-      if(!this.smoothQueue)this.smoothQueue=this.points.keys();
-      for(const id of this.smoothQueue){
+      if(!this.smoothQueue)this.smoothQueue=this.smoothNodeOrder().values();
+      for(let id=this.smoothDeferred??this.smoothQueue.next().value;id!==undefined;id=this.smoothQueue.next().value){
+        this.smoothDeferred=undefined;
         if(this.boundary.has(id)||this.seamNodes.has(id)||this.adjacency[id].length<2)continue;
         const quads=this.adjacency[id].map(i=>this.quads[i]), original=this.points[id];
         const neighbors=new Set();
@@ -359,11 +374,29 @@ export class MeshEnvironment {
           return {move:id,position,cells,valid:jac>=worst-1e-9&&improvement>1e-7,score:improvement,jac,angle,aspect,delta,
             features:[jac,1/aspect,angle,scoreDistance(original,position,this.settings.size),position[0]/this.extent,position[1]/this.extent,0,0,1,0,delta,1,0,0]};
         });
-        if(moves.slice(1).some(m=>m.valid&&m.score>1e-7)) return moves;
+        if(!moves.some(m=>m.valid))continue;
+        if(blocked&&this.adjacency[id].some(quad=>blocked.has(quad))){
+          this.smoothDeferred=id;
+          return null;
+        }
+        return moves;
       }
       this.smoothPass++;this.smoothQueue=null;
+      if(blocked)return null;
     }
     return [];
+  }
+  collectSmoothingBatch(first,limit,select){
+    const blocked=new Set(),batch=[];
+    let candidates=first;
+    while(candidates&&batch.length<limit){
+      const choice=select(candidates);
+      if(choice<0)break;
+      batch.push({candidates,choice});
+      for(const quad of this.adjacency[candidates[choice].move])blocked.add(quad);
+      if(batch.length<limit)candidates=this.smoothingCandidates(blocked);
+    }
+    return batch;
   }
   remeshCandidates(){
     if(!this.settings.remesh||this.fixedGrid)return [];
@@ -547,7 +580,7 @@ export class MeshEnvironment {
   }
   snapshot(candidates=[]){
     return {points:this.points,quads:this.quads,boundary:[...this.boundary],front:[...this.front].map(k=>k.split(':').map(Number)),
-      loops:this.loops,cut:this.cut,cutEdges:[...this.seamEdges].map(k=>k.split(':').map(Number)),latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,reconnection:this.reconnection,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
+      loops:this.loops,cut:this.cut,cutEdges:[...this.seamEdges].map(k=>k.split(':').map(Number)),latest:this.latest,removed:this.removed,highlight:this.highlight,motion:this.motion,smoothBatch:this.smoothBatch??0,reconnection:this.reconnection,candidate:candidates.find(c=>c.valid)?.cells,metrics:this.metrics(),
       step:this.steps,reward:this.reward,phase:this.removed?'요소 재배치':this.pending.size?'1/4 요소 생성':this.reconnection?'3/4 국부 재메쉬':'2/4 노드 이동·최적화'};
   }
 }

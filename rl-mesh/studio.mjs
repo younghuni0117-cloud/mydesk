@@ -1,9 +1,9 @@
 import {library,discretize,randomGeometry} from './geometry.mjs';
-import {defaults} from './mesh.mjs?v=cut5';
-import {validateCheckpoint} from './agent.mjs?v=cut5';
-import {Viewport,previewPath,chart} from './view.mjs?v=cut5';
-import {restore,persist} from './storage.mjs?v=cut5';
-import {serialize,download} from './export.mjs?v=cut5';
+import {defaults} from './mesh.mjs?v=batch6';
+import {validateCheckpoint} from './agent.mjs?v=batch6';
+import {Viewport,previewPath,chart} from './view.mjs?v=batch6';
+import {restore,persist} from './storage.mjs?v=batch6';
+import {serialize,download} from './export.mjs?v=batch6';
 import {parseDXF,validateGeometry} from './import.mjs';
 
 const by=id=>document.getElementById(id);
@@ -34,8 +34,8 @@ for(const [group,items] of Object.entries(fields))for(const [key,title,min,max,s
 }
 const dataFields=Object.values(fields).flat();
 const viewport=new Viewport(by('canvas'),by('contour'));
-const worker=new Worker(new URL('./worker.mjs?v=cut5',import.meta.url),{type:'module'});
-let settings={...defaults},geometry=library.find(item=>item.name==='Circular Hole Plate'),frame=null,exportFrame=null;
+const worker=new Worker(new URL('./worker.mjs?v=batch6',import.meta.url),{type:'module'});
+let settings={...defaults},geometry=library.find(item=>item.name==='Filleted L-Shape'),frame=null,exportFrame=null;
 let checkpoint=null,cutCheckpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
 const options=['scope','benchmark-scope','random-level','speed','view-mode'];
 const initialSettings={scope:'selected','benchmark-scope':'selected','random-level':'1',speed:1,'view-mode':'filled',visual:false,theme:''};
@@ -158,8 +158,8 @@ function compare(rows,stopped){
 worker.addEventListener('message',({data})=>{
   if(data.type==='frame'){
     frame=data.frame;
-    if(mode==='training'&&episode!==data.episode)viewport.setGeometry(frame.loops,frame);else viewport.setFrame(frame,preferences.speed<2);
-    phase=frame.phase;step=frame.step;reward=frame.reward;
+    if(mode==='training'&&episode!==data.episode)viewport.setGeometry(frame.loops,frame);else viewport.setFrame(frame);
+    phase=frame.smoothBatch?'2/4 노드 일괄 조정 · '+frame.smoothBatch+'개':frame.phase;step=frame.step;reward=frame.reward;
     episode=data.episode;elapsed=data.elapsed;monitoring();
   }else if(data.type==='progress'){
     ({episode,step,reward,elapsed}=data);monitoring();
@@ -181,10 +181,10 @@ worker.addEventListener('message',({data})=>{
     if(mode==='training')status(data.result.geometry+' · Episode '+episode+' · '+data.result.message);
     charts();monitoring();
   }else if(data.type==='cut-attempt'){
-    phase='절단 비교 '+data.attempt+'/'+data.limit;
+    phase='CAD 절단선 준비 '+data.attempt+'/'+data.limit;
     frame=null;viewport.setGeometry(preview(geometry));
-    if(data.cut)viewport.setFrame({loops:preview(geometry),quads:[],boundary:[],latest:[],points:[],cut:data.cut});
-    status(data.label+' · 메쉬 작성 중');monitoring();
+    if(data.cut)viewport.setFrame({loops:preview(geometry),quads:[],boundary:[],latest:[],points:[],cut:data.cut,regions:data.regions});
+    status(data.cut?data.label+' · 이어서 분할 영역에 Quad를 생성합니다.':data.label);monitoring();
   }else if(data.type==='cut-trial'){
     by('cut-results').hidden=false;
     by('cut-trials').replaceChildren(...data.trials.map(trial=>{

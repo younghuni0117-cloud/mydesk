@@ -1,7 +1,7 @@
-import {cutCandidates} from './cuts.mjs?v=cut5';
+import {cutCandidates} from './cuts.mjs?v=batch6';
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs?v=cut5';
-import {DQN,baseline,observation} from './agent.mjs?v=cut5';
+import {MeshEnvironment} from './mesh.mjs?v=batch6';
+import {DQN,baseline,observation} from './agent.mjs?v=batch6';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -38,27 +38,34 @@ async function episode(geometry,settings,job,agent,policy,index,visual,cut=null,
     let last=performance.now(), batch=0;
     while(candidates.length&&env.steps<settings.maxSteps){
       if(!await ready(job))break;
-      const choose=()=>policy==='Baseline'?baseline(candidates):agent.select(observation(candidates),learning?settings.epsilon:0,policy==='Initial DQN'?agent.initial:agent.net);
-      let choice=choose();
-      while(choice<0&&env.backtracks<settings.backtracks&&env.rollback()){
+      const choose=options=>policy==='Baseline'?baseline(options):agent.select(observation(options),learning?settings.epsilon:0,policy==='Initial DQN'?agent.initial:agent.net);
+      let choice=candidates[0]?.move===undefined?choose(candidates):-1;
+      while(choice<0&&candidates[0]?.move===undefined&&env.backtracks<settings.backtracks&&env.rollback()){
         if(visual){snap();await sleep(70);}
         candidates=env.candidates();
-        choice=choose();
+        choice=choose(candidates);
       }
-      if(choice<0)throw Error('현재 Front에서 유효한 Quad 후보가 없습니다.');
-      const reward=env.step(candidates[choice]);
+      const smoothing=candidates[0]?.move!==undefined;
+      const actions=smoothing?env.collectSmoothingBatch(candidates,Math.min(32,settings.maxSteps-env.steps),choose):[{candidates,choice}];
+      if(!actions.length||actions.some(a=>a.choice<0))throw Error('현재 Front에서 유효한 Quad 후보가 없습니다.');
+      const transitions=actions.map(action=>({...action,reward:env.step(action.candidates[action.choice])}));
+      env.smoothBatch=smoothing?actions.length:0;
       const next=env.candidates();
       if(learning){
         const terminal=!next.length||env.steps>=settings.maxSteps;
         const penalty=terminal&&env.pending.size?settings.penaltyWeight:0;
         env.reward-=penalty;
-        agent.learn(observation(candidates),choice,reward-penalty,observation(next),terminal);
+        const nextState=observation(next);
+        for(const [i,{candidates:from,choice,reward}] of transitions.entries()){
+          const following=transitions[i+1];
+          agent.learn(observation(from),choice,reward-(following?0:penalty),following?observation(following.candidates):nextState,terminal&&!following);
+        }
       }
       candidates=next;
       batch++;
       const speed=attempt>1&&job.speed===1?2:job.speed;
-      const now=performance.now(),delay=(env.motion||env.reconnection)?([150,75,8,0][speed]??75):([100,25,8,0][speed]??25);
-      const frameSteps=(env.motion||env.reconnection)?([1,1,5,25][speed]??1):([1,3,12,80][speed]??3);
+      const now=performance.now(),delay=smoothing?([120,60,16,0][speed]??60):([100,25,8,0][speed]??25);
+      const frameSteps=smoothing?1:([1,3,12,80][speed]??3);
       if(visual && (batch>=frameSteps||now-last>70||!next.length)){
         snap();last=performance.now();
         await sleep(delay);batch=0;
@@ -100,26 +107,25 @@ function meetsTarget(result){
 async function fitWithCuts(data,job,agent){
   const {settings,geometry}=data,index=(data.completed||0)+1;
   const cutter=new DQN({...settings,seed:(settings.seed+137)>>>0},data.cutCheckpoint);
-  const plans=settings.cutting?cutCandidates(geometry,settings):[];
-  const limit=settings.cutting?Math.max(1,Math.min(5,settings.cutAttempts)):1;
-  const remaining=new Set(plans.keys()),trials=[];
+  const cuts=settings.cutting?cutCandidates(geometry,settings).filter(plan=>plan.ends):[];
+  const limit=cuts.length?Math.max(1,Math.min(cuts.length,settings.cutAttempts)):1;
+  const remaining=new Set(cuts.keys()),trials=[];
   let best=null,bestScore=-Infinity,fallback=null;
   for(let attempt=1;attempt<=limit&&await ready(job);attempt++){
-    if(!remaining.size&&attempt>1)break;
-    const state=observation(plans.map((p,i)=>remaining.has(i)?p:null));
-    // Keep an uncut reference on every run, then let the cut policy choose untried seams.
-    const prior=plans.map(plan=>2*plan.score/(1+cutter.updates/16));
-    const choice=attempt===1?0:cutter.select(state,settings.epsilon,cutter.net,prior);
-    if(choice<0)break;
-    const plan=plans[choice]??null,label=plan?.label??'원형상 유지';
+    const state=observation(cuts.map((p,i)=>remaining.has(i)?p:null));
+    const prior=cuts.map(plan=>2*plan.score/(1+cutter.updates/16));
+    const choice=cuts.length?cutter.select(state,settings.epsilon,cutter.net,prior):-1;
+    if(cuts.length&&choice<0)break;
+    const plan=cuts[choice]??null,label=plan?.label??'절단선 없음 · 원형상 유지';
     remaining.delete(choice);
-    publish('cut-attempt',{attempt,limit,label,cut:plan?.ends??null});
-    await sleep(job.speed<2?220:0);
+    publish('cut-attempt',{attempt,limit,label,cut:plan?.ends??null,regions:plan?.regions??null});
+    await sleep(job.speed<2?720:250);
+    if(!await ready(job))break;
     const {frame,...result}=await episode(geometry,settings,job,agent,'DQN Fitting',index,true,plan,attempt);
     if(frame)fallback={frame,result,attempt};
     if(job.stopped)break;
     const score=cutScore(result);
-    if(plan&&plans.length>1)cutter.learn(state,choice,score,observation([]),true,1);
+    if(plan)cutter.learn(state,choice,score,observation([]),true,1);
     trials.push({attempt,label,score,success:result.success,metrics:result.metrics});
     publish('cut-trial',{trials});
     if(result.success&&score>bestScore){best={frame,result,attempt,label};bestScore=score;}
