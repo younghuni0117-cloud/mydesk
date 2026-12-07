@@ -47,7 +47,7 @@ test('seeded Random CAD is reproducible and validates across all difficulty leve
 });
 test('DQN masks actions, changes weights through replay, and preserves inference after reload',()=>{
   const settings={...defaults,buffer:450},agent=new DQN(settings);
-  for(let i=0;i<3;i++)run(library[3],settings,agent,true);
+  for(let i=0;i<3;i++)run(library[11],settings,agent,true);
   assert.ok(agent.updates>120);
   assert.notDeepEqual(agent.net,agent.initial);
   const exported=JSON.parse(JSON.stringify(agent.checkpoint()));
@@ -91,13 +91,13 @@ test('mesh limits fail explicitly and incomplete meshes are rejected',()=>{
 });
 
 test('backtracking removes a patch, rejects the same candidate, and allows regeneration',()=>{
-  const env=new MeshEnvironment(library[0],defaults);
+  const env=new MeshEnvironment(library[4],defaults);
   const candidate=env.candidates()[0];
   env.step(candidate);
-  assert.equal(env.quads.length,3);
+  assert.equal(env.quads.length,candidate.cells.length);
   assert.equal(env.rollback(),true);
   assert.equal(env.quads.length,0);
-  assert.equal(env.snapshot().removed.length,3);
+  assert.equal(env.snapshot().removed.length,candidate.cells.length);
   assert.equal(env.covered,0);
   assert.equal(env.candidates().find(c=>c.id===candidate.id&&c.position.join()===candidate.position.join()).valid,false);
   let candidates;
@@ -135,4 +135,24 @@ test('imports planar DXF loops and validates editable CAD geometry',async()=>{
   assert.equal(run(geometry).metrics.folded,0);
   assert.throws(()=>parseDXF(dxf.replace('\n70\n1\n','\n70\n0\n'),'open'),/닫아/);
   assert.throws(()=>validateGeometry({...geometry,outer:geometry.outer.slice(0,-1)}),/닫혀/);
+});
+
+test('orthogonal CAD produces right-angle quads with near-unit aspect on rectangular faces',()=>{
+  for(const name of ['Rectangle','Square','L-Shape','T-Shape','U-Shape','Cross Shape']){
+    const geometry=library.find(g=>g.name===name),{metrics}=run(geometry);
+    assert.equal(metrics.bad,0,name);
+    assert.equal(metrics.nearSquareRate,1,name);
+    assert.ok(metrics.minJac>0.999999,name);
+  }
+  const {metrics}=run(library[1]);
+  assert.ok(metrics.maxAspect<1.000001);
+});
+test('curved CAD uses conforming O-grids and reaches shape-specific quality floors',()=>{
+  for(const [name,minAverage,maxAspect] of [['Circle',.95,1.4],['Circular Hole Plate',.82,2],['Multi Hole Plate',.75,2.6]]){
+    const geometry=library.find(g=>g.name===name),{env,metrics}=run(geometry);
+    assert.equal(env.structured,true,name);
+    assert.ok(metrics.jac>=minAverage,name);
+    assert.ok(metrics.aspect<=maxAspect,name);
+    assert.ok(metrics.boundaryError<=defaults.tolerance,name);
+  }
 });

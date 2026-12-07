@@ -1,6 +1,6 @@
 import {library,randomGeometry} from './geometry.mjs';
-import {MeshEnvironment} from './mesh.mjs';
-import {DQN,baseline,observation} from './agent.mjs';
+import {MeshEnvironment} from './mesh.mjs?v=square2';
+import {DQN,baseline,observation} from './agent.mjs?v=square2';
 
 let control;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));

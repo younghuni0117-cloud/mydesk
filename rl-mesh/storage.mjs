@@ -14,5 +14,5 @@ async function transact(mode,operation){
     transaction.onerror=()=>reject(transaction.error);
   });
 }
-export const restore=()=>transact('readonly',store=>store.get('session'));
-export const persist=session=>transact('readwrite',store=>store.put(session,'session'));
+export const restore=async()=>await transact('readonly',store=>store.get('session-v2'))??await transact('readonly',store=>store.get('session'));
+export const persist=session=>transact('readwrite',store=>store.put(session,'session-v2'));

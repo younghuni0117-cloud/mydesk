@@ -1,5 +1,5 @@
 import {seeded} from './geometry.mjs';
-import {ACTIONS,FEATURES} from './mesh.mjs';
+import {ACTIONS,FEATURES} from './mesh.mjs?v=square2';
 
 const hidden=24;
 export function observation(candidates){

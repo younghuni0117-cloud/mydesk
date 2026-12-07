@@ -1,8 +1,8 @@
 import {library,discretize,randomGeometry} from './geometry.mjs';
-import {defaults} from './mesh.mjs';
-import {validateCheckpoint} from './agent.mjs';
+import {defaults} from './mesh.mjs?v=square2';
+import {validateCheckpoint} from './agent.mjs?v=square2';
 import {Viewport,previewPath,chart} from './view.mjs';
-import {restore,persist} from './storage.mjs';
+import {restore,persist} from './storage.mjs?v=square2';
 import {serialize,download} from './export.mjs';
 import {parseDXF,validateGeometry} from './import.mjs';
 
@@ -34,7 +34,7 @@ for(const [group,items] of Object.entries(fields))for(const [key,title,min,max,s
 }
 const dataFields=Object.values(fields).flat();
 const viewport=new Viewport(by('canvas'),by('contour'));
-const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});
+const worker=new Worker(new URL('./worker.mjs?v=square2',import.meta.url),{type:'module'});
 let settings={...defaults},geometry=library[0],frame=null,exportFrame=null;
 let checkpoint=null,history=[],completed=0,paused=false,mode=null,phase='대기 중',elapsed=0,episode=0,step=0,reward=0,ready=false;
 const options=['scope','benchmark-scope','random-level','speed','view-mode'];
@@ -58,7 +58,7 @@ function monitoring(){
   by('coverage').textContent=percent(c);by('coverage-bar').value=c;by('phase').textContent=paused?'일시정지':phase;
   list(by('metrics'),[
     ['Nodes',m?.nodeCount??0],['Elements',m?.count??0],['Quad 비율',m?.count?percent(m.quadRate):'—'],
-    ['평균 Aspect Ratio',number(m?.count?m.aspect:undefined)],['평균 Scaled Jacobian',number(m?.count?m.jac:undefined,3)],
+    ['정사각형에 가까운 비율',m?.count?percent(m.nearSquareRate):'—'],['평균 Aspect Ratio',number(m?.count?m.aspect:undefined)],['평균 Scaled Jacobian',number(m?.count?m.jac:undefined,3)],
     ['최소 Scaled Jacobian',number(m?.count?m.minJac:undefined,3)],['품질 기준 미달',m?.bad??0],['Episode',episode],
     ['Step',step],['Reward',number(reward)],['실행 시간',number(elapsed,1)+' s'],['DQN 업데이트',checkpoint?.updates??0]
   ]);
@@ -88,12 +88,12 @@ function updateGeometry(next,stored=null){
   by('selected-preview').setAttribute('d',previewPath(loops,36,28));
   viewport.setGeometry(loops,stored);monitoring();buttons();
 }
-function policy(id=checkpoint?.updates?'DQN Inference':'Baseline'){
+function policy(id=checkpoint?.updates?'학습 모델로 생성':'규칙 기반 생성'){
   by('policy').textContent=id;
 }
 function save(){
   if(!ready)return;
-  const session={version:1,settings,geometry,preferences,checkpoint,history,completed,frame:exportFrame};
+  const session={version:2,settings,geometry,preferences,checkpoint,history,completed,frame:exportFrame};
   persist(session).then(()=>{by('storage-status').textContent='이 브라우저에 저장됨';}).catch(()=>{by('storage-status').textContent='브라우저 저장 실패';});
 }
 function syncFields(){
@@ -126,8 +126,10 @@ function start(nextMode){
   if(nextMode!=='benchmark'){frame=null;viewport.setGeometry(preview(geometry));}
   mode=nextMode;paused=false;episode=step=reward=elapsed=0;
   phase=nextMode==='generation'?'CAD 분석':nextMode==='training'?'DQN 학습':'Benchmark';
-  policy(nextMode==='training'?'DQN Training':nextMode==='benchmark'?'Benchmark':undefined);
-  status(nextMode==='generation'&&!checkpoint?.updates?'학습된 모델이 없어 규칙 기반 Baseline을 실행합니다.':phase+' 실행 중');
+  policy(nextMode==='training'?'AI 학습 중':nextMode==='benchmark'?'Benchmark':undefined);
+  status(nextMode==='training'?'메쉬 생성을 반복해 모델을 업데이트합니다.':nextMode==='generation'
+    ?(checkpoint?.updates?'학습 모델로 선택한 CAD의 메쉬를 생성합니다.':'규칙 기반으로 선택한 CAD의 메쉬를 생성합니다.')
+    :phase+' 실행 중');
   buttons();monitoring();save();
   worker.postMessage({type:'run',mode,settings,geometry,checkpoint,completed,
     scope:preferences[nextMode==='benchmark'?'benchmark-scope':'scope'],speed:preferences.speed,visual:preferences.visual});
@@ -150,7 +152,7 @@ function compare(rows,stopped){
     li.textContent=row.geometry+' · '+row.policy+' · '+(row.success?'성공':'실패')+' · '+percent(row.metrics?.coverage||0)+' · '+row.message;details.append(li);
   }
   by('benchmark-results').hidden=false;
-  by('benchmark-note').textContent=(stopped?'중지 · ':'')+rows.length+'회 실행'+(checkpoint?.updates?'':' · 학습 후 모델을 비교하려면 Start Training을 실행하세요.');
+  by('benchmark-note').textContent=(stopped?'중지 · ':'')+rows.length+'회 실행'+(checkpoint?.updates?'':' · 학습 후 모델을 비교하려면 AI 학습 시작을 누르세요.');
 }
 worker.addEventListener('message',({data})=>{
   if(data.type==='frame'){
@@ -180,7 +182,8 @@ worker.addEventListener('message',({data})=>{
     phase=data.stopped?'Benchmark 중지':'Benchmark 완료';compare(data.rows,data.stopped);
     status(phase);monitoring();
   }else if(data.type==='training-end'){
-    elapsed=data.elapsed;phase=data.stopped?'학습 중지':'학습 완료';status(phase+' · DQN 업데이트 '+(checkpoint?.updates??0)+'회');monitoring();
+    elapsed=data.elapsed;phase=data.stopped?'학습 중지':'학습 완료';if(exportFrame){frame=exportFrame;viewport.setGeometry(preview(geometry),exportFrame);}
+    status(phase+' · 모델 업데이트 '+(checkpoint?.updates??0)+'회 · 결과물을 만들려면 메쉬 생성을 누르세요.');monitoring();
   }else if(data.type==='error'){
     phase='실행 실패';status(data.message);monitoring();
   }else if(data.type==='idle'){
@@ -278,7 +281,7 @@ by('export-form').addEventListener('submit',e=>{
     download('rl-mesh.'+format,content,mime);by('export-dialog').close();
   }catch(error){status(error.message);}
 });
-action('save-model',()=>download('rl-mesh-dqn.json',JSON.stringify({version:1,checkpoint,history,completed}),'application/json'));
+action('save-model',()=>download('rl-mesh-dqn.json',JSON.stringify({version:2,checkpoint,history,completed}),'application/json'));
 action('load-model',()=>by('model-file').click());
 by('model-file').addEventListener('change',async e=>{
   const file=e.target.files[0];e.target.value='';
@@ -286,7 +289,7 @@ by('model-file').addEventListener('change',async e=>{
   try{
     if(file.size>25_000_000)throw Error('모델 파일이 너무 큽니다.');
     const model=JSON.parse(await file.text());
-    if(model.version!==1)throw Error('지원하지 않는 모델 버전입니다.');
+    if(model.version!==2)throw Error('이전 메쉬 엔진의 모델입니다. 현재 엔진에서 AI 학습을 시작하세요.');
     const next=validateCheckpoint(model.checkpoint);
     if(mode)return;
     checkpoint=next;
@@ -298,13 +301,14 @@ by('model-file').addEventListener('change',async e=>{
 updateGeometry(geometry);syncFields();
 try{
   const stored=await restore();
-  if(stored?.version===1){
+  if(stored?.version===1||stored?.version===2){
     settings={...defaults,...stored.settings};preferences={...initialSettings,...stored.preferences};
-    checkpoint=stored.checkpoint?validateCheckpoint(stored.checkpoint):null;
-    history=stored.history??[];completed=stored.completed??0;episode=completed;
-    if(stored.geometry){validateGeometry(stored.geometry);updateGeometry(stored.geometry,stored.frame);episode=completed;}
+    const current=stored.version===2;
+    checkpoint=current&&stored.checkpoint?validateCheckpoint(stored.checkpoint):null;
+    history=current?stored.history??[]:[];completed=current?stored.completed??0:0;episode=completed;
+    if(stored.geometry){validateGeometry(stored.geometry);updateGeometry(stored.geometry,current?stored.frame:null);episode=completed;}
     syncFields();
-    by('storage-status').textContent='저장된 세션을 복원했습니다.';
+    by('storage-status').textContent=current?'저장된 세션을 복원했습니다.':'형상과 설정을 복원했습니다. 새 엔진으로 메쉬를 다시 생성할 수 있습니다.';
   }
 }catch{by('storage-status').textContent='저장된 세션을 읽을 수 없습니다.';}
 ready=true;policy();monitoring();charts();buttons();
