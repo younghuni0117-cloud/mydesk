@@ -1,5 +1,5 @@
 import {SHARED_MODEL_URL,SHARED_MODEL_KEY} from './robot-shared-config.mjs';
-import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu} from './navigation-data.mjs?v=llm1';
+import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu} from './navigation-data.mjs?v=rl-mesh1';
 const endpoint=SHARED_MODEL_URL.replace(/robot_shared_model$/,'site_navigation'),key='mydesk.navigation.v1';
 function withNewsMenus(menus) {
  const result = menus.map(menu => ({...menu}));
@@ -7,12 +7,15 @@ function withNewsMenus(menus) {
  if (!result.some(menu => menu.id === 'lg-display-news')) result.push({id:'lg-display-news',parent_id:'news',label:'LG디스플레이 뉴스',kind:'link',href:'lg-display-news.html'});
  return result;
 }
+function hydrateMenus(menus){
+ return withRLMeshMenu(withNewsMenus(withLLMMenu(withNeonJumpMenu(withFEMMenu(withCartPoleEvolution(withSwingMenu(menus)))))));
+}
 let state={id:'main',menus:withNewsMenus(structuredClone(DEFAULT_MENUS)),revision:0,online:false},loading=null,selection;
-try{const cached=JSON.parse(localStorage.getItem(key)||'null');if(cached){validateMenus(cached.menus);state={...cached,menus:withNewsMenus(withLLMMenu(withNeonJumpMenu(withFEMMenu(withCartPoleEvolution(withSwingMenu(cached.menus)))))),online:false};}}catch{}
+try{const cached=JSON.parse(localStorage.getItem(key)||'null');if(cached){validateMenus(cached.menus);state={...cached,menus:hydrateMenus(cached.menus),online:false};}}catch{}
 export const navigationState=()=>state;
 function saveCache(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 export function selectNavigationMenu(id){selection=id;renderNavigation();}
-export function acceptNavigation(row){validateMenus(row.menus);state={...row,menus:withNewsMenus(withLLMMenu(withNeonJumpMenu(withFEMMenu(withCartPoleEvolution(withSwingMenu(row.menus)))))),online:true};saveCache();renderNavigation();window.dispatchEvent(new CustomEvent('navigation-updated',{detail:state}));return state;}
+export function acceptNavigation(row){validateMenus(row.menus);state={...row,menus:hydrateMenus(row.menus),online:true};saveCache();renderNavigation();window.dispatchEvent(new CustomEvent('navigation-updated',{detail:state}));return state;}
 export async function loadNavigation(refresh=false){
  if(loading&&!refresh)return loading;
  loading=(async()=>{try{const response=await fetch(endpoint+'?id=eq.main&select=id,menus,revision,updated_at',{headers:{apikey:SHARED_MODEL_KEY}});if(!response.ok)throw Error('Unavailable');const [row]=await response.json();if(!row)throw Error('Missing');return acceptNavigation(row);}catch{state.online=false;renderNavigation();return state;}})();return loading;

@@ -23,7 +23,8 @@ export const DEFAULT_MENUS=[
  {id:'robot-evolution',parent_id:'experiments',label:'로봇 강화학습2',kind:'link',href:'robot-evolution.html'},
  {id:'robotdog',parent_id:'experiments',label:'로봇독 강화학습',kind:'link',href:'robotdog.html'},
  {id:'swing',parent_id:'experiments',label:'그네타기 강화학습',kind:'link',href:'swing.html'},
- {id:'neon-jump',parent_id:'experiments',label:'Neon Jump',kind:'link',href:'neon-jump.html'}
+ {id:'neon-jump',parent_id:'experiments',label:'Neon Jump',kind:'link',href:'neon-jump.html'},
+ {id:'rl-mesh-studio',parent_id:'experiments',label:'RL Mesh Studio',kind:'link',href:'rl-mesh-studio.html'}
 ];
 export function withFEMMenu(menus){
  const next=menus.map(m=>({...m}));
@@ -105,4 +106,11 @@ export function withLLMMenu(menus){
  const existing=menus.find(m=>m.id===folder.id);
  if(existing?.kind==='link'||menus.length+(existing?1:2)>100)return menus;
  return [...menus,...(existing?[]:[{...folder}]),{...link}];
+}
+
+export function withRLMeshMenu(menus){
+ const entry=DEFAULT_MENUS.find(menu=>menu.id==='rl-mesh-studio');
+ if(menus.length>=100||menus.some(menu=>menu.id===entry.id||menu.href===entry.href))return menus;
+ const hasFolder=menus.some(menu=>menu.id===entry.parent_id&&menu.kind==='folder');
+ return [...menus,{...entry,parent_id:hasFolder?entry.parent_id:null}];
 }

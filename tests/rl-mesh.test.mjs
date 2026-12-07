@@ -1,0 +1,132 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {library,randomGeometry,discretize,validateLoops,area,contains} from '../rl-mesh/geometry.mjs';
+import {defaults,MeshEnvironment,quality} from '../rl-mesh/mesh.mjs';
+import {baseline,DQN,observation,validateCheckpoint} from '../rl-mesh/agent.mjs';
+import {serialize} from '../rl-mesh/export.mjs';
+
+function run(geometry,settings=defaults,agent=null,train=false){
+  const env=new MeshEnvironment(geometry,settings);
+  let candidates=env.candidates();
+  while(candidates.length&&env.steps<settings.maxSteps){
+    const state=observation(candidates),i=agent?agent.select(state,train?settings.epsilon:0):baseline(candidates);
+    const reward=env.step(candidates[i]);
+    candidates=env.candidates();
+    if(train)agent.learn(state,i,reward,observation(candidates),!candidates.length);
+  }
+  const metrics=env.validate();
+  return {env,metrics};
+}
+
+test('all 36 CAD definitions produce conforming quads with complete coverage at default settings',()=>{
+  assert.equal(library.length,36);
+  for(const geometry of library){
+    const {env,metrics}=run(geometry);
+    assert.equal(metrics.quadRate,1,geometry.name);
+    assert.ok(Math.abs(metrics.coverage-1)<1e-8,geometry.name);
+    assert.equal(metrics.folded,0,geometry.name);
+    assert.equal(env.front.size,0,geometry.name);
+    assert.ok(env.quads.every(q=>new Set(q).size===4));
+    for(const quad of env.quads){
+      const points=quad.map(id=>env.points[id]);
+      const p=[0,1].map(axis=>points.reduce((s,v)=>s+v[axis]/4,0));
+      assert.ok(contains(env.loops[0],p)&&!env.loops.slice(1).some(hole=>contains(hole,p)),geometry.name);
+    }
+    const meshArea=env.quads.reduce((s,q)=>s+area(q.map(id=>env.points[id])),0);
+    assert.ok(Math.abs(meshArea-env.domain)<1e-6,geometry.name);
+  }
+});
+
+test('seeded Random CAD is reproducible and validates across all difficulty levels',()=>{
+  for(let level=1;level<=4;level++)for(let seed=0;seed<12;seed++){
+    const geometry=randomGeometry(seed,level);
+    assert.deepEqual(randomGeometry(seed,level),geometry);
+    validateLoops(discretize(geometry));
+    run(geometry,{...defaults,smoothing:0});
+  }
+});
+test('DQN masks actions, changes weights through replay, and preserves inference after reload',()=>{
+  const settings={...defaults,buffer:450},agent=new DQN(settings);
+  for(let i=0;i<3;i++)run(library[3],settings,agent,true);
+  assert.ok(agent.updates>120);
+  assert.notDeepEqual(agent.net,agent.initial);
+  const exported=JSON.parse(JSON.stringify(agent.checkpoint()));
+  const restored=new DQN(settings,validateCheckpoint(exported));
+  assert.equal(restored.updates,agent.updates);
+  const state=observation(new MeshEnvironment(library[5],settings).candidates());
+  state[0]=null;
+  assert.notEqual(agent.select(state),0);
+  assert.equal(agent.select(state),restored.select(state));
+  const before=structuredClone(restored.net);
+  run(library[5],settings,restored);
+  assert.deepEqual(restored.net,before);
+});
+test('element quality is computed from actual coordinates and rejects reversal',()=>{
+  const square=[[0,0],[1,0],[1,1],[0,1]];
+  const q=quality(square);
+  assert.deepEqual(q,{jac:1,aspect:1,minAngle:90,maxAngle:90,bad:false});
+  assert.equal(quality([...square].reverse()).jac,-1);
+});
+test('exports share node IDs, valid counter-clockwise elements and boundary sets',()=>{
+  const {env}=run(library[21]);
+  const snapshot=env.snapshot();
+  const [body]=serialize('json',snapshot,library[21],'CPS4');
+  const {nodes,elements,boundary}=JSON.parse(body);
+  assert.equal(nodes.length,new Set(nodes.map(p=>p.join(','))).size);
+  assert.ok(boundary.every(id=>id>0&&id<=nodes.length));
+  assert.ok(elements.every(q=>quality(q.map(id=>nodes[id-1])).jac>0));
+  for(const type of ['CPS4','CPE4','S4']){
+    const [inp]=serialize('inp',snapshot,library[21],type);
+    assert.ok(inp.includes('*Element, type='+type+', elset=QUADS'));
+    assert.ok(inp.includes('*Nset, nset=CAD_BOUNDARY'));
+  }
+  assert.ok(serialize('csv',snapshot,library[21])[0].startsWith('record,id,x,y'));
+  assert.ok(serialize('svg',snapshot,library[21])[0].startsWith('<svg'));
+});
+test('mesh limits fail explicitly and incomplete meshes are rejected',()=>{
+  assert.throws(()=>new MeshEnvironment(library[0],{...defaults,maxElements:10}),/Maximum Element/);
+  const env=new MeshEnvironment(library[0],defaults);
+  env.step(env.candidates()[0]);
+  assert.throws(()=>env.validate(),/검증 실패/);
+});
+
+test('backtracking removes a patch, rejects the same candidate, and allows regeneration',()=>{
+  const env=new MeshEnvironment(library[0],defaults);
+  const candidate=env.candidates()[0];
+  env.step(candidate);
+  assert.equal(env.quads.length,3);
+  assert.equal(env.rollback(),true);
+  assert.equal(env.quads.length,0);
+  assert.equal(env.snapshot().removed.length,3);
+  assert.equal(env.covered,0);
+  assert.equal(env.candidates().find(c=>c.id===candidate.id&&c.position.join()===candidate.position.join()).valid,false);
+  let candidates;
+  while((candidates=env.candidates()).length)env.step(candidates[baseline(candidates)]);
+  assert.ok(Math.abs(env.validate().coverage-1)<1e-8);
+});
+
+test('navigation adds Studio to cached menus without changing a customized link',async()=>{
+  const {DEFAULT_MENUS,withRLMeshMenu,validateMenus,visibleMenus}=await import('../navigation-data.mjs');
+  const old=DEFAULT_MENUS.filter(m=>m.id!=='rl-mesh-studio');
+  const hydrated=withRLMeshMenu(old);
+  assert.equal(validateMenus(hydrated).length,old.length+1);
+  assert.deepEqual(hydrated.slice(0,-1),old);
+  assert.equal(hydrated.at(-1).parent_id,'experiments');
+  const hidden=hydrated.map(m=>m.id==='rl-mesh-studio'?{...m,hidden:true}:m);
+  assert.equal(withRLMeshMenu(hidden),hidden);
+  assert.ok(!visibleMenus(hidden).some(m=>m.id==='rl-mesh-studio'));
+});
+
+test('imports planar DXF loops and validates editable CAD geometry',async()=>{
+  const {parseDXF,validateGeometry}=await import('../rl-mesh/import.mjs');
+  for(const geometry of library)assert.equal(validateGeometry(geometry),geometry);
+  const dxf=[0,'SECTION',2,'ENTITIES',0,'LWPOLYLINE',90,4,70,1,
+    10,-40,20,-20,42,.2,10,40,20,-20,10,40,20,20,10,-40,20,20,
+    0,'CIRCLE',10,0,20,0,40,8,0,'ENDSEC',0,'EOF'].join('\n');
+  const geometry=parseDXF(dxf,'DXF example');
+  assert.equal(geometry.outer[0].type,'arc');
+  assert.equal(geometry.holes.length,1);
+  assert.equal(run(geometry).metrics.folded,0);
+  assert.throws(()=>parseDXF(dxf.replace('\n70\n1\n','\n70\n0\n'),'open'),/닫아/);
+  assert.throws(()=>validateGeometry({...geometry,outer:geometry.outer.slice(0,-1)}),/닫혀/);
+});
