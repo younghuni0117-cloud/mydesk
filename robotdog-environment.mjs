@@ -10,4 +10,4 @@ export function fallTimer(previous,eligible,dt,grace){const elapsed=eligible?pre
 
 export function hammerConfig(value={}){const c=value||{},interval=Number(c.interval??3),strength=Number(c.strength??4.5);return{enabled:c.enabled===true,interval:Number.isFinite(interval)?Math.max(.5,Math.min(60,interval)):3,strength:Number.isFinite(strength)?Math.max(0,Math.min(100,strength)):4.5};}
 
-export function shakeConfig(value={}){const c=value||{},amplitude=Number(c.amplitude??.05);return{enabled:c.enabled===true,amplitude:Number.isFinite(amplitude)?Math.max(0,Math.min(.2,amplitude)):.05};}
+export function shakeConfig(value={}){const c=value||{},amplitude=Number(c.amplitude??.05);return{enabled:c.enabled===true,axis:c.axis==='x'?'x':'y',amplitude:Number.isFinite(amplitude)?Math.max(0,Math.min(.2,amplitude)):.05};}
