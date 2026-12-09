@@ -1,4 +1,4 @@
-import {DOG} from './robotdog-rig.mjs?v=dog67';
+import {DOG} from './robotdog-rig.mjs?v=dog68';
 export const visibleReward=value=>Number.isFinite(value)&&Math.abs(value)>=.05;
 export const formatRewardValue=value=>(value>0?'+':'−')+Math.abs(value).toFixed(1);
 // Real reward accounting. Display thresholds never alter rewards used by PPO.
@@ -31,8 +31,8 @@ export function travelAssessment(speed,lateral,target){
  return{tracking:Math.exp(-(((speed-target)/width)**2)-lateral*lateral),idle:2*Math.max(0,Math.min(2,1-forward/(command*.5)))};
 }
 // Only sustained foot contacts count; touchdown and swing motion are not slipping.
-export function footSlipCost(before,after,previousContacts,contacts,normals,dt){
- let cost=0;for(let i=0;i<4;i++)if(previousContacts[i]&&contacts[i]){const v=after[i].map((x,j)=>(x-before[i][j])/dt),n=normals[i],vn=v.reduce((s,x,j)=>s+x*n[j],0),tangent=v.map((x,j)=>x-vn*n[j]);cost+=Math.min(1,tangent.reduce((s,x)=>s+x*x,0));}return .5*cost/4;
+export function footSlipCost(before,after,previousContacts,contacts,normals,dt,groundVelocity=[0,0,0]){
+ let cost=0;for(let i=0;i<4;i++)if(previousContacts[i]&&contacts[i]){const v=after[i].map((x,j)=>(x-before[i][j])/dt-groundVelocity[j]),n=normals[i],vn=v.reduce((s,x,j)=>s+x*n[j],0),tangent=v.map((x,j)=>x-vn*n[j]);cost+=Math.min(1,tangent.reduce((s,x)=>s+x*x,0));}return .5*cost/4;
 }
 // 80 N·m is a reward reference, not a change to the imported actuator limit.
 export function travelEffortCost(torques){return .02*torques.reduce((s,t)=>s+Math.min(4,(t/80)**2),0)/torques.length;}
