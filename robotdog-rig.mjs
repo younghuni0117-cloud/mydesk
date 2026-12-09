@@ -1,5 +1,5 @@
-import {surface} from './robotdog-terrain.mjs?v=dog69';
-import {SPOT} from './assets/spot/definition.mjs?v=dog69';
+import {surface} from './robotdog-terrain.mjs?v=dog70';
+import {SPOT} from './assets/spot/definition.mjs?v=dog70';
 export {SPOT};
 export const RIG_VERSION=9;
 export const TRAINING_EPOCH='mobile-ppo-20261204';
@@ -30,4 +30,4 @@ export function collisionSamples(p,a,q){const out=[],emit=(local,extra)=>out.pus
  for(const [i,point] of SPOT.collisions.body_collision.support.entries())emit(point,{affected:0,part:'body',key:'b'+i});
  for(let l=0;l<4;l++){const leg=LEGS[l],angles=q.slice(l*3,l*3+3);for(let affected=2;affected<=3;affected++){const hull=SPOT.collisions[leg.parts[affected-1].collision];for(const [i,point]of hull.support.entries())emit(linkPoint(leg,angles,affected,point),{leg:l,affected,part:affected===2&&point[1]<-.25||affected===3&&point[1]>-.05?'knee':affected===2?'upper':'lower',key:`l${l}s${affected}p${i}`});}emit(legPoints(leg,angles)[3],{radius:DOG.footRadius,leg:l,affected:3,foot:l,part:'foot',key:'f'+l});}
  return out;}
-export function clearanceCorrection(frame){let lift=0;for(const s of collisionSamples(frame.p,frame.a,frame.q)){const motion=frame.terrainMotion??frame.groundMotion?.(),g=surface(frame.terrain,s.p[0]-(motion?.x||0),s.p[2]),height=g.height+(frame.terrainMotion?.height??frame.groundMotion?.().height??0);lift=Math.max(lift,height+s.radius+.004-s.p[1]);}return lift;}
+export function clearanceCorrection(frame){let lift=0;for(const s of collisionSamples(frame.p,frame.a,frame.q)){const motion=frame.terrainMotion??frame.groundMotion?.(),g=surface(frame.terrain,s.p[0]-(motion?.x||0),s.p[2]-(motion?.z||0)),height=g.height+(frame.terrainMotion?.height??frame.groundMotion?.().height??0);lift=Math.max(lift,height+s.radius+.004-s.p[1]);}return lift;}

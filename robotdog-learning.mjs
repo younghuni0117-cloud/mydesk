@@ -1,12 +1,12 @@
-import {TRAVEL_REWARD_VERSION,averageGaitMetrics,averageMotionMetrics} from './robotdog-rewards.mjs?v=dog69';
-import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog69';
-import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog69';
-import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog69';
-import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig,shakeConfig} from './robotdog-environment.mjs?v=dog69';
-import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog69';
-import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog69';
-import {DogPPO} from './robotdog-ppo.mjs?v=dog69';
-import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog69';
+import {TRAVEL_REWARD_VERSION,averageGaitMetrics,averageMotionMetrics} from './robotdog-rewards.mjs?v=dog70';
+import {packModel,unpackModel} from './robotdog-storage.mjs?v=dog70';
+import {RECOVERY_PROTOCOL} from './robotdog-recovery.mjs?v=dog70';
+import {yieldToMessages as pause} from './robotdog-scheduler.mjs?v=dog70';
+import {randomConfig,frictionRange,episodeSeconds,fallGraceSeconds,hammerConfig,shakeConfig} from './robotdog-environment.mjs?v=dog70';
+import {TERRAINS,terrainKind} from './robotdog-terrain.mjs?v=dog70';
+import {WEIGHTS,RIG_VERSION,TRAINING_EPOCH,GOAL_IDS,goalKind,DogWorld,DOG,worldSuccess} from './robotdog-core.mjs?v=dog70';
+import {DogPPO} from './robotdog-ppo.mjs?v=dog70';
+import {POLICY_IDS,FAMILY_GOALS,improvesEvaluation,validPolicy,evaluationCases,policyId,familyGoal,freshPolicies,validPolicies,mirrorPolicy,trainingCase,advanceCurriculum,prepareRecovery,advanceRecoveryCurriculum} from './robotdog-policies.mjs?v=dog70';
 export {POLICY_IDS,policyId,familyGoal};
 // Keep the public envelope; the incompatible imported Spot rig starts a fresh learning epoch.
 export const MOBILE_PPO={rolloutSteps:512,evaluationEvery:5,evaluationSeeds:[917,991,1063,1109],evaluationSeconds:6};
