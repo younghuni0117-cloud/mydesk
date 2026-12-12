@@ -81,7 +81,7 @@ test('새 웨이브의 적은 먼 거리에서 시작하고 저장을 불러와�
   assert.equal(arrived?.entering,false);
 });
 
-test('동시·분산, 시간차, 한 방향 웨이브가 모두 등장하고 예약된 적은 재접속 후 나타난다',()=>{
+test('전방 분산, 시간차, 측면 집중 웨이브가 모두 등장하고 예약된 적은 재접속 후 나타난다',()=>{
   const spread=newProfile(),stagger=newProfile(),group=newProfile();
   begin(spread,1,'story',91);
   begin(stagger,1,'story',6000);
@@ -92,9 +92,10 @@ test('동시·분산, 시간차, 한 방향 웨이브가 모두 등장하고 예
     const angles=profile.active.enemies.map(angle);
     return Math.max(...angles)-Math.min(...angles);
   };
-  assert.ok(span(spread)>Math.PI);
+  assert.ok(spread.active.enemies.every(enemy=>enemy.z< -46));
+  assert.ok(span(spread)>.23);
   assert.equal(group.active.enemies.length,4);
-  assert.ok(span(group)<1);
+  assert.ok(span(group)<.10);
   assert.equal(stagger.active.enemies.length,1);
   assert.equal(stagger.active.spawnQueue.length,3);
   stagger.active.enemies=[];

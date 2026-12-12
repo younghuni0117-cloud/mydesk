@@ -42,8 +42,10 @@ function arena(scene,stage) {
   const field=new T.Group(); scene.add(field);
   const {ground,dark}=stages[stage-1];
   mesh(field,'box',dark,0,-.11,0,110,.12,110);
-  const base=mesh(field,'tile',dark,0,-.58,0,18,1.05,18); base.rotation.y=Math.PI/8;
-  const surface=mesh(field,'tile',ground,0,-.12,0,17.35,.23,17.35); surface.rotation.y=Math.PI/8;
+  const length=balance.rear+balance.entrance.distance+balance.entrance.spread;
+  const center=balance.rear-length/2;
+  mesh(field,'box',dark,0,-.58,center,balance.bounds*2+1.6,1.05,length);
+  mesh(field,'box',ground,0,-.12,center,balance.bounds*2+.5,.23,length);
   let seed=714;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const shades=[0x7b8770,0x666f58,0x9a9777,0x526855,0x93916e];
@@ -54,10 +56,9 @@ function arena(scene,stage) {
     const tile=mesh(field,path?'box':'rock',path?shades[i%5]:ground,x,-.02,z,.27+random()*.82,.07,.35+random()*.62);
     tile.rotation.y=random()*6.3;
   }
-  for(let i=0;i<38;i++){
-    const a=(i/38)*Math.PI*2, r=11.4+random()*5.0;
-    if(Math.sin(a)>.60 && i%3!==0) continue;
-    tree(field,Math.cos(a)*r,Math.sin(a)*r,.62+random()*.90,i,stage);
+  for(let i=0;i<23;i++){
+    const z=balance.rear-2-i*2.55;
+    for(const x of [-1,1])tree(field,x*(balance.bounds+.8+random()*1.7),z,.70+random()*.60,i,stage);
   }
   for(const o of regions[stage-1].terrain){
     for(let i=0;i<4;i++){
@@ -310,8 +311,8 @@ export function createScene(canvas,labels) {
     if(pet) animate(pet,{x:state.x+1.0+Math.sin(t*1.8)*.31,z:state.z+.89,angle:state.angle},run?.t??t);
     const zoom=preview?1.06:run.enemies.some(e=>e.type==='boss')?1.08:1;
     camera.zoom += (zoom-camera.zoom)*.08;
-    focal.lerp(targetFocal.set(run?state.x*.35:0,0,run?state.z*.35:0),.078);
-    camera.position.set(focal.x+14,24,focal.z+20);
+    focal.lerp(targetFocal.set(run?state.x*.16:0,0,run?state.z-3.2:0),.078);
+    camera.position.set(focal.x+(run?0:11),24,focal.z+20);
     camera.lookAt(focal); camera.updateProjectionMatrix();
     const used=new Set();
     function makeEnemy(kind){

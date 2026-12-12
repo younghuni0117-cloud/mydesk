@@ -5,7 +5,7 @@ import { encounters, eventRules, regions } from './regions.js';
 import { abilities, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
 import { combatStats, freshGrowth, permanentLevel, receiveDrop, rollItem, stats, xpTarget } from './profile.js';
 
-const { bounds, rooms, potions, entrance } = balance;
+const { bounds, front, rear, rooms, potions, entrance } = balance;
 const TAU = Math.PI * 2;
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const gap = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
@@ -72,7 +72,7 @@ function enemy(run,type,x,z,elite = false) {
   const hp = Math.round(base * encounterScale(run,true) * balance.stageHealth[run.stage-1] * (elite ? 1.7 : 1));
   const r = boss ? 1.56 : type === 'golem' ? .85 : .58;
   run.enemies.push({id:id(run),type,x,z,hp,max:hp,r, angle:0,cd:.65+random(run),hit:0, slow:0, elite, phase:1,
-    entering:Math.hypot(x,z)>=entrance.distance,
+    entering:z<=-entrance.distance,
     variant:elite ? pick(run,run.stage===1?['haste','ward','burst']:['haste','ward','burst','ember','frost','toxic','mirror','rally']) : null });
 }
 function releaseSpawns(run) {
@@ -93,25 +93,26 @@ function populate(run) {
   const boss=isBoss(run);
   const pattern=boss?'spread':pick(run,['spread','stagger','group']);
   const count=boss?1:4+Math.min(6,Math.floor(run.room*.73));
-  const bearing=random(run)*TAU;
+  const roll=random(run);
+  const width=pattern==='group'?entrance.groupWidth:entrance.entryWidth*2;
+  const center=pattern==='group'?(roll-.5)*(entrance.entryWidth*2-width):0;
   const bounty=run.room===5&&run.wave===1&&!boss?bounties[run.stage-1]:null;
   let at=0;
   run.spawnQueue=[];
   for(let i=0;i<count;i++){
     const target=i===0?bounty:null;
-    const offset=pattern==='group'?(i/(count-1)-.5)*entrance.groupArc:i/count*TAU;
-    const angle=bearing+offset;
-    const radius=entrance.distance+random(run)*entrance.spread;
+    const offset=count===1?0:(i/(count-1)-.5)*width;
+    const depth=entrance.distance+random(run)*entrance.spread;
     const type=boss?'boss':target?.type??pick(run,run.room===1?attacks.slice(0,3):attacks);
     const elite=!boss&&(Boolean(target)||(run.room===5&&i===0)||(run.room>2&&random(run)<.09));
     if(pattern==='stagger'&&i>0)at+=entrance.delayMin+random(run)*entrance.delaySpread;
-    run.spawnQueue.push({at,type,x:Math.cos(angle)*radius,z:Math.sin(angle)*radius,elite,bounty:target?.id});
+    run.spawnQueue.push({at,type,x:center+offset,z:-depth,elite,bounty:target?.id});
   }
   releaseSpawns(run);
 }
 function move(run,actor,dt,radius) {
   actor.x = clamp(actor.x + actor.vx*dt, -bounds+radius,bounds-radius);
-  actor.z = clamp(actor.z + actor.vz*dt, -bounds+radius,bounds-radius);
+  actor.z = clamp(actor.z + actor.vz*dt, front+radius,rear-radius);
   for (const obs of terrainOf(run)) {
     const dist = gap(actor,obs);
     if (dist < radius+obs.r) {
@@ -131,7 +132,7 @@ function blocked(run,from,to) {
 }
 function heading(run,p, angle) {
   const trial = { x:p.x + Math.cos(angle)*1.55, z:p.z + Math.sin(angle)*1.55 };
-  return Math.abs(trial.x)<bounds-.5 && Math.abs(trial.z)<bounds-.5 && terrainOf(run).every(obs => gap(obs,trial)>obs.r+.47);
+  return Math.abs(trial.x)<bounds-.5 && trial.z>front+.5 && trial.z<rear-.5 && terrainOf(run).every(obs => gap(obs,trial)>obs.r+.47);
 }
 function shot(run,src,angle,opts) {
   run.shots.push({sourceEnemy:opts.hostile?labelOf(run,src):null,sourceId:opts.hostile?src.id:null,id:id(run),x:src.x,z:src.z, angle, hitIds:[], observed:null, hitPlayer:false, ...opts});
@@ -293,18 +294,18 @@ export function selectPath(profile,key) {
   recordEndless(profile,run);
   if (key === '회복의 샘') heal(run,s,s.hp*.38,'회복의 샘');
   if (key === '보물 창고') reward(profile,run,s);
-  if (key === '위험한 지름길') { enemy(run,'golem',0,-7,true); reward(profile,run,s); }
+  if (key === '위험한 지름길') { enemy(run,'golem',-3,-entrance.distance,true); reward(profile,run,s); }
   if(key==='저주받은 상자'){
     run.p.hp=Math.max(1,run.p.hp-s.hp*.18*(1-s.curseRes));
     reward(profile,run,s,true,true);
   }
   if(key==='비밀 포털'){
-    enemy(run,'hidden',0,-8);
+    enemy(run,'hidden',0,-entrance.distance);
     run.notices.unshift('비밀 포털 · 봉인된 파수꾼 출현');
   }
   if(key==='황금 고블린'){
-    enemy(run,'goblin',run.p.x*.5,run.p.z*.5);
-    run.enemies.at(-1).escapeAt=run.t+eventRules.goblinSeconds;
+    enemy(run,'goblin',3,-entrance.distance);
+    run.enemies.at(-1).escapeAt=run.t+eventRules.goblinSeconds+(entrance.distance+front)/entrance.speed;
     run.notices.unshift('황금 고블린 출현');
   }
   if(key==='비밀 보물방'||key==='미스터리 통로'){
@@ -401,10 +402,13 @@ function steer(run,s,profile,dt) {
   }
   const inRange=nearest && distance<=s.weapon.range && !blocked(run,p,nearest);
   const reloading=p.reload>0;
-  const steady=s.weapon.stationary&&inRange&&p.cool<=0&&!reloading;
+  const ranged=s.main?.kind!=='blade'&&!s.weapon.melee;
+  const holding=(p.fireHold??0)>run.t||p.beamTicks>0;
+  const steady=ranged&&inRange&&p.cool<=0&&!reloading;
   if(steady){speed=0;p.action='정조준';}
   if(reloading)p.action='재장전';
-  if (threat) { angle=threat.angle; speed=Math.min(1,caution); p.action='위험 회피'; }
+  if (threat&&!holding) { angle=threat.angle; speed=Math.min(1,caution); p.action='위험 회피'; }
+  if(holding){speed=0;if(!reloading)p.action='공격';}
   const alternatives = [0,.60,-.60,1.15,-1.15,Math.PI];
   angle = alternatives.map(offset => angle + offset).find(a => heading(run,p,a)) ?? angle;
   const limit = s.movement*speed*(p.wind>0||p.beamTicks>0 ? s.weapon.motion : 1)*(p.hit>0 ? .76 : 1);
@@ -413,9 +417,10 @@ function steer(run,s,profile,dt) {
   p.vx += diffX*blend; p.vz += diffZ*blend;
   move(run,p,dt,.4);
   if (nearest) p.angle = aim;
-  const readyToFire=!s.weapon.stationary||Math.hypot(p.vx,p.vz)<.24;
-  if(inRange && readyToFire && p.cool<=0 && !(p.beamTicks>0) && !reloading && (p.action !== '위험 회피' || caution<=1)) {
+  const readyToFire=!ranged||Math.hypot(p.vx,p.vz)<.24;
+  if(!holding && inRange && readyToFire && p.cool<=0 && !(p.beamTicks>0) && !reloading && (p.action !== '위험 회피' || caution<=1)) {
     p.cool = s.interval; p.wind=.19; p.action='공격';
+    if(ranged)holdForShot(run);
     if(s.weapon.magazine){
       p.rounds=(p.rounds??s.weapon.magazine)-1;
       if(p.rounds<=0){
@@ -467,6 +472,11 @@ function steer(run,s,profile,dt) {
     }
   }
 }
+function holdForShot(run){
+  run.p.vx=0;
+  run.p.vz=0;
+  run.p.fireHold=run.t+balance.fireHold;
+}
 function supportTargets(run,origin,range){
   return run.enemies.filter(e=>e.hp>0&&gap(origin,e)<=range&&!blocked(run,origin,e))
     .sort((a,b)=>gap(origin,a)-gap(origin,b));
@@ -516,7 +526,10 @@ function offhandStep(run,s){
   } else if(awake?.targets){
     const plasma={...support,element:'lightning',style:'plasma'};
     for(const target of targets.slice(0,awake.targets))supportShot(run,origin,target,plasma,power+awake.damage,'각성');
-  } else supportShot(run,origin,targets[0],support,power,'보조무기');
+  } else {
+    if(origin===p)holdForShot(run);
+    supportShot(run,origin,targets[0],support,power,'보조무기');
+  }
 }
 function supportAbilityStep(run,s){
   const rules=supportAbilityRules;
@@ -566,12 +579,22 @@ function bossAttack(run,e,angle,phase,power){
       if(phase>=2)zone(p.x+p.vx*.24,p.z+p.vz*.24,2.05+phase*.21,1.04-phase*.12,18);
       volley(phase*2+1,.24,8.5+phase*1.7,13);
   }
-  if(e.type==='boss' && phase===3 && run.enemies.length<3 && random(run)<.4)enemy(run,add,e.x+2,e.z);
+  if(e.type==='boss' && phase===3 && run.enemies.length<3 && random(run)<.4)enemy(run,add,clamp(e.x+2,-entrance.entryWidth,entrance.entryWidth),-entrance.distance);
 }
 function enemyStep(run,s,dt) {
   const p = run.p;
   for (const e of run.enemies) {
     if (e.hp<=0) continue;
+    // Approach along the outer terrain before using the bounded combat movement.
+    if(e.entering && e.z<front+e.r*.64){
+      e.angle=Math.PI/2;
+      e.vx=Math.cos(e.angle)*entrance.speed;
+      e.vz=Math.sin(e.angle)*entrance.speed;
+      e.x+=e.vx*dt;
+      e.z+=e.vz*dt;
+      continue;
+    }
+    e.entering=false;
     if(e.type==='goblin'){
       const away=direction(p,e);
       const angle=[0,.7,-.7,1.4,-1.4,2.1,-2.1,Math.PI].map(turn=>away+turn).find(a=>heading(run,e,a));
@@ -582,16 +605,6 @@ function enemyStep(run,s,dt) {
       }
       continue;
     }
-    // Approach along the outer terrain before using the bounded combat movement.
-    if(e.entering && Math.max(Math.abs(e.x),Math.abs(e.z))>bounds-e.r*.64){
-      e.angle=Math.atan2(-e.z,-e.x);
-      e.vx=Math.cos(e.angle)*entrance.speed;
-      e.vz=Math.sin(e.angle)*entrance.speed;
-      e.x+=e.vx*dt;
-      e.z+=e.vz*dt;
-      continue;
-    }
-    e.entering=false;
     if((e.frozenUntil??0)>run.t){e.vx=0;e.vz=0;continue;}
     const boss = bossType(e.type);
     const a = direction(e,p), dist = gap(e,p);
@@ -663,8 +676,8 @@ function physics(run,s,dt) {
     a.x+=Math.cos(a.angle)*a.speed*dt;
     a.z+=Math.sin(a.angle)*a.speed*dt;
     const obstacle=terrainOf(run).find(obs=>gap(obs,a)<obs.r*.77);
-    const overX=Math.abs(a.x)>bounds,overZ=Math.abs(a.z)>bounds;
-    const clipped=Boolean(obstacle)||Math.abs(a.x)>bounds+2||Math.abs(a.z)>bounds+2||Boolean(a.bounces&&(overX||overZ));
+    const overX=Math.abs(a.x)>bounds,overZ=(a.z<front||a.z>rear);
+    const clipped=Boolean(obstacle)||Math.abs(a.x)>bounds+2||(a.z<front-2||a.z>rear+2)||Boolean(a.bounces&&(overX||overZ));
     if(clipped&&a.bounces>0&&!a.returning){
       const normal=obstacle?Math.atan2(oldZ-obstacle.z,oldX-obstacle.x):overX?0:Math.PI/2;
       a.angle=2*normal-a.angle+Math.PI;a.bounces--;

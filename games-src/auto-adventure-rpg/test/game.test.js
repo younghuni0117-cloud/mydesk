@@ -913,3 +913,17 @@ test('전투 대기와 웨이브 전환에는 체력 및 보호막이 자동 회
   assert.equal(run.p.shield,0);
   assert.equal(run.potions,balance.potions);
 });
+
+test('활은 이동을 멈춘 뒤 발사하고 발사 직후 잠깐 정지한다',()=>{
+  const p=weaponTrial('bow',5), run=p.active;
+  run.p.vx=2;
+  step(p);
+  assert.equal(run.shots.length,0);
+  for(let i=0;i<60&&!run.shots.length;i++)step(p);
+  assert.ok(run.shots.length>0);
+  assert.equal(Math.hypot(run.p.vx,run.p.vz),0);
+  const {x,z}=run.p;
+  for(let i=0;i<6;i++)step(p);
+  assert.equal(run.p.x,x);
+  assert.equal(run.p.z,z);
+});
