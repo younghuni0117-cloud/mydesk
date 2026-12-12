@@ -1,3 +1,4 @@
+import { roomTerrain } from './room-layout.js';
 import { eliteColors, signatureEnemies } from './combat-content.js';
 import * as T from 'three';
 import { balance, stages } from './content.js';
@@ -38,7 +39,7 @@ function tree(parent,x,z,size,seed,stage) {
     const crown=mesh(g,'cone',shades[(i+seed)%3],0,1.35+i*.54,0,1.3-i*.28,1.51-i*.12,1.3-i*.28); crown.rotation.y=seed*.66+i;
   }
 }
-function arena(scene,stage) {
+function arena(scene,stage,room) {
   const field=new T.Group(); scene.add(field);
   const {ground,dark}=stages[stage-1];
   mesh(field,'box',dark,0,-.11,0,110,.12,110);
@@ -46,7 +47,7 @@ function arena(scene,stage) {
   const center=balance.rear-length/2;
   mesh(field,'box',dark,0,-.58,center,balance.bounds*2+1.6,1.05,length);
   mesh(field,'box',ground,0,-.12,center,balance.bounds*2+.5,.23,length);
-  let seed=714;
+  let seed=714+stage*317+room*991;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const shades=[0x7b8770,0x666f58,0x9a9777,0x526855,0x93916e];
   for(let i=0;i<52;i++){
@@ -60,7 +61,7 @@ function arena(scene,stage) {
     const z=balance.rear-2-i*2.55;
     for(const x of [-1,1])tree(field,x*(balance.bounds+.8+random()*1.7),z,.70+random()*.60,i,stage);
   }
-  for(const o of regions[stage-1].terrain){
+  for(const o of roomTerrain(stage,room)){
     for(let i=0;i<4;i++){
       const rock=mesh(field,'rock',i%2 ? stone : 0x748477,o.x+Math.cos(i*1.75)*.5,.38+i*.09,o.z+Math.sin(i*1.75)*.43,o.r*.72,.55+i*.13,o.r*.61); rock.rotation.y=i;
     }
@@ -71,10 +72,18 @@ function arena(scene,stage) {
     if(Math.hypot(x,z)>15.4 || Math.abs(x+z*.48)<3.4) continue;
     const sprout=mesh(field,'cone',i%5===0?0xb49259:0x65805b,x,.13,z,.16,.32+random()*.24,.13); sprout.rotation.z=.23;
   }
-  for(const x of [-3.7,3.7]){
-    mesh(field,'box',stone,x,.46,-10.4,.66,.92,.78);
-    mesh(field,'box',0x899180,x,.99,-10.4,.92,.20,.99);
-    mesh(field,'gem',0xf3bf74,x,1.31,-10.4,.21,.38,.21);
+  const accents=[0xb2d272,0x9c8cf0,0xd2a76a,0x87d9eb,0xff8051,0x48dcc4];
+  const prop=accents[(stage+room-1)%accents.length];
+  for(const x of [-7.6,7.6]){
+    const z=-4-((room*3+Math.round(x)*stage+100)%12);
+    if((stage+room)%3===0){
+      for(let i=0;i<3;i++)mesh(field,'gem',prop,x+(i-1)*.38,.52,z+i*.21,.28,1+i*.22,.27).rotation.z=(i-1)*.23;
+    }else if((stage+room)%3===1){
+      mesh(field,'branch',stone,x,.55,z,.54,1.1,.55);
+      mesh(field,'cone',prop,x,1.37,z,.36,.64,.36);
+    }else{
+      for(let i=0;i<3;i++)mesh(field,'box',i===2?prop:stone,x,.15+i*.32,z,.81-i*.17,.26,.81-i*.17).rotation.y=i*.37;
+    }
   }
   const gate=new T.Group();gate.position.z=balance.front+.35;field.add(gate);
   for(const x of [-1.3,1.3]){
@@ -293,7 +302,8 @@ export function createScene(canvas,labels) {
   function draw(profile,s,now,preview,rotation,selected,quality){
     const run=preview?null:profile.active, stage=run?.stage ?? selected;
     const t=now/1000;
-    if(level!==stage){if(field)scene.remove(field);field=arena(scene,stage);level=stage;}
+    const room=run?.roomFlow?run.room:0, fieldKey=stage+'/'+room;
+    if(level!==fieldKey){if(field)scene.remove(field);field=arena(scene,stage,room);level=fieldKey;}
     if(pixelRatio!==quality.pixelRatio){pixelRatio=quality.pixelRatio;size();}
     if(canvas.dataset.quality!==quality.name)canvas.dataset.quality=quality.name;
     const color={cloth:0x519787,leather:0xb28b60,chain:0x859e9f,iron:0x7995ac,magic:0x997ec0,mech:0x6baba6}[s.armorKind];
@@ -405,7 +415,7 @@ export function createScene(canvas,labels) {
     let healthShown=0;
     for(const enemy of run?.enemies??[]){
       if(enemy.hp<=0)continue;
-      world.set(enemy.x,enemy.type==='boss'||enemy.type==='hidden'?3.7:enemy.type==='slime'?1.0:1.95,enemy.z).project(camera);
+      world.set(enemy.x,enemy.type==='boss'||enemy.type==='hidden'?3.88:enemy.type==='slime'?1.18:2.13,enemy.z).project(camera);
       if(Math.abs(world.x)>1||Math.abs(world.y)>1)continue;
       let bar=healthPool[healthShown++];
       if(!bar){

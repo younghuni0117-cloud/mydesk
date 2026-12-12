@@ -72,7 +72,7 @@ export const rarity = [
   ['영웅','#bf9aff'], ['전설','#f4bf72'], ['신화','#ff8287'],
 ];
 export const balance = {
-  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, rooms: 14,
+  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 2.6, enemyHealth: 1.18, rooms: 14,
   entrance: { distance: 47, spread: 3, speed: 14, cameraHalfWidth: 23, groupWidth: 2.6, entryWidth: 7, delayMin: .7, delaySpread: 1.1 },
   stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionHeal: .43, potionCooldown: 9,
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,

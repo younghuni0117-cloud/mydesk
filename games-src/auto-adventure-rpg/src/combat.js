@@ -1,3 +1,4 @@
+import { roomTerrain } from './room-layout.js';
 import { monsterAffinity, signatureEnemies } from './combat-content.js';
 import { recordImpact, recordRecovery } from './analytics.js';
 import { bounties, journal, recordClear, recordKill } from './journal.js';
@@ -13,7 +14,7 @@ const affinityOf=(run,enemy)=>monsterAffinity(run.stage,enemy.type,regionOf(run)
 const direction = (a,b) => Math.atan2(b.z-a.z,b.x-a.x);
 const attacks = ['slime','archer','wolf','golem','healer'];
 const regionOf = run => regions[run.stage-1];
-const terrainOf = run => regionOf(run).terrain;
+const terrainOf = run => roomTerrain(run.stage,run.roomFlow?run.room:0);
 const bossType = type => type==='boss'||type==='hidden';
 const labelOf = (run,enemy) => bounties.find(entry=>entry.id===enemy.bounty)?.name ?? ( enemy.type==='goblin' ? '황금 고블린' : enemy.type==='hidden' ? '봉인된 파수꾼'
   : enemy.type==='boss' ? stages[run.stage-1].boss : regionOf(run).monsters[enemy.type]);
@@ -69,7 +70,7 @@ function encounterScale(run,health){
 function enemy(run,type,x,z,elite = false) {
   const boss = bossType(type);
   const base = { slime:26,archer:25,wolf:23,golem:55,healer:25,boss:475,hidden:225,goblin:46 }[type];
-  const hp = Math.round(base * encounterScale(run,true) * balance.stageHealth[run.stage-1] * (elite ? 1.7 : 1) * (run.roomFlow && boss ? .65 : 1));
+  const hp = Math.round(base * encounterScale(run,true) * balance.stageHealth[run.stage-1] * balance.enemyHealth * (elite ? 1.7 : 1) * (run.roomFlow && boss ? .65 : 1));
   const r = boss ? 1.56 : type === 'golem' ? .85 : .58;
   run.enemies.push({id:id(run),type,x,z,hp,max:hp,r, angle:0,cd:.65+random(run),hit:0, slow:0, elite, phase:1,
     entering:z<=-entrance.distance,
@@ -103,8 +104,9 @@ function populate(run) {
   for(let i=0;i<count;i++){
     const target=i===0?bounty:null;
     const type=boss?'boss':target?.type??(formation==='mixed'?pick(run,available):formation==='one'&&i===count-1?newcomer:common);
-    const x=boss?0:((i%4)-1.5)*3.3;
+    let x=boss?0:((i%4)-1.5)*3.3;
     const z=boss?-13:-15+Math.floor(i/4)*4+random(run)*2;
+    if(terrainOf(run).some(obstacle=>gap({x,z},obstacle)<obstacle.r+.9))x*=.55;
     enemy(run,type,x,z,Boolean(target));
     if(target)run.enemies.at(-1).bounty=target.id;
   }
@@ -290,6 +292,13 @@ function offer(profile,run,roomReward=false) {
   };
   run.growth.xp=Math.max(0,run.growth.xp-xpTarget(run.growth.level++));
   run.choices=[];
+  if(run.gateOpen&&run.room<=3){
+    const range=options.findIndex(entry=>entry.id==='range');
+    if(range>=0){
+      options.splice(range,1);
+      run.choices.push('range');
+    }
+  }
   while(options.length&&run.choices.length<3){
     let cursor=random(run)*options.reduce((sum,entry)=>sum+weight(entry),0);
     const index=options.findIndex(entry=>(cursor-=weight(entry))<0);
@@ -310,6 +319,13 @@ export function selectAbility(profile,key) {
   const name = abilities.find(a => a.id === key).name;
   if (!profile.discoveries.includes(name)) profile.discoveries.push(name);
   run.choices = []; run.phase = 'fight'; offer(profile,run); return true;
+}
+export function resumeFromOldPath(profile){
+  const run=profile.active;
+  if(run?.phase!=='path')return false;
+  run.phase='fight';run.choices=[];run.room++;run.wave=1;
+  populate(run);recordEndless(profile,run);
+  return true;
 }
 export function selectPath(profile,key) {
   const run = profile.active;
@@ -389,11 +405,22 @@ function finish(profile,run,win) {
 }
 function steer(run,s,profile,dt) {
   const p = run.p;
+  if(run.gateOpen){
+    const door={x:0,z:front+1.2};
+    const goal=Math.abs(p.x)>1?{x:0,z:p.z}:door;
+    const aim=direction(p,goal);
+    const angle=[0,.55,-.55,1.1,-1.1,1.6,-1.6].map(offset=>aim+offset).find(angle=>heading(run,p,angle))??aim;
+    const speed=Math.min(s.movement*balance.gateSpeed,gap(p,goal)/dt);
+    p.angle=angle;p.action='상단 문으로 이동';
+    p.vx=Math.cos(angle)*speed;p.vz=Math.sin(angle)*speed;
+    move(run,p,dt,.4);
+    return;
+  }
   const [rangeRatio, caution] = tactics[profile.tactic];
   const goblin=run.enemies.find(e=>e.type==='goblin'&&e.hp>0);
   const nearest = goblin ?? run.enemies.reduce((best,e) => !best || gap(p,e)<gap(p,best) ? e : best,null);
   const distance = nearest ? gap(p,nearest) : Infinity;
-  const goal={x:0,z:run.gateOpen?front+1.2:-2};
+  const goal={x:0,z:-2};
   const aim = direction(p,nearest??goal);
   let angle = aim, speed = 1;
   p.action = nearest ? '적 추적' : '다음 구역 이동';
@@ -407,10 +434,6 @@ function steer(run,s,profile,dt) {
     p.action='엄폐물 우회'; speed=1;
   }
   if (!nearest && gap(p,goal)<.5) speed=0;
-  if(run.gateOpen){
-    p.action='상단 문으로 이동';
-    if(blocked(run,p,{x:p.x+Math.cos(aim)*2,z:p.z+Math.sin(aim)*2}))angle=aim+.9;
-  }
   if (profile.tactic === '수집형') {
     const drop = run.drops.find(d => gap(p,d)<7);
     if (drop) { angle = direction(p,drop); speed=1; p.action='전리품 회수'; }
@@ -961,10 +984,7 @@ export function step(profile,dt=balance.step) {
     if(gap(p,{x:0,z:front+1.2})>.85)return important;
     run.gateOpen=false;
     if(isBoss(run)&&run.mode!=='endless')finish(profile,run,true);
-    else if(run.room%3===0){
-      run.phase='path';
-      run.choices=['회복의 샘','보물 창고',pick(run,['고대 제단','위험한 지름길','저주받은 상자','비밀 포털','비밀 보물방','황금 고블린','미스터리 통로'])];
-    }else{
+    else{
       run.room++;run.wave=1;populate(run);recordEndless(profile,run);
     }
     return true;
@@ -974,7 +994,6 @@ export function step(profile,dt=balance.step) {
     if(run.rest>1.15){
       if(isBoss(run) && run.mode!=='endless') finish(profile,run,true);
       else if(!isBoss(run) && run.wave<waveCount(run)){ run.wave++; populate(run); }
-      else if(run.room%3===0){ run.phase='path'; run.choices=['회복의 샘','보물 창고',pick(run,['고대 제단','위험한 지름길','저주받은 상자','비밀 포털','비밀 보물방','황금 고블린','미스터리 통로'])]; }
       else { run.room++; run.wave=1; populate(run); recordEndless(profile,run); }
       return true;
     }

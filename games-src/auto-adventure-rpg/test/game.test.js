@@ -926,3 +926,15 @@ test('활은 이동을 멈춘 뒤 발사하고 발사 직후 잠깐 정지한다
   assert.equal(run.p.x,x);
   assert.equal(run.p.z,z);
 });
+
+test('3구역은 갈림길 없이 상단 문으로 빠르게 이동하며 사거리 강화를 제공한다',()=>{
+  const profile=prepare(),run=profile.active;
+  run.room=3;run.enemies=[];run.p.x=0;run.p.z=-12;
+  step(profile);
+  assert.ok(run.choices.includes('range'));
+  assert.ok(selectAbility(profile,'range'));
+  step(profile);
+  assert.ok(Math.hypot(run.p.vx,run.p.vz)>combatStats(profile).movement*2);
+  until(profile,p=>p.active.room===4,600);
+  assert.equal(profile.active.phase,'fight');
+});
