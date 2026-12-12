@@ -6,12 +6,12 @@ import { monsterAffinity, signatureEnemies } from './combat-content.js';
 import { bossRelics, elementLabels, infusionRules, itemSpecial } from './special-gear.js';
 import { audioSettings, createAudio } from './audio.js';
 import { planPreset, presetEntries, presetNameLimit, removePreset, savePreset } from './presets.js';
-import { bounties, claimJournalReward, journal, journalEntries } from './journal.js';
+import { bounties } from './journal.js';
 import { encounters, eventRules, regions } from './regions.js';
 import './style.css';
-import { abilities, awakenings, balance, dragonSet, game, gems, offhands, petEvolution, pets, rarity, runes, slots, stages, supportAwakenings, tactics, weapons } from './content.js';
+import { abilities, awakenings, balance, dragonSet, game, gems, offhands, petEvolution, pets, rarity, runes, slots, stages, supportAwakenings, weapons } from './content.js';
 import { canSalvage, salvageItems, choosePet, craftCost, craftItem, combatStats, equip, evolvePet, fuseItems, fusionPlan, identifyCost, identifyItem, petLevel, getWord, mergeGems, newProfile, permanentLevel, stats, workshop, xpTarget } from './profile.js';
-import { begin, selectAbility, selectEncounter, resumeFromOldPath, step, usePotion } from './combat.js';
+import { begin, selectAbility, selectEncounter, resumeFromOldPath, step } from './combat.js';
 import { createScene } from './scene.js';
 
 const icons = {
@@ -45,7 +45,7 @@ const deployment=gameDeployment(import.meta.env);
 const mydeskHome=deployment.home;
 const key = game.id + ':profile:v1';
 let stale=false,battleDetails=false;
-let profile, storage='local', scene, renderError, paused=false, speed=1, stage, tab='stage', journalTab='codex', panel='', itemId='', rotate=0, toast='', nextToast=0, filter='', query='', grade='', sort='new', page=0;
+let profile, storage='local', scene, renderError, paused=false, speed=1, stage, tab='stage', panel='', itemId='', rotate=0, toast='', nextToast=0, filter='', query='', grade='', sort='new', page=0;
 let cloud,cloudProblem='',local,localProblem=null,localStart=null;
 if(deployment.savePath){
   document.querySelector('#app').textContent='MyDesk 저장 데이터를 불러오는 중…';
@@ -106,12 +106,12 @@ function save(options){
 }
 const nav = [
   ['stage','map','모험'], ['equipment','shield','장비'], ['inventory','bag','인벤토리'], ['workshop','hammer','제작소'],
-  ['sockets','gem','보석 · 룬'], ['pets','paw','동료'], ['collection','book','모험 기록'],
+  ['sockets','gem','보석 · 룬'], ['pets','paw','동료'],
 ];
 document.querySelector('#app').innerHTML = '<header class="top"><div class="top-in"><a class="back" href="'+escape(mydeskHome)+'" aria-label="MyDesk로 돌아가기">'+ic('back',16)+'<span>MyDesk</span></a>'+
   '<div class="top-right"><div class="wallet"><span title="골드">'+ic('coin',16)+'<strong id="wallet-gold" aria-label="골드"></strong></span><span title="제작 재료">'+ic('box',16)+'<strong id="wallet-material" aria-label="제작 재료"></strong></span></div>'+
   '<span id="save-status" class="cloud"><i></i>'+saveText()+'</span><button type="button" class="icon-button" data-panel="설정" aria-label="설정">'+ic('settings',19)+'</button></div></div></header>'+
-  '<main id="game-main"><div id="layout" class="layout"><section class="arena" aria-label="3D 모험 필드"><canvas id="field"></canvas><div class="arena-shade"></div><div id="labels"></div><div id="arena-ui"></div></section><aside id="side" aria-label="모험 및 전투 정보"></aside></div><nav id="nav" class="nav" aria-label="게임 메뉴"></nav><footer><span>MYDESK ARCADE</span><span>'+game.category+' <b>·</b> '+game.version+'</span></footer></main><div id="overlay"></div><div id="toast" role="status"></div>';
+  '<main id="game-main"><div id="layout" class="layout"><section class="arena" aria-label="3D 모험 필드"><canvas id="field"></canvas><div class="arena-shade"></div><div id="labels"></div><div id="arena-ui"></div></section><aside id="side" aria-label="모험 및 전투 정보"></aside></div><div id="battle-status" hidden></div><nav id="nav" class="nav" aria-label="게임 메뉴"></nav><footer><span>MYDESK ARCADE</span><span>'+game.category+' <b>·</b> '+game.version+'</span></footer></main><div id="overlay"></div><div id="toast" role="status"></div>';
 const el = id => document.getElementById(id);
 try {scene=createScene(el('field'),el('labels'));}
 catch {renderError=true;}
@@ -153,11 +153,14 @@ function renderHeading(){
   el('nav').hidden=Boolean(active);
   refreshWallet();
   const ui=el('arena-ui');
+  const status=el('battle-status');
+  status.hidden=!active;
   if(active){
-    ui.innerHTML='<div id="combat-banner"></div>'+
-    '<div class="battle-hud"><div class="hud-top"><span>'+ic('heart',15)+' <span id="combat-hp"></span></span><span id="combat-level"></span></div>'+
-    meter(0,1,'hp')+meter(0,1,'xp')+
-    '<div class="controls"><button id="potion" data-action="potion">물약 사용</button><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button><button id="battle-details" data-action="battle-details" aria-controls="side" aria-expanded="'+battleDetails+'">'+ic('target',14)+'전투 정보</button></div></div>';
+    ui.innerHTML='<div id="combat-banner"></div>';
+    status.innerHTML=
+    '<div class="battle-hud"><div class="battle-meters"><div class="hud-top"><span>'+ic('heart',15)+' <span id="combat-hp"></span></span><span id="combat-level"></span></div>'+
+    meter(0,1,'hp')+meter(0,1,'xp')+'</div>'+
+    '<div class="controls"><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button><button id="battle-details" data-action="battle-details" aria-controls="side" aria-expanded="'+battleDetails+'">'+ic('target',14)+'전투 정보</button></div></div>';
     refreshCombatHud(active);
   } else {
     ui.innerHTML='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(stage).padStart(2,'0')+'</small><h1>'+data.name+'</h1></div><span class="arena-tag">'+ic('leaf',15)+'지역 미리보기</span></div><div class="arena-bottom"><div class="character"><span class="char-icon">'+ic('shield',19)+'</span><div><strong>모험가</strong><small>영구 레벨 '+permanentLevel(profile)+'</small></div></div><button class="rotate" data-action="rotate" aria-label="캐릭터 회전">'+ic('rotate',18)+'</button></div>';
@@ -178,7 +181,7 @@ function refreshCombatHud(active){
   const boss=active.enemies.find(e=>e.type==='boss')??active.enemies.find(e=>e.type==='hidden');
   const markup='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(active.stage).padStart(2,'0')+' · 구역 '+active.room+
     (active.mode==='endless'?'':' / '+balance.rooms)+(active.roomFlow?'':' · 웨이브 '+(active.wave??1))+' · '+modeLabels[active.mode]+'</small><h1>'+data.name+
-    '</h1></div><span class="arena-tag">'+ic('signal',14)+escape(active.p.action)+'</span></div>'+
+    '</h1></div></div>'+
     (goblin?'<div class="bounty-label">'+ic('coin',15)+' 황금 고블린 · '+Math.max(0,Math.ceil(goblin.escapeAt-active.t))+'초</div>':
     bounty?'<div class="bounty-label">'+ic('target',15)+' 현상금 · '+bounty.name+'</div>':'')+
     (boss?'<div class="boss-bar"><span>'+(boss.type==='hidden'?'봉인된 파수꾼':data.boss)+' · '+boss.phase+'단계</span>'+
@@ -187,11 +190,8 @@ function refreshCombatHud(active){
   const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
   refreshWallet();
   setText(el('combat-hp'),num(active.p.hp)+' / '+num(s.hp));
-  const potion=el('potion');
-  setText(potion,active.potionCd>0?'물약 '+Math.ceil(active.potionCd)+'초':'물약 사용');
-  potion.disabled=active.phase!=='fight'||active.potions<=0||active.potionCd>0||active.p.hp>=s.hp;
-  setText(el('combat-level'),'LV. '+active.growth.level+' · 물약 '+active.potions+((active.p.shield??0)>0?' · 보호막 '+num(active.p.shield):''));
-  const hud=el('arena-ui').querySelector('.battle-hud');
+  setText(el('combat-level'),'LV. '+active.growth.level+((active.p.shield??0)>0?' · 보호막 '+num(active.p.shield):''));
+  const hud=el('battle-status');
   hud.querySelector('.meter.hp span').style.width=Math.max(0,Math.min(100,active.p.hp/s.hp*100))+'%';
   hud.querySelector('.meter.xp span').style.width=Math.min(100,active.growth.xp/xpTarget(active.growth.level)*100)+'%';
 }
@@ -209,7 +209,6 @@ function renderStages() {
       return '<button type="button" class="stage'+(chosen?' selected':'')+'" data-stage="'+entry.level+'" '+(locked?'disabled':'')+'><span class="stage-no">'+String(entry.level).padStart(2,'0')+'</span><span class="stage-name">'+entry.name+(chosen?'<small>'+data.boss+'</small>':'')+'</span><span class="stage-icon">'+ic(locked?'lock':cleared?'check':'arrow',15)+'</span></button>';
     }).join('')+'</div>'+
     '<p class="stage-note">보스 유물 · '+bossRelics[stage-1].name+'<br>'+region.monsters[signature.type]+(hint?' · '+hint:'')+'</p>'+
-    '<div class="launch"><label for="tactic">전투 성향</label><select id="tactic">'+Object.keys(tactics).map(name=>'<option '+(profile.tactic===name?'selected':'')+'>'+name+'</option>').join('')+'</select></div>'+
     '<button class="primary" data-action="start" '+(renderError?'disabled':'')+'>'+ic('play',19)+(profile.result?.stage===stage&&!profile.result.win?'다시 도전':'모험 시작')+'<span>'+ic('arrow',17)+'</span></button>'+
     (profile.cleared.includes(stage)?'<button class="secondary" data-action="farm">반복 파밍</button>':'')+
     (profile.cleared.includes(6)?'<div class="split"><button class="secondary" data-action="hard">상위 난이도</button><button class="secondary" data-action="endless">무한 모험</button></div>':'');
@@ -258,26 +257,6 @@ function renderInventory(){
     }).join(''):'<p class="empty">조건에 맞는 장비가 없습니다.</p>')+'</div>'+
     (pages>1?'<div class="pager"><button data-action="prev" '+(!page?'disabled':'')+'>이전</button><span>'+(page+1)+' / '+pages+'</span><button data-action="next" '+(page+1>=pages?'disabled':'')+'>다음</button></div>':'');
 }
-function renderJournal(){
-  const sections=[['codex','도감'],['achievement','업적'],['bounty','임무']];
-  const entries=journalTab==='codex'?[]:journalEntries(profile,journalTab);
-  return cardHeader('book','모험 기록')+
-    '<div class="journal-tabs" role="group" aria-label="모험 기록 분류">'+sections.map(([id,name])=>
-      '<button class="secondary" data-journal="'+id+'" aria-pressed="'+(journalTab===id)+'">'+name+'</button>').join('')+'</div>'+
-    (journalTab==='codex'
-      ? (profile.result?'<button class="secondary record-button" data-panel="result">최근 전투 결과</button>':'')+
-        '<div class="readout"><span>누적 처치 <b>'+profile.kills+'</b></span><span>무한 최고 구역 <b>'+profile.best+'</b></span></div>'+
-        (profile.endlessBest?'<div class="readout"><span>무한 최고 처치 <b>'+num(profile.endlessBest.kills)+'</b></span><span>무한 최고 피해 <b>'+num(profile.endlessBest.damage)+'</b></span></div>':'')+
-        '<div class="chips base">'+profile.discoveries.map(d=>'<span>'+escape(d)+'</span>').join('')+'</div>'
-      : '<div class="stack journal-list">'+entries.map(entry=>{
-          const ready=!entry.claimed&&!entry.locked&&entry.progress===entry.goal;
-          return '<article class="journal-entry"><h3>'+entry.name+'</h3><p>'+entry.description+'</p>'+
-            '<div class="journal-progress">'+meter(entry.progress,entry.goal,'xp')+'<small>'+num(entry.progress)+' / '+num(entry.goal)+'</small></div>'+
-            '<div class="gem-row"><span>골드 '+entry.gold+' · 재료 '+entry.material+'</span>'+
-            '<button class="secondary" data-claim="'+entry.id+'" '+(ready?'':'disabled')+'>'+
-            (entry.claimed?'수령 완료':entry.locked?'지역 잠김':'보상 수령')+'</button></div></article>';
-        }).join('')+'</div>');
-}
 const foldLayout=matchMedia('(min-width: 600px) and (max-width: 1080px) and (orientation: portrait)');
 foldLayout.addEventListener('change',()=>renderSide());
 function renderSide(){
@@ -291,7 +270,10 @@ function renderSide(){
   if(active){
     content=cardHeader('target','전투 정보','<span class="sub-label">'+(paused?'일시정지':'진행 중')+'</span>')+[s.awakening,s.supportAwakening].filter(Boolean).map(recipe=>'<p class="awakening-status">'+ic('bolt',16)+' '+recipe.name+'</p>').join('')+shortStats(s)+
       '<div class="readout"><span>사거리 <b>'+num(currentStats().weapon.range,1)+'</b></span><span>처치 <b>'+active.log.kill+'</b></span><span>평균 DPS <b>'+num(active.log.damage/Math.max(1,active.t),1)+'</b></span><span>획득 골드 <b>'+active.log.gold+'</b></span></div>'+
-      '<h3 class="section-label">전투 능력</h3><div class="chips">'+(Object.entries(active.growth.picks).map(([id,rank])=>'<span>'+abilities.find(a=>a.id===id).name+' '+rank+'</span>').join('')||'<small>선택한 전투 능력이 없습니다.</small>')+'</div>';
+      '<h3 class="section-label">전투 능력</h3><div class="battle-abilities">'+(Object.entries(active.growth.picks).map(([id,rank])=>{
+        const name=abilities.find(a=>a.id===id).name+' Lv. '+rank;
+        return '<span class="battle-ability" title="'+escape(name)+'" role="img" aria-label="'+escape(name)+'">'+upgradeArt(id)+'<b>'+rank+'</b></span>';
+      }).join('')||'<small>선택한 전투 능력이 없습니다.</small>')+'</div>';
   } else if(tab==='stage') content=renderStages();
   else if(tab==='equipment'){
     content=cardHeader('shield','장비 및 능력치')+'<button class="secondary record-button" data-panel="presets">빌드 프리셋</button>'+shortStats(s)+'<div class="chips base">'+['STR','DEX','INT','VIT','PER','LUK'].map(k=>'<span>'+k+' '+s[k]+'</span>').join('')+'</div>'+
@@ -314,7 +296,7 @@ function renderSide(){
           (!evolved?'<button data-evolve-pet="'+id+'" '+(canEvolve?'':'disabled')+'>진화 · Lv. '+petEvolution.level+' · '+petEvolution.gold+'G / 재료 '+petEvolution.material+'</button>':'')+'</div></article>';
       }).join('')+'</div>':'<p class="empty">아직 만난 동료가 없습니다. 초록 숲의 보스를 처치하면 요정이 합류합니다.</p>')+
       (profile.pet?'<button class="secondary" data-pet="none">동료 해제</button>':'');
-  } else content=renderJournal();
+  }
   el('side').classList.toggle('stage-panel',!active&&tab==='stage');
   el('side').innerHTML=content;
 }
@@ -392,12 +374,12 @@ function results(record){
 function renderPresets(){
   const entries=presetEntries(profile);
   return '<form id="preset-form" class="inline"><input name="preset-name" aria-label="프리셋 이름" required maxlength="'+presetNameLimit+'" placeholder="프리셋 이름"><button class="secondary" type="submit">현재 빌드 저장</button></form>'+
-    '<p class="description">장비, 보석·룬 순서, 동료, 전투 성향을 저장합니다.</p>'+
+    '<p class="description">장비, 보석·룬 순서와 동료를 저장합니다.</p>'+
     '<div class="stack">'+entries.map(([id,preset])=>{
       const {reason}=planPreset(profile,id);
       const gear=Object.values(preset.gear).map(itemId=>getItem(itemId)?.name??'분해된 장비').join(' · ');
       return '<article class="journal-entry"><h3>'+escape(preset.name)+'</h3><p>'+escape(gear)+'</p><p>'+
-        escape(preset.tactic)+' · '+escape(pets[preset.pet]?.[0]??'동료 없음')+'</p>'+
+        escape(pets[preset.pet]?.[0]??'동료 없음')+'</p>'+
         (reason?'<p class="negative">'+escape(reason)+'</p>':'')+
         '<div class="actions"><button data-preset="'+id+'" data-preset-action="apply" '+(reason?'disabled':'')+'>불러오기</button>'+
         '<button data-preset="'+id+'" data-preset-action="replace">현재 빌드로 갱신</button><button data-preset="'+id+'" data-preset-action="remove">삭제</button></div></article>';
@@ -530,19 +512,6 @@ document.addEventListener('click',event=>{
     if(presetAction==='remove')commitProfile(removePreset(profile,preset),'프리셋을 삭제했습니다.');
     return;
   }
-  if(button.dataset.journal&&!run()){
-    journalTab=button.dataset.journal;renderSide();return;
-  }
-  if(button.dataset.claim){
-    const id=button.dataset.claim, gold=profile.gold, material=profile.material;
-    if(!claimJournalReward(profile,id))return;
-    if(!save()){
-      profile.gold=gold;profile.material=material;delete journal(profile).claimed[id];
-      tell('보상을 저장할 수 없습니다. 다시 시도하세요.');
-      return;
-    }
-    update();tell('보상을 수령했습니다.');return;
-  }
   if(button.dataset.merge){if(mergeGems(profile,button.dataset.merge)){save();update();tell('보석을 합성했습니다.');}return;}
   if(itemAction){
     const selected=getItem(itemId);
@@ -597,7 +566,6 @@ document.addEventListener('click',event=>{
     }
     return;
   }
-  if(action==='potion'&&usePotion(profile)){save();refreshCombatHud(run());return;}
   if(action==='rotate')rotate+=Math.PI/4;
   if(action==='close'){panel='';renderOverlay();}
   if(action==='speed'){speed=speed%3+1;button.textContent=speed+'×';}
@@ -620,7 +588,7 @@ document.addEventListener('click',event=>{
     }
     void cloud?.flush();
     stage=profile.unlocked;
-    tab='stage';journalTab='codex';panel='';itemId='';paused=false;speed=1;rotate=0;
+    tab='stage';panel='';itemId='';paused=false;speed=1;rotate=0;
     filter='';query='';grade='';sort='new';page=0;
     salvageSelection.clear();
     update();
@@ -673,7 +641,6 @@ document.addEventListener('change',event=>{
     return;
   }
   if(id==='socket-choice')renderSocketPreview();
-  if(id==='tactic'&&!run()&&Object.hasOwn(tactics,value))profile.tactic=value;
   if(id==='damage')profile.settings.damage=checked;
   if(id==='sound'||id==='music')profile.settings[id]=checked;
   if(id==='musicVolume'||id==='effectsVolume')profile.settings[id]=Number(value);
@@ -681,7 +648,7 @@ document.addEventListener('change',event=>{
   if(id==='filter'){filter=value;page=0;renderSide();}
   if(id==='grade'){grade=value;page=0;renderSide();}
   if(id==='sort'){sort=value;page=0;renderSide();}
-  if(['tactic','damage','sound','music','musicVolume','effectsVolume','quality'].includes(id))save();
+  if(['damage','sound','music','musicVolume','effectsVolume','quality'].includes(id))save();
 });
 document.addEventListener('input',event=>{
   const {id,value}=event.target;

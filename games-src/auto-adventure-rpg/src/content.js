@@ -53,10 +53,10 @@ export const abilities = [
 ].map(([id, name, description, icon, max=5]) => ({id, name, description, icon, max}));
 const upgradeUnlocks=[
   [1,1,['range','power','rapid','fleet','vital','guard']],
-  [1,5,['crit','pierce','fire']],
+  [1,5,['crit','pierce','fire','leech']],
   [1,9,['multi','regen']],
   [2,1,['frost','sense','barrier','velocity']],
-  [3,1,['poison','leech','remedy','rear','side']],
+  [3,1,['poison','remedy','rear','side']],
   [4,1,['iceburst','homing','bounce','orbit','whirl']],
   [5,1,['burn','explosion','meteor','dark','revive']],
   [6,1,['turret','counter','lightning','chain','toxic','summon']],
@@ -87,9 +87,9 @@ export const rarity = [
   ['영웅','#bf9aff'], ['전설','#f4bf72'], ['신화','#ff8287'],
 ];
 export const balance = {
-  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 2.6, enemyHealth: 1.18, baseMovement: 3.95, rooms: 14,
+  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 4.2, roomDamage: .82, starterRoomDamage: .58, enemyHealth: 1.18, baseMovement: 3.95, rooms: 14,
   entrance: { distance: 47, spread: 3, speed: 14, cameraHalfWidth: 23, groupWidth: 2.6, entryWidth: 7, delayMin: .7, delaySpread: 1.1 },
-  stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionHeal: .43, potionCooldown: 9,
+  stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2],
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,
 };
 export const difficulty = {
@@ -123,7 +123,7 @@ export const words = [
   { name:'심연의 폭풍', order:['frost','dark','storm'], slots:['weapon'], bonus:{frost:.5,fire:6} },
 ];
 export const pets = {
-  fairy:['요정','회복 물약의 회복량을 높입니다.',{power:5}],
+  fairy:['요정','적을 처치하면 소량의 체력을 회복시킵니다.',{power:5}],
   wolf:['늑대','가까운 적에게 달려들어 공격합니다.',{interval:1.55,power:10,range:4}],
   drone:['드론','적을 향해 원거리 지원 사격을 합니다.',{interval:1.65,power:8,range:9}],
   dragon:['드래곤','화염으로 적과 주변 무리를 공격합니다.',{interval:2.8,power:13,range:8,area:2.25}],

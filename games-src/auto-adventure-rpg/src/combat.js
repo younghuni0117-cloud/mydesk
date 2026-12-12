@@ -6,7 +6,7 @@ import { encounters, eventRules, regions } from './regions.js';
 import { abilities, availableUpgrades, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
 import { combatStats, freshGrowth, permanentLevel, receiveDrop, rollItem, stats, xpTarget } from './profile.js';
 
-const { bounds, front, rear, rooms, potions, entrance } = balance;
+const { bounds, front, rear, rooms, entrance } = balance;
 const TAU = Math.PI * 2;
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const gap = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
@@ -37,9 +37,9 @@ export function begin(profile, stage, mode, seed = crypto.getRandomValues(new Ui
   const growth = mode === 'story' ? structuredClone(profile.growth) : freshGrowth();
   const initial=stats(profile,growth);
   const p = { x:0,z:4,vx:0,vz:0,hp:initial.hp,shield:initial.shield,cool:0,offhand:0,hit:0,wind:0,angle:-Math.PI/2,action:'탐색' };
-  const run = { id:crypto.randomUUID(), seed, seq:0, stage, mode, growth, p, room:1, wave:1, t:0, waveTime:0, potions, potionCd:0,
+  const run = { id:crypto.randomUUID(), seed, seq:0, stage, mode, growth, p, room:1, wave:1, t:0, waveTime:0,
     phase:'fight', roomFlow:true, choices:[], enemies:[], shots:[], zones:[], drops:[], effects:[], notices:[], rest:0, petCd:0, combo:0, lastKill:-100,
-    log:{kill:0,damage:0,peak:0,taken:0,healing:0,gold:0,xp:0,potions:0,dodged:0,hit:0,loot:[], out:{},in:{}, bossHp:null} };
+    log:{kill:0,damage:0,peak:0,taken:0,healing:0,gold:0,xp:0,dodged:0,hit:0,loot:[], out:{},in:{}, bossHp:null} };
   profile.active = run;
   populate(run);
   discoverAwakening(profile,run,initial);
@@ -65,7 +65,7 @@ function encounterScale(run,health){
   const mode=run.mode==='hard'?(health?difficulty.hardHealth:difficulty.hardDamage)
     :run.mode==='endless'?1+run.room*(health?difficulty.endlessHealthGrowth:difficulty.endlessDamageGrowth):1;
   const room=1+(run.room-1)*(health?difficulty.roomHealth:difficulty.roomDamage);
-  return stageScale(run)*mode*room*(run.roomFlow&&!health ? .82 : 1);
+  return stageScale(run)*mode*room*(run.roomFlow&&!health ? (run.stage===1 ? balance.starterRoomDamage : balance.roomDamage) : 1);
 }
 function enemy(run,type,x,z,elite = false) {
   const boss = bossType(type);
@@ -403,7 +403,7 @@ function finish(profile,run,win) {
   profile.result = { stage:run.stage, mode:run.mode, room:run.room, t:run.t, win, log:run.log, ending:win && run.mode === 'story' && run.stage === 6 };
   profile.active = null;
 }
-function steer(run,s,profile,dt) {
+function steer(run,s,dt) {
   const p = run.p;
   if(run.gateOpen){
     const door={x:0,z:front+1.2};
@@ -416,7 +416,7 @@ function steer(run,s,profile,dt) {
     move(run,p,dt,.4);
     return;
   }
-  const [rangeRatio, caution] = tactics[profile.tactic];
+  const [rangeRatio, caution] = tactics['균형형'];
   const goblin=run.enemies.find(e=>e.type==='goblin'&&e.hp>0);
   const nearest = goblin ?? run.enemies.reduce((best,e) => !best || gap(p,e)<gap(p,best) ? e : best,null);
   const distance = nearest ? gap(p,nearest) : Infinity;
@@ -434,10 +434,6 @@ function steer(run,s,profile,dt) {
     p.action='엄폐물 우회'; speed=1;
   }
   if (!nearest && gap(p,goal)<.5) speed=0;
-  if (profile.tactic === '수집형') {
-    const drop = run.drops.find(d => gap(p,d)<7);
-    if (drop) { angle = direction(p,drop); speed=1; p.action='전리품 회수'; }
-  }
   let threat = null;
   for (const projectile of run.shots) {
     if (!projectile.hostile || gap(p,projectile) > s.detection*caution) continue;
@@ -755,6 +751,7 @@ function physics(run,s,dt) {
             for(const e of run.enemies)if(gap(run.p,e)<awake.radius)hitEnemy(run,s,e,10+s.counterRank*4,'각성');
           }
         }
+        if(!guard)run.effects.push({id:id(run),kind:'impact-player',x:a.x,z:a.z,t:.16});
         a.hitPlayer=true; a.life=0;
       }
       continue;
@@ -769,6 +766,7 @@ function physics(run,s,dt) {
       }
       const affinity=affinityOf(run,e)[a.element]??1;
       hitEnemy(run,s,e,a.power*affinity,a.source,a.critical);
+      run.effects.push({id:id(run),kind:'impact-enemy',x:a.x,z:a.z,t:.16,r:Math.min(1.8,e.r+.35)});
       if(a.frost){e.supportSlow=a.frost;e.slow=Math.max(e.slow,1.25);}
       if (a.source==='주무기') elementAttack(run,s,e,a.fire??0);
       if(a.freeze&&e.hp>0)e.frozenUntil=Math.max(e.frozenUntil??0,run.t+a.freeze*(bossType(e.type)?.45:1));
@@ -890,24 +888,11 @@ function companionStep(run,s){
     run.effects.push({id:id(run),kind:'dragon',x:target.x,z:target.z,r:data.area,t:.5});
   } else run.effects.push({id:id(run),kind:data.slow?'guard':'slash',x:target.x,z:target.z,r:.9,t:.22});
 }
-export function usePotion(profile){
-  const run=profile.active;
-  if(run?.phase!=='fight'||run.p.hp<=0||run.potions<=0||run.potionCd>0)return false;
-  const stats=combatStats(profile);
-  if(run.p.hp>=stats.hp)return false;
-  const fairy=stats.companion?.id==='fairy'?stats.companion:null;
-  const bonus=fairy?(fairy.data.power+fairy.level-1)*fairy.scale:0;
-  run.potions--;
-  run.log.potions++;
-  run.potionCd=balance.potionCooldown;
-  heal(run,stats,stats.hp*balance.potionHeal+bonus,'회복 물약');
-  return true;
-}
 export function step(profile,dt=balance.step) {
   const run = profile.active;
   if (!run || run.phase!=='fight') return false;
   const s = combatStats(profile), p=run.p;
-  run.t+=dt; run.waveTime+=dt; p.cool-=dt; p.offhand-=dt; p.guardCd=Math.max(0,(p.guardCd??0)-dt); p.wind-=dt; p.hit-=dt; p.reload=Math.max(0,(p.reload??0)-dt); run.potionCd-=dt; run.petCd-=dt;
+  run.t+=dt; run.waveTime+=dt; p.cool-=dt; p.offhand-=dt; p.guardCd=Math.max(0,(p.guardCd??0)-dt); p.wind-=dt; p.hit-=dt; p.reload=Math.max(0,(p.reload??0)-dt); run.petCd-=dt;
   releaseSpawns(run);
   const expired=run.enemies.find(e=>e.type==='goblin'&&e.hp>0&&run.t>=e.escapeAt);
   if(expired){
@@ -915,7 +900,7 @@ export function step(profile,dt=balance.step) {
     run.notices.unshift('황금 고블린이 도망쳤습니다.');
     run.notices=run.notices.slice(0,5);
   }
-  steer(run,s,profile,dt);
+  steer(run,s,dt);
   offhandStep(run,s);supportAbilityStep(run,s); enemyStep(run,s,dt); physics(run,s,dt);
   if(p.hp<=0){
     if(!s.perks.revive||run.revived){finish(profile,run,false);return true;}
@@ -942,6 +927,7 @@ export function step(profile,dt=balance.step) {
     if(e.type==='boss') run.log.bossHp=Math.max(0, e.hp/e.max);
     if(e.hp>0) continue;
     if(s.regen)heal(run,s,s.regen,'처치 회복');
+    if(s.companion?.id==='fairy')heal(run,s,(s.companion.data.power+s.companion.level-1)*s.companion.scale*.45,'요정');
     if(s.companion?.id==='golem')
       run.p.shield=Math.max(run.p.shield??0,Math.min(s.shield+s.companion.data.power,(run.p.shield??0)+s.companion.scale*2));
     important=true; run.log.kill++; profile.kills++; recordKill(profile,e);

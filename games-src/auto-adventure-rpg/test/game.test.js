@@ -8,7 +8,7 @@ import { claimJournalReward, journalEntries } from '../src/journal.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { balance } from '../src/content.js';
-import { begin, selectAbility, selectEncounter, selectPath, step, usePotion } from '../src/combat.js';
+import { begin, selectAbility, selectEncounter, selectPath, step } from '../src/combat.js';
 import { choosePet, combatStats, fuseItems, fusionPlan, identifyItem, receiveDrop, salvageItems, evolvePet, petLevel, craftItem, mergeGems, equip, getWord, newProfile, rollItem, stats, workshop } from '../src/profile.js';
 
 function prepare(seed = 91) {
@@ -22,11 +22,10 @@ function until(p, predicate, max = 600 * 60) {
     const run=p.active;
     if(run?.phase==='ability'){
       assert.equal(new Set(run.choices).size,run.choices.length);
-      const preferred=['range','power','fire','rapid','guard','vital'].find(id=>run.choices.includes(id));
+      const preferred=['range','leech','power','fire','rapid','guard','vital'].find(id=>run.choices.includes(id));
       selectAbility(p,preferred ?? run.choices[0]);
     }
     if(run?.phase==='path')selectPath(p,run.p.hp<75?'회복의 샘':'보물 창고');
-    if(run?.p.hp<45)usePotion(p);
     step(p);
   }
   assert.fail('조건 충족 전 전투 스텝 제한 도달');
@@ -390,9 +389,10 @@ test('실제 회복량만 회복 수단에 집계하고 비중을 계산한다',
   run.p.hp=10;
   step(p);
   assert.equal(run.p.hp,10);
-  assert.ok(usePotion(p));
-  assert.equal(usePotion(p),false);
-  assert.equal(run.log.recovery['회복 물약'],run.log.healing);
+  run.growth.picks={...run.growth.picks,regen:1};
+  run.enemies[0].hp=0;
+  step(p);
+  assert.equal(run.log.recovery['처치 회복'],run.log.healing);
   const ratios=breakdown({근접:15,원거리:5,광역:0});
   assert.deepEqual(ratios,[{name:'근접',amount:15,share:.75},{name:'원거리',amount:5,share:.25}]);
   assert.deepEqual(breakdown(undefined),[]);
@@ -910,7 +910,7 @@ test('구역 클리어 때 체력 및 보호막이 자동 회복되지 않는다
   assert.equal(run.phase,'ability');
   assert.equal(run.p.hp,30);
   assert.equal(run.p.shield,0);
-  assert.equal(run.potions,balance.potions);
+  assert.equal(Object.hasOwn(run,'potions'),false);
 });
 
 test('활은 이동을 멈춘 뒤 발사하고 발사 직후 잠깐 정지한다',()=>{
@@ -946,4 +946,13 @@ test('강화 후보는 초반 기본 능력부터 다음 구역과 지역에서 
   assert.equal(availableUpgrades(1,14).some(a=>a.id==='frost'),false);
   assert.ok(availableUpgrades(2,1).some(a=>a.id==='frost'));
   assert.deepEqual(availableUpgrades(6,1),abilities);
+});
+
+test('실제 투사체 명중 위치에만 짧은 타격 섬광을 기록한다',()=>{
+  const p=weaponTrial('pistol',3),run=p.active;
+  step(p);
+  assert.ok(run.shots.length>0);
+  assert.equal(run.effects.some(effect=>effect.kind==='impact-enemy'),false);
+  for(let i=0;i<30&&!run.effects.some(effect=>effect.kind==='impact-enemy');i++)step(p);
+  assert.ok(run.effects.some(effect=>effect.kind==='impact-enemy'&&effect.t>0&&effect.t<.17));
 });

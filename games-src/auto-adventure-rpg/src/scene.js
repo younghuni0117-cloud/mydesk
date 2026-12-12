@@ -92,6 +92,15 @@ function arena(scene,stage,room) {
   }
   mesh(gate,'box',stone,0,2.65,0,3.2,.42,.69);
   mesh(gate,'gem',0xe0c285,0,2.76,.42,.21,.28,.13);
+  const gateAccent=accents[(stage-1)%accents.length];
+  for(const side of [-1,1]){
+    const x=side*3.4,z=balance.front+1.45;
+    mesh(field,'box',stone,x,.16,z,.95,.32,.81);
+    mesh(field,'branch',0x9eaaa0,x,.75,z,.41,1.06,.41);
+    mesh(field,'gem',gateAccent,x,1.61,z,.32,.56,.32);
+    tree(field,side*6.7,balance.front+1.8,.88,stage+room,stage);
+    mesh(field,'rock',stone,side*5.5,.27,balance.front+3.1,.65,.50,.48);
+  }
   gate.userData.leaves=[-1,1].map(sign=>{
     const hinge=new T.Group();hinge.position.x=sign*1.02;gate.add(hinge);
     mesh(hinge,'box',0x76573e,-sign*.51,1.13,0,1.02,2.26,.16);
@@ -238,6 +247,19 @@ function visual(kind) {
     const color={plasma:0x65e4de,'absolute-ice':0xb0e6ff,cataclysm:0xd784f3}[kind];
     mesh(g,'gem',color,0,.44,0,.16,.15,kind==='absolute-ice'?.44:.28);
     mesh(g,'cone',0xeaf6ff,0,.44,-.28,.09,.30,.09).rotation.x=-Math.PI/2;
+  } else if(kind==='impact-player'||kind==='impact-enemy'){
+    const enemy=kind==='impact-enemy';
+    const glow=new T.MeshBasicMaterial({color:enemy?0xffdc84:0xffaa8d,transparent:true,depthWrite:false});
+    const core=new T.MeshBasicMaterial({color:0xfff3d5,transparent:true,depthWrite:false});
+    g.userData.flash=[glow,core];
+    const center=new T.Mesh(shapes.sphere,core);
+    center.position.y=.82;center.scale.setScalar(.23);g.add(center);
+    for(let i=0;i<6;i++){
+      const theta=i*Math.PI/3;
+      const spark=new T.Mesh(shapes.gem,glow);
+      spark.position.set(Math.cos(theta)*.34,.82+Math.sin(theta)*.34,.06);
+      spark.rotation.z=theta-Math.PI/2;spark.scale.set(.048,.31,.055);g.add(spark);
+    }
   } else if(kind==='bullet'){
     mesh(g,'gem',0xffc678,0,.36,0,.085,.085,.38);
   } else if(kind==='boomerang'){
@@ -405,7 +427,12 @@ export function createScene(canvas,labels) {
         const node=attach('effect',e,e.kind);node.position.set(e.x,0,e.z);if(e.kind==='beam'||e.kind==='pet-lightning'){
           node.rotation.y=Math.PI*.5-e.angle;
           node.scale.set(1,1,e.length);
-        } else node.scale.setScalar((e.r??1.8)*(1.12-e.t*.65));
+        } else if(node.userData.flash){
+          const fade=Math.min(1,e.t/.16);
+          for(const material of node.userData.flash)material.opacity=fade;
+          node.scale.setScalar((e.r??1)*(1.18-fade*.4));
+          node.rotation.y=-.20;
+        }else node.scale.setScalar((e.r??1.8)*(1.12-e.t*.65));
       }
     }
     for(const [k,{node,kind}] of objects) if(!used.has(k)){
@@ -456,7 +483,7 @@ export function createScene(canvas,labels) {
   return { draw, resize:size, dispose(){
     labels.replaceChildren();labelPool.length=0;
     fit.disconnect(); clearObjects();
-    for(const nodes of pool.values())for(const node of nodes)node.traverse(child=>child.userData.fill?.material.dispose());
+    for(const nodes of pool.values())for(const node of nodes)node.traverse(child=>{child.userData.fill?.material.dispose();child.userData.flash?.forEach(material=>material.dispose());});
     renderer.dispose(); renderer.forceContextLoss();
   } };
 }
