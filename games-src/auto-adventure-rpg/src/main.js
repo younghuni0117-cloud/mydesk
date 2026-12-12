@@ -150,6 +150,7 @@ function renderHeading(){
   el('layout').classList.toggle('in-battle',Boolean(active));
   el('game-main').classList.toggle('lobby-screen',!active);
   el('game-main').classList.toggle('lobby-adventure',!active&&tab==='stage');
+  el('game-main').classList.toggle('lobby-abilities',!active&&tab==='ability-room');
   el('game-main').classList.toggle('lobby-equipment',!active&&tab==='equipment');
   el('layout').classList.toggle('full-room',Boolean(active?.roomFlow));
   el('nav').hidden=Boolean(active);
@@ -264,7 +265,7 @@ function renderInventory(){
 }
 const foldLayout=matchMedia('(min-width: 600px) and (max-width: 1080px) and (orientation: portrait)');
 foldLayout.addEventListener('change',()=>renderSide());
-let lastPermanentAbility='';
+let lastPermanentAbility='', inspectedAbility='';
 const abilityAmount=(value,unit)=>num(unit==='%'?value*100:value,2)+(unit==='%'?'%p':unit);
 function renderAbilityRoom(){
   const points=profile.abilityPoints;
@@ -272,13 +273,12 @@ function renderAbilityRoom(){
   return cardHeader('bolt','능력실','<span class="sub-label">영구 성장</span>')+
     '<div class="permanent-ability-wallet"><div><span>능력 포인트</span><strong id="ability-point-count">'+num(points)+'</strong></div>'+
     '<button class="primary" data-action="roll-permanent" '+(points&&available?'':'disabled')+'>'+ic('bolt',19)+'무작위 강화 · 1포인트</button></div>'+
-    '<p class="description">'+(available?'스테이지 보스를 쓰러뜨리면 1~'+stagePointMax+'포인트를 얻습니다. 강화할 때마다 아래 능력 중 하나가 영구적으로 오릅니다.':'모든 영구 능력이 최대 단계에 도달했습니다.')+'</p>'+
+    '<p class="description">'+(available?'보스 클리어 보상 1~'+stagePointMax+'포인트 · 카드를 눌러 효과 보기':'모든 영구 능력이 최대 단계에 도달했습니다.')+'</p>'+
     '<div class="permanent-grid">'+Object.entries(permanentAbilities).map(([id,ability])=>{
       const rank=abilityRank(profile,id);
-      return '<article class="permanent-card'+(id===lastPermanentAbility?' newly-raised':'')+'" data-permanent-stat="'+id+'">'+upgradeArt(ability.art)+
-        '<div><div class="permanent-title"><h3>'+ability.label+'</h3><span>Lv. '+rank+'</span></div>'+
-        '<strong>+'+abilityAmount(abilityBonus(profile,id),ability.unit)+'</strong><p>'+ability.description+'</p>'+
-        '<small>'+(rank>=permanentAbilityMax?'최대 단계':'강화당 +'+abilityAmount(ability.amount,ability.unit))+'</small></div></article>';
+      return '<button type="button" class="permanent-card'+(id===lastPermanentAbility?' newly-raised':'')+'" data-permanent-stat="'+id+'" aria-haspopup="dialog">'+
+        upgradeArt(ability.art)+'<span class="permanent-name">'+ability.label+'</span>'+
+        '<span class="permanent-values"><span>Lv. '+rank+'</span><strong>+'+abilityAmount(abilityBonus(profile,id),ability.unit)+'</strong></span></button>';
     }).join('')+'</div>';
 }
 function renderEquipment(s){
@@ -482,6 +482,14 @@ function renderOverlay(){
       (!canTrade?'<p class="description">거래에 필요한 골드가 부족합니다.</p>':'')+
       '<div class="actions"><button data-encounter="accept" '+(canTrade?'':'disabled')+'>'+event.action+'</button>'+
       '<button data-encounter="leave">그대로 지나가기</button></div>';
+  } else if(panel==='permanent-detail'&&!active&&Object.hasOwn(permanentAbilities,inspectedAbility)){
+    const ability=permanentAbilities[inspectedAbility];
+    const rank=abilityRank(profile,inspectedAbility);
+    title=ability.label;
+    content='<p class="description">'+ability.description+'</p><div class="detail-grid">'+
+      '<span>강화 단계 <b>'+rank+' / '+permanentAbilityMax+'</b></span>'+
+      '<span>현재 영구 증가 <b>+'+abilityAmount(abilityBonus(profile,inspectedAbility),ability.unit)+'</b></span>'+
+      '<span>강화당 증가 <b>+'+abilityAmount(ability.amount,ability.unit)+'</b></span></div>';
   } else if(panel==='presets'&&!active){
     title='빌드 프리셋';content=renderPresets();
   } else if(panel==='fusion'&&!active){
@@ -529,6 +537,9 @@ document.addEventListener('click',event=>{
   const {stage:selected,tab:section,panel:dialog,item,pet,action,ability,itemAction}=button.dataset;
   if(selected&&!run()){stage=Number(selected);update();return;}
   if(section&&!run()){tab=section;panel='';update();window.scrollTo(0,0);return;}
+  if(!run()&&tab==='ability-room'&&Object.hasOwn(permanentAbilities,button.dataset.permanentStat)){
+    inspectedAbility=button.dataset.permanentStat;panel='permanent-detail';renderOverlay();return;
+  }
   if(dialog){panel=dialog;renderOverlay();return;}
   if(item&&!run()){itemId=item;panel='item';renderOverlay();return;}
   if(button.dataset.evolvePet){
