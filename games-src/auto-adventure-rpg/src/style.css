@@ -151,3 +151,30 @@ footer{padding:18px 0 21px;display:flex;justify-content:space-between;color:#819
   .controls{gap:3px}
   .controls button svg{display:none}
 }
+
+.lobby-screen{min-height:calc(100dvh - 54px);display:flex;flex-direction:column}
+.lobby-screen .layout{display:block;flex:1}
+.lobby-screen .arena{display:none}
+.lobby-adventure .arena{display:block;height:clamp(200px,32dvh,350px);margin-bottom:12px}
+.lobby-screen #side{min-height:calc(100dvh - 156px);max-height:none;overflow:visible;padding:clamp(14px,2.5vw,32px)}
+.lobby-adventure #side{min-height:0}
+.lobby-screen .nav{position:sticky;bottom:5px;z-index:2}
+.lobby-screen .stage-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px}
+.lobby-screen .stage{min-height:67px}
+.lobby-screen .stats-grid{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.lobby-screen .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(43%,156px),1fr));gap:12px;margin-top:12px}
+.lobby-screen .item-grid .item{display:flex;position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;min-width:0;padding:10px;gap:8px;height:100%;background:linear-gradient(160deg,#243b31,#192923)}
+.lobby-screen .item-grid .item>svg{display:none}
+.lobby-screen .item-grid .item strong{font-size:14px;overflow-wrap:anywhere}
+.lobby-screen .item-grid .item small{font-size:11px;line-height:1.35}
+.lobby-screen .item-grid .item-icon{width:min(100%,140px);height:auto;aspect-ratio:1;align-self:center;background-color:#2b4137}
+.lobby-screen .item-grid .item-icon svg{width:50%;height:50%}
+.lobby-screen .item-grid .empty-slot{align-items:center;justify-content:center;min-height:114px;border-style:dashed;text-align:center}
+.lobby-screen .item-grid .empty-slot>svg{display:block;width:22px;height:22px}
+.lobby-screen .inventory-entry{display:block;position:relative;min-width:0}
+.lobby-screen .inventory-entry input{position:absolute;top:13px;right:13px;z-index:1;width:16px;height:16px}
+.item-summary .item-icon{width:108px;height:108px}
+.item-summary .item-icon svg{width:55%;height:55%}
+.item-icon.accessory-art{background-image:url(/accessories.webp);background-size:300% 300%;background-repeat:no-repeat}
+.material-row .accessory-art{width:60px;height:60px;flex:none}
+.material-row>span:nth-child(2){flex:1}

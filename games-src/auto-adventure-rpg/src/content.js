@@ -51,6 +51,21 @@ export const abilities = [
   ['crit', '정밀 사격', '치명타 확률 +9%', '✧'],
   ...combatPerks,
 ].map(([id, name, description, icon, max=5]) => ({id, name, description, icon, max}));
+const upgradeUnlocks=[
+  [1,1,['range','power','rapid','fleet','vital','guard']],
+  [1,5,['crit','pierce','fire']],
+  [1,9,['multi','regen']],
+  [2,1,['frost','sense','barrier','velocity']],
+  [3,1,['poison','leech','remedy','rear','side']],
+  [4,1,['iceburst','homing','bounce','orbit','whirl']],
+  [5,1,['burn','explosion','meteor','dark','revive']],
+  [6,1,['turret','counter','lightning','chain','toxic','summon']],
+];
+export function availableUpgrades(stage,room){
+  const unlocked=new Set(upgradeUnlocks.filter(([region,area])=>stage>region||(stage===region&&room>=area))
+    .flatMap(([, , ids])=>ids));
+  return abilities.filter(ability=>unlocked.has(ability.id));
+}
 export const awakenings={
   bow:{name:'불사조의 활',style:'phoenix',need:{fire:2,multi:2},color:0xff9260,fire:12,description:'화염 화살과 폭발을 강화합니다.'},
   machinegun:{name:'플라즈마 기관총',style:'plasma',need:{lightning:2,rapid:2},color:0x6be9e5,lightning:5,chainRadius:3.6,chainInterval:.60,description:'탄환이 가까운 적에게 연쇄 번개를 일으킵니다.'},
@@ -72,7 +87,7 @@ export const rarity = [
   ['영웅','#bf9aff'], ['전설','#f4bf72'], ['신화','#ff8287'],
 ];
 export const balance = {
-  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 2.6, enemyHealth: 1.18, rooms: 14,
+  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 2.6, enemyHealth: 1.18, baseMovement: 3.95, rooms: 14,
   entrance: { distance: 47, spread: 3, speed: 14, cameraHalfWidth: 23, groupWidth: 2.6, entryWidth: 7, delayMin: .7, delaySpread: 1.1 },
   stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionHeal: .43, potionCooldown: 9,
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,

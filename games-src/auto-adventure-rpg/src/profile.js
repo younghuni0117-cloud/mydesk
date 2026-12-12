@@ -69,7 +69,7 @@ export function stats(profile, growth = profile.growth, gear = profile.gear) {
     hp:Math.max(25,65 + basic.VIT * 11 + rank('vital') * 22 + rank('guard') * 8 + (add.hp ?? 0)),
     armor:1 + basic.VIT * .35 + rank('guard') * 4 + (add.armor ?? 0),
     interval:weapon.interval / Math.min(3, 1 + basic.DEX * .014 + rank('rapid') * .18 + (add.rapid ?? 0)),
-    movement:Math.max(.8,(3.25 + basic.DEX * .11 + rank('fleet') * .55 + (add.movement ?? 0)) * (1 - burden)),
+    movement:Math.max(.8,(balance.baseMovement + basic.DEX * .11 + rank('fleet') * .55 + (add.movement ?? 0)) * (1 - burden)),
     acceleration:(9 + basic.DEX * .65 + rank('fleet') * 1.8 + (add.acceleration??0)) * (1 - burden),
     reaction:Math.max(.08,.37 - basic.PER * .024 - rank('sense') * .052) + burden * .23,
     detection:4.3 + basic.PER * .51 + rank('sense') * 1.45,

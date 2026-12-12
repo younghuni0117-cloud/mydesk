@@ -3,7 +3,7 @@ import { monsterAffinity, signatureEnemies } from './combat-content.js';
 import { recordImpact, recordRecovery } from './analytics.js';
 import { bounties, journal, recordClear, recordKill } from './journal.js';
 import { encounters, eventRules, regions } from './regions.js';
-import { abilities, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
+import { abilities, availableUpgrades, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
 import { combatStats, freshGrowth, permanentLevel, receiveDrop, rollItem, stats, xpTarget } from './profile.js';
 
 const { bounds, front, rear, rooms, potions, entrance } = balance;
@@ -281,7 +281,7 @@ function reward(profile,run,s,boss = false, chest = false) {
 }
 function offer(profile,run,roomReward=false) {
   if(run.roomFlow&&!roomReward)return false;
-  const options=abilities.filter(a=>(run.growth.picks[a.id]??0)<a.max);
+  const options=availableUpgrades(run.stage,run.room).filter(a=>(run.growth.picks[a.id]??0)<a.max);
   if((!roomReward&&run.growth.xp<xpTarget(run.growth.level))||!options.length)return false;
   const primary=profile.loot.find(item=>item.id===profile.gear.weapon);
   const secondary=profile.loot.find(item=>item.id===profile.gear.offhand);

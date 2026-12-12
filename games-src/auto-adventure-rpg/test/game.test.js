@@ -1,7 +1,7 @@
 import { gameDeployment } from '../src/game-meta.js';
 import { createGraphicsQuality } from '../src/graphics-quality.js';
 import { audioSettings } from '../src/audio.js';
-import { offhands, weapons } from '../src/content.js';
+import { abilities, availableUpgrades, offhands, weapons } from '../src/content.js';
 import { breakdown } from '../src/analytics.js';
 import { planPreset, presetEntries, removePreset, savePreset } from '../src/presets.js';
 import { claimJournalReward, journalEntries } from '../src/journal.js';
@@ -22,7 +22,7 @@ function until(p, predicate, max = 600 * 60) {
     const run=p.active;
     if(run?.phase==='ability'){
       assert.equal(new Set(run.choices).size,run.choices.length);
-      const preferred=['power','fire','rapid','crit','vital'].find(id=>run.choices.includes(id));
+      const preferred=['range','power','fire','rapid','guard','vital'].find(id=>run.choices.includes(id));
       selectAbility(p,preferred ?? run.choices[0]);
     }
     if(run?.phase==='path')selectPath(p,run.p.hp<75?'회복의 샘':'보물 창고');
@@ -937,4 +937,13 @@ test('3구역은 갈림길 없이 상단 문으로 빠르게 이동하며 사거
   assert.ok(Math.hypot(run.p.vx,run.p.vz)>combatStats(profile).movement*2);
   until(profile,p=>p.active.room===4,600);
   assert.equal(profile.active.phase,'fight');
+});
+
+test('강화 후보는 초반 기본 능력부터 다음 구역과 지역에서 점진적으로 늘어난다',()=>{
+  const first=availableUpgrades(1,1).map(a=>a.id);
+  assert.deepEqual(first,['range','power','rapid','fleet','vital','guard']);
+  assert.ok(availableUpgrades(1,5).some(a=>a.id==='pierce'));
+  assert.equal(availableUpgrades(1,14).some(a=>a.id==='frost'),false);
+  assert.ok(availableUpgrades(2,1).some(a=>a.id==='frost'));
+  assert.deepEqual(availableUpgrades(6,1),abilities);
 });

@@ -147,6 +147,8 @@ function renderHeading(){
   if(!active)battleDetails=false;
   el('game-main').classList.toggle('battle-screen',Boolean(active));
   el('layout').classList.toggle('in-battle',Boolean(active));
+  el('game-main').classList.toggle('lobby-screen',!active);
+  el('game-main').classList.toggle('lobby-adventure',!active&&tab==='stage');
   el('layout').classList.toggle('full-room',Boolean(active?.roomFlow));
   el('nav').hidden=Boolean(active);
   refreshWallet();
@@ -217,9 +219,15 @@ const statRows = s => [
 ];
 const shortStats = s => '<div class="stats-grid">'+statRows(s).map(([icon,label,value])=>'<div>'+ic(icon,17)+'<small>'+label+'</small><strong>'+value+'</strong></div>').join('')+'</div>';
 const gearTiles=['bow','crossbow','pistol','revolver','machinegun','scatter','sniper','wand','blade','dagger','boomerang','laser','cloth','leather','chain','iron','magic','mech','shield','spellbook','orb'];
+const accessoryTiles=['head','gloves','boots','belt','amulet','ring','drone','turret','gem'];
+function accessoryArt(kind){
+  const index=accessoryTiles.indexOf(kind);
+  if(index<0)return '<span aria-hidden="true" class="item-icon">'+ic('shield',17)+'</span>';
+  return '<span aria-hidden="true" class="item-icon accessory-art" style="background-position:'+(index%3)*50+'% '+Math.floor(index/3)*50+'%"></span>';
+}
 function itemArt(item){
   const index=['weapon','armor','offhand'].includes(item.slot)?gearTiles.indexOf(item.kind):-1;
-  if(index<0)return '<span class="item-icon" style="color:'+rarity[item.grade][1]+'">'+ic('shield',17)+'</span>';
+  if(index<0)return accessoryArt(item.slot==='offhand'?item.kind:item.slot);
   return '<span aria-hidden="true" class="item-icon gear-art" style="background-position:'+(index%5)*25+'% '+Math.floor(index/5)*25+'%"></span>';
 }
 function itemButton(item,suffix=''){
@@ -243,7 +251,7 @@ function renderInventory(){
       '<option value="'+id+'" '+(String(profile.settings.autoSalvage??'off')===id?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'+
     '<div class="actions record-button"><button data-action="salvage-review" '+(salvageSelection.size?'':'disabled')+'>선택 장비 '+salvageSelection.size+'개 분해</button>'+
     '<button data-action="fusion-review" '+(salvageSelection.size===3?'':'disabled')+'>선택 장비 합성</button></div>'+
-    '<div class="stack">'+(items.length?items.slice(page*8,page*8+8).map(item=>{
+    '<div class="item-grid">'+(items.length?items.slice(page*8,page*8+8).map(item=>{
       const suffix=(Object.values(profile.gear).includes(item.id)?' · 착용 중':'')+(item.favorite?' · 즐겨찾기':'')+(item.lock?' · 잠금':'');
       return '<div class="inventory-entry"><input type="checkbox" aria-label="'+escape(item.name)+' 선택" data-salvage="'+item.id+'" '+
         (canSalvage(profile,item)?'':'disabled')+' '+(salvageSelection.has(item.id)?'checked':'')+'>'+itemButton(item,suffix)+'</div>';
@@ -287,15 +295,15 @@ function renderSide(){
   } else if(tab==='stage') content=renderStages();
   else if(tab==='equipment'){
     content=cardHeader('shield','장비 및 능력치')+'<button class="secondary record-button" data-panel="presets">빌드 프리셋</button>'+shortStats(s)+'<div class="chips base">'+['STR','DEX','INT','VIT','PER','LUK'].map(k=>'<span>'+k+' '+s[k]+'</span>').join('')+'</div>'+
-      '<div class="stack">'+Object.entries(slots).map(([slot,label])=>{const item=getItem(profile.gear[slot]);return item?itemButton(item):'<div class="item empty-slot">'+ic('shield',16)+'<span>'+label+'</span><small>비어 있음</small></div>';}).join('')+'</div>';
+      '<div class="item-grid">'+Object.entries(slots).map(([slot,label])=>{const item=getItem(profile.gear[slot]);return item?itemButton(item):'<div class="item empty-slot">'+ic('shield',16)+'<span>'+label+'</span><small>비어 있음</small></div>';}).join('')+'</div>';
   } else if(tab==='inventory') content=renderInventory();
   else if(tab==='workshop'||tab==='sockets') {
     content=cardHeader(tab==='workshop'?'hammer':'gem',tab==='workshop'?'제작소':'보석 · 룬')+
       (tab==='sockets'?'<div class="stack">'+Object.entries(profile.gems).filter(([id,n])=>gems[id]&&n>0).map(([id,n])=>
-        '<div class="gem-row"><span>'+gems[id][0]+' ×'+n+'</span>'+(gems[id][3]?'<button class="secondary" data-merge="'+id+'" '+(n<3?'disabled':'')+'>3개 합성</button>':'')+'</div>').join('')+
+        '<div class="gem-row material-row">'+accessoryArt('gem')+'<span>'+gems[id][0]+' ×'+n+'</span>'+(gems[id][3]?'<button class="secondary" data-merge="'+id+'" '+(n<3?'disabled':'')+'>3개 합성</button>':'')+'</div>').join('')+
         '</div><div class="chips base">'+Object.entries(profile.runes).filter(([id,n])=>runes[id]&&n>0).map(([id,n])=>'<span>'+runes[id][0]+' ×'+n+'</span>').join('')+'</div>':'')+
       (tab==='workshop'?'<div class="inline"><select id="craft-slot" aria-label="제작할 장비 부위">'+Object.entries(slots).filter(([id])=>id!=='offhand'||profile.unlocked>=2).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select><button class="secondary" data-action="craft">제작 · '+craftCost.gold+'G / 재료 '+craftCost.material+'</button></div><button class="secondary record-button" data-action="fusion-inventory">합성할 장비 3개 선택</button>':'')+
-      '<p class="empty">정비할 장비를 선택하세요.</p><div class="stack">'+profile.loot.slice(-12).reverse().map(item=>itemButton(item,' · 소켓 '+item.sockets.length+'/'+item.capacity)).join('')+'</div>';
+      '<p class="empty">정비할 장비를 선택하세요.</p><div class="item-grid">'+profile.loot.slice(-12).reverse().map(item=>itemButton(item,' · 소켓 '+item.sockets.length+'/'+item.capacity)).join('')+'</div>';
   } else if(tab==='pets'){
     content=cardHeader('paw','동료','<span class="sub-label">'+Object.keys(profile.pets).length+' / '+Object.keys(pets).length+'</span>')+
       (Object.keys(profile.pets).length?'<div class="stack">'+Object.keys(profile.pets).filter(id=>pets[id]).map(id=>{
@@ -501,7 +509,7 @@ document.addEventListener('click',event=>{
   if(!button||button.disabled)return;
   const {stage:selected,tab:section,panel:dialog,item,pet,action,ability,itemAction}=button.dataset;
   if(selected&&!run()){stage=Number(selected);update();return;}
-  if(section&&!run()){tab=section;panel='';update();return;}
+  if(section&&!run()){tab=section;panel='';update();window.scrollTo(0,0);return;}
   if(dialog){panel=dialog;renderOverlay();return;}
   if(item&&!run()){itemId=item;panel='item';renderOverlay();return;}
   if(button.dataset.evolvePet){
@@ -711,7 +719,7 @@ function loop(now){
   audio.update(profile.settings,musicStage,Boolean(musicStage&&live.enemies.some(e=>e.type==='boss'||e.type==='hidden')));
   const quality=graphicsQuality.options(profile.settings.quality);
   const period=Math.max(quality.interval,live?0:29);
-  if(scene&&!renderError&&!document.hidden&&now-lastDraw>=period-1){
+  if(scene&&!renderError&&!document.hidden&&(live||tab==='stage')&&now-lastDraw>=period-1){
     scene.draw(profile,currentStats(),now,!live,rotate,stage,quality);
     lastDraw=now-lastDraw<period*2?lastDraw+period:now;
   }
