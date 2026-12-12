@@ -42,7 +42,7 @@ function arena(scene,stage) {
   const field=new T.Group(); scene.add(field);
   const {ground,dark}=stages[stage-1];
   mesh(field,'box',dark,0,-.11,0,110,.12,110);
-  const length=balance.rear+balance.entrance.distance+balance.entrance.spread;
+  const length=balance.rear-balance.front+2;
   const center=balance.rear-length/2;
   mesh(field,'box',dark,0,-.58,center,balance.bounds*2+1.6,1.05,length);
   mesh(field,'box',ground,0,-.12,center,balance.bounds*2+.5,.23,length);
@@ -56,7 +56,7 @@ function arena(scene,stage) {
     const tile=mesh(field,path?'box':'rock',path?shades[i%5]:ground,x,-.02,z,.27+random()*.82,.07,.35+random()*.62);
     tile.rotation.y=random()*6.3;
   }
-  for(let i=0;i<23;i++){
+  for(let i=0;i<14;i++){
     const z=balance.rear-2-i*2.55;
     for(const x of [-1,1])tree(field,x*(balance.bounds+.8+random()*1.7),z,.70+random()*.60,i,stage);
   }
@@ -76,6 +76,20 @@ function arena(scene,stage) {
     mesh(field,'box',0x899180,x,.99,-10.4,.92,.20,.99);
     mesh(field,'gem',0xf3bf74,x,1.31,-10.4,.21,.38,.21);
   }
+  const gate=new T.Group();gate.position.z=balance.front+.35;field.add(gate);
+  for(const x of [-1.3,1.3]){
+    mesh(gate,'box',stone,x,1.25,0,.52,2.5,.66);
+    mesh(gate,'box',0x9caa99,x,2.37,0,.70,.25,.77);
+  }
+  mesh(gate,'box',stone,0,2.65,0,3.2,.42,.69);
+  mesh(gate,'gem',0xe0c285,0,2.76,.42,.21,.28,.13);
+  gate.userData.leaves=[-1,1].map(sign=>{
+    const hinge=new T.Group();hinge.position.x=sign*1.02;gate.add(hinge);
+    mesh(hinge,'box',0x76573e,-sign*.51,1.13,0,1.02,2.26,.16);
+    for(const y of [.55,1.62])mesh(hinge,'box',0xb39b65,-sign*.51,y,.11,1,.10,.08);
+    return hinge;
+  });
+  field.userData.gate=gate;
   return field;
 }
 function actor(type,style={}) {
@@ -261,7 +275,7 @@ export function createScene(canvas,labels) {
   let field, level, player, styleKey, pet, petKey, supportDrone;
   const objects=new Map(), pool=new Map();
   const focal=new T.Vector3(), targetFocal=new T.Vector3(), world=new T.Vector3();
-  const labelPool=[];
+  const labelPool=[],healthPool=[];
   let pixelRatio=1;
   function size(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -309,11 +323,19 @@ export function createScene(canvas,labels) {
       petKey=nextPetKey;
     }
     if(pet) animate(pet,{x:state.x+1.0+Math.sin(t*1.8)*.31,z:state.z+.89,angle:state.angle},run?.t??t);
-    const zoom=preview?1.06:run.enemies.some(e=>e.type==='boss')?1.08:1;
-    camera.zoom += (zoom-camera.zoom)*.08;
-    focal.lerp(targetFocal.set(run?state.x*.16:0,0,run?state.z-3.2:0),.078);
+    const full=Boolean(run?.roomFlow);
+    const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+    const half=full?Math.max(17.6,10.7/aspect):Math.min(aspect<1.03?12.1:10.2,balance.entrance.cameraHalfWidth/aspect);
+    if(aspect>0){camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;}
+    camera.zoom=preview?1.06:1;
+    const targetZ=full?(balance.front+balance.rear)/2:run?state.z-3.2:0;
+    focal.lerp(targetFocal.set(full?0:run?state.x*.16:0,0,targetZ),.16);
     camera.position.set(focal.x+(run?0:11),24,focal.z+20);
-    camera.lookAt(focal); camera.updateProjectionMatrix();
+    camera.lookAt(focal); camera.updateMatrixWorld();camera.updateProjectionMatrix();
+    field.userData.gate.userData.leaves.forEach((hinge,i)=>{
+      const target=run?.gateOpen?(i===0?-1:1)*1.32:0;
+      hinge.rotation.y+=(target-hinge.rotation.y)*.22;
+    });
     const used=new Set();
     function makeEnemy(kind){
       const [type,region,variant]=kind.split('/');
@@ -380,6 +402,22 @@ export function createScene(canvas,labels) {
       scene.remove(node);objects.delete(k);(pool.get(kind)??pool.set(kind,[]).get(kind)).push(node);
     }
     renderer.render(scene,camera);
+    let healthShown=0;
+    for(const enemy of run?.enemies??[]){
+      if(enemy.hp<=0)continue;
+      world.set(enemy.x,enemy.type==='boss'||enemy.type==='hidden'?3.7:enemy.type==='slime'?1.0:1.95,enemy.z).project(camera);
+      if(Math.abs(world.x)>1||Math.abs(world.y)>1)continue;
+      let bar=healthPool[healthShown++];
+      if(!bar){
+        bar=document.createElement('span');bar.className='enemy-health';bar.ariaHidden='true';
+        bar.append(document.createElement('i'));labels.append(bar);healthPool.push(bar);
+      }
+      bar.hidden=false;
+      bar.style.left=(world.x*.5+.5)*100+'%';
+      bar.style.top=(.5-world.y*.5)*100+'%';
+      bar.firstElementChild.style.transform='scaleX('+Math.min(1,enemy.hp/enemy.max)+')';
+    }
+    for(let i=healthShown;i<healthPool.length;i++)healthPool[i].hidden=true;
     let shown=0;
     if(run&&profile.settings.damage){
       const effects=run.effects;

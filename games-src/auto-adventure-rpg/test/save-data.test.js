@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createLocalSave, parseSave } from '../src/save-data.js';
 import { newProfile } from '../src/profile.js';
-import { begin, step } from '../src/combat.js';
+import { begin, selectAbility, step } from '../src/combat.js';
 
 const key='profile';
 function storage(){
@@ -66,45 +66,34 @@ test('초기화는 자동 백업 주기 중에도 이전 백업을 교체한다'
   assert.equal(parseSave(device.getItem(key+':backup')).profile.gold,fresh.gold);
 });
 
-test('새 웨이브의 적은 먼 거리에서 시작하고 저장을 불러와도 연속적으로 접근한다',()=>{
-  const profile=newProfile();
-  begin(profile,1,'story',123);
-  const first=profile.active.enemies[0];
-  const start=structuredClone(first);
-  assert.ok(Math.hypot(start.x,start.z)>=38);
-  assert.equal(start.entering,true);
-  step(profile);
-  assert.ok(Math.hypot(first.x-start.x,first.z-start.z)<.3);
-  const restored=parseSave(JSON.stringify(profile)).profile;
-  for(let i=0;i<300;i++)step(restored);
-  const arrived=restored.active.enemies.find(enemy=>enemy.id===start.id);
-  assert.equal(arrived?.entering,false);
+test('적은 방 진입 시 배치되며 단일 유형과 한 종류가 추가된 편성이 모두 나온다',()=>{
+  const variants=new Set();
+  for(let seed=1;seed<=50;seed++){
+    const profile=newProfile();
+    begin(profile,1,'story',seed*987);
+    const {enemies,p,spawnQueue}=profile.active;
+    assert.equal(spawnQueue.length,0);
+    assert.ok(enemies.every(enemy=>enemy.z<p.z&&!enemy.entering));
+    variants.add(new Set(enemies.map(enemy=>enemy.type)).size);
+  }
+  assert.ok(variants.has(1)&&variants.has(2));
 });
 
-test('전방 분산, 시간차, 측면 집중 웨이브가 모두 등장하고 예약된 적은 재접속 후 나타난다',()=>{
-  const spread=newProfile(),stagger=newProfile(),group=newProfile();
-  begin(spread,1,'story',91);
-  begin(stagger,1,'story',6000);
-  begin(group,1,'story',65000);
-  assert.equal(spread.active.enemies.length,4);
-  const angle=enemy=>Math.atan2(enemy.z,enemy.x);
-  const span=profile=>{
-    const angles=profile.active.enemies.map(angle);
-    return Math.max(...angles)-Math.min(...angles);
-  };
-  assert.ok(spread.active.enemies.every(enemy=>enemy.z< -46));
-  assert.ok(span(spread)>.23);
-  assert.equal(group.active.enemies.length,4);
-  assert.ok(span(group)<.10);
-  assert.equal(stagger.active.enemies.length,1);
-  assert.equal(stagger.active.spawnQueue.length,3);
-  stagger.active.enemies=[];
-  const restored=parseSave(JSON.stringify(stagger)).profile;
+test('마지막 적을 처치한 뒤 강화 선택을 저장할 수 있고 문까지 이동해야 다음 방에 도착한다',()=>{
+  const profile=newProfile();
+  begin(profile,1,'story',123);
+  const run=profile.active;
+  run.enemies=[];
+  step(profile);
+  assert.equal(run.gateOpen,true);
+  assert.equal(run.phase,'ability');
+  assert.equal(run.choices.length,3);
+  const restored=parseSave(JSON.stringify(profile)).profile;
+  assert.deepEqual(restored.active.choices,run.choices);
+  assert.ok(selectAbility(restored,run.choices[0]));
   step(restored);
-  assert.equal(restored.active.wave,1);
-  assert.equal(restored.active.enemies.length,0);
-  for(let tick=0;tick<360;tick++)step(restored);
-  assert.equal(restored.active.wave,1);
-  assert.equal(restored.active.spawnQueue.length,0);
-  assert.equal(restored.active.enemies.length+restored.active.log.kill,3);
+  assert.equal(restored.active.room,1);
+  for(let i=0;i<2400&&restored.active.room===1;i++)step(restored);
+  assert.equal(restored.active.room,2);
+  assert.ok(restored.active.enemies.length>0);
 });

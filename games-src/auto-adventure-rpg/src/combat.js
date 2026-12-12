@@ -37,7 +37,7 @@ export function begin(profile, stage, mode, seed = crypto.getRandomValues(new Ui
   const initial=stats(profile,growth);
   const p = { x:0,z:4,vx:0,vz:0,hp:initial.hp,shield:initial.shield,cool:0,offhand:0,hit:0,wind:0,angle:-Math.PI/2,action:'탐색' };
   const run = { id:crypto.randomUUID(), seed, seq:0, stage, mode, growth, p, room:1, wave:1, t:0, waveTime:0, potions, potionCd:0,
-    phase:'fight', choices:[], enemies:[], shots:[], zones:[], drops:[], effects:[], notices:[], rest:0, petCd:0, combo:0, lastKill:-100,
+    phase:'fight', roomFlow:true, choices:[], enemies:[], shots:[], zones:[], drops:[], effects:[], notices:[], rest:0, petCd:0, combo:0, lastKill:-100,
     log:{kill:0,damage:0,peak:0,taken:0,healing:0,gold:0,xp:0,potions:0,dodged:0,hit:0,loot:[], out:{},in:{}, bossHp:null} };
   profile.active = run;
   populate(run);
@@ -64,12 +64,12 @@ function encounterScale(run,health){
   const mode=run.mode==='hard'?(health?difficulty.hardHealth:difficulty.hardDamage)
     :run.mode==='endless'?1+run.room*(health?difficulty.endlessHealthGrowth:difficulty.endlessDamageGrowth):1;
   const room=1+(run.room-1)*(health?difficulty.roomHealth:difficulty.roomDamage);
-  return stageScale(run)*mode*room;
+  return stageScale(run)*mode*room*(run.roomFlow&&!health ? .82 : 1);
 }
 function enemy(run,type,x,z,elite = false) {
   const boss = bossType(type);
   const base = { slime:26,archer:25,wolf:23,golem:55,healer:25,boss:475,hidden:225,goblin:46 }[type];
-  const hp = Math.round(base * encounterScale(run,true) * balance.stageHealth[run.stage-1] * (elite ? 1.7 : 1));
+  const hp = Math.round(base * encounterScale(run,true) * balance.stageHealth[run.stage-1] * (elite ? 1.7 : 1) * (run.roomFlow && boss ? .65 : 1));
   const r = boss ? 1.56 : type === 'golem' ? .85 : .58;
   run.enemies.push({id:id(run),type,x,z,hp,max:hp,r, angle:0,cd:.65+random(run),hit:0, slow:0, elite, phase:1,
     entering:z<=-entrance.distance,
@@ -87,6 +87,29 @@ function releaseSpawns(run) {
   run.notices.length=Math.min(run.notices.length,5);
 }
 function populate(run) {
+  if(!run.roomFlow){populateLegacy(run);return;}
+  run.p.x=0;run.p.z=balance.rear-2;run.p.vx=0;run.p.vz=0;
+  run.p.angle=-Math.PI/2;
+  run.p.fireHold=0;
+  run.waveTime=0;run.rest=0;
+  run.shots=[];run.zones=[];run.effects=[];run.spawnQueue=[];
+  const boss=isBoss(run);
+  const count=boss?1:4+Math.min(4,Math.floor(run.room/2));
+  const available=attacks.slice(0,Math.min(attacks.length,2+Math.floor((run.room+run.stage)/3)));
+  const common=pick(run,available);
+  const newcomer=pick(run,available.filter(type=>type!==common));
+  const formation=pick(run,['same','one','mixed']);
+  const bounty=run.room===5&&!boss?bounties[run.stage-1]:null;
+  for(let i=0;i<count;i++){
+    const target=i===0?bounty:null;
+    const type=boss?'boss':target?.type??(formation==='mixed'?pick(run,available):formation==='one'&&i===count-1?newcomer:common);
+    const x=boss?0:((i%4)-1.5)*3.3;
+    const z=boss?-13:-15+Math.floor(i/4)*4+random(run)*2;
+    enemy(run,type,x,z,Boolean(target));
+    if(target)run.enemies.at(-1).bounty=target.id;
+  }
+}
+function populateLegacy(run) {
   run.wave ??= 1;
   run.waveTime = 0;
   run.rest = 0;
@@ -254,9 +277,10 @@ function reward(profile,run,s,boss = false, chest = false) {
   }
   run.notices = run.notices.slice(0,5);
 }
-function offer(profile,run) {
+function offer(profile,run,roomReward=false) {
+  if(run.roomFlow&&!roomReward)return false;
   const options=abilities.filter(a=>(run.growth.picks[a.id]??0)<a.max);
-  if(run.growth.xp<xpTarget(run.growth.level)||!options.length)return;
+  if((!roomReward&&run.growth.xp<xpTarget(run.growth.level))||!options.length)return false;
   const primary=profile.loot.find(item=>item.id===profile.gear.weapon);
   const secondary=profile.loot.find(item=>item.id===profile.gear.offhand);
   const recipes=[awakenings[primary?.kind],supportAwakenings[secondary?.kind]];
@@ -264,7 +288,7 @@ function offer(profile,run) {
     const rank=run.growth.picks[entry.id]??0;
     return 1+(rank>0?.75:0)+(recipes.some(recipe=>(recipe?.need[entry.id]??0)>rank)?1.8:0);
   };
-  run.growth.xp-=xpTarget(run.growth.level++);
+  run.growth.xp=Math.max(0,run.growth.xp-xpTarget(run.growth.level++));
   run.choices=[];
   while(options.length&&run.choices.length<3){
     let cursor=random(run)*options.reduce((sum,entry)=>sum+weight(entry),0);
@@ -272,6 +296,7 @@ function offer(profile,run) {
     run.choices.push(options.splice(index,1)[0].id);
   }
   run.phase='ability';
+  return true;
 }
 export function selectAbility(profile,key) {
   const run = profile.active;
@@ -294,25 +319,25 @@ export function selectPath(profile,key) {
   recordEndless(profile,run);
   if (key === '회복의 샘') heal(run,s,s.hp*.38,'회복의 샘');
   if (key === '보물 창고') reward(profile,run,s);
-  if (key === '위험한 지름길') { enemy(run,'golem',-3,-entrance.distance,true); reward(profile,run,s); }
+  if (key === '위험한 지름길') { enemy(run,'golem',-3,run.roomFlow?-18:-entrance.distance,true); reward(profile,run,s); }
   if(key==='저주받은 상자'){
     run.p.hp=Math.max(1,run.p.hp-s.hp*.18*(1-s.curseRes));
     reward(profile,run,s,true,true);
   }
   if(key==='비밀 포털'){
-    enemy(run,'hidden',0,-entrance.distance);
+    enemy(run,'hidden',0,run.roomFlow?-18:-entrance.distance);
     run.notices.unshift('비밀 포털 · 봉인된 파수꾼 출현');
   }
   if(key==='황금 고블린'){
-    enemy(run,'goblin',3,-entrance.distance);
-    run.enemies.at(-1).escapeAt=run.t+eventRules.goblinSeconds+(entrance.distance+front)/entrance.speed;
+    enemy(run,'goblin',3,run.roomFlow?-18:-entrance.distance);
+    run.enemies.at(-1).escapeAt=run.t+eventRules.goblinSeconds+(run.roomFlow?0:(entrance.distance+front)/entrance.speed);
     run.notices.unshift('황금 고블린 출현');
   }
   if(key==='비밀 보물방'||key==='미스터리 통로'){
     run.encounter=key==='비밀 보물방'?'vault':pick(run,['merchant','smith','egg']);
     run.phase='event';
   }
-  if (key === '고대 제단' && run.p.hp>s.hp*.23) { run.p.hp -= s.hp*.21*(1-s.curseRes); run.growth.xp += xpTarget(run.growth.level); offer(profile,run); }
+  if (key === '고대 제단' && run.p.hp>s.hp*.23) { run.p.hp -= s.hp*.21*(1-s.curseRes); run.growth.xp += xpTarget(run.growth.level); offer(profile,run,true); }
   return true;
 }
 export function selectEncounter(profile, choice){
@@ -368,7 +393,8 @@ function steer(run,s,profile,dt) {
   const goblin=run.enemies.find(e=>e.type==='goblin'&&e.hp>0);
   const nearest = goblin ?? run.enemies.reduce((best,e) => !best || gap(p,e)<gap(p,best) ? e : best,null);
   const distance = nearest ? gap(p,nearest) : Infinity;
-  const aim = nearest ? direction(p,nearest) : direction(p,{x:0,z:-2});
+  const goal={x:0,z:run.gateOpen?front+1.2:-2};
+  const aim = direction(p,nearest??goal);
   let angle = aim, speed = 1;
   p.action = nearest ? '적 추적' : '다음 구역 이동';
   const optimal = s.weapon.range * ((s.main?.kind==='blade'||s.weapon.melee) ? .52 : rangeRatio);
@@ -380,7 +406,11 @@ function steer(run,s,profile,dt) {
     angle=aim+Math.PI*.44;
     p.action='엄폐물 우회'; speed=1;
   }
-  if (!nearest && gap(p,{x:0,z:-2})<.5) speed=0;
+  if (!nearest && gap(p,goal)<.5) speed=0;
+  if(run.gateOpen){
+    p.action='상단 문으로 이동';
+    if(blocked(run,p,{x:p.x+Math.cos(aim)*2,z:p.z+Math.sin(aim)*2}))angle=aim+.9;
+  }
   if (profile.tactic === '수집형') {
     const drop = run.drops.find(d => gap(p,d)<7);
     if (drop) { angle = direction(p,drop); speed=1; p.action='전리품 회수'; }
@@ -579,7 +609,7 @@ function bossAttack(run,e,angle,phase,power){
       if(phase>=2)zone(p.x+p.vx*.24,p.z+p.vz*.24,2.05+phase*.21,1.04-phase*.12,18);
       volley(phase*2+1,.24,8.5+phase*1.7,13);
   }
-  if(e.type==='boss' && phase===3 && run.enemies.length<3 && random(run)<.4)enemy(run,add,clamp(e.x+2,-entrance.entryWidth,entrance.entryWidth),-entrance.distance);
+  if(e.type==='boss' && phase===3 && run.enemies.length<3 && random(run)<.4)enemy(run,add,clamp(e.x+2,-entrance.entryWidth,entrance.entryWidth),run.roomFlow?-18:-entrance.distance);
 }
 function enemyStep(run,s,dt) {
   const p = run.p;
@@ -921,6 +951,24 @@ export function step(profile,dt=balance.step) {
   if(important)recordEndless(profile,run);
   offer(profile,run);
   if (run.phase!=='fight') return true;
+  if(run.roomFlow && !run.enemies.length && !run.spawnQueue?.length && !run.drops.length){
+    if(!run.gateOpen){
+      run.gateOpen=true;
+      run.shots=[];run.zones=[];
+      offer(profile,run,true);
+      return true;
+    }
+    if(gap(p,{x:0,z:front+1.2})>.85)return important;
+    run.gateOpen=false;
+    if(isBoss(run)&&run.mode!=='endless')finish(profile,run,true);
+    else if(run.room%3===0){
+      run.phase='path';
+      run.choices=['회복의 샘','보물 창고',pick(run,['고대 제단','위험한 지름길','저주받은 상자','비밀 포털','비밀 보물방','황금 고블린','미스터리 통로'])];
+    }else{
+      run.room++;run.wave=1;populate(run);recordEndless(profile,run);
+    }
+    return true;
+  }
   if (!run.enemies.length && !run.spawnQueue?.length && !run.drops.length) {
     run.rest+=dt;
     if(run.rest>1.15){

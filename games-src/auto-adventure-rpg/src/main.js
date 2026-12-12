@@ -5,7 +5,6 @@ import { createGraphicsQuality } from './graphics-quality.js';
 import { monsterAffinity, signatureEnemies } from './combat-content.js';
 import { bossRelics, elementLabels, infusionRules, itemSpecial } from './special-gear.js';
 import { audioSettings, createAudio } from './audio.js';
-import { breakdown } from './analytics.js';
 import { planPreset, presetEntries, presetNameLimit, removePreset, savePreset } from './presets.js';
 import { bounties, claimJournalReward, journal, journalEntries } from './journal.js';
 import { encounters, eventRules, paths, regions } from './regions.js';
@@ -147,6 +146,7 @@ function renderHeading(){
   if(!active)battleDetails=false;
   el('game-main').classList.toggle('battle-screen',Boolean(active));
   el('layout').classList.toggle('in-battle',Boolean(active));
+  el('layout').classList.toggle('full-room',Boolean(active?.roomFlow));
   el('nav').hidden=Boolean(active);
   refreshWallet();
   const ui=el('arena-ui');
@@ -174,7 +174,7 @@ function refreshCombatHud(active){
   const bounty=bounties.find(entry=>entry.id===target?.bounty);
   const boss=active.enemies.find(e=>e.type==='boss')??active.enemies.find(e=>e.type==='hidden');
   const markup='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(active.stage).padStart(2,'0')+' · 구역 '+active.room+
-    (active.mode==='endless'?'':' / '+balance.rooms)+' · 웨이브 '+(active.wave??1)+' · '+modeLabels[active.mode]+'</small><h1>'+data.name+
+    (active.mode==='endless'?'':' / '+balance.rooms)+(active.roomFlow?'':' · 웨이브 '+(active.wave??1))+' · '+modeLabels[active.mode]+'</small><h1>'+data.name+
     '</h1></div><span class="arena-tag">'+ic('signal',14)+escape(active.p.action)+'</span></div>'+
     (goblin?'<div class="bounty-label">'+ic('coin',15)+' 황금 고블린 · '+Math.max(0,Math.ceil(goblin.escapeAt-active.t))+'초</div>':
     bounty?'<div class="bounty-label">'+ic('target',15)+' 현상금 · '+bounty.name+'</div>':'')+
@@ -269,10 +269,13 @@ function renderJournal(){
             (entry.claimed?'수령 완료':entry.locked?'지역 잠김':'보상 수령')+'</button></div></article>';
         }).join('')+'</div>');
 }
+const foldLayout=matchMedia('(min-width: 600px) and (max-width: 1080px) and (orientation: portrait)');
+foldLayout.addEventListener('change',()=>renderSide());
 function renderSide(){
   const active=run(),side=el('side');
-  side.hidden=Boolean(active&&!battleDetails);
-  el('layout').classList.toggle('details-open',Boolean(active&&battleDetails));
+  const fold=foldLayout.matches;
+  side.hidden=Boolean(active&&!battleDetails&&!fold);
+  el('layout').classList.toggle('details-open',Boolean(active&&(battleDetails||fold)));
   if(side.hidden)return;
   const s=currentStats();
   let content;
@@ -371,32 +374,12 @@ function renderSocketPreview(){
   const word=getWord(candidate);
   output.innerHTML='<p class="description">이 장비 착용 기준 · 삽입 전후</p><div class="detail-grid">'+rows.map(([label,from,to])=>'<span>'+label+' <b>'+num(from,3)+' → '+num(to,3)+'</b></span>').join('')+'</div>'+(word?'<p class="positive">'+word.name+'</p>':'');
 }
-const elementNames=elementLabels;
-function resultBreakdown(title,values,labels={}){
-  const rows=breakdown(values);
-  if(!rows.length)return '';
-  return '<section class="result-section"><h3>'+title+'</h3>'+rows.map(({name,amount,share})=>
-    '<div class="result-row"><span>'+escape(labels[name]??name)+'</span><strong>'+num(amount,1)+' <small>'+num(share*100,1)+'%</small></strong>'+
-    meter(share,1,'xp')+'</div>').join('')+'</section>';
-}
 function results(record){
-  const l=record.log, defense=l.defense, fatal=defense?.fatal;
-  const time=t=>Math.floor(t/60)+'분 '+Math.floor(t%60)+'초';
-  const lines=[['모험 모드',modeLabels[record.mode]??'정규 모험'],['도달 구역',record.room],['전투 시간',time(record.t)],['몬스터 처치',l.kill],['총 피해량',num(l.damage)],['평균 DPS',num(l.damage/Math.max(1,record.t),1)],['최대 단일 피해',num(l.peak)],['받은 피해량',num(l.taken,1)],['회피 성공 / 피격',l.dodged+' / '+l.hit],['회복량',num(l.healing)],['물약 사용',l.potions],['획득 경험치',l.xp],['획득 골드',l.gold]];
-  if(l.bossHp!=null&&(l.bossHp>0||record.win))lines.push(['보스 남은 체력',num(l.bossHp*100)+'%']);
-  if(defense)lines.push(['방어·저항으로 감소',num(defense.prevented,1)],['보호막 흡수',num(defense.absorbed,1)],['최대 단일 피격',num(defense.largest,1)]);
-  if(l.salvaged)lines.push(['자동 분해 재료',num(l.salvaged)]);
-  if(defense?.blocks)lines.push(['방패 차단',defense.blocks+'회']);
-  const critical=!record.win&&fatal
-    ? '<section class="result-section result-fatal"><h3>마지막 피격</h3><p>'+fatal.room+'구역 · '+time(fatal.time)+' · '+
-      escape([fatal.source,fatal.type,elementNames[fatal.element]].filter(Boolean).join(' · '))+' · 체력 '+num(fatal.damage,1)+' 감소</p></section>'
-    : '';
-  return '<div class="detail-grid">'+lines.map(([name,value])=>'<span>'+name+' <b>'+value+'</b></span>').join('')+'</div>'+critical+
-    (!record.win&&l.potions>=balance.potions?'<p class="description">회복 물약을 모두 사용했습니다.</p>':'')+
-    resultBreakdown('가한 피해',l.out)+resultBreakdown('받은 피해 · 공격 유형',l.in)+
-    resultBreakdown('받은 피해 · 몬스터',defense?.byEnemy)+resultBreakdown('받은 속성 피해',defense?.byElement,elementNames)+
-    resultBreakdown('회복 수단',l.recovery)+
-    '<div class="chips base">'+l.loot.map(getItem).filter(Boolean).map(i=>'<span style="color:'+rarity[i.grade][1]+'">'+escape(i.name)+'</span>').join('')+'</div>';
+  const {log}=record;
+  const time=Math.floor(record.t/60)+'분 '+Math.floor(record.t%60)+'초';
+  const lines=[['도달 구역',record.room],['전투 시간',time],['처치',num(log.kill)],['획득 골드',num(log.gold)],['획득 장비',log.loot.length+'개']];
+  return '<div class="detail-grid">'+lines.map(([name,value])=>'<span>'+name+' <b>'+value+'</b></span>').join('')+'</div>'+
+    (!record.win&&log.defense?.fatal?.source?'<p class="description">마지막 피격 · '+escape(log.defense.fatal.source)+'</p>':'');
 }
 function renderPresets(){
   const entries=presetEntries(profile);
@@ -457,8 +440,8 @@ function renderOverlay(){
         '<a class="secondary" href="'+escape(location.pathname)+'">다시 시도</a>')+
       '<a class="secondary" href="'+escape(mydeskHome)+'">MyDesk로 돌아가기</a></div>';
   } else if(active?.phase==='ability'){
-    title='새로운 힘을 선택하세요'; mandatory=true;
-    content='<p class="description">전투 레벨 '+active.growth.level+' · 하나를 선택하면 전투가 재개됩니다.</p><div class="choices">'+active.choices.map(id=>abilities.find(a=>a.id===id)).map(a=>'<button data-ability="'+a.id+'"><i>'+a.icon+'</i><strong>'+a.name+'</strong><small>'+a.description+'</small><em>Lv. '+((active.growth.picks[a.id]??0)+1)+'</em></button>').join('')+'</div>';
+    title=active.gateOpen?'구역 클리어 · 강화 선택':'새로운 힘을 선택하세요'; mandatory=true;
+    content='<p class="description">전투 레벨 '+active.growth.level+(active.gateOpen?' · 하나를 선택하면 상단 문으로 이동합니다.':' · 하나를 선택하면 전투가 재개됩니다.')+'</p><div class="choices">'+active.choices.map(id=>abilities.find(a=>a.id===id)).map(a=>'<button data-ability="'+a.id+'"><i>'+a.icon+'</i><strong>'+a.name+'</strong><small>'+a.description+'</small><em>Lv. '+((active.growth.picks[a.id]??0)+1)+'</em></button>').join('')+'</div>';
   } else if(active?.phase==='path'){
     title='갈림길'; mandatory=true;
     content='<div class="choices">'+active.choices.map((p,i)=>'<button data-path="'+p+'"><i>'+ic(['heart','gem','compass'][i],24)+'</i><strong>'+p+'</strong><small>'+paths[p]+'</small></button>').join('')+'</div>';

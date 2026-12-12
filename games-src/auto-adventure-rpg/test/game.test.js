@@ -185,7 +185,7 @@ test('지역 보스의 3단계 패턴은 서로 다른 위험 범위와 투사�
     begin(p,stage,'story',33);
     const run=p.active;
     run.room=balance.rooms;
-    run.p.cool=10;
+    run.p.cool=10;run.p.z=4;
     run.enemies=[{type:'boss',id:900,x:0,z:0,r:1.56,hp:300,max:1000,cd:0,hit:0,slow:0}];
     step(p);
     assert.equal(run.enemies[0].phase,3);
@@ -222,7 +222,7 @@ test('6지역의 최종 정규 보스 승리로 엔딩 및 상위·무한 모드
   const run=p.active;
   run.room=balance.rooms;
   run.enemies=[{type:'boss',id:900,x:0,z:0,r:1.56,hp:0,max:1000}];
-  until(p,p=>!p.active,200);
+  until(p,p=>!p.active,2000);
   assert.ok(p.result.ending);
   assert.deepEqual(p.cleared,[1,2,3,4,5,6]);
   assert.ok(begin(structuredClone(p),6,'hard',15));
@@ -244,8 +244,8 @@ test('기존 기록으로 업적을 열고, 저장 복원 후 보상 중복 수�
 test('5구역 진입으로 현상금 목표가 등장하며 처치와 수령은 별도로 한 번씩 기록된다',()=>{
   const p=prepare();
   const run=p.active;
-  run.room=4;run.wave=balance.stageWaves[3];run.rest=1.2;run.enemies=[];run.drops=[];run.shots=[];run.zones=[];
-  step(p);
+  run.room=4;run.enemies=[];run.drops=[];run.shots=[];run.zones=[];
+  until(p,p=>p.active.room===5,2000);
   const target=run.enemies.find(enemy=>enemy.bounty==='bounty-1');
   assert.ok(target?.elite);
   assert.equal(claimJournalReward(p,'bounty-1'),false);
@@ -820,8 +820,8 @@ test('무한 모험의 보스 구역을 지나면 최고 구역·처치·피해�
   begin(p,3,'endless',9);
   const run=p.active;
   assert.equal(p.best,1);
-  run.room=4;run.wave=3;run.rest=1.2;run.enemies=[];run.drops=[];
-  step(p);
+  run.room=4;run.enemies=[];run.drops=[];
+  until(p,p=>p.active.room===5,2000);
   assert.equal(run.room,5);
   assert.ok(run.enemies.some(enemy=>enemy.type==='boss'));
   assert.equal(p.best,5);
@@ -831,8 +831,7 @@ test('무한 모험의 보스 구역을 지나면 최고 구역·처치·피해�
   assert.deepEqual(p.endlessBest,{kills:1,damage:125});
   const restored=JSON.parse(JSON.stringify(p));
   if(restored.active.phase==='ability')selectAbility(restored,restored.active.choices[0]);
-  restored.active.rest=1.2;
-  step(restored);
+  until(restored,p=>p.active.room===6,2000);
   assert.equal(restored.active.room,6);
   assert.equal(restored.best,6);
   assert.deepEqual(restored.growth,p.growth);
@@ -896,7 +895,7 @@ test('사거리 강화는 주무기 자동 발사 거리와 투사체 비행시�
   assert.ok(upgraded.active.shots.some(shot=>!shot.hostile&&shot.life>9/shot.speed));
 });
 
-test('전투 대기와 웨이브 전환에는 체력 및 보호막이 자동 회복되지 않는다',()=>{
+test('구역 클리어 때 체력 및 보호막이 자동 회복되지 않는다',()=>{
   const profile=prepare();
   const run=profile.active;
   run.room=2;
@@ -908,7 +907,7 @@ test('전투 대기와 웨이브 전환에는 체력 및 보호막이 자동 회
   run.spawnQueue=[];
   run.rest=1.15;
   step(profile);
-  assert.equal(run.wave,2);
+  assert.equal(run.phase,'ability');
   assert.equal(run.p.hp,30);
   assert.equal(run.p.shield,0);
   assert.equal(run.potions,balance.potions);
