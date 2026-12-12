@@ -92,6 +92,12 @@ export const balance = {
   stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2],
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,
 };
+export const enemyMovement = {
+  base:{wolf:2.50,slime:1.17,healer:.98,archer:.78,golem:.60,boss:1.21,hidden:1.34},
+  regionalGrowth:.045,
+  individualSpread:.10,
+  haste:1.45,
+};
 export const difficulty = {
   stageGrowth:.32, roomHealth:.055, roomDamage:.037,
   hardHealth:1.24, hardDamage:1.52,

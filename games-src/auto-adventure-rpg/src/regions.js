@@ -35,7 +35,7 @@ export const paths = {
 };
 
 export const eventRules = {
-  goblinSeconds:18,goblinSpeed:2.35,merchantGold:30,smithMaterial:6,
+  goblinSeconds:18,goblinSpeed:2.05,merchantGold:30,smithMaterial:6,
 };
 export const encounters = {
   merchant:{name:'수상한 상인',action:'장비 구매',description:'무작위 장비 한 점을 골드 '+eventRules.merchantGold+'에 거래합니다.'},

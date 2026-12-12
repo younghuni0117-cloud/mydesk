@@ -3,7 +3,7 @@ import { monsterAffinity, signatureEnemies } from './combat-content.js';
 import { recordImpact, recordRecovery } from './analytics.js';
 import { bounties, journal, recordClear, recordKill } from './journal.js';
 import { encounters, eventRules, regions } from './regions.js';
-import { abilities, availableUpgrades, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
+import { abilities, availableUpgrades, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, enemyMovement, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
 import { combatStats, freshGrowth, permanentLevel, receiveDrop, rollItem, stats, xpTarget } from './profile.js';
 
 const { bounds, front, rear, rooms, entrance } = balance;
@@ -672,8 +672,9 @@ function enemyStep(run,s,dt) {
     const ranged = boss || ['archer','healer'].includes(e.type);
     const phase = e.hp/e.max<.35 ? 3 : e.hp/e.max<.68 ? 2 : 1;
     e.phase = boss ? phase : 1;
-    const speed = {slime:1.55,archer:1.44,wolf:2.85,golem:1.19,healer:1.5,boss:1.72,hidden:1.72}[e.type]
-      * (1+(run.stage-1)*.085) * (e.slow>0 ? 1-Math.max(s.frost,e.supportSlow??0) : 1) * (e.variant==='haste' ? 1.45 : 1);
+    const paceVariation=(e.id%7-3)/3*enemyMovement.individualSpread;
+    const speed=enemyMovement.base[e.type]*(1+paceVariation)*(1+(run.stage-1)*enemyMovement.regionalGrowth)
+      *(e.slow>0?1-Math.max(s.frost,e.supportSlow??0):1)*(e.variant==='haste'?enemyMovement.haste:1);
     const close = boss ? 4.4 : ranged ? 6.4 : 1.07+e.r*.23;
     const obstruction=blocked(run,e,p);
     if (dist>close || obstruction || (ranged&&!boss&&dist<3)) {

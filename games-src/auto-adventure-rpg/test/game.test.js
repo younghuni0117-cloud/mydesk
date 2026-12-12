@@ -22,7 +22,7 @@ function until(p, predicate, max = 600 * 60) {
     const run=p.active;
     if(run?.phase==='ability'){
       assert.equal(new Set(run.choices).size,run.choices.length);
-      const preferred=['rapid','range','leech','fire','power','vital','guard'].find(id=>run.choices.includes(id));
+      const preferred=['range','leech','rapid','fire','power','guard','vital'].find(id=>run.choices.includes(id));
       selectAbility(p,preferred ?? run.choices[0]);
     }
     if(run?.phase==='path')selectPath(p,run.p.hp<75?'회복의 샘':'보물 창고');
@@ -985,4 +985,19 @@ test('다중 발사 강화를 중복 선택할 때마다 실제 화살이 한 �
     step(profile);
     assert.equal(run.shots.filter(shot=>shot.source==='주무기').length,rank+1);
   }
+});
+
+test('늑대가 빠르게 추격하고 궁수와 골렘은 서로 다른 느린 속도로 접근한다',()=>{
+  const approach=type=>{
+    const profile=weaponTrial('bow',8);
+    const {p,enemies}=profile.active;
+    p.cool=90;
+    enemies[0].type=type;
+    const before=enemies[0].x;
+    step(profile);
+    return (before-enemies[0].x)/balance.step;
+  };
+  const [wolf,slime,archer,golem]=['wolf','slime','archer','golem'].map(approach);
+  assert.ok(wolf>2*slime&&slime>archer&&archer>golem&&golem>0);
+  assert.ok(wolf<2.85&&archer<1);
 });
