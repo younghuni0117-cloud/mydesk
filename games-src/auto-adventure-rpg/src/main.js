@@ -338,18 +338,45 @@ function renderSide(){
 function renderNav(){
   el('nav').innerHTML=nav.map(([id,icon,label])=>'<button data-tab="'+id+'" '+(run()?'disabled':'')+' class="'+(tab===id?'current':'')+'">'+ic(icon,20)+'<span>'+label+'</span></button>').join('');
 }
+function equipmentComparison(item){
+  const equipped=getItem(profile.gear[item.slot]);
+  if(equipped?.id===item.id)return '';
+  const card=(entry,label)=>'<div class="compare-card"><small>'+label+'</small>'+
+    (entry?itemArt(entry)+'<strong style="color:'+rarity[entry.grade][1]+'">'+escape(entry.name)+(entry.tier?' +'+entry.tier:'')+'</strong>'+
+      '<span>'+rarity[entry.grade][0]+' · '+slots[entry.slot]+(entry.unidentified?' · 미감정':'')+'</span>':
+      '<span class="compare-empty">'+ic('shield',22)+'</span><strong>비어 있음</strong><span>'+slots[item.slot]+'</span>')+'</div>';
+  const cards='<div class="compare-cards">'+card(equipped,'현재 착용')+card(item,'선택 장비')+'</div>';
+  if(item.unidentified)return cards;
+  const before=currentStats(),after=stats(profile,profile.growth,{...profile.gear,[item.slot]:item.id});
+  const rows=[
+    ['공격 피해',before.damage,after.damage],['최대 체력',before.hp,after.hp],
+    ['방어력',before.armor,after.armor],['이동 속도',before.movement,after.movement],
+    ['주무기 사거리',before.weapon.range,after.weapon.range],
+    ['공격 속도',1/before.interval,1/after.interval,'회/초'],
+    ['치명타 확률',before.crit*100,after.crit*100,'%'],
+    ['장착 무게',before.weight,after.weight,'',true],
+  ];
+  const extras=[['화염 피해','fire'],['냉기 피해','ice'],['번개 피해','lightning'],['독 피해','poison'],['암흑 피해','dark'],['보호막','shield']];
+  for(const [label,key] of extras)if(before[key]!==after[key])rows.push([label,before[key],after[key]]);
+  return cards+'<table class="compare-stats"><caption>장착 시 능력치</caption><thead><tr><th scope="col">능력치</th><th scope="col">현재</th><th scope="col">교체 후</th><th scope="col">변화</th></tr></thead><tbody>'+
+    rows.map(([label,from,to,unit='',lowerIsBetter=false])=>{
+      const change=Math.round((to-from)*100)/100;
+      const trend=lowerIsBetter?-change:change;
+      return '<tr><th scope="row">'+label+'</th><td>'+num(from,2)+unit+'</td><td>'+num(to,2)+unit+'</td><td class="'+
+        (trend>0?'positive':trend<0?'negative':'')+'">'+(change?(change>0?'+':'')+num(change,2)+(unit==='%'?'%p':unit):'—')+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
 function details(item){
   if(item.unidentified){
     const cost=identifyCost(item);
-    return '<div class="item-summary" style="color:'+rarity[item.grade][1]+'">'+ic('gem',26)+'<span>'+rarity[item.grade][0]+' · '+slots[item.slot]+' · 미감정</span></div>'+
+    return equipmentComparison(item)+
       '<p class="description">감정하면 숨은 옵션이 공개되고 장착할 수 있습니다.</p>'+
       '<div class="actions"><button data-item-action="identify" '+(profile.gold>=cost?'':'disabled')+'>감정 · '+cost+'G</button>'+
       '<button data-item-action="lock">'+(item.lock?'잠금 해제':'장비 잠금')+'</button>'+
       '<button data-item-action="break" '+(canSalvage(profile,item)?'':'disabled')+'>분해</button></div>';
   }
 
-  const s=currentStats(), compare=stats(profile,profile.growth,{...profile.gear,[item.slot]:item.id});
-  const delta=(label,a,b)=>'<span>'+label+' <b class="'+(b>a?'positive':b<a?'negative':'')+'">'+(b>a?'+':'')+num(b-a,2)+'</b></span>';
+  const s=currentStats();
   const worn=profile.gear[item.slot]===item.id;
   const special=itemSpecial(item);
   const weapon=item.slot==='weapon'?weapons[item.kind]:null;
@@ -359,7 +386,7 @@ function details(item){
   const socketNames=item.sockets.map(i=>(gems[i.id]??runes[i.id])?.[0]??'알 수 없는 재료');
   const available=['gems','runes'].flatMap(type=>Object.entries(profile[type]).filter(([,n])=>n>0).map(([id,n])=>'<option value="'+type+'/'+id+'">'+(gems[id]??runes[id])[0]+' ×'+n+'</option>'));
   const affix={armor:'방어력',power:'공격 피해',hp:'최대 체력'};
-  return '<div class="item-summary" style="color:'+rarity[item.grade][1]+'">'+itemArt(item)+'<span>'+rarity[item.grade][0]+' · '+slots[item.slot]+'</span></div>'+
+  return (worn?'<div class="item-summary" style="color:'+rarity[item.grade][1]+'">'+itemArt(item)+'<span>'+rarity[item.grade][0]+' · '+slots[item.slot]+' · 현재 착용</span></div>':equipmentComparison(item))+
     '<div class="detail-grid"><span>공격 피해 <b>'+item.power+'</b></span><span>방어력 <b>'+item.armor+'</b></span><span>무게 <b>'+item.weight+'</b></span><span>필요 힘 <b>'+item.str+'</b></span><span>강화 <b>+'+item.tier+' / 8</b></span><span>소켓 <b>'+item.sockets.length+' / '+item.capacity+'</b></span></div>'+
     (item.affix?'<p class="description">'+affix[item.affix.stat]+' +'+item.affix.value+'</p>':'')+
     (item.set==='dragon'?'<p class="positive">'+dragonSet.name+' · '+s.dragon+' / 5</p><div class="chips base">'+dragonSet.descriptions.map(text=>'<span>'+text+'</span>').join('')+'</div>':'')+
@@ -377,7 +404,6 @@ function details(item){
     (item.awakened?'<p class="positive">영구 각성 · 화염 피해 +5</p>':'')+
     (item.sockets.length?'<p class="description">'+socketNames.join(' → ')+'</p>':'')+
     (getWord(item)?'<p class="positive">'+getWord(item).name+'</p>':'')+
-    (!worn?'<div class="detail-grid">'+delta('공격',s.damage,compare.damage)+delta('방어',s.armor,compare.armor)+delta('이동',s.movement,compare.movement)+delta('체력',s.hp,compare.hp)+'</div>':'')+
     '<div class="actions"><button data-item-action="equip" '+(worn?'disabled':'')+'>'+ (worn?'착용 중':'장착')+'</button><button data-item-action="lock">'+(item.lock?'잠금 해제':'장비 잠금')+'</button><button data-item-action="favorite">'+(item.favorite?'즐겨찾기 해제':'즐겨찾기')+'</button><button data-item-action="upgrade">강화 · '+(18+item.tier*11)+'G / 재료 '+(1+item.tier)+'</button><button data-item-action="break" '+(!canSalvage(profile,item)?'disabled':'')+'>분해</button><button data-item-action="drill" '+(item.capacity>=3?'disabled':'')+'>소켓 추가 · 재료 4</button><button data-item-action="awaken" '+(item.awakened||item.tier<5?'disabled':'')+'>각성 · 재료 12</button></div>'+
     (item.affix?'<div class="inline"><button class="secondary" data-item-action="reroll">추가 옵션 재설정 · 30G / 재료 2</button></div>':'')+
     (socketNames.length?'<div class="inline"><select id="extract-choice" aria-label="추출할 소켓">'+socketNames.map((name,index)=>'<option value="'+index+'">'+(index+1)+'번 · '+name+'</option>').join('')+'</select><button class="secondary" data-item-action="extract">추출</button></div>':'')+

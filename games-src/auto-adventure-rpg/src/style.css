@@ -257,3 +257,17 @@ main.battle-screen{--field-height:max(220px,calc(100dvh - 131px))}
   .equipped-column .item strong{font-size:10px}
   .equipped-column .item small{font-size:8px}
 }
+
+.compare-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.compare-card{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 4px;border:1px solid #3a594b;border-radius:9px;background:#21372e;text-align:center}
+.compare-card:last-child{border-color:#628d74;background:#294337}
+.compare-card small,.compare-card span{font-size:11px;color:#b6d0c1}
+.compare-card strong{font-size:13px;overflow-wrap:anywhere}
+.compare-card .item-icon,.compare-empty{width:58px;height:58px}
+.compare-empty{display:grid;place-items:center;border:1px dashed #4c6b5b;border-radius:6px}
+.compare-stats{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.compare-stats caption{text-align:left;font-weight:750;padding-bottom:5px}
+.compare-stats th,.compare-stats td{padding:5px 3px;border-bottom:1px solid #345247;text-align:right}
+.compare-stats th:first-child{text-align:left}
+.compare-stats thead,.compare-stats tbody th{color:#bdcfc5}
+.compare-stats .positive,.compare-stats .negative{font-weight:750}
