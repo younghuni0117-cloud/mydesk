@@ -1,3 +1,4 @@
+import { abilityBonus } from './permanent-abilities.js';
 import { regionWeapons } from './combat-content.js';
 import { bossRelics, elementLabels, infusionRules, itemSpecial, specialGear } from './special-gear.js';
 import { journal } from './journal.js';
@@ -13,7 +14,7 @@ const starter = [
 export const profileSchema=1;
 export function newProfile() {
   return {
-    schema:profileSchema, xp:0, gold:0, material:0, loot:structuredClone(starter), gear:{weapon:'starter-bow',armor:'starter-cloth'},
+    schema:profileSchema, xp:0, gold:0, material:0, abilityPoints:0, permanentAbilityRanks:{}, loot:structuredClone(starter), gear:{weapon:'starter-bow',armor:'starter-cloth'},
     unlocked:1, cleared:[], growth:freshGrowth(), tactic:'균형형', active:null, result:null, mastery:{},
     gems:{}, runes:{}, pets:{}, pet:null, discoveries:[], kills:0, best:0, settings:{damage:true,quality:'auto',sound:true}, presets:{},
   };
@@ -25,6 +26,7 @@ export function getWord(item) {
 export function stats(profile, growth = profile.growth, gear = profile.gear) {
   const level = permanentLevel(profile) - 1;
   const basic = { STR:4 + level, DEX:4 + level, INT:3 + level, VIT:5 + level * 2, PER:3 + level, LUK:2 + level };
+  for(const id of ['STR','DEX','VIT','PER','LUK'])basic[id]+=abilityBonus(profile,id);
   const items = Object.values(gear).map(id => profile.loot.find(item => item.id === id)).filter(Boolean);
   const main = items.find(item => item.slot === 'weapon');
   const offhand=items.find(item=>item.slot==='offhand');
@@ -34,7 +36,7 @@ export function stats(profile, growth = profile.growth, gear = profile.gear) {
   const rank = id => growth.picks[id] ?? 0;
   const baseWeapon = weapons[main?.kind] ?? weapons.bow;
   const rangeRank = Math.min(rangeUpgrade.max,rank('range'));
-  const weapon = {...baseWeapon,range:baseWeapon.range*(1+rangeRank*rangeUpgrade.perRank)};
+  const weapon = {...baseWeapon,range:(baseWeapon.range+abilityBonus(profile,'range'))*(1+rangeRank*rangeUpgrade.perRank)};
   const add = {};
   const bonus = (key,value) => { add[key] = (add[key] ?? 0) + value; };
   for (const item of items) {
@@ -67,9 +69,9 @@ export function stats(profile, growth = profile.growth, gear = profile.gear) {
     ...basic, dragon, LUK:basic.LUK+(add.LUK??0), weight, maxWeight, burden, weapon, main, armorKind:items.find(item=>item.slot==='armor')?.kind, awakening, supportAwakening, awakened:Boolean(awakening||supportAwakening),
     damage:(4 + basic.STR * 1.05 + (add.power ?? weapon.power) + Math.floor((profile.mastery[main?.kind] ?? 0)/45)) * (1 + rank('power') * .24),
     hp:Math.max(25,65 + basic.VIT * 11 + rank('vital') * 22 + rank('guard') * 8 + (add.hp ?? 0)),
-    armor:1 + basic.VIT * .35 + rank('guard') * 4 + (add.armor ?? 0),
+    armor:1 + abilityBonus(profile,'armor') + basic.VIT * .35 + rank('guard') * 4 + (add.armor ?? 0),
     interval:weapon.interval / Math.min(3, 1 + basic.DEX * .014 + rank('rapid') * .18 + (add.rapid ?? 0)),
-    movement:Math.max(.8,(balance.baseMovement + basic.DEX * .11 + rank('fleet') * .55 + (add.movement ?? 0)) * (1 - burden)),
+    movement:Math.max(.8,(balance.baseMovement + abilityBonus(profile,'movement') + basic.DEX * .11 + rank('fleet') * .55 + (add.movement ?? 0)) * (1 - burden)),
     acceleration:(9 + basic.DEX * .65 + rank('fleet') * 1.8 + (add.acceleration??0)) * (1 - burden),
     reaction:Math.max(.08,.37 - basic.PER * .024 - rank('sense') * .052) + burden * .23,
     detection:4.3 + basic.PER * .51 + rank('sense') * 1.45,
@@ -77,7 +79,7 @@ export function stats(profile, growth = profile.growth, gear = profile.gear) {
     fire:rank('fire') * 4 + (add.fire ?? 0) + (awakening?.fire??0),
     frost:Math.min(.65, rank('frost') * .11 + (add.frost ?? 0)),
     leech:Math.min(.35,rank('leech') * .05 + (add.leech ?? 0)),
-    crit:Math.min(.65,.04 + basic.LUK * .012 + rank('crit') * .09 + (weapon.crit??0)),
+    crit:Math.min(.65,.04 + basic.LUK * .012 + abilityBonus(profile,'crit') + rank('crit') * .09 + (weapon.crit??0)),
     critDamage:1.7+(add.critDamage??0), regen:(add.regen??0)+rank('regen')*1.2, shield:(add.shield??0)+rank('barrier')*supportAbilityRules.barrierSize+(supportAwakening?.shield??0),
     reduction:Math.min(.35,add.reduction??0), curseRes:Math.min(.85,add.curseRes??0),
     penetration:Math.min(.80,add.penetration??0), bossDamage:1+(add.bossDamage??0),

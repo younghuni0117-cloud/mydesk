@@ -1,3 +1,4 @@
+import { permanentAbilities, permanentAbilityMax } from './permanent-abilities.js';
 import { abilities, gems, pets, rarity, runes, slots, stages, tactics } from './content.js';
 import { newProfile, profileSchema } from './profile.js';
 
@@ -40,14 +41,15 @@ export function validateSave(data){
     ...defaults,...data,
     settings:record(data.settings)?{...defaults.settings,...data.settings}:data.settings===undefined?defaults.settings:null,
   };
-  if(!['gold','material','xp','kills','best'].every(key=>money(profile[key]))||!Number.isSafeInteger(profile.unlocked)
+  if(!['gold','material','xp','kills','best','abilityPoints'].every(key=>money(profile[key]))||!Number.isSafeInteger(profile.unlocked)
     ||!stages[profile.unlocked-1]||!Array.isArray(profile.cleared)||!profile.cleared.every(value=>Number.isInteger(value)&&stages[value-1])
     ||!Array.isArray(data.loot)||!profile.loot.every(validItem)||!record(data.gear)||!growth(data.growth)
+    ||!subset(profile.permanentAbilityRanks,permanentAbilities)||Object.values(profile.permanentAbilityRanks).some(rank=>rank>permanentAbilityMax)
     ||!record(profile.settings)||!record(profile.presets)||!record(profile.mastery)||!strings(profile.discoveries)
     ||!subset(profile.gems,gems)||!subset(profile.runes,runes)||!subset(profile.pets,pets)
     ||(profile.pet!==null&&!Object.hasOwn(profile.pets,profile.pet))
     ||!Object.hasOwn(tactics,profile.tactic)||(profile.active!==null&&!validBattle(profile.active))
-    ||(profile.result!==null&&(!record(profile.result)||!validLog(profile.result.log))))return {state:'invalid'};
+    ||(profile.result!==null&&(!record(profile.result)||!validLog(profile.result.log)||(profile.result.abilityPoints!==undefined&&!money(profile.result.abilityPoints)))))return {state:'invalid'};
   const inventory=new Map(profile.loot.map(item=>[item.id,item.slot]));
   if(inventory.size!==profile.loot.length||!Object.hasOwn(profile.gear,'weapon')
     ||Object.entries(profile.gear).some(([slot,id])=>!Object.hasOwn(slots,slot)||inventory.get(id)!==slot))return {state:'invalid'};

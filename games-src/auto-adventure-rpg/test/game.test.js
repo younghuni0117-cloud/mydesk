@@ -1,3 +1,5 @@
+import { permanentAbilities, permanentAbilityMax, rollPermanentAbility } from '../src/permanent-abilities.js';
+import { parseSave } from '../src/save-data.js';
 import { gameDeployment } from '../src/game-meta.js';
 import { createGraphicsQuality } from '../src/graphics-quality.js';
 import { audioSettings } from '../src/audio.js';
@@ -223,6 +225,10 @@ test('6지역의 최종 정규 보스 승리로 엔딩 및 상위·무한 모드
   run.enemies=[{type:'boss',id:900,x:0,z:0,r:1.56,hp:0,max:1000}];
   until(p,p=>!p.active,2000);
   assert.ok(p.result.ending);
+  assert.ok(p.result.abilityPoints>=1&&p.result.abilityPoints<=3);
+  assert.equal(p.abilityPoints,p.result.abilityPoints);
+  step(p);
+  assert.equal(p.abilityPoints,p.result.abilityPoints);
   assert.deepEqual(p.cleared,[1,2,3,4,5,6]);
   assert.ok(begin(structuredClone(p),6,'hard',15));
   assert.ok(begin(p,6,'endless',15));
@@ -1000,4 +1006,40 @@ test('늑대가 빠르게 추격하고 궁수와 골렘은 서로 다른 느린 
   const [wolf,slime,archer,golem]=['wolf','slime','archer','golem'].map(approach);
   assert.ok(wolf>2*slime&&slime>archer&&archer>golem&&golem>0);
   assert.ok(wolf<2.85&&archer<1);
+});
+
+test('영구 강화는 1포인트를 쓰고 무작위 능력을 한 단계 올리며 저장 후 전투에도 적용된다',()=>{
+  const initial=newProfile();
+  assert.equal(rollPermanentAbility(initial),null);
+  initial.abilityPoints=2;
+  const first=rollPermanentAbility(initial,()=>0);
+  const second=rollPermanentAbility(first.profile,()=>.999);
+  assert.equal(first.id,'STR');
+  assert.equal(second.id,'range');
+  assert.equal(initial.abilityPoints,2);
+  assert.equal(second.profile.abilityPoints,0);
+  const restored=parseSave(JSON.stringify(second.profile)).profile;
+  assert.equal(stats(restored).STR,stats(initial).STR+1);
+  assert.ok(stats(restored).weapon.range>stats(initial).weapon.range);
+  begin(restored,1,'story',91);
+  restored.abilityPoints=1;
+  assert.equal(rollPermanentAbility(restored,()=>0),null);
+  restored.active.p.hp=0;
+  step(restored);
+  assert.equal(restored.result.abilityPoints,0);
+  assert.equal(restored.abilityPoints,1);
+  assert.deepEqual(restored.permanentAbilityRanks,{STR:1,range:1});
+});
+
+test('이전 저장에는 포인트 기본값을 채우고 최대 단계의 능력은 뽑지 않는다',()=>{
+  const profile=newProfile();
+  delete profile.abilityPoints;
+  delete profile.permanentAbilityRanks;
+  const {profile:restored}=parseSave(JSON.stringify(profile));
+  assert.equal(restored.abilityPoints,0);
+  restored.abilityPoints=1;
+  restored.permanentAbilityRanks={STR:permanentAbilityMax};
+  assert.equal(rollPermanentAbility(restored,()=>0).id,'DEX');
+  restored.permanentAbilityRanks=Object.fromEntries(Object.keys(permanentAbilities).map(id=>[id,permanentAbilityMax]));
+  assert.equal(rollPermanentAbility(restored),null);
 });

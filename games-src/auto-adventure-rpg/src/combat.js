@@ -1,3 +1,4 @@
+import { stagePointMax } from './permanent-abilities.js';
 import { roomTerrain } from './room-layout.js';
 import { monsterAffinity, signatureEnemies } from './combat-content.js';
 import { recordImpact, recordRecovery } from './analytics.js';
@@ -400,7 +401,9 @@ function finish(profile,run,win) {
     }
   }
   recordEndless(profile,run);
-  profile.result = { stage:run.stage, mode:run.mode, room:run.room, t:run.t, win, log:run.log, ending:win && run.mode === 'story' && run.stage === 6 };
+  const abilityPoints=win?1+Math.floor(random(run)*stagePointMax):0;
+  profile.abilityPoints=(profile.abilityPoints??0)+abilityPoints;
+  profile.result = { abilityPoints, stage:run.stage, mode:run.mode, room:run.room, t:run.t, win, log:run.log, ending:win && run.mode === 'story' && run.stage === 6 };
   profile.active = null;
 }
 function steer(run,s,dt) {

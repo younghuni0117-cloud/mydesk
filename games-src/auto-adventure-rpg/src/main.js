@@ -1,3 +1,4 @@
+import { abilityBonus, abilityRank, canRollAbility, permanentAbilities, permanentAbilityMax, rollPermanentAbility, stagePointMax } from './permanent-abilities.js';
 import { createLocalSave } from './save-data.js';
 import { connectCloudSave } from './cloud-save.js';
 import { gameDeployment } from './game-meta.js';
@@ -106,7 +107,7 @@ function save(options){
 }
 const nav = [
   ['stage','map','모험'], ['equipment','shield','장비'], ['inventory','bag','인벤토리'], ['workshop','hammer','제작소'],
-  ['sockets','gem','보석 · 룬'], ['pets','paw','동료'],
+  ['sockets','gem','보석 · 룬'], ['pets','paw','동료'], ['ability-room','bolt','능력'],
 ];
 document.querySelector('#app').innerHTML = '<header class="top"><div class="top-in"><a class="back" href="'+escape(mydeskHome)+'" aria-label="MyDesk로 돌아가기">'+ic('back',16)+'<span>MyDesk</span></a>'+
   '<div class="top-right"><div class="wallet"><span class="gold-wallet" title="보유 골드"><i class="gold-medal" aria-hidden="true">✦</i><strong id="wallet-gold" aria-label="골드"></strong></span><span title="제작 재료">'+ic('box',16)+'<strong id="wallet-material" aria-label="제작 재료"></strong></span></div>'+
@@ -259,6 +260,23 @@ function renderInventory(){
 }
 const foldLayout=matchMedia('(min-width: 600px) and (max-width: 1080px) and (orientation: portrait)');
 foldLayout.addEventListener('change',()=>renderSide());
+let lastPermanentAbility='';
+const abilityAmount=(value,unit)=>num(unit==='%'?value*100:value,2)+(unit==='%'?'%p':unit);
+function renderAbilityRoom(){
+  const points=profile.abilityPoints;
+  const available=canRollAbility(profile);
+  return cardHeader('bolt','능력실','<span class="sub-label">영구 성장</span>')+
+    '<div class="permanent-ability-wallet"><div><span>능력 포인트</span><strong id="ability-point-count">'+num(points)+'</strong></div>'+
+    '<button class="primary" data-action="roll-permanent" '+(points&&available?'':'disabled')+'>'+ic('bolt',19)+'무작위 강화 · 1포인트</button></div>'+
+    '<p class="description">'+(available?'스테이지 보스를 쓰러뜨리면 1~'+stagePointMax+'포인트를 얻습니다. 강화할 때마다 아래 능력 중 하나가 영구적으로 오릅니다.':'모든 영구 능력이 최대 단계에 도달했습니다.')+'</p>'+
+    '<div class="permanent-grid">'+Object.entries(permanentAbilities).map(([id,ability])=>{
+      const rank=abilityRank(profile,id);
+      return '<article class="permanent-card'+(id===lastPermanentAbility?' newly-raised':'')+'" data-permanent-stat="'+id+'">'+upgradeArt(ability.art)+
+        '<div><div class="permanent-title"><h3>'+ability.label+'</h3><span>Lv. '+rank+'</span></div>'+
+        '<strong>+'+abilityAmount(abilityBonus(profile,id),ability.unit)+'</strong><p>'+ability.description+'</p>'+
+        '<small>'+(rank>=permanentAbilityMax?'최대 단계':'강화당 +'+abilityAmount(ability.amount,ability.unit))+'</small></div></article>';
+    }).join('')+'</div>';
+}
 function renderSide(){
   const active=run(),side=el('side');
   const fold=foldLayout.matches;
@@ -275,6 +293,7 @@ function renderSide(){
         return '<span class="battle-ability" title="'+escape(name)+'" role="img" aria-label="'+escape(name)+'">'+upgradeArt(id)+'<b>'+rank+'</b></span>';
       }).join('')||'<small>선택한 전투 능력이 없습니다.</small>')+'</div>';
   } else if(tab==='stage') content=renderStages();
+  else if(tab==='ability-room') content=renderAbilityRoom();
   else if(tab==='equipment'){
     content=cardHeader('shield','장비 및 능력치')+'<button class="secondary record-button" data-panel="presets">빌드 프리셋</button>'+shortStats(s)+'<div class="chips base">'+['STR','DEX','INT','VIT','PER','LUK'].map(k=>'<span>'+k+' '+s[k]+'</span>').join('')+'</div>'+
       '<div class="item-grid">'+Object.entries(slots).map(([slot,label])=>{const item=getItem(profile.gear[slot]);return item?itemButton(item):'<div class="item empty-slot">'+ic('shield',16)+'<span>'+label+'</span><small>비어 있음</small></div>';}).join('')+'</div>';
@@ -368,7 +387,9 @@ function results(record){
   const {log}=record;
   const time=Math.floor(record.t/60)+'분 '+Math.floor(record.t%60)+'초';
   const lines=[['도달 구역',record.room],['전투 시간',time],['처치',num(log.kill)],['획득 골드',num(log.gold)],['획득 장비',log.loot.length+'개']];
+  if(record.abilityPoints)lines.push(['능력 포인트','+'+num(record.abilityPoints)]);
   return '<div class="detail-grid">'+lines.map(([name,value])=>'<span>'+name+' <b>'+value+'</b></span>').join('')+'</div>'+
+    (record.abilityPoints?'<button class="primary" data-tab="ability-room">능력실 열기</button>':'')+
     (!record.win&&log.defense?.fatal?.source?'<p class="description">마지막 피격 · '+escape(log.defense.fatal.source)+'</p>':'');
 }
 function renderPresets(){
@@ -566,6 +587,18 @@ document.addEventListener('click',event=>{
     }
     return;
   }
+  if(action==='roll-permanent'){
+    const rolled=rollPermanentAbility(profile);
+    if(!rolled)return;
+    const {label,amount,unit}=permanentAbilities[rolled.id];
+    if(commitProfile(rolled.profile,label+' +'+abilityAmount(amount,unit)+' · 영구 강화')){
+      lastPermanentAbility=rolled.id;
+      renderSide();
+      el('side').querySelector('[data-action="roll-permanent"]:enabled')?.focus({preventScroll:true});
+      chime(710);
+    }
+    return;
+  }
   if(action==='rotate')rotate+=Math.PI/4;
   if(action==='close'){panel='';renderOverlay();}
   if(action==='speed'){speed=speed%3+1;button.textContent=speed+'×';}
@@ -588,6 +621,7 @@ document.addEventListener('click',event=>{
     }
     void cloud?.flush();
     stage=profile.unlocked;
+    lastPermanentAbility='';
     tab='stage';panel='';itemId='';paused=false;speed=1;rotate=0;
     filter='';query='';grade='';sort='new';page=0;
     salvageSelection.clear();
