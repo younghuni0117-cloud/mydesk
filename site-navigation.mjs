@@ -1,5 +1,5 @@
 import {SHARED_MODEL_URL,SHARED_MODEL_KEY} from './robot-shared-config.mjs';
-import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu,withAutoAdventureMenu} from './navigation-data.mjs?v=auto-adventure1';
+import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu,withAutoAdventureMenu} from './navigation-data.mjs?v=adventure-games2';
 const endpoint=SHARED_MODEL_URL.replace(/robot_shared_model$/,'site_navigation'),key='mydesk.navigation.v1';
 function withNewsMenus(menus) {
  const result = menus.map(menu => ({...menu}));
@@ -38,7 +38,7 @@ export function renderNavigation(){
   if(m.kind==='link'&&!safeMenuHref(href))continue;
   const active=m.kind==='folder'?document.body.dataset.page==='blog'&&selected===m.id:!href.startsWith('https://')&&href.split(/[?#]/)[0]===currentFile;
   if(m.kind==='folder'&&menus.some(c=>c.parent_id===m.id)){
-   const d=document.createElement('details');d.className='nav-group';d.dataset.menuId=m.id;d.open=open.has(m.id)||ancestors.has(m.id)||['learning','experiments'].includes(m.id)||activeLinkAncestors.has(m.id)||homeStudioAncestors.has(m.id);
+   const d=document.createElement('details');d.className='nav-group';d.dataset.menuId=m.id;d.open=open.has(m.id)||ancestors.has(m.id)||['learning','experiments'].includes(m.id)||m.id==='games'&&currentFile==='index.html'||activeLinkAncestors.has(m.id)||homeStudioAncestors.has(m.id);
    const summary=document.createElement('summary'),label=document.createElement('a');label.className='nav-folder-link';label.textContent=m.label;label.href=href;if(active)label.setAttribute('aria-current','page');summary.append(['llm-lab','news'].includes(m.id) ? m.label : label);d.append(summary);
    const children=document.createElement('div');children.className='nav-submenu';children.append(build(m.id));d.append(children);fragment.append(d);
   }else{const a=makeLink(m.label,href,active);a.dataset.menuId=m.id;fragment.append(a);}

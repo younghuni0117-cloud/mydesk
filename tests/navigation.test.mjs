@@ -3,7 +3,7 @@ import {DEFAULT_MENUS,validateMenus,menuPath,descendantIds,folderOptions,legacyM
 test('default hierarchy and old blog links resolve to the same articles',()=>{
  assert.equal(validateMenus(DEFAULT_MENUS),DEFAULT_MENUS);assert.deepEqual(menuPath(DEFAULT_MENUS,'experienced-jobs').map(m=>m.label),['커리어','경력직 공고']);assert.deepEqual(menuPath(DEFAULT_MENUS,'physicsnemo').map(m=>m.label),['학습정보','Simulation','PhysicsNeMo']);
  assert.equal(legacyMenuId(new URLSearchParams('category=structural&topic=PhysicsNeMo'),DEFAULT_MENUS),'physicsnemo');assert.equal(postMenuId({category:'ai'}),'reinforcement-learning');
- assert.ok(descendantIds(DEFAULT_MENUS,'learning').has('physicsnemo'));assert.equal(folderOptions(DEFAULT_MENUS).length,10);
+ assert.ok(descendantIds(DEFAULT_MENUS,'learning').has('physicsnemo'));assert.equal(folderOptions(DEFAULT_MENUS).length,11);
  assert.deepEqual(menuPath(DEFAULT_MENUS,'llm-grow').map(m=>m.label),['LLM 만들기','LLM 성장시키기']);
 });
 test('reject cyclic menus, missing parents, link parents and executable URLs',()=>{
@@ -18,12 +18,22 @@ test('reorder only sibling order and deleting a folder preserves its descendants
  const removed=removeMenu(DEFAULT_MENUS,'simulation');assert.equal(removed.find(m=>m.id==='physicsnemo').parent_id,'learning');assert.equal(removed.length,DEFAULT_MENUS.length-1);validateMenus(removed);assert.equal(DEFAULT_MENUS.find(m=>m.id==='physicsnemo').parent_id,'simulation');
 });
 
-test('injects the adventure link into shared menus without replacing customized entries',()=>{
+test('adds the adventure under Games and migrates an already cached top-level link',()=>{
  const shared=[{id:'home',parent_id:null,label:'내 홈',kind:'link',href:'index.html'}];
  const hydrated=withAutoAdventureMenu(shared);
  assert.deepEqual(hydrated[0],shared[0]);
  assert.equal(shared.length,1);
- assert.equal(hydrated[1].href,'auto-adventure-rpg.html');
+ assert.deepEqual(menuPath(hydrated,'auto-adventure-rpg').map(m=>m.label),['게임','Auto Adventure RPG']);
+ assert.equal(hydrated[2].href,'auto-adventure-rpg.html');
  assert.equal(withAutoAdventureMenu(hydrated),hydrated);
  validateMenus(hydrated);
+ const live=[...shared,{id:'games',parent_id:null,label:'게임',kind:'folder',href:null},
+   {id:'snake',parent_id:'games',label:'지렁이 게임',kind:'link',href:'snake.html'},
+   {...hydrated[2],parent_id:null}];
+ const moved=withAutoAdventureMenu(live);
+ assert.equal(moved.length,live.length);
+ assert.equal(moved[2],live[2]);
+ assert.equal(moved[3].parent_id,'games');
+ assert.equal(live[3].parent_id,null);
+ validateMenus(moved);
 });
