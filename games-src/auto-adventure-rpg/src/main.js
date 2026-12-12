@@ -45,7 +45,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;',
 const deployment=gameDeployment(import.meta.env);
 const mydeskHome=deployment.home;
 const key = game.id + ':profile:v1';
-let stale=false;
+let stale=false,battleDetails=false;
 let profile, storage='local', scene, renderError, paused=false, speed=1, stage, tab='stage', journalTab='codex', panel='', itemId='', rotate=0, toast='', nextToast=0, filter='', query='', grade='', sort='new', page=0;
 let cloud,cloudProblem='',local,localProblem=null,localStart=null;
 if(deployment.savePath){
@@ -108,8 +108,10 @@ const nav = [
   ['stage','map','모험'], ['equipment','shield','장비'], ['inventory','bag','인벤토리'], ['workshop','hammer','제작소'],
   ['sockets','gem','보석 · 룬'], ['pets','paw','동료'], ['collection','book','모험 기록'],
 ];
-document.querySelector('#app').innerHTML = '<header class="top"><div class="top-in"><a class="back" href="'+escape(mydeskHome)+'" aria-label="MyDesk로 돌아가기">'+ic('back',16)+'<span>MyDesk</span></a><span class="top-divider"></span><div class="brand"><span class="brand-icon">'+ic('compass',21)+'</span><span>'+game.name+'</span></div><div class="top-right"><span id="save-status" class="cloud"><i></i>'+saveText()+'</span><button type="button" class="icon-button" data-panel="설정" aria-label="설정">'+ic('settings',19)+'</button></div></div></header>'+
-  '<main><div id="heading"></div><div class="layout"><section class="arena" aria-label="3D 모험 필드"><canvas id="field"></canvas><div class="arena-shade"></div><div id="labels"></div><div id="arena-ui"></div></section><aside id="side"></aside></div><nav id="nav" class="nav" aria-label="게임 메뉴"></nav><footer><span>MYDESK ARCADE</span><span>'+game.category+' <b>·</b> '+game.version+'</span></footer></main><div id="overlay"></div><div id="toast" role="status"></div>';
+document.querySelector('#app').innerHTML = '<header class="top"><div class="top-in"><a class="back" href="'+escape(mydeskHome)+'" aria-label="MyDesk로 돌아가기">'+ic('back',16)+'<span>MyDesk</span></a>'+
+  '<div class="top-right"><div class="wallet"><span title="골드">'+ic('coin',16)+'<strong id="wallet-gold" aria-label="골드"></strong></span><span title="제작 재료">'+ic('box',16)+'<strong id="wallet-material" aria-label="제작 재료"></strong></span></div>'+
+  '<span id="save-status" class="cloud"><i></i>'+saveText()+'</span><button type="button" class="icon-button" data-panel="설정" aria-label="설정">'+ic('settings',19)+'</button></div></div></header>'+
+  '<main id="game-main"><div id="layout" class="layout"><section class="arena" aria-label="3D 모험 필드"><canvas id="field"></canvas><div class="arena-shade"></div><div id="labels"></div><div id="arena-ui"></div></section><aside id="side" aria-label="모험 및 전투 정보"></aside></div><nav id="nav" class="nav" aria-label="게임 메뉴"></nav><footer><span>MYDESK ARCADE</span><span>'+game.category+' <b>·</b> '+game.version+'</span></footer></main><div id="overlay"></div><div id="toast" role="status"></div>';
 const el = id => document.getElementById(id);
 try {scene=createScene(el('field'),el('labels'));}
 catch {renderError=true;}
@@ -142,18 +144,26 @@ function cardHeader(icon,title,extra=''){
 function meter(value,max,kind){return '<div class="meter '+kind+'"><span style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></span></div>';}
 function renderHeading(){
   const active=run(), data=stages[(active?.stage??stage)-1];
-  el('heading').innerHTML='<div class="page-heading"><div><div class="crumb">'+ic('compass',15)+'<span>MYDESK GAME LIBRARY</span><b>/</b><span>모험</span></div><h1>'+game.name+'</h1><p>'+game.description+'</p></div><div class="wallet"><div><span class="wallet-icon gold">'+ic('coin',21)+'</span><span><small>골드</small><strong>'+num(profile.gold)+'</strong></span></div><div><span class="wallet-icon">'+ic('box',20)+'</span><span><small>제작 재료</small><strong>'+num(profile.material)+'</strong></span></div></div></div>';
+  if(!active)battleDetails=false;
+  el('game-main').classList.toggle('battle-screen',Boolean(active));
+  el('layout').classList.toggle('in-battle',Boolean(active));
+  el('nav').hidden=Boolean(active);
+  refreshWallet();
   const ui=el('arena-ui');
   if(active){
     ui.innerHTML='<div id="combat-banner"></div>'+
     '<div class="battle-hud"><div class="hud-top"><span>'+ic('heart',15)+' <span id="combat-hp"></span></span><span id="combat-level"></span></div>'+
     meter(0,1,'hp')+meter(0,1,'xp')+
-    '<div class="controls"><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button></div></div>';
+    '<div class="controls"><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button><button id="battle-details" data-action="battle-details" aria-controls="side" aria-expanded="'+battleDetails+'">'+ic('target',14)+'전투 정보</button></div></div>';
     refreshCombatHud(active);
   } else {
-    ui.innerHTML='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(stage).padStart(2,'0')+'</small><h2>'+data.name+'</h2></div><span class="arena-tag">'+ic('leaf',15)+'지역 미리보기</span></div><div class="arena-bottom"><div class="character"><span class="char-icon">'+ic('shield',19)+'</span><div><strong>모험가</strong><small>영구 레벨 '+permanentLevel(profile)+'</small></div></div><button class="rotate" data-action="rotate" aria-label="캐릭터 회전">'+ic('rotate',18)+'</button></div>';
+    ui.innerHTML='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(stage).padStart(2,'0')+'</small><h1>'+data.name+'</h1></div><span class="arena-tag">'+ic('leaf',15)+'지역 미리보기</span></div><div class="arena-bottom"><div class="character"><span class="char-icon">'+ic('shield',19)+'</span><div><strong>모험가</strong><small>영구 레벨 '+permanentLevel(profile)+'</small></div></div><button class="rotate" data-action="rotate" aria-label="캐릭터 회전">'+ic('rotate',18)+'</button></div>';
   }
   if(renderError)ui.insertAdjacentHTML('beforeend','<div class="render-error">'+(contextLost?'3D 화면을 복구하는 동안 전투를 일시정지했습니다.':'3D 화면을 열 수 없습니다. WebGL을 지원하는 브라우저에서 다시 열어주세요.')+'</div>');
+}
+function refreshWallet(){
+  el('wallet-gold').textContent=num(profile.gold);
+  el('wallet-material').textContent=num(profile.material);
 }
 function refreshCombatHud(active){
   const banner=el('combat-banner');
@@ -164,16 +174,15 @@ function refreshCombatHud(active){
   const bounty=bounties.find(entry=>entry.id===target?.bounty);
   const boss=active.enemies.find(e=>e.type==='boss')??active.enemies.find(e=>e.type==='hidden');
   const markup='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(active.stage).padStart(2,'0')+' · 구역 '+active.room+
-    (active.mode==='endless'?'':' / '+balance.rooms)+' · 웨이브 '+(active.wave??1)+' · '+modeLabels[active.mode]+'</small><h2>'+data.name+
-    '</h2></div><span class="arena-tag">'+ic('signal',14)+escape(active.p.action)+'</span></div>'+
+    (active.mode==='endless'?'':' / '+balance.rooms)+' · 웨이브 '+(active.wave??1)+' · '+modeLabels[active.mode]+'</small><h1>'+data.name+
+    '</h1></div><span class="arena-tag">'+ic('signal',14)+escape(active.p.action)+'</span></div>'+
     (goblin?'<div class="bounty-label">'+ic('coin',15)+' 황금 고블린 · '+Math.max(0,Math.ceil(goblin.escapeAt-active.t))+'초</div>':
     bounty?'<div class="bounty-label">'+ic('target',15)+' 현상금 · '+bounty.name+'</div>':'')+
     (boss?'<div class="boss-bar"><span>'+(boss.type==='hidden'?'봉인된 파수꾼':data.boss)+' · '+boss.phase+'단계</span>'+
       meter(boss.hp,boss.max,'danger')+'</div>':'');
   if(banner.combatMarkup!==markup){banner.combatMarkup=markup;banner.innerHTML=markup;}
-  const wallet=el('heading').querySelectorAll('.wallet strong');
   const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
-  setText(wallet[0],num(profile.gold));setText(wallet[1],num(profile.material));
+  refreshWallet();
   setText(el('combat-hp'),num(active.p.hp)+' / '+num(s.hp));
   setText(el('combat-level'),'LV. '+active.growth.level+' · 물약 '+active.potions+((active.p.shield??0)>0?' · 보호막 '+num(active.p.shield):''));
   const hud=el('arena-ui').querySelector('.battle-hud');
@@ -252,7 +261,11 @@ function renderJournal(){
         }).join('')+'</div>');
 }
 function renderSide(){
-  const active=run(), s=currentStats();
+  const active=run(),side=el('side');
+  side.hidden=Boolean(active&&!battleDetails);
+  el('layout').classList.toggle('details-open',Boolean(active&&battleDetails));
+  if(side.hidden)return;
+  const s=currentStats();
   let content;
   if(active){
     content=cardHeader('target','전투 정보','<span class="sub-label">'+(paused?'일시정지':'진행 중')+'</span>')+[s.awakening,s.supportAwakening].filter(Boolean).map(recipe=>'<p class="awakening-status">'+ic('bolt',16)+' '+recipe.name+'</p>').join('')+shortStats(s)+
@@ -580,6 +593,12 @@ document.addEventListener('click',event=>{
   if(action==='rotate')rotate+=Math.PI/4;
   if(action==='close'){panel='';renderOverlay();}
   if(action==='speed'){speed=speed%3+1;button.textContent=speed+'×';}
+  if(action==='battle-details'&&run()){
+    battleDetails=!battleDetails;
+    button.setAttribute('aria-expanded',String(battleDetails));
+    renderSide();
+    return;
+  }
   if(action==='pause'){paused=!paused;button.innerHTML=ic(paused?'play':'pause',14)+(paused?'계속':'일시정지');renderSide();}
   if(action==='camp'){paused=true;save();panel='camp';renderHeading();renderOverlay();}
   if(action==='local-restore'&&localProblem?.state==='invalid'){
