@@ -106,7 +106,7 @@ function save(options){
   return storage==='local';
 }
 const nav = [
-  ['stage','map','모험'], ['equipment','shield','장비'], ['inventory','bag','인벤토리'], ['workshop','hammer','제작소'],
+  ['stage','map','모험'], ['equipment','shield','장비'], ['workshop','hammer','제작소'],
   ['sockets','gem','보석 · 룬'], ['pets','paw','동료'], ['ability-room','bolt','능력'],
 ];
 document.querySelector('#app').innerHTML = '<header class="top"><div class="top-in"><a class="back" href="'+escape(mydeskHome)+'" aria-label="MyDesk로 돌아가기">'+ic('back',16)+'<span>MyDesk</span></a>'+
@@ -150,6 +150,7 @@ function renderHeading(){
   el('layout').classList.toggle('in-battle',Boolean(active));
   el('game-main').classList.toggle('lobby-screen',!active);
   el('game-main').classList.toggle('lobby-adventure',!active&&tab==='stage');
+  el('game-main').classList.toggle('lobby-equipment',!active&&tab==='equipment');
   el('layout').classList.toggle('full-room',Boolean(active?.roomFlow));
   el('nav').hidden=Boolean(active);
   refreshWallet();
@@ -163,6 +164,8 @@ function renderHeading(){
     meter(0,1,'hp')+meter(0,1,'xp')+'</div>'+
     '<div class="controls"><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button><button id="battle-details" data-action="battle-details" aria-controls="side" aria-expanded="'+battleDetails+'">'+ic('target',14)+'전투 정보</button></div></div>';
     refreshCombatHud(active);
+  } else if(tab==='equipment'){
+    ui.innerHTML='<div class="portrait-caption"><span>모험가 · Lv. '+permanentLevel(profile)+'</span><button class="rotate" data-action="rotate" aria-label="캐릭터 회전">'+ic('rotate',17)+'</button></div>';
   } else {
     ui.innerHTML='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(stage).padStart(2,'0')+'</small><h1>'+data.name+'</h1></div><span class="arena-tag">'+ic('leaf',15)+'지역 미리보기</span></div><div class="arena-bottom"><div class="character"><span class="char-icon">'+ic('shield',19)+'</span><div><strong>모험가</strong><small>영구 레벨 '+permanentLevel(profile)+'</small></div></div><button class="rotate" data-action="rotate" aria-label="캐릭터 회전">'+ic('rotate',18)+'</button></div>';
   }
@@ -240,9 +243,10 @@ function renderInventory(){
   let items=profile.loot.filter(item=>(!favoriteOnly||item.favorite)&&(!filter||item.slot===filter)&&(grade===''||item.grade===Number(grade))&&item.name.toLowerCase().includes(query.toLowerCase()));
   if(sort==='new')items.reverse();
   else items.sort((a,b)=>sort==='tier'?b.tier-a.tier:b.power+b.armor-a.power-a.armor);
-  const pages=Math.max(1,Math.ceil(items.length/8));
+  const pageSize=16;
+  const pages=Math.max(1,Math.ceil(items.length/pageSize));
   page=Math.min(page,pages-1);
-  return cardHeader('bag','인벤토리','<span class="sub-label">'+profile.loot.length+'개</span>')+
+  return cardHeader('bag','수집한 아이템','<span class="sub-label">'+profile.loot.length+'개</span>')+
     '<div class="filters"><input id="search" placeholder="장비 이름 검색" aria-label="장비 이름 검색" value="'+escape(query)+'"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="power" '+(sort==='power'?'selected':'')+'>공격·방어</option><option value="tier" '+(sort==='tier'?'selected':'')+'>강화순</option></select>'+
     '<select id="filter" aria-label="장비 종류"><option value="">모든 장비</option>'+Object.entries(slots).map(([id,label])=>'<option value="'+id+'" '+(filter===id?'selected':'')+'>'+label+'</option>').join('')+'</select>'+
     '<select id="grade" aria-label="등급"><option value="">모든 등급</option>'+rarity.map(([label],i)=>'<option value="'+i+'" '+(grade===String(i)?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'+
@@ -251,7 +255,7 @@ function renderInventory(){
       '<option value="'+id+'" '+(String(profile.settings.autoSalvage??'off')===id?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'+
     '<div class="actions record-button"><button data-action="salvage-review" '+(salvageSelection.size?'':'disabled')+'>선택 장비 '+salvageSelection.size+'개 분해</button>'+
     '<button data-action="fusion-review" '+(salvageSelection.size===3?'':'disabled')+'>선택 장비 합성</button></div>'+
-    '<div class="item-grid">'+(items.length?items.slice(page*8,page*8+8).map(item=>{
+    '<div class="item-grid compact-inventory">'+(items.length?items.slice(page*pageSize,(page+1)*pageSize).map(item=>{
       const suffix=(Object.values(profile.gear).includes(item.id)?' · 착용 중':'')+(item.favorite?' · 즐겨찾기':'')+(item.lock?' · 잠금':'');
       return '<div class="inventory-entry"><input type="checkbox" aria-label="'+escape(item.name)+' 선택" data-salvage="'+item.id+'" '+
         (canSalvage(profile,item)?'':'disabled')+' '+(salvageSelection.has(item.id)?'checked':'')+'>'+itemButton(item,suffix)+'</div>';
@@ -277,6 +281,18 @@ function renderAbilityRoom(){
         '<small>'+(rank>=permanentAbilityMax?'최대 단계':'강화당 +'+abilityAmount(ability.amount,ability.unit))+'</small></div></article>';
     }).join('')+'</div>';
 }
+function renderEquipment(s){
+  const slotsColumn=ids=>'<div class="equipped-column">'+ids.map(slot=>{
+    const item=getItem(profile.gear[slot]);
+    return item?itemButton(item):'<div class="equipped-empty">'+ic('shield',15)+'<span>'+slots[slot]+'<small>비어 있음</small></span></div>';
+  }).join('')+'</div>';
+  return cardHeader('shield','장비')+
+    '<div class="equipped-layout">'+slotsColumn(['head','weapon','armor','gloves','boots'])+
+    '<div id="equipment-portrait"></div>'+slotsColumn(['offhand','amulet','belt','ring'])+'</div>'+
+    '<div class="equipment-stats">'+shortStats(s)+'<button class="secondary" data-panel="presets">빌드 프리셋</button>'+
+    '<div class="chips base">'+['STR','DEX','INT','VIT','PER','LUK'].map(k=>'<span>'+k+' '+s[k]+'</span>').join('')+'</div></div>'+
+    '<section id="equipment-collection" aria-label="수집한 아이템">'+renderInventory()+'</section>';
+}
 function renderSide(){
   const active=run(),side=el('side');
   const fold=foldLayout.matches;
@@ -294,10 +310,7 @@ function renderSide(){
       }).join('')||'<small>선택한 전투 능력이 없습니다.</small>')+'</div>';
   } else if(tab==='stage') content=renderStages();
   else if(tab==='ability-room') content=renderAbilityRoom();
-  else if(tab==='equipment'){
-    content=cardHeader('shield','장비 및 능력치')+'<button class="secondary record-button" data-panel="presets">빌드 프리셋</button>'+shortStats(s)+'<div class="chips base">'+['STR','DEX','INT','VIT','PER','LUK'].map(k=>'<span>'+k+' '+s[k]+'</span>').join('')+'</div>'+
-      '<div class="item-grid">'+Object.entries(slots).map(([slot,label])=>{const item=getItem(profile.gear[slot]);return item?itemButton(item):'<div class="item empty-slot">'+ic('shield',16)+'<span>'+label+'</span><small>비어 있음</small></div>';}).join('')+'</div>';
-  } else if(tab==='inventory') content=renderInventory();
+  else if(tab==='equipment') content=renderEquipment(s);
   else if(tab==='workshop'||tab==='sockets') {
     content=cardHeader(tab==='workshop'?'hammer':'gem',tab==='workshop'?'제작소':'보석 · 룬')+
       (tab==='sockets'?'<div class="stack">'+Object.entries(profile.gems).filter(([id,n])=>gems[id]&&n>0).map(([id,n])=>
@@ -317,7 +330,10 @@ function renderSide(){
       (profile.pet?'<button class="secondary" data-pet="none">동료 해제</button>':'');
   }
   el('side').classList.toggle('stage-panel',!active&&tab==='stage');
-  el('side').innerHTML=content;
+  const arena=el('field').closest('.arena');
+  if(side.contains(arena))side.before(arena);
+  side.innerHTML=content;
+  if(!active&&tab==='equipment')el('equipment-portrait').append(arena);
 }
 function renderNav(){
   el('nav').innerHTML=nav.map(([id,icon,label])=>'<button data-tab="'+id+'" '+(run()?'disabled':'')+' class="'+(tab===id?'current':'')+'">'+ic(icon,20)+'<span>'+label+'</span></button>').join('');
@@ -564,7 +580,7 @@ document.addEventListener('click',event=>{
     itemId=created.id;panel='item';save();update();return;
   }
   if(action==='fusion-inventory'&&!run()){
-    tab='inventory';update();tell('같은 부위와 등급의 장비 3개를 선택하세요.');return;
+    tab='equipment';update();el('equipment-collection').scrollIntoView({block:'start'});tell('같은 부위와 등급의 장비 3개를 선택하세요.');return;
   }
   if(action==='fusion-review'&&!run()){panel='fusion';renderOverlay();return;}
   if(action==='fusion-confirm'&&!run()){
@@ -726,8 +742,8 @@ function loop(now){
   audio.update(profile.settings,musicStage,Boolean(musicStage&&live.enemies.some(e=>e.type==='boss'||e.type==='hidden')));
   const quality=graphicsQuality.options(profile.settings.quality);
   const period=Math.max(quality.interval,live?0:29);
-  if(scene&&!renderError&&!document.hidden&&(live||tab==='stage')&&now-lastDraw>=period-1){
-    scene.draw(profile,currentStats(),now,!live,rotate,stage,quality);
+  if(scene&&!renderError&&!document.hidden&&(live||tab==='stage'||tab==='equipment')&&now-lastDraw>=period-1){
+    scene.draw(profile,currentStats(),now,!live,rotate,stage,quality,!live&&tab==='equipment');
     lastDraw=now-lastDraw<period*2?lastDraw+period:now;
   }
   if(toast&&now>nextToast){toast='';el('toast').classList.remove('show');}

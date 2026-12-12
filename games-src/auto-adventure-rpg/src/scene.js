@@ -321,7 +321,7 @@ export function createScene(canvas,labels) {
     for(const {node,kind} of objects.values()){scene.remove(node); (pool.get(kind) ?? pool.set(kind,[]).get(kind)).push(node);}
     objects.clear();
   }
-  function draw(profile,s,now,preview,rotation,selected,quality){
+  function draw(profile,s,now,preview,rotation,selected,quality,portrait=false){
     const run=preview?null:profile.active, stage=run?.stage ?? selected;
     const t=now/1000;
     const room=run?.roomFlow?run.room:0, fieldKey=stage+'/'+room;
@@ -357,12 +357,17 @@ export function createScene(canvas,labels) {
     if(pet) animate(pet,{x:state.x+1.0+Math.sin(t*1.8)*.31,z:state.z+.89,angle:state.angle},run?.t??t);
     const full=Boolean(run?.roomFlow);
     const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
-    const half=full?Math.max(17.6,10.7/aspect):Math.min(aspect<1.03?12.1:10.2,balance.entrance.cameraHalfWidth/aspect);
+    const half=portrait?Math.max(2.15,1.8/aspect):full?Math.max(17.6,10.7/aspect):Math.min(aspect<1.03?12.1:10.2,balance.entrance.cameraHalfWidth/aspect);
     if(aspect>0){camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;}
     camera.zoom=preview?1.06:1;
     const targetZ=full?(balance.front+balance.rear)/2:run?state.z-3.2:0;
-    focal.lerp(targetFocal.set(full?0:run?state.x*.16:0,0,targetZ),.16);
-    camera.position.set(focal.x+(run?0:11),24,focal.z+20);
+    if(portrait){
+      focal.set(0,1.50,state.z);
+      camera.position.set(3.7,4.7,state.z+11);
+    }else{
+      focal.lerp(targetFocal.set(full?0:run?state.x*.16:0,0,targetZ),.16);
+      camera.position.set(focal.x+(run?0:11),24,focal.z+20);
+    }
     camera.lookAt(focal); camera.updateMatrixWorld();camera.updateProjectionMatrix();
     field.userData.gate.userData.leaves.forEach((hinge,i)=>{
       const target=run?.gateOpen?(i===0?-1:1)*1.32:0;
