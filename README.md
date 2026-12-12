@@ -8,6 +8,7 @@
 
 | 파일 | 내용 |
 | --- | --- |
+| `auto-adventure-rpg/` | 자동 전투 로그라이트 RPG · 소스는 `games-src/auto-adventure-rpg/` |
 | `index.html` | 홈, 자료 목록과 콘텐츠 안내 |
 | `llm-lab.html` | [LLM 성장시키기](docs/llm-lab.md) · 브라우저 Transformer 학습 연구실 |
 | `resources.html` | 정보·자료, 강화학습 기초와 용어 노트 |
@@ -506,3 +507,14 @@ CPU 프로파일에서 PPO 최적화보다 Planck 물리, 특히 연속 충돌 �
 ### 보상 게이지 대신 지형 정보 표시 (robot62)
 
 영상 아래의 보상·벌점 숫자/비율 게이지를 제거하고, 그 자리에 훈련소 지형·높이/경사·마찰·질량 정보를 한 줄로 배치합니다. 영상 안에는 상태 문구를 그리지 않고 조작 버튼은 원래 상단 위치로 복원합니다. 정보는 현재 관찰 장면을 따라 갱신하며 학습 진행 게이지와 실시간 시도 횟수는 유지합니다. 학습에 사용하는 보상·벌점 계산, 그래프, 개별 수치 표시와 기존 저장 데이터는 바꾸지 않습니다. 일반 지형에서는 종전과 같이 훈련소 전용 정보는 숨깁니다.
+
+## Auto Adventure RPG 빌드
+
+```sh
+cd games-src/auto-adventure-rpg
+npm ci
+npm test
+VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm run build -- --outDir ../../auto-adventure-rpg --emptyOutDir
+```
+
+생성된 `auto-adventure-rpg/`는 GitHub Pages가 제공한다. 게임 진행은 같은 브라우저의 기기 저장에 기록된다.

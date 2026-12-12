@@ -1,0 +1,10 @@
+{
+  "id": "auto-adventure-rpg",
+  "name": "Auto Adventure RPG",
+  "version": "v1.0",
+  "route": "/mydesk/auto-adventure-rpg/",
+  "home": "/mydesk/",
+  "cover": "/mydesk/auto-adventure-rpg/cover.webp",
+  "category": "RPG / Roguelite",
+  "description": "자동으로 전투하는 캐릭터를 성장시키고, 다양한 무기와 장비를 수집하며 새로운 지역에 도전하는 로그라이트 액션 RPG."
+}

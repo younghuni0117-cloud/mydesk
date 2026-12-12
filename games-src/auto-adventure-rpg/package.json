@@ -1,0 +1,21 @@
+{
+  "name": "auto-adventure-rpg",
+  "version": "1.0.0",
+  "description": "Standalone MyDesk auto-battle RPG module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-isolation=none",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

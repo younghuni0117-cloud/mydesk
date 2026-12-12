@@ -1,5 +1,5 @@
 import {SHARED_MODEL_URL,SHARED_MODEL_KEY} from './robot-shared-config.mjs';
-import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu} from './navigation-data.mjs?v=rl-mesh-menu2';
+import {DEFAULT_MENUS,visibleMenus,validateMenus,menuPath,legacyMenuId,safeMenuHref,withSwingMenu,withCartPoleEvolution,withFEMMenu,withNeonJumpMenu,withLLMMenu,withRLMeshMenu,withAutoAdventureMenu} from './navigation-data.mjs?v=auto-adventure1';
 const endpoint=SHARED_MODEL_URL.replace(/robot_shared_model$/,'site_navigation'),key='mydesk.navigation.v1';
 function withNewsMenus(menus) {
  const result = menus.map(menu => ({...menu}));
@@ -8,7 +8,7 @@ function withNewsMenus(menus) {
  return result;
 }
 function hydrateMenus(menus){
- return withRLMeshMenu(withNewsMenus(withLLMMenu(withNeonJumpMenu(withFEMMenu(withCartPoleEvolution(withSwingMenu(menus)))))));
+ return withAutoAdventureMenu(withRLMeshMenu(withNewsMenus(withLLMMenu(withNeonJumpMenu(withFEMMenu(withCartPoleEvolution(withSwingMenu(menus))))))));
 }
 let state={id:'main',menus:withNewsMenus(structuredClone(DEFAULT_MENUS)),revision:0,online:false},loading=null,selection;
 try{const cached=JSON.parse(localStorage.getItem(key)||'null');if(cached){validateMenus(cached.menus);state={...cached,menus:hydrateMenus(cached.menus),online:false};}}catch{}

@@ -24,6 +24,7 @@ export const DEFAULT_MENUS=[
  {id:'robotdog',parent_id:'experiments',label:'로봇독 강화학습',kind:'link',href:'robotdog.html'},
  {id:'swing',parent_id:'experiments',label:'그네타기 강화학습',kind:'link',href:'swing.html'},
  {id:'neon-jump',parent_id:'experiments',label:'Neon Jump',kind:'link',href:'neon-jump.html'},
+ {id:'auto-adventure-rpg',parent_id:null,label:'Auto Adventure RPG',kind:'link',href:'auto-adventure-rpg.html'},
  {id:'rl-mesh-studio',parent_id:'reinforcement-learning',label:'RL Mesh Studio',kind:'link',href:'rl-mesh-studio.html'}
 ];
 export function withFEMMenu(menus){
@@ -121,4 +122,11 @@ export function withRLMeshMenu(menus){
  if(menus.length>=100)return menus;
  const fallback=menus.some(menu=>menu.id==='experiments'&&menu.kind==='folder')?'experiments':null;
  return [...menus,{...entry,parent_id:hasFolder?entry.parent_id:fallback}];
+}
+
+
+export function withAutoAdventureMenu(menus){
+ const entry=DEFAULT_MENUS.find(menu=>menu.id==='auto-adventure-rpg');
+ if(menus.length>=100||menus.some(menu=>menu.id===entry.id||menu.href===entry.href))return menus;
+ return [...menus,{...entry}];
 }
