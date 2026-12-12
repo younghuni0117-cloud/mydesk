@@ -1,7 +1,7 @@
 import { regionWeapons } from './combat-content.js';
 import { bossRelics, elementLabels, infusionRules, itemSpecial, specialGear } from './special-gear.js';
 import { journal } from './journal.js';
-import { awakenings, balance, dragonSet, elements, gems, offhands, petEvolution, pets, rarity, runes, slots, supportAbilityRules, supportAwakenings, weapons, words } from './content.js';
+import { awakenings, balance, dragonSet, elements, gems, offhands, petEvolution, pets, rangeUpgrade, rarity, runes, slots, supportAbilityRules, supportAwakenings, weapons, words } from './content.js';
 
 export const freshGrowth = () => ({ level:1, xp:0, picks:{} });
 export const permanentLevel = profile => Math.floor(Math.sqrt(profile.xp / 65)) + 1;
@@ -31,8 +31,10 @@ export function stats(profile, growth = profile.growth, gear = profile.gear) {
   const weight = items.reduce((sum,item) => sum + item.weight,0);
   const maxWeight = 6 + basic.STR * 1.6;
   const burden = Math.min(.44, weight / maxWeight * .43);
-  const weapon = weapons[main?.kind] ?? weapons.bow;
   const rank = id => growth.picks[id] ?? 0;
+  const baseWeapon = weapons[main?.kind] ?? weapons.bow;
+  const rangeRank = Math.min(rangeUpgrade.max,rank('range'));
+  const weapon = {...baseWeapon,range:baseWeapon.range*(1+rangeRank*rangeUpgrade.perRank)};
   const add = {};
   const bonus = (key,value) => { add[key] = (add[key] ?? 0) + value; };
   for (const item of items) {

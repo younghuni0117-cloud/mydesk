@@ -74,9 +74,36 @@ test('새 웨이브의 적은 먼 거리에서 시작하고 저장을 불러와�
   assert.ok(Math.hypot(start.x,start.z)>=38);
   assert.equal(start.entering,true);
   step(profile);
-  assert.ok(Math.hypot(first.x-start.x,first.z-start.z)<.2);
+  assert.ok(Math.hypot(first.x-start.x,first.z-start.z)<.3);
   const restored=parseSave(JSON.stringify(profile)).profile;
   for(let i=0;i<300;i++)step(restored);
   const arrived=restored.active.enemies.find(enemy=>enemy.id===start.id);
   assert.equal(arrived?.entering,false);
+});
+
+test('동시·분산, 시간차, 한 방향 웨이브가 모두 등장하고 예약된 적은 재접속 후 나타난다',()=>{
+  const spread=newProfile(),stagger=newProfile(),group=newProfile();
+  begin(spread,1,'story',91);
+  begin(stagger,1,'story',6000);
+  begin(group,1,'story',65000);
+  assert.equal(spread.active.enemies.length,4);
+  const angle=enemy=>Math.atan2(enemy.z,enemy.x);
+  const span=profile=>{
+    const angles=profile.active.enemies.map(angle);
+    return Math.max(...angles)-Math.min(...angles);
+  };
+  assert.ok(span(spread)>Math.PI);
+  assert.equal(group.active.enemies.length,4);
+  assert.ok(span(group)<1);
+  assert.equal(stagger.active.enemies.length,1);
+  assert.equal(stagger.active.spawnQueue.length,3);
+  stagger.active.enemies=[];
+  const restored=parseSave(JSON.stringify(stagger)).profile;
+  step(restored);
+  assert.equal(restored.active.wave,1);
+  assert.equal(restored.active.enemies.length,0);
+  for(let tick=0;tick<360;tick++)step(restored);
+  assert.equal(restored.active.wave,1);
+  assert.equal(restored.active.spawnQueue.length,0);
+  assert.equal(restored.active.enemies.length+restored.active.log.kill,3);
 });

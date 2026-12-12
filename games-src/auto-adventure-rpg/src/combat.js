@@ -75,29 +75,39 @@ function enemy(run,type,x,z,elite = false) {
     entering:Math.hypot(x,z)>=entrance.distance,
     variant:elite ? pick(run,run.stage===1?['haste','ward','burst']:['haste','ward','burst','ember','frost','toxic','mirror','rally']) : null });
 }
+function releaseSpawns(run) {
+  const queue=run.spawnQueue;
+  while(queue?.length && queue[0].at<=run.waveTime){
+    const {type,x,z,elite,bounty}=queue.shift();
+    enemy(run,type,x,z,elite);
+    const spawned=run.enemies.at(-1);
+    if(bounty)spawned.bounty=bounty;
+    run.notices.unshift(labelOf(run,spawned)+' 출현');
+  }
+  run.notices.length=Math.min(run.notices.length,5);
+}
 function populate(run) {
   run.wave ??= 1;
   run.waveTime = 0;
   run.rest = 0;
-  const n = isBoss(run) ? 1 : 4 + Math.min(6, Math.floor(run.room * .73));
-  const a = random(run)*TAU;
-  for(let i=0;i<n;i++) {
-    const theta = a + i/n*TAU;
-    const radius = entrance.distance+random(run)*entrance.spread;
-    const type = isBoss(run) ? 'boss' : run.room === 1 ? pick(run, attacks.slice(0,3)) : pick(run,attacks);
-    enemy(run,type,Math.cos(theta)*radius,Math.sin(theta)*radius, !isBoss(run) && (run.room === 5 && i === 0 || run.room > 2 && random(run)<.09));
+  const boss=isBoss(run);
+  const pattern=boss?'spread':pick(run,['spread','stagger','group']);
+  const count=boss?1:4+Math.min(6,Math.floor(run.room*.73));
+  const bearing=random(run)*TAU;
+  const bounty=run.room===5&&run.wave===1&&!boss?bounties[run.stage-1]:null;
+  let at=0;
+  run.spawnQueue=[];
+  for(let i=0;i<count;i++){
+    const target=i===0?bounty:null;
+    const offset=pattern==='group'?(i/(count-1)-.5)*entrance.groupArc:i/count*TAU;
+    const angle=bearing+offset;
+    const radius=entrance.distance+random(run)*entrance.spread;
+    const type=boss?'boss':target?.type??pick(run,run.room===1?attacks.slice(0,3):attacks);
+    const elite=!boss&&(Boolean(target)||(run.room===5&&i===0)||(run.room>2&&random(run)<.09));
+    if(pattern==='stagger'&&i>0)at+=entrance.delayMin+random(run)*entrance.delaySpread;
+    run.spawnQueue.push({at,type,x:Math.cos(angle)*radius,z:Math.sin(angle)*radius,elite,bounty:target?.id});
   }
-  if(run.room===5&&run.wave===1&&!isBoss(run)){
-    const target=bounties[run.stage-1];
-    const {x,z}=run.enemies.shift();
-    enemy(run,target.type,x,z,true);
-    run.enemies.at(-1).bounty=target.id;
-  }
-  for (const e of run.enemies) {
-    const label = labelOf(run,e);
-    run.notices.unshift(label + ' 출현');
-  }
-  run.notices = run.notices.slice(0,5);
+  releaseSpawns(run);
 }
 function move(run,actor,dt,radius) {
   actor.x = clamp(actor.x + actor.vx*dt, -bounds+radius,bounds-radius);
@@ -360,7 +370,7 @@ function steer(run,s,profile,dt) {
   const aim = nearest ? direction(p,nearest) : direction(p,{x:0,z:-2});
   let angle = aim, speed = 1;
   p.action = nearest ? '적 추적' : '다음 구역 이동';
-  const optimal = s.weapon.range * (s.weapon.range < 3 ? .52 : rangeRatio);
+  const optimal = s.weapon.range * ((s.main?.kind==='blade'||s.weapon.melee) ? .52 : rangeRatio);
   if (distance <= optimal) {
     angle += distance < optimal*.74 ? Math.PI : Math.PI*.52;
     p.action = '거리 유지'; speed = .72;
@@ -829,6 +839,7 @@ export function step(profile,dt=balance.step) {
   if (!run || run.phase!=='fight') return false;
   const s = combatStats(profile), p=run.p;
   run.t+=dt; run.waveTime+=dt; p.cool-=dt; p.offhand-=dt; p.guardCd=Math.max(0,(p.guardCd??0)-dt); p.wind-=dt; p.hit-=dt; p.reload=Math.max(0,(p.reload??0)-dt); run.potionCd-=dt; run.petCd-=dt;
+  releaseSpawns(run);
   const expired=run.enemies.find(e=>e.type==='goblin'&&e.hp>0&&run.t>=e.escapeAt);
   if(expired){
     run.enemies=run.enemies.filter(e=>e!==expired);
@@ -895,7 +906,7 @@ export function step(profile,dt=balance.step) {
   if(important)recordEndless(profile,run);
   offer(profile,run);
   if (run.phase!=='fight') return true;
-  if (!run.enemies.length && !run.drops.length) {
+  if (!run.enemies.length && !run.spawnQueue?.length && !run.drops.length) {
     run.rest+=dt;
     if(run.rest>1.15){
       if(isBoss(run) && run.mode!=='endless') finish(profile,run,true);

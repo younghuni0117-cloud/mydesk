@@ -27,7 +27,10 @@ export const weapons = {
   laser: {name:'레이저',power:18,range:9.5,interval:1.22,speed:30,weight:5.7,motion:.39,shots:1,channel:.64,ticks:4},
 
 };
+export const rangeUpgrade = { perRank: .15, max: 3 };
+
 export const abilities = [
+  ['range', '사거리 강화', '주무기 사거리 +15%', '◎', rangeUpgrade.max],
   ['power', '강화 화살', '공격 피해 +24%', '➶'],
   ['rapid', '신속한 손놀림', '공격 속도 +18%', 'ϟ'],
   ['fleet', '바람걸음', '이동 속도 +16%, 가속력 증가', '❯'],
@@ -70,7 +73,7 @@ export const rarity = [
 ];
 export const balance = {
   step: 1 / 60, bounds: 12, rooms: 14,
-  entrance: { distance: 38, spread: 3, speed: 8, cameraHalfWidth: 23 },
+  entrance: { distance: 38, spread: 3, speed: 14, cameraHalfWidth: 23, groupArc: .65, delayMin: .7, delaySpread: 1.1 },
   stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionThreshold: .37, potionHeal: .43, potionCooldown: 9,
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,
 };

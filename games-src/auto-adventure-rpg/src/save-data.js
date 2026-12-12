@@ -24,6 +24,10 @@ function validBattle(run){
     &&(run.phase!=='ability'||run.choices.every(id=>Object.hasOwn(abilitiesById,id)))
     &&growth(run.growth)&&record(run.p)&&['x','z','vx','vz','hp'].every(key=>number(run.p[key]))
     &&['enemies','shots','zones','drops','effects'].every(key=>Array.isArray(run[key])&&run[key].every(record))
+    &&(run.spawnQueue===undefined||(Array.isArray(run.spawnQueue)&&run.spawnQueue.every((entry,index,queue)=>
+      record(entry)&&['slime','archer','wolf','golem','healer','boss'].includes(entry.type)
+      &&number(entry.at)&&entry.at>=0&&(index===0||entry.at>=queue[index-1].at)
+      &&number(entry.x)&&number(entry.z)&&typeof entry.elite==='boolean')))
     &&strings(run.notices)&&validLog(run.log);
 }
 

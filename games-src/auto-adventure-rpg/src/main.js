@@ -269,7 +269,7 @@ function renderSide(){
   let content;
   if(active){
     content=cardHeader('target','전투 정보','<span class="sub-label">'+(paused?'일시정지':'진행 중')+'</span>')+[s.awakening,s.supportAwakening].filter(Boolean).map(recipe=>'<p class="awakening-status">'+ic('bolt',16)+' '+recipe.name+'</p>').join('')+shortStats(s)+
-      '<div class="readout"><span>처치 <b>'+active.log.kill+'</b></span><span>평균 DPS <b>'+num(active.log.damage/Math.max(1,active.t),1)+'</b></span><span>획득 골드 <b>'+active.log.gold+'</b></span></div>'+
+      '<div class="readout"><span>사거리 <b>'+num(currentStats().weapon.range,1)+'</b></span><span>처치 <b>'+active.log.kill+'</b></span><span>평균 DPS <b>'+num(active.log.damage/Math.max(1,active.t),1)+'</b></span><span>획득 골드 <b>'+active.log.gold+'</b></span></div>'+
       '<h3 class="section-label">전투 능력</h3><div class="chips">'+(Object.entries(active.growth.picks).map(([id,rank])=>'<span>'+abilities.find(a=>a.id===id).name+' '+rank+'</span>').join('')||'<small>선택한 전투 능력이 없습니다.</small>')+'</div>'+
       '<h3 class="section-label">기록</h3><ul class="feed">'+active.notices.map(m=>'<li>'+escape(m)+'</li>').join('')+'</ul>';
   } else if(tab==='stage') content=renderStages();

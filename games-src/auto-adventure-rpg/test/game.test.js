@@ -877,3 +877,14 @@ test('MyDesk 하위 경로와 복귀 경로가 같은 사이트에서 설정된�
     assert.throws(()=>gameDeployment({VITE_MYDESK_HOME:value}));
   }
 });
+
+test('사거리 강화는 주무기 자동 발사 거리와 투사체 비행시간을 늘린다',()=>{
+  const normal=weaponTrial('bow',9);
+  const upgraded=weaponTrial('bow',9);
+  upgraded.active.growth.picks.range=1;
+  assert.equal(combatStats(upgraded).weapon.range,9.2);
+  step(normal);
+  step(upgraded);
+  assert.equal(normal.active.shots.length,0);
+  assert.ok(upgraded.active.shots.some(shot=>!shot.hostile&&shot.life>9/shot.speed));
+});
