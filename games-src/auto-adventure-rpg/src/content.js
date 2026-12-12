@@ -36,7 +36,7 @@ export const abilities = [
   ['fleet', '바람걸음', '이동 속도 +16%, 가속력 증가', '❯'],
   ['vital', '강인한 심장', '최대 체력 +22, 즉시 체력 회복', '♥'],
   ['sense', '육감', '위험 감지 거리 증가, 반응 지연 감소', '◉'],
-  ['multi', '다중 발사', '발사체 +1', '⋔'],
+  ['multi', '다중 발사', '선택할 때마다 한 번에 발사하는 화살·투사체 +1', '⋔'],
   ['pierce', '관통', '관통 횟수 +1', '➝'],
   ['fire', '화염', '화염 피해 및 폭발 범위 증가', '✦'],
   ['frost', '냉기', '명중한 적을 느리게 만듭니다', '❄'],
@@ -87,7 +87,7 @@ export const rarity = [
   ['영웅','#bf9aff'], ['전설','#f4bf72'], ['신화','#ff8287'],
 ];
 export const balance = {
-  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 4.2, roomDamage: .82, starterRoomDamage: .58, enemyHealth: 1.18, baseMovement: 3.95, rooms: 14,
+  step: 1 / 60, bounds: 9, front: -23, rear: 12, fireHold: .16, gateSpeed: 6.4, roomDamage: .82, starterRoomDamage: .58, enemyHealth: 1.18, baseMovement: 3.95, rooms: 14,
   entrance: { distance: 47, spread: 3, speed: 14, cameraHalfWidth: 23, groupWidth: 2.6, entryWidth: 7, delayMin: .7, delaySpread: 1.1 },
   stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2],
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,

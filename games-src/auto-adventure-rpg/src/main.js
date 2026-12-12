@@ -109,7 +109,7 @@ const nav = [
   ['sockets','gem','보석 · 룬'], ['pets','paw','동료'],
 ];
 document.querySelector('#app').innerHTML = '<header class="top"><div class="top-in"><a class="back" href="'+escape(mydeskHome)+'" aria-label="MyDesk로 돌아가기">'+ic('back',16)+'<span>MyDesk</span></a>'+
-  '<div class="top-right"><div class="wallet"><span title="골드">'+ic('coin',16)+'<strong id="wallet-gold" aria-label="골드"></strong></span><span title="제작 재료">'+ic('box',16)+'<strong id="wallet-material" aria-label="제작 재료"></strong></span></div>'+
+  '<div class="top-right"><div class="wallet"><span class="gold-wallet" title="보유 골드"><i class="gold-medal" aria-hidden="true">✦</i><strong id="wallet-gold" aria-label="골드"></strong></span><span title="제작 재료">'+ic('box',16)+'<strong id="wallet-material" aria-label="제작 재료"></strong></span></div>'+
   '<span id="save-status" class="cloud"><i></i>'+saveText()+'</span><button type="button" class="icon-button" data-panel="설정" aria-label="설정">'+ic('settings',19)+'</button></div></div></header>'+
   '<main id="game-main"><div id="layout" class="layout"><section class="arena" aria-label="3D 모험 필드"><canvas id="field"></canvas><div class="arena-shade"></div><div id="labels"></div><div id="arena-ui"></div></section><aside id="side" aria-label="모험 및 전투 정보"></aside></div><div id="battle-status" hidden></div><nav id="nav" class="nav" aria-label="게임 메뉴"></nav><footer><span>MYDESK ARCADE</span><span>'+game.category+' <b>·</b> '+game.version+'</span></footer></main><div id="overlay"></div><div id="toast" role="status"></div>';
 const el = id => document.getElementById(id);
@@ -269,7 +269,7 @@ function renderSide(){
   let content;
   if(active){
     content=cardHeader('target','전투 정보','<span class="sub-label">'+(paused?'일시정지':'진행 중')+'</span>')+[s.awakening,s.supportAwakening].filter(Boolean).map(recipe=>'<p class="awakening-status">'+ic('bolt',16)+' '+recipe.name+'</p>').join('')+shortStats(s)+
-      '<div class="readout"><span>사거리 <b>'+num(currentStats().weapon.range,1)+'</b></span><span>처치 <b>'+active.log.kill+'</b></span><span>평균 DPS <b>'+num(active.log.damage/Math.max(1,active.t),1)+'</b></span><span>획득 골드 <b>'+active.log.gold+'</b></span></div>'+
+      '<div class="readout"><span>처치 <b>'+active.log.kill+'</b></span></div>'+
       '<h3 class="section-label">전투 능력</h3><div class="battle-abilities">'+(Object.entries(active.growth.picks).map(([id,rank])=>{
         const name=abilities.find(a=>a.id===id).name+' Lv. '+rank;
         return '<span class="battle-ability" title="'+escape(name)+'" role="img" aria-label="'+escape(name)+'">'+upgradeArt(id)+'<b>'+rank+'</b></span>';
@@ -471,7 +471,7 @@ function renderOverlay(){
       '<div class="actions"><button data-panel="설정">취소</button><button class="negative" data-action="reset-confirm">초기화하고 처음부터 시작</button></div>';
   } else if(panel==='item'&&item&&!active){title=escape(item.name);content=details(item);}
   else if(panel==='result'&&record){title=record.ending?'기본 모험 완료':record.win?'스테이지 클리어':'모험 종료';content=results(record);}
-  else if(panel==='camp'&&active){title='캠프로 돌아가기';content='<p class="description">현재 전투를 기기에 저장합니다. 게임에 다시 접속하면 이어서 모험할 수 있습니다.</p><button class="primary" data-action="leave">'+ic('back',16)+'MyDesk로 돌아가기</button>';}
+  else if(panel==='camp'&&active){title='모험을 종료할까요?';content='<p class="description">현재 모험을 끝내고 대기실로 돌아갑니다. 지금까지 획득한 골드와 장비는 보관됩니다.</p><div class="actions"><button data-action="close">계속 모험</button><button class="primary" data-action="leave">'+ic('back',16)+'모험 종료하고 대기실로</button></div>';}
   el('app').querySelector('main').inert=Boolean(title);
   el('app').querySelector('.top').inert=Boolean(title);
   el('overlay').innerHTML=title?'<div class="scrim"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">'+title+'</h2>'+(mandatory?'':'<button class="icon-button" data-action="close" aria-label="닫기">'+ic('close',20)+'</button>')+'</div>'+content+'</section></div>':'';
@@ -576,7 +576,7 @@ document.addEventListener('click',event=>{
     return;
   }
   if(action==='pause'){paused=!paused;button.innerHTML=ic(paused?'play':'pause',14)+(paused?'계속':'일시정지');renderSide();}
-  if(action==='camp'){paused=true;save();panel='camp';renderHeading();renderOverlay();}
+  if(action==='camp'&&run()){panel='camp';renderOverlay();return;}
   if(action==='reset-review'){panel='reset';renderOverlay();return;}
   if(action==='reset-confirm'&&panel==='reset'){
     const previous=profile;
@@ -613,7 +613,13 @@ document.addEventListener('click',event=>{
       .catch(()=>tell('클라우드 저장을 다시 불러올 수 없습니다.')).finally(()=>{button.disabled=false;});
     return;
   }
-  if(action==='leave'){save();void cloud?.flush();location.assign(mydeskHome);}
+  if(action==='leave'&&run()&&panel==='camp'){
+    if(!commitProfile({...profile,active:null},'대기실로 돌아왔습니다.'))return;
+    stage=profile.unlocked;tab='stage';panel='';paused=false;speed=1;
+    void cloud?.flush();
+    update();
+    return;
+  }
   if(action==='prev'||action==='next'){page+=action==='prev'?-1:1;renderSide();}
 });
 document.addEventListener('submit',event=>{

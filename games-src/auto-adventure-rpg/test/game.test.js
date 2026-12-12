@@ -22,7 +22,7 @@ function until(p, predicate, max = 600 * 60) {
     const run=p.active;
     if(run?.phase==='ability'){
       assert.equal(new Set(run.choices).size,run.choices.length);
-      const preferred=['range','leech','power','fire','rapid','guard','vital'].find(id=>run.choices.includes(id));
+      const preferred=['rapid','range','leech','fire','power','vital','guard'].find(id=>run.choices.includes(id));
       selectAbility(p,preferred ?? run.choices[0]);
     }
     if(run?.phase==='path')selectPath(p,run.p.hp<75?'회복의 샘':'보물 창고');
@@ -770,7 +770,7 @@ test('추가 발사 방향, 속도 강화, 유도 및 벽 반사가 실제 투�
 });
 test('독은 저장 후에도 지속되고 몬스터별 저항은 같은 재료의 피해를 바꾼다',()=>{
   const trial=type=>{
-    const p=weaponTrial('bow',2),run=p.active;
+    const p=weaponTrial('bow',3),run=p.active;
     run.enemies[0].type=type;run.growth.picks={poison:2,toxic:1};
     for(let t=0;t<16;t++)step(p);
     return p;
@@ -955,4 +955,34 @@ test('실제 투사체 명중 위치에만 짧은 타격 섬광을 기록한다'
   assert.equal(run.effects.some(effect=>effect.kind==='impact-enemy'),false);
   for(let i=0;i<30&&!run.effects.some(effect=>effect.kind==='impact-enemy');i++)step(p);
   assert.ok(run.effects.some(effect=>effect.kind==='impact-enemy'&&effect.t>0&&effect.t<.17));
+});
+
+test('원거리 모험가는 안전할 때 여러 번 같은 자리에서 쏘고 가까운 적에게서 물러난다',()=>{
+  const profile=weaponTrial('bow',5),run=profile.active;
+  const target=run.enemies[0];
+  target.frozenUntil=90;
+  let launches=0;
+  for(let i=0;i<145;i++){
+    step(profile);
+    if(run.p.wind===.19)launches++;
+  }
+  assert.ok(launches>=3);
+  assert.equal(run.p.x,0);
+  assert.equal(run.p.z,0);
+  target.x=1.5;
+  for(let i=0;i<20;i++)step(profile);
+  assert.ok(run.p.retreating);
+  assert.ok(run.p.x<-.3);
+  assert.equal(run.p.action,'거리 벌리기');
+});
+
+test('다중 발사 강화를 중복 선택할 때마다 실제 화살이 한 발씩 늘어난다',()=>{
+  const profile=weaponTrial('bow',5),run=profile.active;
+  for(let rank=1;rank<=5;rank++){
+    run.phase='ability';run.choices=['multi'];
+    assert.ok(selectAbility(profile,'multi'));
+    run.shots=[];run.p.cool=0;run.p.fireHold=0;
+    step(profile);
+    assert.equal(run.shots.filter(shot=>shot.source==='주무기').length,rank+1);
+  }
 });

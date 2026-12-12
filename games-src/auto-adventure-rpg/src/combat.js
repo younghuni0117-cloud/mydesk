@@ -91,7 +91,7 @@ function populate(run) {
   if(!run.roomFlow){populateLegacy(run);return;}
   run.p.x=0;run.p.z=balance.rear-2;run.p.vx=0;run.p.vz=0;
   run.p.angle=-Math.PI/2;
-  run.p.fireHold=0;
+  run.p.fireHold=0;run.p.retreating=false;
   run.waveTime=0;run.rest=0;
   run.shots=[];run.zones=[];run.effects=[];run.spawnQueue=[];
   const boss=isBoss(run);
@@ -416,22 +416,37 @@ function steer(run,s,dt) {
     move(run,p,dt,.4);
     return;
   }
-  const [rangeRatio, caution] = tactics['균형형'];
+  const [, caution] = tactics['균형형'];
   const goblin=run.enemies.find(e=>e.type==='goblin'&&e.hp>0);
-  const nearest = goblin ?? run.enemies.reduce((best,e) => !best || gap(p,e)<gap(p,best) ? e : best,null);
+  const closest = run.enemies.reduce((best,e) => e.hp>0&&(!best||gap(p,e)<gap(p,best))?e:best,null);
+  const nearest = goblin ?? closest;
   const distance = nearest ? gap(p,nearest) : Infinity;
   const goal={x:0,z:-2};
   const aim = direction(p,nearest??goal);
   let angle = aim, speed = 1;
   p.action = nearest ? '적 추적' : '다음 구역 이동';
-  const optimal = s.weapon.range * ((s.main?.kind==='blade'||s.weapon.melee) ? .52 : rangeRatio);
-  if (distance <= optimal) {
-    angle += distance < optimal*.74 ? Math.PI : Math.PI*.52;
-    p.action = '거리 유지'; speed = .72;
+  const ranged=s.main?.kind!=='blade'&&!s.weapon.melee;
+  const inRange=nearest && distance<=s.weapon.range && !blocked(run,p,nearest);
+  if(ranged&&closest){
+    const minimum=Math.min(2.15,s.weapon.range*.31);
+    const safe=Math.min(3.75,s.weapon.range*.61);
+    const distanceToClosest=gap(p,closest);
+    p.retreating=distanceToClosest<(p.retreating?safe:minimum);
+    if(p.retreating){
+      angle=direction(closest,p);
+      p.action='거리 벌리기';
+    }else if(inRange){
+      speed=0;
+      p.action='정조준';
+    }
+  }else{
+    p.retreating=false;
+    const reach=s.weapon.range*.52;
+    if(distance<=reach){angle+=distance<reach*.74?Math.PI:Math.PI*.52;speed=.72;}
   }
-  if(nearest && blocked(run,p,nearest)) {
+  if(nearest&&!p.retreating&&blocked(run,p,nearest)){
     angle=aim+Math.PI*.44;
-    p.action='엄폐물 우회'; speed=1;
+    p.action='엄폐물 우회';
   }
   if (!nearest && gap(p,goal)<.5) speed=0;
   let threat = null;
@@ -449,16 +464,12 @@ function steer(run,s,dt) {
   for (const zone of run.zones) if (gap(p,zone)<zone.r + .85 && run.t-zone.started>=s.reaction && (!threat || zone.t<threat.time)) {
     threat={angle:direction(zone,p),time:zone.t};
   }
-  const inRange=nearest && distance<=s.weapon.range && !blocked(run,p,nearest);
   const reloading=p.reload>0;
-  const ranged=s.main?.kind!=='blade'&&!s.weapon.melee;
   const holding=(p.fireHold??0)>run.t||p.beamTicks>0;
-  const steady=ranged&&inRange&&p.cool<=0&&!reloading;
-  if(steady){speed=0;p.action='정조준';}
   if(reloading)p.action='재장전';
   if (threat&&!holding) { angle=threat.angle; speed=Math.min(1,caution); p.action='위험 회피'; }
   if(holding){speed=0;if(!reloading)p.action='공격';}
-  const alternatives = [0,.60,-.60,1.15,-1.15,Math.PI];
+  const alternatives = [0,.6,-.6,1.15,-1.15,1.57,-1.57,2.1,-2.1,Math.PI];
   angle = alternatives.map(offset => angle + offset).find(a => heading(run,p,a)) ?? angle;
   const limit = s.movement*speed*(p.wind>0||p.beamTicks>0 ? s.weapon.motion : 1)*(p.hit>0 ? .76 : 1);
   const diffX = Math.cos(angle)*limit-p.vx, diffZ = Math.sin(angle)*limit-p.vz;
@@ -467,7 +478,7 @@ function steer(run,s,dt) {
   move(run,p,dt,.4);
   if (nearest) p.angle = aim;
   const readyToFire=!ranged||Math.hypot(p.vx,p.vz)<.24;
-  if(!holding && inRange && readyToFire && p.cool<=0 && !(p.beamTicks>0) && !reloading && (p.action !== '위험 회피' || caution<=1)) {
+  if(!holding && !p.retreating && inRange && readyToFire && p.cool<=0 && !(p.beamTicks>0) && !reloading && (p.action !== '위험 회피' || caution<=1)) {
     p.cool = s.interval; p.wind=.19; p.action='공격';
     if(ranged)holdForShot(run);
     if(s.weapon.magazine){
@@ -489,7 +500,7 @@ function steer(run,s,dt) {
       }
       run.effects.push({id:id(run),kind:'slash',x:p.x,z:p.z,t:.25});
     } else {
-      const angles=Array.from({length:s.shots},(_,i)=>[aim+(i-(s.shots-1)/2)*.135,1/(1+(s.shots-1)*.20)]);
+      const angles=Array.from({length:s.shots},(_,i)=>[aim+(i-(s.shots-1)/2)*Math.min(.135,1.02/Math.max(1,s.shots-1)),1/(1+(s.shots-1)*.20)]);
       if(s.perks.rear)angles.push([aim+Math.PI,.64+(s.perks.rear-1)*.085]);
       if(s.perks.side)for(const sign of [-1,1])angles.push([aim+sign*Math.PI*.5,.42+(s.perks.side-1)*.085]);
       for(const [angle,multiplier] of angles){
@@ -562,7 +573,7 @@ function offhandStep(run,s){
     if(turretStep(run,support,'turret',power,'보조무기',p.offhand<=0))p.offhand=support.interval;
     return;
   }
-  if(p.offhand>0)return;
+  if(p.offhand>0||(p.retreating&&!support.melee&&s.offhand.kind!=='drone'))return;
   const side=p.angle+Math.PI/2;
   const origin=s.offhand.kind==='drone'?{x:p.x+Math.cos(side)*.78,z:p.z+Math.sin(side)*.78}:p;
   const targets=supportTargets(run,origin,support.range);
