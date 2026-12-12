@@ -45,7 +45,7 @@ export const abilities = [
   ['lightning','번개','주무기에 번개 피해 +3','ϟ'],
   ['explosion','폭발 공격','주무기 투사체가 충돌할 때 폭발합니다. 중첩마다 범위 증가','✷'],
   ['meteor','운석 낙하','주기적으로 적 위치에 운석을 떨어뜨립니다. 중첩마다 피해 증가','☄'],
-  ['barrier','보호막','시작 보호막 +12, 일정 시간마다 보호막 일부 회복','⬡'],
+  ['barrier','보호막','보호막 +12','⬡'],
   ['counter','반격','피격 또는 방패 차단 시 공격자에게 반격합니다','↶'],
   ['turret','자동 포탑','주기적으로 임시 포탑을 설치하며 중첩 시 피해가 증가합니다','⊕'],
   ['crit', '정밀 사격', '치명타 확률 +9%', '✧'],
@@ -62,7 +62,7 @@ export const supportAwakenings={
   drone:{name:'기계 군단',need:{lightning:2,turret:2},color:0xb9abff,interval:.78,targets:3,damage:5,turretBonus:5,description:'지원 드론이 여러 적에게 번개탄을 발사하고 임시 포탑도 개량됩니다.'},
 };
 export const supportAbilityRules={
-  barrierInterval:6,barrierSize:12,barrierRestore:4,
+  barrierSize:12,
   counterInterval:1.1,counterRange:7.5,counterDamage:7,
   turret:{interval:8,duration:4,pulse:.73,range:7.3,power:5,speed:23,style:'turret'},
 };
@@ -74,7 +74,7 @@ export const rarity = [
 export const balance = {
   step: 1 / 60, bounds: 12, rooms: 14,
   entrance: { distance: 38, spread: 3, speed: 14, cameraHalfWidth: 23, groupArc: .65, delayMin: .7, delaySpread: 1.1 },
-  stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionThreshold: .37, potionHeal: .43, potionCooldown: 9,
+  stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionHeal: .43, potionCooldown: 9,
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,
 };
 export const difficulty = {
@@ -108,11 +108,11 @@ export const words = [
   { name:'심연의 폭풍', order:['frost','dark','storm'], slots:['weapon'], bonus:{frost:.5,fire:6} },
 ];
 export const pets = {
-  fairy:['요정','주기적으로 체력을 회복합니다.',{interval:4.5,power:5}],
+  fairy:['요정','회복 물약의 회복량을 높입니다.',{power:5}],
   wolf:['늑대','가까운 적에게 달려들어 공격합니다.',{interval:1.55,power:10,range:4}],
   drone:['드론','적을 향해 원거리 지원 사격을 합니다.',{interval:1.65,power:8,range:9}],
   dragon:['드래곤','화염으로 적과 주변 무리를 공격합니다.',{interval:2.8,power:13,range:8,area:2.25}],
-  golem:['골렘','전투 중 주기적으로 보호막을 채웁니다.',{interval:5,power:8}],
+  golem:['골렘','적 처치 시 소량의 보호막을 얻습니다.',{power:8}],
   storm:['번개 정령','번개가 가까운 적 사이를 연쇄 이동합니다.',{interval:2.4,power:11,range:8,jumps:3}],
   frost:['얼음 정령','냉기 공격으로 적의 이동 속도를 낮춥니다.',{interval:2.1,power:8,range:8,slow:.32}],
   gold:['황금 슬라임','골드 획득량과 장비 드롭 확률을 높입니다.',{gold:.14,loot:.045}],

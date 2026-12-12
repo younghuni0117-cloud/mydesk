@@ -8,7 +8,7 @@ import { claimJournalReward, journalEntries } from '../src/journal.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { balance } from '../src/content.js';
-import { begin, selectAbility, selectEncounter, selectPath, step } from '../src/combat.js';
+import { begin, selectAbility, selectEncounter, selectPath, step, usePotion } from '../src/combat.js';
 import { choosePet, combatStats, fuseItems, fusionPlan, identifyItem, receiveDrop, salvageItems, evolvePet, petLevel, craftItem, mergeGems, equip, getWord, newProfile, rollItem, stats, workshop } from '../src/profile.js';
 
 function prepare(seed = 91) {
@@ -26,6 +26,7 @@ function until(p, predicate, max = 600 * 60) {
       selectAbility(p,preferred ?? run.choices[0]);
     }
     if(run?.phase==='path')selectPath(p,run.p.hp<75?'회복의 샘':'보물 창고');
+    if(run?.p.hp<45)usePotion(p);
     step(p);
   }
   assert.fail('조건 충족 전 전투 스텝 제한 도달');
@@ -388,6 +389,9 @@ test('실제 회복량만 회복 수단에 집계하고 비중을 계산한다',
   const p=prepare(),run=p.active;
   run.p.hp=10;
   step(p);
+  assert.equal(run.p.hp,10);
+  assert.ok(usePotion(p));
+  assert.equal(usePotion(p),false);
   assert.equal(run.log.recovery['회복 물약'],run.log.healing);
   const ratios=breakdown({근접:15,원거리:5,광역:0});
   assert.deepEqual(ratios,[{name:'근접',amount:15,share:.75},{name:'원거리',amount:5,share:.25}]);
@@ -538,7 +542,10 @@ test('동료 진화는 기존 숫자 경험치를 보존하고 재료를 한 번
   choosePet(restored,'golem');
   begin(restored,1,'story',92);
   step(restored);
-  assert.ok(restored.active.p.shield>12);
+  assert.equal(restored.active.p.shield,0);
+  restored.active.enemies[0].hp=0;
+  step(restored);
+  assert.ok(restored.active.p.shield>0);
   assert.equal(restored.pet,'golem');
 });
 
@@ -887,4 +894,22 @@ test('사거리 강화는 주무기 자동 발사 거리와 투사체 비행시�
   step(upgraded);
   assert.equal(normal.active.shots.length,0);
   assert.ok(upgraded.active.shots.some(shot=>!shot.hostile&&shot.life>9/shot.speed));
+});
+
+test('전투 대기와 웨이브 전환에는 체력 및 보호막이 자동 회복되지 않는다',()=>{
+  const profile=prepare();
+  const run=profile.active;
+  run.room=2;
+  run.growth.picks={regen:4,barrier:4};
+  run.p.hp=30;
+  run.p.shield=0;
+  run.t=8;
+  run.enemies=[];
+  run.spawnQueue=[];
+  run.rest=1.15;
+  step(profile);
+  assert.equal(run.wave,2);
+  assert.equal(run.p.hp,30);
+  assert.equal(run.p.shield,0);
+  assert.equal(run.potions,balance.potions);
 });

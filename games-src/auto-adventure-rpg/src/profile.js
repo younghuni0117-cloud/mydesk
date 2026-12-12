@@ -88,7 +88,7 @@ export function stats(profile, growth = profile.growth, gear = profile.gear) {
     ice:(add.ice??0)+(awakening?.ice??0),
     lightning:(add.lightning??0)+rank('lightning')*3+(awakening?.lightning??0),
     explosion:(rank('explosion')?1.1+rank('explosion')*.22:0)+(awakening?.blast??0),
-    meteorRank:rank('meteor'),barrierRank:rank('barrier'),counterRank:rank('counter'),turretRank:rank('turret'),
+    meteorRank:rank('meteor'),counterRank:rank('counter'),turretRank:rank('turret'),
     res:Object.fromEntries(elements.map(e=>[e,Math.min(.75,(add[e+'Res']??0)+(add.allRes??0))])),
     offhand, support:offhands[offhand?.kind],
     companion:profile.pet&&pets[profile.pet]?{id:profile.pet, data:pets[profile.pet][2],level:petLevel(profile,profile.pet),

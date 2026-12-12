@@ -12,7 +12,7 @@ import { encounters, eventRules, paths, regions } from './regions.js';
 import './style.css';
 import { abilities, awakenings, balance, dragonSet, game, gems, offhands, petEvolution, pets, rarity, runes, slots, stages, supportAwakenings, tactics, weapons } from './content.js';
 import { canSalvage, salvageItems, choosePet, craftCost, craftItem, combatStats, equip, evolvePet, fuseItems, fusionPlan, identifyCost, identifyItem, petLevel, getWord, mergeGems, newProfile, permanentLevel, stats, workshop, xpTarget } from './profile.js';
-import { begin, selectAbility, selectEncounter, selectPath, step } from './combat.js';
+import { begin, selectAbility, selectEncounter, selectPath, step, usePotion } from './combat.js';
 import { createScene } from './scene.js';
 
 const icons = {
@@ -154,7 +154,7 @@ function renderHeading(){
     ui.innerHTML='<div id="combat-banner"></div>'+
     '<div class="battle-hud"><div class="hud-top"><span>'+ic('heart',15)+' <span id="combat-hp"></span></span><span id="combat-level"></span></div>'+
     meter(0,1,'hp')+meter(0,1,'xp')+
-    '<div class="controls"><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button><button id="battle-details" data-action="battle-details" aria-controls="side" aria-expanded="'+battleDetails+'">'+ic('target',14)+'전투 정보</button></div></div>';
+    '<div class="controls"><button id="potion" data-action="potion">물약 사용</button><button data-action="speed" aria-label="배속 조절">'+speed+'×</button><button data-action="pause">'+ic(paused?'play':'pause',14)+(paused?'계속':'일시정지')+'</button><button data-action="camp">'+ic('back',14)+'캠프로</button><button id="battle-details" data-action="battle-details" aria-controls="side" aria-expanded="'+battleDetails+'">'+ic('target',14)+'전투 정보</button></div></div>';
     refreshCombatHud(active);
   } else {
     ui.innerHTML='<div class="arena-top"><div class="region"><small><i></i> STAGE '+String(stage).padStart(2,'0')+'</small><h1>'+data.name+'</h1></div><span class="arena-tag">'+ic('leaf',15)+'지역 미리보기</span></div><div class="arena-bottom"><div class="character"><span class="char-icon">'+ic('shield',19)+'</span><div><strong>모험가</strong><small>영구 레벨 '+permanentLevel(profile)+'</small></div></div><button class="rotate" data-action="rotate" aria-label="캐릭터 회전">'+ic('rotate',18)+'</button></div>';
@@ -184,6 +184,9 @@ function refreshCombatHud(active){
   const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
   refreshWallet();
   setText(el('combat-hp'),num(active.p.hp)+' / '+num(s.hp));
+  const potion=el('potion');
+  setText(potion,active.potionCd>0?'물약 '+Math.ceil(active.potionCd)+'초':'물약 사용');
+  potion.disabled=active.phase!=='fight'||active.potions<=0||active.potionCd>0||active.p.hp>=s.hp;
   setText(el('combat-level'),'LV. '+active.growth.level+' · 물약 '+active.potions+((active.p.shield??0)>0?' · 보호막 '+num(active.p.shield):''));
   const hud=el('arena-ui').querySelector('.battle-hud');
   hud.querySelector('.meter.hp span').style.width=Math.max(0,Math.min(100,active.p.hp/s.hp*100))+'%';
@@ -212,8 +215,14 @@ const statRows = s => [
   ['sword','공격 피해',num(s.damage,1)],['heart','최대 체력',num(s.hp)],['shield','방어력',num(s.armor,1)],['bolt','이동 속도',num(s.movement,2)],
 ];
 const shortStats = s => '<div class="stats-grid">'+statRows(s).map(([icon,label,value])=>'<div>'+ic(icon,17)+'<small>'+label+'</small><strong>'+value+'</strong></div>').join('')+'</div>';
+const gearTiles=['bow','crossbow','pistol','revolver','machinegun','scatter','sniper','wand','blade','dagger','boomerang','laser','cloth','leather','chain','iron','magic','mech','shield','spellbook','orb'];
+function itemArt(item){
+  const index=['weapon','armor','offhand'].includes(item.slot)?gearTiles.indexOf(item.kind):-1;
+  if(index<0)return '<span class="item-icon" style="color:'+rarity[item.grade][1]+'">'+ic('shield',17)+'</span>';
+  return '<span aria-hidden="true" class="item-icon gear-art" style="background-position:'+(index%5)*25+'% '+Math.floor(index/5)*25+'%"></span>';
+}
 function itemButton(item,suffix=''){
-  return '<button class="item" data-item="'+item.id+'"><span class="item-icon" style="color:'+rarity[item.grade][1]+'">'+ic(item.slot==='weapon'?'sword':'shield',17)+'</span><span><strong style="color:'+rarity[item.grade][1]+'">'+escape(item.name)+(item.tier?' +'+item.tier:'')+'</strong><small>'+rarity[item.grade][0]+' · '+slots[item.slot]+(item.unidentified?' · 미감정':'')+suffix+'</small></span>'+ic('arrow',15)+'</button>';
+  return '<button class="item" data-item="'+item.id+'">'+itemArt(item)+'<span><strong style="color:'+rarity[item.grade][1]+'">'+escape(item.name)+(item.tier?' +'+item.tier:'')+'</strong><small>'+rarity[item.grade][0]+' · '+slots[item.slot]+(item.unidentified?' · 미감정':'')+suffix+'</small></span>'+ic('arrow',15)+'</button>';
 }
 let favoriteOnly=false;
 const salvageSelection=new Set();
@@ -322,7 +331,7 @@ function details(item){
   const socketNames=item.sockets.map(i=>(gems[i.id]??runes[i.id])?.[0]??'알 수 없는 재료');
   const available=['gems','runes'].flatMap(type=>Object.entries(profile[type]).filter(([,n])=>n>0).map(([id,n])=>'<option value="'+type+'/'+id+'">'+(gems[id]??runes[id])[0]+' ×'+n+'</option>'));
   const affix={armor:'방어력',power:'공격 피해',hp:'최대 체력'};
-  return '<div class="item-summary" style="color:'+rarity[item.grade][1]+'">'+ic(item.slot==='weapon'?'sword':'shield',26)+'<span>'+rarity[item.grade][0]+' · '+slots[item.slot]+'</span></div>'+
+  return '<div class="item-summary" style="color:'+rarity[item.grade][1]+'">'+itemArt(item)+'<span>'+rarity[item.grade][0]+' · '+slots[item.slot]+'</span></div>'+
     '<div class="detail-grid"><span>공격 피해 <b>'+item.power+'</b></span><span>방어력 <b>'+item.armor+'</b></span><span>무게 <b>'+item.weight+'</b></span><span>필요 힘 <b>'+item.str+'</b></span><span>강화 <b>+'+item.tier+' / 8</b></span><span>소켓 <b>'+item.sockets.length+' / '+item.capacity+'</b></span></div>'+
     (item.affix?'<p class="description">'+affix[item.affix.stat]+' +'+item.affix.value+'</p>':'')+
     (item.set==='dragon'?'<p class="positive">'+dragonSet.name+' · '+s.dragon+' / 5</p><div class="chips base">'+dragonSet.descriptions.map(text=>'<span>'+text+'</span>').join('')+'</div>':'')+
@@ -355,7 +364,7 @@ function renderSocketPreview(){
   const candidate={...item,sockets:[...item.sockets,{type,id}]};
   const preview={...profile,loot:profile.loot.map(entry=>entry===item?candidate:entry)};
   const before=stats(profile,profile.growth,gear),after=stats(preview,profile.growth,gear);
-  const labels={damage:'공격 피해',hp:'최대 체력',armor:'방어력',movement:'이동 속도',fire:'화염 피해',ice:'냉기 피해',lightning:'번개 피해',regen:'재생',shield:'보호막',poison:'독 피해',dark:'암흑 피해',LUK:'행운',critDamage:'치명타 피해 배율',leech:'흡혈 비율',penetration:'관통 비율',reduction:'피해 감소 비율',curseRes:'저주 저항 비율',bossDamage:'보스 피해 배율',interval:'공격 간격',frost:'둔화 비율'};
+  const labels={damage:'공격 피해',hp:'최대 체력',armor:'방어력',movement:'이동 속도',fire:'화염 피해',ice:'냉기 피해',lightning:'번개 피해',regen:'처치 회복',shield:'보호막',poison:'독 피해',dark:'암흑 피해',LUK:'행운',critDamage:'치명타 피해 배율',leech:'흡혈 비율',penetration:'관통 비율',reduction:'피해 감소 비율',curseRes:'저주 저항 비율',bossDamage:'보스 피해 배율',interval:'공격 간격',frost:'둔화 비율'};
   const rows=Object.entries(labels).filter(([key])=>before[key]!==after[key]).map(([key,label])=>[label,before[key],after[key]]);
   const resNames={fire:'화염',ice:'냉기',lightning:'번개',poison:'독',dark:'암흑'};
   for(const [key,name] of Object.entries(resNames))if(before.res[key]!==after.res[key]) rows.push([name+' 저항 (%)',before.res[key]*100,after.res[key]*100]);
@@ -595,6 +604,7 @@ document.addEventListener('click',event=>{
     }
     return;
   }
+  if(action==='potion'&&usePotion(profile)){save();refreshCombatHud(run());return;}
   if(action==='rotate')rotate+=Math.PI/4;
   if(action==='close'){panel='';renderOverlay();}
   if(action==='speed'){speed=speed%3+1;button.textContent=speed+'×';}

@@ -1,6 +1,7 @@
 import { eliteColors, signatureEnemies } from './combat-content.js';
 import * as T from 'three';
 import { balance, stages } from './content.js';
+import { armorModel, shieldModel, weaponModel } from './gear-models.js';
 import { regions } from './regions.js';
 
 const colors = { slime:0x7bb76a, archer:0xd98c57, wolf:0x87a5aa, golem:0x809b7b, healer:0x9a84cc, boss:0x719c65, hero:0x519d8f, fairy:0x9debc6, drone:0x7ce4df };
@@ -76,34 +77,6 @@ function arena(scene,stage) {
   }
   return field;
 }
-function equipment(group,kind,x,y,z,color) {
-  const grip=mesh(group,'box',0x5e4633,x,y,z,.11,.3,.12);
-  if(kind==='bow'||kind==='crossbow'){
-    const arc = new T.Group(); arc.position.set(x,y,z+.07); group.add(arc);
-    for(let i=0;i<6;i++){
-      const angle=-1.05+i*.42;
-      const segment=mesh(arc,'box',color,.42*Math.cos(angle)-.2,.56*Math.sin(angle),0,.10,.31,.10);
-      segment.rotation.z=angle;
-    }
-    mesh(arc,'box',0xe5c992,0,0,0,.028,1.04,.028);
-    if(kind==='crossbow')arc.rotation.z=Math.PI/2;
-  } else if(kind==='boomerang'){
-    for(const side of [-1,1])mesh(group,'box',color,x+side*.14,y+.2,z+.19,.34,.11,.15).rotation.y=side*.65;
-  } else if(kind==='dagger'){
-    mesh(group,'gem',0xb7d1c7,x,y+.30,z,.12,.30,.06);
-  } else if(kind==='wand'||kind==='blade') {
-    mesh(group,'box',color,x,y+.35,z,.14,.71,.12);
-    mesh(group,'gem',kind==='wand'?0xbdaaef:0xc5d2cc,x,y+.72,z,.18,.27,.15);
-  } else {
-    const long=['sniper','machinegun','laser','scatter'].includes(kind);
-    mesh(group,'box',color,x,y+.14,z+.24,.20,.17,long?.92:.49);
-    mesh(group,'box',kind==='laser'?0x67e8e1:0x394b49,x,y+.16,z+(long?.75:.50),.11,.095,long?.45:.16);
-    if(kind==='sniper')mesh(group,'box',0x313f43,x,y+.29,z+.32,.10,.10,.31);
-    if(kind==='machinegun')mesh(group,'box',0x566662,x,y+.02,z+.31,.25,.31,.25);
-    if(kind==='revolver')mesh(group,'branch',0x68747a,x,y+.14,z+.22,.14,.18,.14).rotation.x=Math.PI/2;
-  }
-  return grip;
-}
 function actor(type,style={}) {
   const g=new T.Group(); const shadow=mesh(g,'sphere',0x21382e,0,.024,0,.56,.024,.39);
   const rig = new T.Group(); g.add(rig);
@@ -158,25 +131,18 @@ function actor(type,style={}) {
       if(heavy)mesh(rig,'cone',0xadba91,x*2,1.78,0,.15,.49,.17);
     }
     if (type==='hero') {
-      const cape=mesh(rig,'box',0x326658,0,.77,-.26,.61,.77,.095); cape.rotation.x=-.13;
-      mesh(rig,'box',0xe4bc73,0,.82,.258,.16,.13,.055);
-      equipment(rig,style.kind ?? 'bow',.54,.89,.31,style.awakeningColor??(style.awake?0xff9260:0xc99559));
+      armorModel(rig,style.armorKind,tint,style.helm);
+      weaponModel(rig,style.kind ?? 'bow',.54,.89,.31,style.awakeningColor??(style.awake?0xff9260:style.weaponAccent));
       if(style.awakeningColor){
         mesh(rig,'gem',style.awakeningColor,.54,1.16,.46,.12,.19,.12);
         mesh(rig,'gem',style.awakeningColor,.54,.70,.46,.075,.11,.075);
       }
       if(style.offhand==='shield'){
-        mesh(rig,'gem',style.supportColor??0xa2becd,-.52,.90,.36,style.supportColor?.26:.20,style.supportColor?.41:.32,.075);
-        mesh(rig,'gem',0x74d2bf,-.52,.92,.43,.084,.11,.04);
-      } else if(style.offhand==='spellbook'){
-        mesh(rig,'box',0xa185c1,-.53,.92,.34,.26,.30,.14);
-        mesh(rig,'box',0xf4dfb4,-.53,.92,.41,.19,.24,.04);
-      } else if(style.offhand==='orb')mesh(rig,'sphere',0x96dff2,-.54,1,.33,.14,.14,.14);
-      else if(style.offhand&&!['drone','turret'].includes(style.offhand))equipment(rig,style.offhand,-.53,.86,.22,0x80aba3);
-      if(style.helm) mesh(rig,'box',style.color ?? 0x68978b,0,1.59,.045,.66,.21,.58);
+        shieldModel(rig,-.54,.90,.34,style.supportColor);
+      } else if(style.offhand&&!['drone','turret'].includes(style.offhand))weaponModel(rig,style.offhand,-.53,.86,.22,0x80aba3);
     }
-    if (type==='archer') equipment(rig,'bow',.49,.85,.30,0xb79d72);
-    if (type==='healer') equipment(rig,'wand',.50,1,.21,0xab94c9);
+    if (type==='archer') weaponModel(rig,'bow',.49,.85,.30,0xb79d72);
+    if (type==='healer') weaponModel(rig,'wand',.50,1,.21,0xab94c9);
     if(heavy) {
       mesh(rig,'gem',0xdfba73,0,.97,.39,.24,.29,.14);
       for(const x of [-.54,.54])mesh(rig,'rock',0x536b55,x,1.27,0,.37,.36,.35);
@@ -316,13 +282,15 @@ export function createScene(canvas,labels) {
     if(pixelRatio!==quality.pixelRatio){pixelRatio=quality.pixelRatio;size();}
     if(canvas.dataset.quality!==quality.name)canvas.dataset.quality=quality.name;
     const color={cloth:0x519787,leather:0xb28b60,chain:0x859e9f,iron:0x7995ac,magic:0x997ec0,mech:0x6baba6}[s.armorKind];
-    const key=[s.main?.id,color,s.dragon>=5,profile.gear.head,s.offhand?.id,s.supportAwakening?.name,s.awakening?.style,s.main?.awakened].join('/');
+    const accents=[undefined,undefined,0x81b46d,0x7abce5,0xbc91e8,0xffcb6e,0xf97572];
+    const helm=profile.loot.find(item=>item.id===profile.gear.head);
+    const key=[s.main?.id,s.armorKind,color,s.dragon>=5,profile.gear.head,s.offhand?.id,s.supportAwakening?.name,s.awakening?.style,s.main?.awakened].join('/');
     if(key!==styleKey){
       if(player)scene.remove(player);
       if(supportDrone)scene.remove(supportDrone);
       supportDrone=s.offhand?.kind==='drone'?actor('drone',{color:s.supportAwakening?.color??0xf0be75}):null;
       if(supportDrone){supportDrone.scale.setScalar(.85);scene.add(supportDrone);}
-      player=actor('hero',{color:s.dragon>=5?0xa64c43:color,kind:s.main?.kind, offhand:s.offhand?.kind, helm:profile.gear.head,awake:s.main?.awakened,awakeningColor:s.awakening?.color,supportColor:s.supportAwakening?.color});
+      player=actor('hero',{color:s.dragon>=5?0xa64c43:color,kind:s.main?.kind, offhand:s.offhand?.kind, helm,armorKind:s.armorKind,weaponAccent:accents[s.main?.grade],awake:s.main?.awakened,awakeningColor:s.awakening?.color,supportColor:s.supportAwakening?.color});
       scene.add(player); styleKey=key;
     }
     const state=run?.p ?? {x:0,z:2.7,angle:1.4+rotation};
@@ -331,7 +299,7 @@ export function createScene(canvas,labels) {
       const side=state.angle+Math.PI/2;
       animate(supportDrone,{x:state.x+Math.cos(side)*.78,z:state.z+Math.sin(side)*.78,angle:state.angle},run?.t??t);
     }
-    player.scale.setScalar(run?1.12:1.57);
+    player.scale.setScalar(run?1.18:1.85);
     const nextPetKey=profile.pet+'/'+Boolean(profile.evolvedPets?.[profile.pet]);
     if(petKey!==nextPetKey){
       if(pet)scene.remove(pet);

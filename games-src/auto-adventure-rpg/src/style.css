@@ -118,3 +118,5 @@ footer{padding:18px 0 21px;display:flex;justify-content:space-between;color:#819
 .awakening-status{display:flex;align-items:center;gap:6px;margin:0 0 10px;color:#e9cf94;font-size:12px;font-weight:750}
 .stage-note{color:#b5cabc;font-size:11px;line-height:1.55;margin:8px 0 2px}
 @media(max-width:680px){.stage-panel .stage-note{order:5}}
+
+.item-icon.gear-art{background-image:url(/gear.webp);background-size:500% 500%;background-repeat:no-repeat}.item-summary .gear-art{width:64px;height:64px}.controls #potion:enabled{border-color:#d29c65;color:#ffddaa}

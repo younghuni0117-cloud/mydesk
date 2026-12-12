@@ -520,10 +520,6 @@ function offhandStep(run,s){
 }
 function supportAbilityStep(run,s){
   const rules=supportAbilityRules;
-  if(s.barrierRank>0&&run.t>=(run.barrierAt??rules.barrierInterval)){
-    run.barrierAt=run.t+rules.barrierInterval;
-    run.p.shield=Math.max(run.p.shield??0,Math.min(s.shield,(run.p.shield??0)+rules.barrierRestore*s.barrierRank));
-  }
   if(s.turretRank>0){
     const bonus=s.supportAwakening?.turretBonus??0;
     const config=bonus?{...rules.turret,pulse:.50,style:'plasma'}:rules.turret;
@@ -803,12 +799,6 @@ function companionStep(run,s){
   const {id:kind,data,level,scale}=companion,p=run.p;
   run.petCd=data.interval;
   const power=(data.power+level-1)*scale;
-  if(kind==='fairy'){heal(run,s,power,'요정');return;}
-  if(kind==='golem'){
-    p.shield=Math.min(Math.max(s.shield,power*2),(p.shield??0)+power);
-    run.effects.push({id:id(run),kind:'guard',x:p.x,z:p.z,r:.9,t:.35});
-    return;
-  }
   const available=run.enemies.filter(e=>e.hp>0&&gap(p,e)<data.range&&!blocked(run,p,e));
   const target=available.reduce((best,e)=>!best||gap(p,e)<gap(p,best)?e:best,null);
   if(!target)return;
@@ -834,6 +824,19 @@ function companionStep(run,s){
     run.effects.push({id:id(run),kind:'dragon',x:target.x,z:target.z,r:data.area,t:.5});
   } else run.effects.push({id:id(run),kind:data.slow?'guard':'slash',x:target.x,z:target.z,r:.9,t:.22});
 }
+export function usePotion(profile){
+  const run=profile.active;
+  if(run?.phase!=='fight'||run.p.hp<=0||run.potions<=0||run.potionCd>0)return false;
+  const stats=combatStats(profile);
+  if(run.p.hp>=stats.hp)return false;
+  const fairy=stats.companion?.id==='fairy'?stats.companion:null;
+  const bonus=fairy?(fairy.data.power+fairy.level-1)*fairy.scale:0;
+  run.potions--;
+  run.log.potions++;
+  run.potionCd=balance.potionCooldown;
+  heal(run,stats,stats.hp*balance.potionHeal+bonus,'회복 물약');
+  return true;
+}
 export function step(profile,dt=balance.step) {
   const run = profile.active;
   if (!run || run.phase!=='fight') return false;
@@ -857,10 +860,6 @@ export function step(profile,dt=balance.step) {
     run.effects.push({id:id(run),kind:'guard',x:p.x,z:p.z,r:2,t:.65});
     return true;
   }
-  if (s.regen) heal(run,s,s.regen*dt,'체력 재생');
-  if (p.hp<s.hp*balance.potionThreshold && run.potions>0 && run.potionCd<=0) {
-    run.potions--; run.log.potions++; run.potionCd=balance.potionCooldown; heal(run,s,s.hp*balance.potionHeal,'회복 물약');
-  }
   perkStep(run,s);
   meteorStep(run,s);
   companionStep(run,s);
@@ -876,6 +875,9 @@ export function step(profile,dt=balance.step) {
   for (const e of run.enemies) {
     if(e.type==='boss') run.log.bossHp=Math.max(0, e.hp/e.max);
     if(e.hp>0) continue;
+    if(s.regen)heal(run,s,s.regen,'처치 회복');
+    if(s.companion?.id==='golem')
+      run.p.shield=Math.max(run.p.shield??0,Math.min(s.shield+s.companion.data.power,(run.p.shield??0)+s.companion.scale*2));
     important=true; run.log.kill++; profile.kills++; recordKill(profile,e);
     run.growth.xp += bossType(e.type) ? 35 : e.elite ? 18 : 8;
     run.combo=run.t-run.lastKill<2.7 ? run.combo+1 : 1;
@@ -910,9 +912,9 @@ export function step(profile,dt=balance.step) {
     run.rest+=dt;
     if(run.rest>1.15){
       if(isBoss(run) && run.mode!=='endless') finish(profile,run,true);
-      else if(!isBoss(run) && run.wave<waveCount(run)){ run.wave++; heal(run,s,s.hp*.06,'구역 진행'); populate(run); }
+      else if(!isBoss(run) && run.wave<waveCount(run)){ run.wave++; populate(run); }
       else if(run.room%3===0){ run.phase='path'; run.choices=['회복의 샘','보물 창고',pick(run,['고대 제단','위험한 지름길','저주받은 상자','비밀 포털','비밀 보물방','황금 고블린','미스터리 통로'])]; }
-      else { run.room++; run.wave=1; heal(run,s,s.hp*.09,'구역 진행'); populate(run); recordEndless(profile,run); }
+      else { run.room++; run.wave=1; populate(run); recordEndless(profile,run); }
       return true;
     }
   }
