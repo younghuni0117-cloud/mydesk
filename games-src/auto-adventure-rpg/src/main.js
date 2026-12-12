@@ -97,10 +97,10 @@ function cloudStatus(next){
     renderOverlay();
   }
 }
-function save(){
+function save(options){
   if(stale||cloudProblem||localProblem)return false;
   if(cloud)return cloud.save(profile);
-  storage=local?.save(profile)?'local':'error';
+  storage=local?.save(profile,options)?'local':'error';
   renderSaveStatus();
   return storage==='local';
 }
@@ -480,6 +480,11 @@ function renderOverlay(){
   } else if(panel==='설정'){
     title='설정';
     content='<div class="settings"><label><span>피해량 표시</span><input id="damage" type="checkbox" '+(profile.settings.damage?'checked':'')+'></label>'+audioControls()+'<label><span>그래픽 품질</span><select id="quality">'+[['auto','자동'],['low','낮음'],['high','높음']].map(([key,name])=>'<option value="'+key+'" '+(profile.settings.quality===key?'selected':'')+'>'+name+'</option>').join('')+'</select></label></div>';
+    content+='<div class="actions record-button"><button data-action="reset-review" class="negative">게임 진행 초기화</button></div>';
+  } else if(panel==='reset'){
+    title='게임 진행을 초기화할까요?';
+    content='<p class="description">Auto Adventure RPG의 장비, 재화, 스테이지 기록과 진행 중인 전투가 모두 초기화됩니다. 이 작업은 되돌릴 수 없습니다.</p>'+
+      '<div class="actions"><button data-panel="설정">취소</button><button class="negative" data-action="reset-confirm">초기화하고 처음부터 시작</button></div>';
   } else if(panel==='item'&&item&&!active){title=escape(item.name);content=details(item);}
   else if(panel==='result'&&record){title=record.ending?'기본 모험 완료':record.win?'스테이지 클리어':'모험 종료';content=results(record);}
   else if(panel==='camp'&&active){title='캠프로 돌아가기';content='<p class="description">현재 전투를 기기에 저장합니다. 게임에 다시 접속하면 이어서 모험할 수 있습니다.</p><button class="primary" data-action="leave">'+ic('back',16)+'MyDesk로 돌아가기</button>';}
@@ -601,6 +606,24 @@ document.addEventListener('click',event=>{
   }
   if(action==='pause'){paused=!paused;button.innerHTML=ic(paused?'play':'pause',14)+(paused?'계속':'일시정지');renderSide();}
   if(action==='camp'){paused=true;save();panel='camp';renderHeading();renderOverlay();}
+  if(action==='reset-review'){panel='reset';renderOverlay();return;}
+  if(action==='reset-confirm'&&panel==='reset'){
+    const previous=profile;
+    profile=newProfile();
+    if(!save({checkpoint:true})){
+      profile=previous;
+      tell('초기화 내용을 저장할 수 없습니다. 다른 탭을 닫고 다시 시도하세요.');
+      return;
+    }
+    void cloud?.flush();
+    stage=profile.unlocked;
+    tab='stage';journalTab='codex';panel='';itemId='';paused=false;speed=1;rotate=0;
+    filter='';query='';grade='';sort='new';page=0;
+    salvageSelection.clear();
+    update();
+    tell('게임 진행을 초기화했습니다.');
+    return;
+  }
   if(action==='local-restore'&&localProblem?.state==='invalid'){
     if(local.restore(localProblem.raw))location.reload();
     else tell('저장 상태가 바뀌었거나 기기 공간이 부족합니다.');

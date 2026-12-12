@@ -70,6 +70,7 @@ export const rarity = [
 ];
 export const balance = {
   step: 1 / 60, bounds: 12, rooms: 14,
+  entrance: { distance: 38, spread: 3, speed: 8, cameraHalfWidth: 23 },
   stageWaves:[1,2,3,4,4,4,4,4,4,4,4,4,4,1], stageHealth:[1.08,1.48,1.78,2.09,2.43,2.76], regionalWaveBonus:[0,1,1,2,2,2], potions: 3, potionThreshold: .37, potionHeal: .43, potionCooldown: 9,
   weights: [.25, .35, .23, .12, .04, .009, .001], xp: 25, autosave: 5000,
 };

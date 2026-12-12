@@ -55,3 +55,28 @@ test('실행 중인 전투와 소켓이 있는 장비도 검증 후 저장에서
   step(result.profile);
   assert.ok(result.profile.active.t>=profile.active.t);
 });
+test('초기화는 자동 백업 주기 중에도 이전 백업을 교체한다',()=>{
+  const device=storage(),p=newProfile();
+  const writer=createLocalSave(device,key,{clock:()=>100});
+  p.gold=99;
+  assert.ok(writer.save(p));
+  const fresh=newProfile();
+  assert.ok(writer.save(fresh,{checkpoint:true}));
+  assert.equal(writer.load().profile.gold,fresh.gold);
+  assert.equal(parseSave(device.getItem(key+':backup')).profile.gold,fresh.gold);
+});
+
+test('새 웨이브의 적은 먼 거리에서 시작하고 저장을 불러와도 연속적으로 접근한다',()=>{
+  const profile=newProfile();
+  begin(profile,1,'story',123);
+  const first=profile.active.enemies[0];
+  const start=structuredClone(first);
+  assert.ok(Math.hypot(start.x,start.z)>=38);
+  assert.equal(start.entering,true);
+  step(profile);
+  assert.ok(Math.hypot(first.x-start.x,first.z-start.z)<.2);
+  const restored=parseSave(JSON.stringify(profile)).profile;
+  for(let i=0;i<300;i++)step(restored);
+  const arrived=restored.active.enemies.find(enemy=>enemy.id===start.id);
+  assert.equal(arrived?.entering,false);
+});

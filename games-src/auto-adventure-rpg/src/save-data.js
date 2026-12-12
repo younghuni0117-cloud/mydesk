@@ -66,7 +66,7 @@ export function createLocalSave(storage,key,{clock=Date.now,interval=25000}={}){
       return current;
     } catch {return current={state:'unavailable',raw:null,backup:null};}
   }
-  function save(profile){
+  function save(profile,{checkpoint=false}={}){
     try {
       current??=load();
       if(!['ready','empty'].includes(current.state)||storage.getItem(key)!==current.raw)return false;
@@ -74,7 +74,7 @@ export function createLocalSave(storage,key,{clock=Date.now,interval=25000}={}){
       storage.setItem(key,raw);
       current={state:'ready',raw};
       const now=clock();
-      if(lastCheckpoint===null||now-lastCheckpoint>=interval){
+      if(checkpoint||lastCheckpoint===null||now-lastCheckpoint>=interval){
         try {storage.setItem(backupKey,raw);lastCheckpoint=now;}catch { /* The primary copy is already stored. */ }
       }
       return true;

@@ -1,6 +1,6 @@
 import { eliteColors, signatureEnemies } from './combat-content.js';
 import * as T from 'three';
-import { stages } from './content.js';
+import { balance, stages } from './content.js';
 import { regions } from './regions.js';
 
 const colors = { slime:0x7bb76a, archer:0xd98c57, wolf:0x87a5aa, golem:0x809b7b, healer:0x9a84cc, boss:0x719c65, hero:0x519d8f, fairy:0x9debc6, drone:0x7ce4df };
@@ -40,6 +40,7 @@ function tree(parent,x,z,size,seed,stage) {
 function arena(scene,stage) {
   const field=new T.Group(); scene.add(field);
   const {ground,dark}=stages[stage-1];
+  mesh(field,'box',dark,0,-.11,0,110,.12,110);
   const base=mesh(field,'tile',dark,0,-.58,0,18,1.05,18); base.rotation.y=Math.PI/8;
   const surface=mesh(field,'tile',ground,0,-.12,0,17.35,.23,17.35); surface.rotation.y=Math.PI/8;
   let seed=714;
@@ -73,8 +74,6 @@ function arena(scene,stage) {
     mesh(field,'box',0x899180,x,.99,-10.4,.92,.20,.99);
     mesh(field,'gem',0xf3bf74,x,1.31,-10.4,.21,.38,.21);
   }
-  const marker=mesh(field,'ring',0x9cbc8b,0,.012,0,2.65,2.65,2.65); marker.rotation.x=-Math.PI/2;
-  const outer=mesh(field,'ring',0x638878,0,.008,0,3.0,3.0,3.0); outer.rotation.x=-Math.PI/2;
   return field;
 }
 function equipment(group,kind,x,y,z,color) {
@@ -302,7 +301,7 @@ export function createScene(canvas,labels) {
     if(!w||!h)return;
     renderer.setPixelRatio(Math.min(devicePixelRatio,pixelRatio));
     renderer.setSize(w,h,false);
-    const aspect=w/h, half=aspect<1.03?12.1:10.2;
+    const aspect=w/h, half=Math.min(aspect<1.03?12.1:10.2,balance.entrance.cameraHalfWidth/aspect);
     camera.left=-half*aspect; camera.right=half*aspect; camera.top=half; camera.bottom=-half;
     camera.updateProjectionMatrix();
   }

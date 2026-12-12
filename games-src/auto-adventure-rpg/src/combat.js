@@ -5,7 +5,7 @@ import { encounters, eventRules, regions } from './regions.js';
 import { abilities, awakenings, balance, baseGems, bossPets, difficulty, dragonSet, gems, meteorRules, pets, runes, stages, supportAbilityRules, supportAwakenings, tactics } from './content.js';
 import { combatStats, freshGrowth, permanentLevel, receiveDrop, rollItem, stats, xpTarget } from './profile.js';
 
-const { bounds, rooms, potions } = balance;
+const { bounds, rooms, potions, entrance } = balance;
 const TAU = Math.PI * 2;
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 const gap = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
@@ -72,6 +72,7 @@ function enemy(run,type,x,z,elite = false) {
   const hp = Math.round(base * encounterScale(run,true) * balance.stageHealth[run.stage-1] * (elite ? 1.7 : 1));
   const r = boss ? 1.56 : type === 'golem' ? .85 : .58;
   run.enemies.push({id:id(run),type,x,z,hp,max:hp,r, angle:0,cd:.65+random(run),hit:0, slow:0, elite, phase:1,
+    entering:Math.hypot(x,z)>=entrance.distance,
     variant:elite ? pick(run,run.stage===1?['haste','ward','burst']:['haste','ward','burst','ember','frost','toxic','mirror','rally']) : null });
 }
 function populate(run) {
@@ -82,7 +83,7 @@ function populate(run) {
   const a = random(run)*TAU;
   for(let i=0;i<n;i++) {
     const theta = a + i/n*TAU;
-    const radius = 6.9+random(run)*3;
+    const radius = entrance.distance+random(run)*entrance.spread;
     const type = isBoss(run) ? 'boss' : run.room === 1 ? pick(run, attacks.slice(0,3)) : pick(run,attacks);
     enemy(run,type,Math.cos(theta)*radius,Math.sin(theta)*radius, !isBoss(run) && (run.room === 5 && i === 0 || run.room > 2 && random(run)<.09));
   }
@@ -575,6 +576,16 @@ function enemyStep(run,s,dt) {
       }
       continue;
     }
+    // Approach along the outer terrain before using the bounded combat movement.
+    if(e.entering && Math.max(Math.abs(e.x),Math.abs(e.z))>bounds-e.r*.64){
+      e.angle=Math.atan2(-e.z,-e.x);
+      e.vx=Math.cos(e.angle)*entrance.speed;
+      e.vz=Math.sin(e.angle)*entrance.speed;
+      e.x+=e.vx*dt;
+      e.z+=e.vz*dt;
+      continue;
+    }
+    e.entering=false;
     if((e.frozenUntil??0)>run.t){e.vx=0;e.vz=0;continue;}
     const boss = bossType(e.type);
     const a = direction(e,p), dist = gap(e,p);
