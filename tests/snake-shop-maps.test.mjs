@@ -52,7 +52,7 @@ test('every next map keeps a long snake, its direction and safe movement; deaths
   assert.ok(!g.snake.some(p=>sameCell(p,g.food)));assert.ok(!g.bossCells().some(p=>g.snake.some(n=>sameCell(n,p))));
  }
  g.boss=null;g.completed=true;g.food={x:23,y:23};g.step();assert.equal(g.snake.length,100);assert.equal(g.lives,3);
- g.crash('test');g.update(1);assert.equal(g.snake.length,g.config.initialLength);
+ g.advanceEvents(5);g.crash('test');g.update(1);assert.equal(g.snake.length,g.config.initialLength);
 });
 test('giant worm has moving collision segments and thirty actual bomb impacts are required',()=>{
  const g=fresh();g.reset(5);g.start();const b=g.boss;assert.equal(b.kind,'giant');assert.equal(b.required,30);assert.equal(b.segments.length,7);
