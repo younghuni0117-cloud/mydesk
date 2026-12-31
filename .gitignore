@@ -2,3 +2,11 @@
 .env
 .env.*
 node_modules/
+.microduck-validation/
+__pycache__/
+docs/microduck/evidence/**/cache/
+docs/microduck/evidence/**/*.pt
+docs/microduck/evidence/**/events.out.tfevents.*
+docs/microduck/evidence/**/*.onnx
+docs/microduck/evidence/**/git/
+docs/microduck/evidence/**/*.raw.log

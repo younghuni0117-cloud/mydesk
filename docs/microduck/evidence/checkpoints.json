@@ -1,0 +1,42 @@
+[
+  {
+    "path": "docs/microduck/evidence/benchmarks/1/initial.pt",
+    "sha256": "4f71b50f9300ab127dd511c3b99ab32bc3f22f7295d0b558bb79bbcd1e83d4f6",
+    "bytes": 1633496
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/1/updated.pt",
+    "sha256": "76c5cef3c6218fb06e39551eb086ee94e9c4312adf0a2d4877eb0f3ff1db27bc",
+    "bytes": 4893183
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/2/initial.pt",
+    "sha256": "e35af17ebf2a5191736596565f3d8e2ef2bb15f59a312c732550cb252d38cb4c",
+    "bytes": 1633496
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/2/updated.pt",
+    "sha256": "5434d7678c94c12f1977693d0c800c11821f44e819d366a736da307da5a0e86c",
+    "bytes": 4893183
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/4/initial.pt",
+    "sha256": "260a89b7fc27da0348ef04730c56df71d217b77a9ea25537a55fd8408f0db3a7",
+    "bytes": 1633496
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/4/updated.pt",
+    "sha256": "3a8c75a26375f46fa9b83b2f515f96691fba4a1ef1e87751b5a12fbccb7fcd2e",
+    "bytes": 4893183
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/8/initial.pt",
+    "sha256": "4a8b81230d9fec401e53b47257d607f393cbbb08c816651ec9dd081917cdf941",
+    "bytes": 1633496
+  },
+  {
+    "path": "docs/microduck/evidence/benchmarks/8/updated.pt",
+    "sha256": "3025080896afc81bb7d37694a32bd532c0e8a4417b0d4e401081f693f7b9855d",
+    "bytes": 4893183
+  }
+]

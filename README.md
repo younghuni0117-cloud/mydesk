@@ -4,6 +4,10 @@
 
 **홈페이지:** https://younghuni0117-cloud.github.io/mydesk/
 
+Microduck CPU 개발은 [1단계 실측 보고서](docs/microduck/phase-1.md)와
+[검증 도구 실행 방법](tools/microduck_cpu/README.md)에 기록합니다. 현재는 공식 엔진의
+CPU 학습·체크포인트 검증 단계이며, 홈페이지 대시보드는 아직 구현하지 않았습니다.
+
 ## 페이지와 파일
 
 | 파일 | 내용 |

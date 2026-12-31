@@ -1,0 +1,6 @@
+{
+  "microduck_rl": {"url": "https://github.com/pollen-robotics/microduck_rl.git", "commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf"},
+  "microduck-challenges": {"url": "https://github.com/pollen-robotics/microduck-challenges.git", "commit": "5cee942d8b434aafd395070facb659034aac3b5e"},
+  "microduck-arena": {"url": "https://github.com/pollen-robotics/microduck-arena.git", "commit": "69ff0f00a4b88760d8964e39f1d7395ee44cae70"},
+  "bam": {"url": "https://github.com/Rhoban/bam.git", "commit": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec"}
+}
