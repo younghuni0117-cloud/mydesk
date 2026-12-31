@@ -1,0 +1,24 @@
+test_export_allowlist_and_version_binding (test_microduck_device_report.ReportTests.test_export_allowlist_and_version_binding) ... ok
+test_missing_corrupt_and_symlink_records_never_pass (test_microduck_device_report.ReportTests.test_missing_corrupt_and_symlink_records_never_pass) ... ok
+test_suite_exports_only_finite_measurements_and_known_stages (test_microduck_device_report.ReportTests.test_suite_exports_only_finite_measurements_and_known_stages) ... ok
+test_busy_service_rejects_suite_without_changing_records_or_spawning_probes (test_microduck_device_suite.SuiteTests.test_busy_service_rejects_suite_without_changing_records_or_spawning_probes) ... ok
+test_evaluation_folder_symlink_cannot_escape (test_microduck_evaluation.EvaluationBoundaryTests.test_evaluation_folder_symlink_cannot_escape) ... ok
+test_fixed_conditions_and_limits (test_microduck_evaluation.EvaluationBoundaryTests.test_fixed_conditions_and_limits) ... ok
+test_private_and_unverified_files_are_blocked (test_microduck_evaluation.EvaluationBoundaryTests.test_private_and_unverified_files_are_blocked) ... ok
+test_profile_separates_different_conditions (test_microduck_evaluation.EvaluationBoundaryTests.test_profile_separates_different_conditions) ... ok
+test_exit_error_never_becomes_success (test_microduck_process_guard.GuardTests.test_exit_error_never_becomes_success) ... ok
+test_memory_limit_counts_descendants (test_microduck_process_guard.GuardTests.test_memory_limit_counts_descendants) ... ok
+test_timeout_cleans_the_spawned_descendant (test_microduck_process_guard.GuardTests.test_timeout_cleans_the_spawned_descendant) ... ok
+test_device_report_requires_authentication_and_excludes_access_code (test_microduck_service.APITests.test_device_report_requires_authentication_and_excludes_access_code) ... ok
+test_invalid_job_never_creates_a_process_or_run (test_microduck_service.APITests.test_invalid_job_never_creates_a_process_or_run) ... ok
+test_private_files_are_not_static_assets (test_microduck_service.APITests.test_private_files_are_not_static_assets) ... ok
+test_unauthenticated_and_cross_origin_requests_are_rejected (test_microduck_service.APITests.test_unauthenticated_and_cross_origin_requests_are_rejected) ... ok
+test_corrupt_access_code_cannot_enable_an_empty_password (test_microduck_service.ConfigTests.test_corrupt_access_code_cannot_enable_an_empty_password) ... ok
+test_parameters_and_batches_are_validated (test_microduck_service.ConfigTests.test_parameters_and_batches_are_validated) ... ok
+test_paths_cannot_escape_job_storage (test_microduck_service.ConfigTests.test_paths_cannot_escape_job_storage) ... ok
+test_resume_contract_ignores_only_operational_settings (test_microduck_service.ConfigTests.test_resume_contract_ignores_only_operational_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.040s
+
+OK

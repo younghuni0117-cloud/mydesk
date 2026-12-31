@@ -1,0 +1,26 @@
+{
+  "scope": "Linux cold-cache measurement before final cancellation refinements; final-source warm suite is recorded separately.",
+  "android_hardware_tested": false,
+  "official": {
+    "reason": "completed",
+    "returncode": 0,
+    "wall_seconds": 158.90481824400194,
+    "sampled_peak_tree_rss_bytes": 1400250368,
+    "sampled_tree_cpu_seconds": 154.7,
+    "sampled_cpu_percent_one_core": 97.35387618168672,
+    "sampling_seconds": 0.1,
+    "scope": "Sampled process-tree RSS/CPU; not a kernel memory quota",
+    "learning_environment_steps_per_s": 6.893556117435295
+  },
+  "replay": {
+    "reason": "completed",
+    "returncode": 0,
+    "wall_seconds": 28.6811332340003,
+    "sampled_peak_tree_rss_bytes": 1369481216,
+    "sampled_tree_cpu_seconds": 28.31,
+    "sampled_cpu_percent_one_core": 98.70600219673211,
+    "sampling_seconds": 0.1,
+    "scope": "Sampled process-tree RSS/CPU; not a kernel memory quota",
+    "onnx_max_abs_error": 1.1920928955078125e-06
+  }
+}

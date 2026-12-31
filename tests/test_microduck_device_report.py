@@ -37,6 +37,18 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(result["recorded_status"], "passed")
             self.assertFalse(result["passed_for_current_runtime"])
 
+    def test_suite_exports_only_finite_measurements_and_known_stages(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            suite = dict(status="failed", stage="official", error="PRIVATE_PATH", stages={
+                "official": dict(reason="memory_limit", sampled_peak_tree_rss_bytes=123,
+                                 wall_seconds=float("nan"), token="PRIVATE_TOKEN")})
+            (root / "device-suite.json").write_text(json.dumps(suite))
+            report = device_report(root)
+            self.assertNotIn("PRIVATE_", json.dumps(report))
+            self.assertEqual(report["suite"]["stage"], "official")
+            self.assertNotIn("wall_seconds", report["suite"]["process_measurements"]["official"])
+
 
 if __name__ == "__main__":
     unittest.main()

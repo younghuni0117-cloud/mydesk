@@ -43,7 +43,7 @@ git clone https://github.com/younghuni0117-cloud/mydesk.git ~/mydesk-microduck
 cd ~/mydesk-microduck
 git checkout 11509c5974d5457f4a6ec18be8fa014a5ff5e7fa
 # 다운로드한 mydesk-microduck-android-overlay.zip의 실제 경로를 사용합니다.
-unzip /실제/다운로드/경로/mydesk-microduck-android-phase3-overlay.zip
+unzip /실제/다운로드/경로/mydesk-microduck-android-phase5-overlay.zip
 ```
 
 Termux에서 Android 다운로드 파일을 읽으려면 Termux의 저장소 접근 설정이 필요할 수 있습니다.
@@ -55,9 +55,7 @@ checkout이나 학습 데이터에 덮어쓰지 않도록 새 폴더를 사용�
 ```sh
 cd ~/mydesk-microduck
 bash tools/microduck_cpu/android-setup.sh
-bash tools/microduck_cpu/android-check.sh
-# 평가·실제 mesh pose·CPU ONNX까지 추가 점검 (서비스를 시작하기 전에 실행)
-bash tools/microduck_cpu/android-check-evaluation.sh
+bash tools/microduck_cpu/android-verify.sh
 ```
 
 설치는 프로젝트 전용 uv/venv, Python 3.12, 공식 RL/BAM 커밋과 ARM64 CPU lock을 사용합니다.
@@ -70,8 +68,8 @@ bash tools/microduck_cpu/android-check-evaluation.sh
 매 점검의 결과는 `.microduck/device-check/<시각>-<PID>/`, 기기 점검의 최종 판정은
 `.microduck/android-check.json`에 저장합니다. 새 점검이 시작되면 이전 통과 표시를 해제합니다.
 
-점검은 서비스를 시작하기 전에 실행하세요. 같은 데이터 폴더의 서비스 lock을 사용하므로
-이미 실행 중인 서비스가 있으면 마지막 adapter 점검이 거부됩니다. 설치가 통과해도
+점검은 서비스를 시작하기 전에 실행하세요. 자동 점검은 처음부터 같은 데이터 폴더의 서비스
+lock을 확보하며, 서버나 기존 학습/평가가 실행 중이면 물리 점검 전에 거부됩니다. 설치가 통과해도
 실제 기기 점검이 실패하면 아직 Android 학습 경로가 검증된 것이 아닙니다.
 
 ## 4. 서비스와 모바일 화면 열기
@@ -204,3 +202,54 @@ bash tools/microduck_cpu/android-report.sh
 공식 Workshop 직접 연동은 현재 고정 버전의 61/14 정책 계약, NVIDIA 실행 검사 및
 의존성 차이 때문에 미완료입니다. 이번 패키지는 기존 65/15 공식 모델과 MyDesk CPU
 제어·평가를 유지합니다. [4단계 보고서](phase-4.md)에 재현 가능한 소스 검사와 근거가 있습니다.
+
+
+## 5단계: 설치 상태를 모를 때와 자동 점검
+
+개발 환경의 Linux 검증은 휴대폰에 설치됐다는 뜻이 아닙니다. 제공 ZIP을 적용한 **휴대폰의
+Debian 내부 프로젝트 폴더**에서 다음 한 명령으로 설치 여부 안내와 CPU 자동 점검을 시작합니다.
+
+```bash
+bash tools/microduck_cpu/android-verify.sh
+```
+
+전용 Python이 없으면 `android-setup.sh`를 먼저 실행하라는 안내를 표시하고 종료합니다.
+일반 Termux에서 실행하면 Debian으로 들어가는 명령과 문서 경로를 안내합니다. Termux와
+Debian 자체가 아직 없으면 이 문서의 1번부터 준비해야 합니다. 이 스크립트가 휴대폰 앱이나
+Debian을 원격으로 설치하지는 않습니다.
+
+설치가 있으면 다음 실제 검사를 자동으로 이어서 실행합니다.
+
+1. 공식 CPU reset/step/PPO 가중치 갱신과 PT 저장·복원
+2. 별도 프로세스 복원·실제 정책 재생·CPU ONNX 출력 비교
+3. MyDesk 평지 adapter의 실제 PPO update 및 초기/갱신 checkpoint 저장
+4. 초기/갱신 checkpoint를 고정 Seed로 독립 평가하고 ONNX 출력 비교
+
+각 과정이 통과해야 다음으로 진행하며, 이번 자동 점검은 보행 성공률을 합격 기준으로
+사용하지 않습니다. 초기/갱신 정책이 넘어져도 물리·저장·추론 흐름의 smoke test와
+보행 습득 여부는 구분합니다. 평가 결과는 작업/평가 탭에서 확인할 수 있습니다.
+
+기본값은 **과정별 1,200초**, **2,048 MiB RSS**입니다. 공식 probe/replay는 자식 프로세스를
+포함한 RSS를 0.1초마다 측정하고 한도 초과 시 해당 process group을 강제 종료합니다.
+adapter/평가는 기존 worker 감시를 사용하므로 RSS는 worker 기준이며 정상 중단 유예가
+최대 60초 추가됩니다. 모두 커널 메모리 상한이 아닌 감시 기반이며 순간 초과나 Android
+OS의 강제 종료를 막을 수 없습니다. 초기 JIT가 느리면 다음처럼 한도를 지정할 수 있습니다.
+
+```bash
+bash tools/microduck_cpu/android-verify.sh --max-seconds 1800 --memory-mb 2048
+```
+
+시간을 늘린다고 필요한 RAM이 줄어들지는 않습니다. 메모리 부족이면 다른 앱을 정리하고
+기기 실제 가용량을 확인하세요. 점검 중 Ctrl-C/SIGTERM은 현재 점검의 프로세스를 정리하고
+중단 상태를 기록합니다. Termux 자체 강제 종료나 전원 차단에서는 마지막 `running` 기록이
+남을 수 있으며 이는 **과거 기록 상태**이고 현재 계산 중임을 보장하지 않습니다.
+
+결과는 `.microduck/device-check/<ID>/suite.json` 및 단계별 로그, 최신 요약은
+`.microduck/device-suite.json`, 공유 가능한 허용 목록 보고서는 `.microduck/android-report.json`입니다.
+실패 단계와 한도 초과 사유·측정 RSS/CPU/처리량을 보고서에 남기며, raw 로그·경로·연결
+코드·checkpoint는 내보내지 않습니다. 새 점검이 시작되면 이전 통과를 무효화하고, 평가만
+실패했다면 CPU 학습 통과와 평가 실패를 각각 보존합니다.
+
+자동 점검 후 서버를 시작하고 설정 탭에서 보고서를 내려받을 수 있습니다. 새 인터넷
+다운로드 단계는 추가하지 않았습니다. 공식 Workshop, Android 화면 꺼짐/절전 내구성,
+휴대폰 WebGL 및 의미 있는 보행 습득은 이 자동 점검으로 완료 처리하지 않습니다.

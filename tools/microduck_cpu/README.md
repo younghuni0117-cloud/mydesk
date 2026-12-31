@@ -63,4 +63,10 @@ PT 파일은 Python 객체를 포함하므로 이 도구가 생성한 신뢰 가
 이 폴더의 probe/benchmark/replay는 사전 검증 CLI입니다. 새 로컬 API·작업 관리·모바일
 화면은 `microduck_service`와 [Android 실행 문서](../../docs/microduck/android.md)를 참고하세요.
 [고정 Seed 평가·3D Viewer·검증된 CPU export](../../docs/microduck/phase-3.md)는 별도 서비스에서 제공합니다.
+
+설치 후 Android의 실제 CPU 전체 점검은 `bash tools/microduck_cpu/android-verify.sh`를
+권장합니다. 서비스 lock·시간·RSS 감시와 실패/중단 기록을 포함해 위 probe/replay와
+adapter 학습·독립 평가를 순차 실행합니다. [자동 점검 보고서](../../docs/microduck/phase-5.md)를
+참고하세요. 위 개별 사전 검증 CLI를 직접 실행하면 통합 점검의 전체 lock/자원 감시가
+자동 적용되지는 않습니다.
 ONNX 생성은 실물 로봇 배포 검증을 의미하지 않습니다. 생성물은 로컬에 보관하고 Git에서는 가상환경·커널 캐시·PT/ONNX를 제외합니다.

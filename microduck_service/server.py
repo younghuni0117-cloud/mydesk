@@ -35,7 +35,11 @@ class Manager:
         (self.root / "runs").mkdir(exist_ok=True)
         (self.root / "evaluations").mkdir(exist_ok=True)
         self.lock_file = (self.root / "service.lock").open("a")
-        fcntl.flock(self.lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(self.lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BaseException:
+            self.lock_file.close()
+            raise
         token_file = self.root / "access-code"
         if not token_file.exists():
             fd = os.open(token_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
