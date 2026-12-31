@@ -1,0 +1,13 @@
+✔ default hierarchy and old blog links resolve to the same articles (14.56262ms)
+✔ reject cyclic menus, missing parents, link parents and executable URLs (3.595568ms)
+✔ reorder only sibling order and deleting a folder preserves its descendants (0.646786ms)
+✔ adds the adventure under Games and migrates an already cached top-level link (0.761928ms)
+✔ adds Microduck to cached menus without changing existing entries or duplicating it (1.55376ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.784085

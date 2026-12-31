@@ -43,7 +43,7 @@ git clone https://github.com/younghuni0117-cloud/mydesk.git ~/mydesk-microduck
 cd ~/mydesk-microduck
 git checkout 11509c5974d5457f4a6ec18be8fa014a5ff5e7fa
 # 다운로드한 mydesk-microduck-android-overlay.zip의 실제 경로를 사용합니다.
-unzip /실제/다운로드/경로/mydesk-microduck-android-overlay.zip
+unzip /실제/다운로드/경로/mydesk-microduck-android-phase3-overlay.zip
 ```
 
 Termux에서 Android 다운로드 파일을 읽으려면 Termux의 저장소 접근 설정이 필요할 수 있습니다.
@@ -56,6 +56,8 @@ checkout이나 학습 데이터에 덮어쓰지 않도록 새 폴더를 사용�
 cd ~/mydesk-microduck
 bash tools/microduck_cpu/android-setup.sh
 bash tools/microduck_cpu/android-check.sh
+# 평가·실제 mesh pose·CPU ONNX까지 추가 점검 (서비스를 시작하기 전에 실행)
+bash tools/microduck_cpu/android-check-evaluation.sh
 ```
 
 설치는 프로젝트 전용 uv/venv, Python 3.12, 공식 RL/BAM 커밋과 ARM64 CPU lock을 사용합니다.
@@ -131,8 +133,46 @@ normalizer만 유지하고 optimizer·카운터는 새로 시작합니다. 물�
 종료된 PID를 학습 중으로 꾸미지 않습니다. PT는 모델 탭에서 백업할 수 있습니다.
 Termux 앱 삭제 시 앱 내부 저장 데이터도 삭제될 수 있으므로 필요한 파일은 따로 보관하세요.
 
-## 이번 단계의 범위
+## 평가·3D 재생·ONNX
 
-학습/중단/재개/실제 로그/모바일 제어를 제공했습니다. 공식 Workshop 직접 연동, 독립 평가
-배터리, 3D Viewer, adapter checkpoint의 검증된 ONNX 내보내기는 아직 제공하지 않습니다.
-이번 PPO 테스트는 평지 보행을 학습했다는 성능 판정이 아닙니다.
+모델 탭에서 checkpoint의 `독립 평가` 또는 `작업 시작·중간·마지막 비교 평가`를 누릅니다.
+평가·재생 탭에서 다음 평가의 horizon(1~10초, 기본 5초)과 실행 한도(기본 600초)를 조정할 수
+있습니다. Seed는 101/202/303으로 고정하며 checkpoint/Seed마다 새 공식 환경을 만듭니다.
+정책·normalizer는 고정하고 자동 reset을 꺼서 낙상 종료 frame을 유지합니다.
+
+평가 기록을 선택하고 checkpoint/Seed를 고른 다음 `선택 기록 3D 불러오기`를 누르세요.
+실제 공식 mesh와 저장된 MuJoCo body pose를 읽습니다. 드래그는 카메라 회전, 두 손가락은
+확대이며 재생·정지·처음·frame 선택을 제공합니다. 화면은 학습 중 실시간 장면이 아니라
+표시된 checkpoint의 독립 평가 기록입니다. 멈춤/숨김 상태에서는 불필요한 재렌더링을 줄입니다.
+
+원본 visual mesh 515,228 triangle의 geometry binary는 약 8.84 MiB입니다. 최초 불러오기는
+기기 성능에 따라 시간이 걸릴 수 있습니다. 모델을 임의로 간소화하지 않았습니다. browser의
+WebGL 표시는 학습/물리 연산과 별도이며, Android에서의 렌더 성능은 아직 측정하지 않았습니다.
+WebGL이 불가능하면 가상 로봇으로 대체하지 않고 오류를 표시합니다.
+
+`ONNX 검증·내보내기`는 CPU 공식 exporter를 사용한 뒤 같은 실제 관측에 대한 PyTorch/ONNX
+출력을 비교합니다. 모든 Seed 검증이 끝난 파일만 다운로드 링크를 제공합니다. 관측 순서·
+normalizer·joint mapping·action scaling metadata를 포함하지만 실물 로봇 배포는 미검증입니다.
+ONNX는 여전히 PPO 재개 파일로 사용하지 않습니다.
+
+평가 파일은 `.microduck/evaluations/<evaluation_id>/`에 저장합니다. `result.json`, model manifest와
+geometry binary, 각 checkpoint/Seed의 trace JSON·pose binary, 검증된 ONNX를 보존합니다.
+학습과 평가는 한 번에 하나만 실행하며 완료된 재생 기록을 보는 것은 새 학습 작업이 아닙니다.
+평가 중단 시 완료된 episode만 유지하고 전체 완료로 표시하지 않습니다.
+
+`android-check-evaluation.sh`는 이전 기기 점검에서 생성한 실제 checkpoint를 평가하며 결과를
+`.microduck/android-evaluation-check.json`에 저장합니다. 이는 CPU 평가/pose/export 점검입니다.
+실제 휴대폰 Chrome에서 모델을 불러와 WebGL과 카메라·재생을 직접 확인해야 합니다.
+
+## 기존 2단계 설치에서 갱신
+
+작업을 저장 후 중단하고 로컬 서버를 종료한 뒤 같은 프로젝트 폴더에 최신 overlay ZIP의
+소스 파일을 적용하세요. `.microduck/` 데이터·연결 코드·체크포인트는 ZIP에 없으므로 덮어쓰지
+않습니다. 이번 단계는 기존 training adapter 파일/계약을 변경하지 않아 이전 호환 checkpoint를
+평가·재개할 수 있습니다. 의존성 lock은 2단계와 같으며 새 패키지를 추가하지 않았습니다.
+
+## 현재 범위
+
+학습/중단/재개/실제 로그/모바일 제어와 고정 Seed 평가·공식 모델 3D 재생·CPU ONNX 검증을
+제공합니다. 공식 Workshop 직접 연동은 버전 계약 문제로 남아 있습니다. 실제 Android
+실행·지속 실행·렌더 성능 및 의미 있는 평지 보행 습득은 아직 검증 완료 상태가 아닙니다.

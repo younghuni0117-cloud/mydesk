@@ -4,6 +4,7 @@ import fcntl
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
+import importlib.metadata
 import json
 import mimetypes
 import os
@@ -23,6 +24,7 @@ import uuid
 import psutil
 
 from .common import ACTIVE, ADAPTER_VERSION, DEFAULTS, PROJECT, SOURCE_COMMIT, adapter_digest, checkpoint_path, fingerprint, read_json, reward_defaults, run_path, validate_config, write_json
+from .evaluation_store import evaluation_file, evaluation_path, validate_evaluation
 
 
 class Manager:
@@ -30,6 +32,7 @@ class Manager:
         self.root = Path(root).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
         (self.root / "runs").mkdir(exist_ok=True)
+        (self.root / "evaluations").mkdir(exist_ok=True)
         self.lock_file = (self.root / "service.lock").open("a")
         fcntl.flock(self.lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         token_file = self.root / "access-code"
@@ -62,11 +65,15 @@ class Manager:
             if abs(proc.create_time()-meta["create_time"]) > 0.01 or proc.status() == psutil.STATUS_ZOMBIE:
                 return None
             command = proc.cmdline()
-            if "microduck_service.worker" not in command or str(run) not in command:
+            if not any(module in command for module in ("microduck_service.worker", "microduck_service.evaluator")) or str(run) not in command:
                 return None
             return proc
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             return None
+
+    def _folders(self):
+        return [p for name in ("runs", "evaluations") for p in (self.root/name).iterdir()
+                if p.is_dir() and re.fullmatch(r"[0-9a-f]{32}", p.name)]
 
     def _status(self, run):
         state = read_json(run / "status.json", {"state": "failed", "error": "상태 파일이 없습니다."})
@@ -76,6 +83,8 @@ class Manager:
         if state.get("state") in ACTIVE and proc is None:
             request = read_json(run / "stop.request", {})
             state.update(state="failed", error="학습 프로세스가 종료되었습니다. 마지막 체크포인트에서 재개할 수 있습니다.", reason=request.get("reason"))
+            if run.parent.name == "evaluations":
+                state["error"] = "평가 프로세스가 종료되었습니다. 완료된 평가 기록과 로그를 확인하세요."
             write_json(run / "status.json", state)
         if proc and (run / "stop.request").exists():
             state["state"] = "stopping"
@@ -125,8 +134,8 @@ class Manager:
     def create(self, data):
         with self.lock:
             cfg = validate_config(data)
-            if any(self._process(p) for p in (self.root / "runs").iterdir() if p.is_dir()):
-                raise ValueError("이미 실행 중인 작업이 있습니다. 정상 종료 후 시작하세요.")
+            if any(self._process(p) for p in self._folders()):
+                raise ValueError("실행 중인 학습 또는 평가가 있습니다. 정상 종료 후 시작하세요.")
             if sum(1 for p in (self.root / "runs").iterdir() if p.is_dir()) >= 500:
                 raise ValueError("작업 기록 한도(500개)에 도달했습니다. 로컬 기록을 보관·정리하세요.")
             if shutil.disk_usage(self.root).free < 512 * 2**20:
@@ -155,8 +164,14 @@ class Manager:
             return self.detail(run_id)
 
     def stop(self, run_id, force=False, reason="사용자 정상 중단 요청"):
+        return self._stop(run_path(self.root, run_id), force, reason)
+
+    def stop_evaluation(self, evaluation_id, force=False, reason="사용자 평가 중단 요청"):
+        return self._stop(evaluation_path(self.root, evaluation_id), force, reason)
+
+    def _stop(self, run, force, reason):
         with self.lock:
-            run = run_path(self.root, run_id)
+            run_id = run.name
             proc = self._process(run)
             if proc is not None:
                 if force:
@@ -174,15 +189,67 @@ class Manager:
                     if self._process(run) is None:
                         state = read_json(run / "status.json", {})
                         state.update(state="killed", reason=reason, error="강제 중단되었습니다. 마지막 저장 checkpoint만 복원 가능합니다.")
+                        if run.parent.name == "evaluations":
+                            state["error"] = "평가가 강제 중단되었습니다. 완료된 평가 파일은 보존됩니다."
                         write_json(run / "status.json", state)
                 elif not (run / "stop.request").exists():
                     write_json(run / "stop.request", {"requested_at": time.time(), "reason": reason})
-            return self.detail(run_id)
+            return self.evaluation_detail(run_id) if run.parent.name == "evaluations" else self.detail(run_id)
+
+    def evaluate(self, data):
+        with self.lock:
+            cfg = validate_evaluation(self.root, data)
+            versions = {}
+            for name in cfg["checkpoints"]:
+                path = checkpoint_path(self.root, {"run_id": cfg["run_id"], "file": name})
+                meta = read_json(path.with_suffix(".json"))
+                for package, expected in {**meta.get("runtime_versions", {}), "torch": meta.get("torch")}.items():
+                    try:
+                        actual = importlib.metadata.version(package)
+                    except importlib.metadata.PackageNotFoundError as exc:
+                        raise ValueError(f"평가 패키지가 없습니다: {package}") from exc
+                    if actual != expected:
+                        raise ValueError(f"Checkpoint와 runtime 버전이 다릅니다: {package}")
+                    versions[package] = actual
+            cfg["runtime_versions"] = versions
+            if any(self._process(p) for p in self._folders()):
+                raise ValueError("학습과 평가는 한 번에 하나만 실행합니다.")
+            if len(list((self.root/"evaluations").iterdir())) >= 100:
+                raise ValueError("평가 기록 한도(100개)에 도달했습니다.")
+            if shutil.disk_usage(self.root).free < 512*2**20:
+                raise ValueError("평가 저장 공간이 부족합니다. 512 MiB 이상 여유가 필요합니다.")
+            folder = evaluation_path(self.root, uuid.uuid4().hex)
+            folder.mkdir()
+            write_json(folder/"config.json", cfg)
+            write_json(folder/"status.json", dict(state="starting", stage="launch", started_at=time.time()))
+            with (folder/"process.log").open("w") as output:
+                child = subprocess.Popen([sys.executable, "-m", "microduck_service.evaluator", str(folder)], cwd=PROJECT,
+                    stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT, start_new_session=True,
+                    env={**os.environ, "PYTHONUNBUFFERED": "1"})
+            self.children[folder.name] = child
+            proc = psutil.Process(child.pid)
+            write_json(folder/"process.json", dict(pid=child.pid, create_time=proc.create_time()))
+            return self.evaluation_detail(folder.name)
+
+    def list_evaluations(self):
+        with self.lock:
+            folders = sorted((p for p in (self.root/"evaluations").iterdir() if re.fullmatch(r"[0-9a-f]{32}", p.name)),
+                             key=lambda p: p.stat().st_mtime, reverse=True)
+            return [dict(id=p.name, request=read_json(p/"config.json"), status=self._status(p)) for p in folders]
+
+    def evaluation_detail(self, evaluation_id):
+        with self.lock:
+            folder = evaluation_path(self.root, evaluation_id)
+            request = read_json(folder/"config.json")
+            if not request:
+                raise ValueError("평가 작업이 없습니다.")
+            return dict(id=folder.name, request=request, status=self._status(folder),
+                        result=read_json(folder/"result.json"), log=self._tail(folder/"process.log", 32000))
 
     def _monitor(self):
         while not self.closed.wait(1):
             with self.lock:
-                for run in (self.root / "runs").iterdir():
+                for run in self._folders():
                     if not run.is_dir():
                         continue
                     child = self.children.get(run.name)
@@ -202,10 +269,10 @@ class Manager:
                         elif shutil.disk_usage(self.root).free < 128*2**20:
                             reason = "저장 공간 부족"
                         if reason:
-                            self.stop(run.name, force=reason == "메모리 한도 초과", reason=reason)
+                            self._stop(run, force=reason == "메모리 한도 초과", reason=reason)
                         request = read_json(run / "stop.request")
                         if request and time.time()-request["requested_at"] > 60:
-                            self.stop(run.name, force=True, reason="정상 중단 대기 60초 초과: " + request["reason"])
+                            self._stop(run, force=True, reason="정상 중단 대기 60초 초과: " + request["reason"])
                     except (psutil.NoSuchProcess, ProcessLookupError):
                         pass
 
@@ -277,7 +344,24 @@ class Handler(BaseHTTPRequestHandler):
                     workshop="미연동: 공식 Workshop 61/14와 현재 RL 65/15 계약이 다릅니다."))
             if path == "/api/runs":
                 return self._send(self.manager.list_runs())
+            if path == "/api/evaluations":
+                return self._send(self.manager.list_evaluations())
             parts = path.strip("/").split("/")
+            if len(parts) == 3 and parts[:2] == ["api", "evaluations"]:
+                return self._send(self.manager.evaluation_detail(parts[2]))
+            if len(parts) == 5 and parts[:2] == ["api", "evaluations"] and parts[3] == "files":
+                file = evaluation_file(self.manager.root, parts[2], parts[4])
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json" if file.suffix == ".json" else "application/octet-stream")
+                self.send_header("Content-Length", str(file.stat().st_size))
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                if file.suffix == ".onnx":
+                    self.send_header("Content-Disposition", f'attachment; filename="{file.name}"')
+                self.end_headers()
+                with file.open("rb") as stream:
+                    shutil.copyfileobj(stream, self.wfile)
+                return
             if len(parts) == 3 and parts[:2] == ["api", "runs"]:
                 return self._send(self.manager.detail(parts[2]))
             if len(parts) == 5 and parts[:2] == ["api", "runs"] and parts[3] == "checkpoints":
@@ -318,7 +402,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send({"error": "유효하지 않은 요청 토큰"}, 403)
             if path == "/api/runs":
                 return self._send(self.manager.create(body), 201)
+            if path == "/api/evaluations":
+                return self._send(self.manager.evaluate(body), 201)
             parts = path.strip("/").split("/")
+            if len(parts) == 4 and parts[:2] == ["api", "evaluations"] and parts[3] in ("stop", "force"):
+                return self._send(self.manager.stop_evaluation(parts[2], force=parts[3] == "force"))
             if len(parts) == 4 and parts[:2] == ["api", "runs"] and parts[3] in ("stop", "force"):
                 return self._send(self.manager.stop(parts[2], force=parts[3] == "force", reason="사용자 강제 중단" if parts[3] == "force" else "사용자 정상 중단 요청"))
             return self._send({"error": "API를 찾을 수 없습니다."}, 404)

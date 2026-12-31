@@ -12,5 +12,11 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
 원문의 `LICENSE-MODELS.md`가 적용 범위를 정합니다. 모델/mesh를 이 overlay에
 포함하거나 수정·재배포하지 않습니다. 최초 설치 과정에서 원저장소를 직접 clone합니다.
 
+3D Viewer는 실행 시 공식 MuJoCo 모델에서 전체 visual mesh 좌표/indices를 추출해 로컬에만
+저장합니다. 이 파생 geometry에는 CC BY-NC-SA 4.0, 저작자·원본 URL·커밋·변환 내용을
+manifest에 명시하고 UI에도 표시합니다. MuJoCo 컴파일 좌표를 직렬화하고 Three.js에서
+표시용 normal을 계산하며 mesh를 decimation하지 않습니다. 생성된 geometry/pose/ONNX는
+overlay ZIP이나 Git에 포함하지 않습니다.
+
 MuJoCo/mjlab/Warp/rsl_rl/BAM 등 설치 패키지의 라이선스는 각 원배포에 유지됩니다.
 Arena/Workshop 코드는 이 변경에 복사하지 않았습니다.

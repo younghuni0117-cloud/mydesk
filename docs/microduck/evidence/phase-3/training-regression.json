@@ -1,0 +1,45 @@
+{
+  "all_passed": true,
+  "checkpoint_checks": {
+    "resume_actor_normalizer_optimizer_exact": true,
+    "warm_start_optimizer_empty": true
+  },
+  "cases": {
+    "new": {
+      "state": "completed",
+      "process_alive": false,
+      "environment_steps": 16,
+      "reason": null
+    },
+    "resume": {
+      "state": "completed",
+      "process_alive": false,
+      "environment_steps": 32,
+      "reason": null
+    },
+    "warm_start": {
+      "state": "completed",
+      "process_alive": false,
+      "environment_steps": 8,
+      "reason": null
+    },
+    "graceful_stop": {
+      "state": "stopped",
+      "process_alive": false,
+      "environment_steps": 16,
+      "reason": "사용자 정상 중단 요청"
+    },
+    "force_stop": {
+      "state": "killed",
+      "process_alive": false,
+      "environment_steps": null,
+      "reason": "사용자 강제 중단"
+    },
+    "memory_limit": {
+      "state": "failed",
+      "process_alive": false,
+      "environment_steps": 0,
+      "reason": "메모리 한도 초과"
+    }
+  }
+}

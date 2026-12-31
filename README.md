@@ -5,8 +5,9 @@
 **홈페이지:** https://younghuni0117-cloud.github.io/mydesk/
 
 Microduck CPU 개발: [1단계 검증](docs/microduck/phase-1.md) · [2단계 보고](docs/microduck/phase-2.md) ·
+[3단계 평가·3D 재생](docs/microduck/phase-3.md) ·
 [Android 기기 자체에서 실행하기](docs/microduck/android.md).
-모바일 제어 화면과 로컬 CPU 학습 서비스를 추가했습니다. Linux 실제 PPO·저장·재개는
+모바일 제어·로컬 CPU 학습·고정 Seed 평가·실제 mesh 3D 재생·검증된 ONNX 내보내기를 추가했습니다. Linux 실제 실행은
 검증했으며, 실제 Android 기기의 실행은 기기 점검 전까지 미검증입니다.
 
 ## 페이지와 파일

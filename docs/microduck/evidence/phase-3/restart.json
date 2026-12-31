@@ -1,0 +1,7 @@
+{
+  "active_evaluation_survived_service_restart": true,
+  "same_worker_pid": true,
+  "stopped": true,
+  "no_worker_remaining": true,
+  "android_tested": false
+}

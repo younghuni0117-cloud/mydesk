@@ -1,0 +1,15 @@
+{
+  "realEvaluation": "b128ffc33f0b4f48a3263ebcdc48efda",
+  "modelTriangles": 515228,
+  "terminalPoseMatched": true,
+  "playPauseReset": true,
+  "cameraDrag": true,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "pageErrors": [],
+  "androidHardwareTested": false
+}
