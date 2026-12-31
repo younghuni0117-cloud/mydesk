@@ -1,0 +1,14 @@
+usage: workshop [-h] [--arena ARENA] [--port PORT] [--no-browser] [challenge]
+
+`workshop` — train, test and publish policies for the challenges of a
+microduck-challenges checkout.
+
+positional arguments:
+  challenge      an open challenge's event, e.g. sprint-2m, to open straight
+                 on its page
+
+options:
+  -h, --help     show this help message and exit
+  --arena ARENA  the Arena to enter the published policy on
+  --port PORT
+  --no-browser   print the address instead of opening it

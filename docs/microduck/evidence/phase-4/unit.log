@@ -1,0 +1,19 @@
+test_export_allowlist_and_version_binding (test_microduck_device_report.ReportTests.test_export_allowlist_and_version_binding) ... ok
+test_missing_corrupt_and_symlink_records_never_pass (test_microduck_device_report.ReportTests.test_missing_corrupt_and_symlink_records_never_pass) ... ok
+test_evaluation_folder_symlink_cannot_escape (test_microduck_evaluation.EvaluationBoundaryTests.test_evaluation_folder_symlink_cannot_escape) ... ok
+test_fixed_conditions_and_limits (test_microduck_evaluation.EvaluationBoundaryTests.test_fixed_conditions_and_limits) ... ok
+test_private_and_unverified_files_are_blocked (test_microduck_evaluation.EvaluationBoundaryTests.test_private_and_unverified_files_are_blocked) ... ok
+test_profile_separates_different_conditions (test_microduck_evaluation.EvaluationBoundaryTests.test_profile_separates_different_conditions) ... ok
+test_device_report_requires_authentication_and_excludes_access_code (test_microduck_service.APITests.test_device_report_requires_authentication_and_excludes_access_code) ... ok
+test_invalid_job_never_creates_a_process_or_run (test_microduck_service.APITests.test_invalid_job_never_creates_a_process_or_run) ... ok
+test_private_files_are_not_static_assets (test_microduck_service.APITests.test_private_files_are_not_static_assets) ... ok
+test_unauthenticated_and_cross_origin_requests_are_rejected (test_microduck_service.APITests.test_unauthenticated_and_cross_origin_requests_are_rejected) ... ok
+test_corrupt_access_code_cannot_enable_an_empty_password (test_microduck_service.ConfigTests.test_corrupt_access_code_cannot_enable_an_empty_password) ... ok
+test_parameters_and_batches_are_validated (test_microduck_service.ConfigTests.test_parameters_and_batches_are_validated) ... ok
+test_paths_cannot_escape_job_storage (test_microduck_service.ConfigTests.test_paths_cannot_escape_job_storage) ... ok
+test_resume_contract_ignores_only_operational_settings (test_microduck_service.ConfigTests.test_resume_contract_ignores_only_operational_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.733s
+
+OK

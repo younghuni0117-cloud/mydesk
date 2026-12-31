@@ -176,3 +176,31 @@ geometry binary, 각 checkpoint/Seed의 trace JSON·pose binary, 검증된 ONNX�
 학습/중단/재개/실제 로그/모바일 제어와 고정 Seed 평가·공식 모델 3D 재생·CPU ONNX 검증을
 제공합니다. 공식 Workshop 직접 연동은 버전 계약 문제로 남아 있습니다. 실제 Android
 실행·지속 실행·렌더 성능 및 의미 있는 평지 보행 습득은 아직 검증 완료 상태가 아닙니다.
+
+## 4단계 갱신과 기기 점검 결과 저장
+
+서버와 학습/평가 작업을 종료하고 최신 소스를 같은 프로젝트 폴더에 적용하세요.
+`.microduck/`는 유지합니다. 패키지 lock과 기존 checkpoint 계약은 변경하지 않았습니다.
+기기 점검의 버전 일치 검사를 추가했으므로 이전 형식의 점검 기록은 다시 생성해야 합니다.
+
+Debian(proot) 내부의 MyDesk 프로젝트에서 다음 순서로 실행합니다. 이미 설치한 기기는
+`android-setup.sh`를 다시 실행할 필요가 없습니다. 점검 중 별도 서버를 실행하지 마세요.
+
+```bash
+bash tools/microduck_cpu/android-check.sh
+bash tools/microduck_cpu/android-check-evaluation.sh
+bash tools/microduck_cpu/android-report.sh
+```
+
+각 점검이 성공한 다음 명령으로 진행하세요. 마지막 명령은 학습을 실행하지 않고
+`.microduck/android-report.json`을 생성합니다. 실패한 경우에도 보고서를 생성할 수 있으며
+누락된 점검은 `no_record`, 현재 코드/기기/패키지와 불일치하는 기록은 현재 통과로 처리하지
+않습니다. 중간 오류의 자세한 원인은 해당 작업의 로컬 로그를 확인해야 합니다.
+
+서버 시작 후 설정 탭의 **기기 점검 JSON 저장**으로도 휴대폰 브라우저에서 다운로드할 수
+있습니다. 보고서에는 연결 코드·원본 로그·경로·모델을 포함하지 않으며 자동 전송하지 않습니다.
+이 보고서는 CPU 점검 기록이며 WebGL·절전 내구성·보행 성공을 증명하지 않습니다.
+
+공식 Workshop 직접 연동은 현재 고정 버전의 61/14 정책 계약, NVIDIA 실행 검사 및
+의존성 차이 때문에 미완료입니다. 이번 패키지는 기존 65/15 공식 모델과 MyDesk CPU
+제어·평가를 유지합니다. [4단계 보고서](phase-4.md)에 재현 가능한 소스 검사와 근거가 있습니다.

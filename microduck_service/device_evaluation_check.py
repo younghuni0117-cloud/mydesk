@@ -2,7 +2,8 @@
 import platform
 import time
 
-from .common import PROJECT, SOURCE_COMMIT, read_json, write_json
+from .common import PROJECT, SOURCE_COMMIT, adapter_digest, read_json, write_json
+from .device_report import runtime_versions
 from .server import Manager
 
 
@@ -25,6 +26,7 @@ def main():
         passed=result["status"]["state"]=="completed" and result["result"]["complete"] and all(p.get("export",{}).get("verified") for p in result["result"]["policies"])
         write_json(root/"android-evaluation-check.json", dict(status="passed" if passed else "failed",evaluation_id=evaluation["id"],
                    machine=platform.machine(),kernel=platform.release(),source_commit=SOURCE_COMMIT,
+                   adapter_digest=adapter_digest(),runtime_versions=runtime_versions(),timestamp=time.time(),
                    profile=result["result"]["profile"],scope="CPU evaluation/pose/export only; browser WebGL and gait performance unverified"))
         if not passed:
             raise RuntimeError(result["status"].get("error") or "Device evaluation failed; inspect process.log")

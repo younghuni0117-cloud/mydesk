@@ -25,6 +25,7 @@ import psutil
 
 from .common import ACTIVE, ADAPTER_VERSION, DEFAULTS, PROJECT, SOURCE_COMMIT, adapter_digest, checkpoint_path, fingerprint, read_json, reward_defaults, run_path, validate_config, write_json
 from .evaluation_store import evaluation_file, evaluation_path, validate_evaluation
+from .device_report import device_report
 
 
 class Manager:
@@ -303,12 +304,14 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             return False
 
-    def _send(self, data, code=200, cookie=None):
+    def _send(self, data, code=200, cookie=None, attachment=None):
         raw = json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        if attachment:
+            self.send_header("Content-Disposition", f'attachment; filename="{attachment}"')
         if cookie:
             self.send_header("Set-Cookie", cookie)
         self.send_header("Content-Length", str(len(raw)))
@@ -329,19 +332,19 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/session":
                 return self._send({"csrf": self.manager.csrf})
+            if path == "/api/device-report":
+                return self._send(device_report(self.manager.root), attachment="microduck-device-report.json")
             if path == "/api/environment":
-                check = read_json(self.manager.root / "android-check.json", {})
-                verified = (os.environ.get("MYDESK_ANDROID") == "1" and check.get("status") == "passed"
-                            and check.get("machine") == platform.machine() == "aarch64"
-                            and check.get("kernel") == platform.release() and check.get("source_commit") == SOURCE_COMMIT
-                            and check.get("adapter_digest") == adapter_digest())
+                report = device_report(self.manager.root)
+                verified = (os.environ.get("MYDESK_ANDROID") == "1" and platform.machine() == "aarch64"
+                            and report["checks"]["cpu_training"]["passed_for_current_runtime"])
                 return self._send(dict(platform=platform.platform(), machine=platform.machine(),
                     python=platform.python_version(), android_proot=os.environ.get("MYDESK_ANDROID") == "1",
                     android_device_verified=verified, cpu_count=psutil.cpu_count(),
                     available_memory_mb=psutil.virtual_memory().available//2**20,
                     free_disk_mb=shutil.disk_usage(self.manager.root).free//2**20, data_path=str(self.manager.root),
                     engine="A", device="CPU", defaults=DEFAULTS, reward_defaults=reward_defaults(),
-                    workshop="미연동: 공식 Workshop 61/14와 현재 RL 65/15 계약이 다릅니다."))
+                    workshop="미연동: 공식 Workshop은 61관측/14동작과 NVIDIA GPU 실행을 전제합니다. 현재 CPU 모델은 65관측/15동작입니다. 기존 checkpoint를 유지하며 MyDesk 로컬 제어·평가를 사용합니다."))
             if path == "/api/runs":
                 return self._send(self.manager.list_runs())
             if path == "/api/evaluations":

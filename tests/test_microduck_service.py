@@ -93,6 +93,15 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.request("POST", "/api/runs", {"command": "bad"}, headers)[0], 400)
         self.assertEqual(json.loads(self.request("GET", "/api/runs", headers=headers)[1]), [])
 
+    def test_device_report_requires_authentication_and_excludes_access_code(self):
+        self.assertEqual(self.request("GET", "/api/device-report")[0], 401)
+        status, body, headers = self.request("GET", "/api/device-report", headers=self.auth())
+        self.assertEqual(status, 200)
+        self.assertIn("attachment", headers["Content-Disposition"])
+        self.assertNotIn(self.manager.token.encode(), body)
+        self.assertNotIn(str(self.manager.root).encode(), body)
+        self.assertEqual(json.loads(body)["schema"], "mydesk-device-report-v1")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,7 @@ import time
 
 from .common import PROJECT, SOURCE_COMMIT, adapter_digest, read_json, write_json
 from .server import Manager
+from .device_report import runtime_versions
 
 
 def main():
@@ -29,7 +30,7 @@ def main():
         record = dict(status="passed" if passed else "failed", source_commit=SOURCE_COMMIT,
                       adapter_digest=adapter_digest(), validation_directory=str(args.results.resolve()),
                       machine=platform.machine(), kernel=platform.release(), python=platform.python_version(),
-                      run_id=run["id"], timestamp=time.time(), scope="CPU smoke only; not gait or background endurance")
+                      run_id=run["id"], timestamp=time.time(), runtime_versions=runtime_versions(), scope="CPU smoke only; not gait or background endurance")
         write_json(root / "android-check.json", record)
         if not passed:
             raise RuntimeError(result["status"].get("error", "Adapter test failed; inspect the run log"))
