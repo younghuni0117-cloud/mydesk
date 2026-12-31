@@ -3,8 +3,9 @@
 MyDesk 기존 페이지를 변경하지 않는 1단계 검증 도구입니다. 플랫폼 전체 구현이나
 보행 정책 완성을 의미하지 않습니다. 실측 보고서는 [단계 보고서](../../docs/microduck/phase-1.md)를 참고하세요.
 
-현재 설치 프로파일은 **Linux x86_64 / Python 3.12 / uv** 전용입니다. Windows와
-사용자 PC는 아직 검증하지 않았습니다. 전역 Python이나 기존 브라우저 저장 데이터를 수정하지 않습니다.
+설치 프로파일은 **Linux x86_64/aarch64 / Python 3.12 / uv**를 포함합니다. 실제 실행은
+x86_64에서 검증했고 aarch64는 의존성 해결을 확인했습니다. Android/Termux Debian 실행은
+[기기 점검 절차](../../docs/microduck/android.md)가 필요합니다. 전역 Python이나 기존 브라우저 저장 데이터를 수정하지 않습니다.
 
 ## 초기 준비
 
@@ -59,7 +60,7 @@ Seed 101로 24 제어 step을 headless 재생합니다. 공식 exporter의 ONNX�
 매 step 비교합니다. `replay.json`은 실제 위치/관절 상태 기록이며 렌더 영상은 아닙니다.
 PT 파일은 Python 객체를 포함하므로 이 도구가 생성한 신뢰 가능한 체크포인트만 사용하세요.
 
-현재 도구에는 웹 API, 백그라운드 운영 서비스, 장기 작업 Stop/강제 중단,
-평지 전용 단순화 설정, 고정 평가 배터리, 3D Viewer가 없습니다. 자동 ONNX 생성은
-실물 로봇 배포 검증을 의미하지 않습니다. 생성물은 로컬에 보관하고 Git에서는
-가상환경·커널 캐시·PT/ONNX를 제외합니다.
+이 폴더의 probe/benchmark/replay는 사전 검증 CLI입니다. 새 로컬 API·작업 관리·모바일
+화면은 `microduck_service`와 [Android 실행 문서](../../docs/microduck/android.md)를 참고하세요.
+고정 평가 배터리와 3D Viewer는 아직 없습니다. 자동 ONNX 생성은 실물 로봇 배포 검증을
+의미하지 않습니다. 생성물은 로컬에 보관하고 Git에서는 가상환경·커널 캐시·PT/ONNX를 제외합니다.

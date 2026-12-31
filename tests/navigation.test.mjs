@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {DEFAULT_MENUS,validateMenus,menuPath,descendantIds,folderOptions,legacyMenuId,postMenuId,reorderMenu,removeMenu,safeMenuHref,withAutoAdventureMenu} from '../navigation-data.mjs';
+import {DEFAULT_MENUS,validateMenus,menuPath,descendantIds,folderOptions,legacyMenuId,postMenuId,reorderMenu,removeMenu,safeMenuHref,withAutoAdventureMenu,withMicroduckMenu} from '../navigation-data.mjs';
 test('default hierarchy and old blog links resolve to the same articles',()=>{
  assert.equal(validateMenus(DEFAULT_MENUS),DEFAULT_MENUS);assert.deepEqual(menuPath(DEFAULT_MENUS,'experienced-jobs').map(m=>m.label),['커리어','경력직 공고']);assert.deepEqual(menuPath(DEFAULT_MENUS,'physicsnemo').map(m=>m.label),['학습정보','Simulation','PhysicsNeMo']);
  assert.equal(legacyMenuId(new URLSearchParams('category=structural&topic=PhysicsNeMo'),DEFAULT_MENUS),'physicsnemo');assert.equal(postMenuId({category:'ai'}),'reinforcement-learning');
@@ -36,4 +36,11 @@ test('adds the adventure under Games and migrates an already cached top-level li
  assert.equal(moved[3].parent_id,'games');
  assert.equal(live[3].parent_id,null);
  validateMenus(moved);
+});
+test('adds Microduck to cached menus without changing existing entries or duplicating it',()=>{
+ const original=[{id:'home',parent_id:null,label:'내 홈',kind:'link',href:'index.html'}];
+ const next=withMicroduckMenu(original);
+ assert.deepEqual(next[0],original[0]);assert.equal(original.length,1);
+ assert.equal(next.find(m=>m.id==='microduck-rl').parent_id,'experiments');
+ assert.equal(withMicroduckMenu(next),next);validateMenus(next);
 });

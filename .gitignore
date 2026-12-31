@@ -2,6 +2,7 @@
 .env
 .env.*
 node_modules/
+.microduck/
 .microduck-validation/
 __pycache__/
 docs/microduck/evidence/**/cache/

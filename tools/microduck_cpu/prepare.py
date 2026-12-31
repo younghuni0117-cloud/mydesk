@@ -1,4 +1,4 @@
-"""Prepare an isolated Linux x86_64 CPU validation environment (initial download)."""
+"""Prepare an isolated Linux CPU environment; Android/proot needs a device smoke test."""
 import argparse
 import json
 from pathlib import Path

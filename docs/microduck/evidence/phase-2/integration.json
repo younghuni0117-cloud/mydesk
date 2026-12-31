@@ -1,0 +1,718 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "android_tested": false,
+  "cases": {
+    "new": {
+      "id": "55ad04faaf1143a89fa6486cd547c5a1",
+      "config": {
+        "num_envs": 1,
+        "iterations": 2,
+        "seed": 1,
+        "rollout_steps": 8,
+        "epochs": 1,
+        "mini_batches": 1,
+        "learning_rate": 0.001,
+        "target_speed": 0.1,
+        "checkpoint_interval": 1,
+        "max_seconds": 180,
+        "memory_mb": 2048,
+        "threads": 1,
+        "mode": "new",
+        "checkpoint": null,
+        "reward_overrides": {}
+      },
+      "status": {
+        "state": "completed",
+        "stage": "complete",
+        "started_at": 1798735682.1221325,
+        "checkpoint": "checkpoint-00000002.pt",
+        "completed_iterations": 2,
+        "environment_steps": 16,
+        "error": null,
+        "updated_at": 1798735725.6163776,
+        "elapsed_seconds": 43.494245767593384,
+        "metric": {
+          "iteration": 2,
+          "local_iteration": 2,
+          "environment_steps": 16,
+          "steps_per_second": 7.893468482402948,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.23744738101959229,
+            "surrogate": 0.05594445765018463,
+            "entropy": 21.295072555541992
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.0,
+          "cpu_percent": 99.4,
+          "rss_bytes": 1341382656,
+          "elapsed_seconds": 43.46171951293945,
+          "timestamp": 1798735725.5838525,
+          "actor_weight_max_abs_delta": 0.002001348417252302
+        },
+        "process_alive": false
+      },
+      "metrics": [
+        {
+          "iteration": 1,
+          "local_iteration": 1,
+          "environment_steps": 8,
+          "steps_per_second": 7.619496066997293,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.12302906066179276,
+            "surrogate": -0.00849119946360588,
+            "entropy": 21.284074783325195
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 1.0499382019042969,
+          "cpu_percent": 96.4,
+          "rss_bytes": 1340375040,
+          "elapsed_seconds": 42.37504768371582,
+          "timestamp": 1798735724.497181,
+          "actor_weight_max_abs_delta": 0.0010000020265579224
+        },
+        {
+          "iteration": 2,
+          "local_iteration": 2,
+          "environment_steps": 16,
+          "steps_per_second": 7.893468482402948,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.23744738101959229,
+            "surrogate": 0.05594445765018463,
+            "entropy": 21.295072555541992
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.0,
+          "cpu_percent": 99.4,
+          "rss_bytes": 1341382656,
+          "elapsed_seconds": 43.46171951293945,
+          "timestamp": 1798735725.5838525,
+          "actor_weight_max_abs_delta": 0.002001348417252302
+        }
+      ],
+      "checkpoints": [
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 0,
+          "environment_steps": 0,
+          "file": "checkpoint-00000000.pt",
+          "sha256": "1a646fcf831d5ca74b38354a0d3df82dae377a454d3536f1460f56ac5e0eb155",
+          "bytes": 1635305
+        },
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 1,
+          "environment_steps": 8,
+          "file": "checkpoint-00000001.pt",
+          "sha256": "ab6b45d390d16ae4c9340e666f833bea10f1484e5ba3da3ce523d6cc99733e22",
+          "bytes": 4896013
+        },
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 2,
+          "environment_steps": 16,
+          "file": "checkpoint-00000002.pt",
+          "sha256": "ce51f59f34c0b76b0ee653005093fcbba3b83f8109e12d17facb5232cff7dabe",
+          "bytes": 4896013
+        }
+      ]
+    },
+    "resume": {
+      "id": "8f607ced1ede4ccaba6a2f149528c1da",
+      "config": {
+        "num_envs": 1,
+        "iterations": 2,
+        "seed": 1,
+        "rollout_steps": 8,
+        "epochs": 1,
+        "mini_batches": 1,
+        "learning_rate": 0.001,
+        "target_speed": 0.1,
+        "checkpoint_interval": 1,
+        "max_seconds": 180,
+        "memory_mb": 2048,
+        "threads": 1,
+        "mode": "resume",
+        "checkpoint": {
+          "run_id": "55ad04faaf1143a89fa6486cd547c5a1",
+          "file": "checkpoint-00000002.pt"
+        },
+        "reward_overrides": {}
+      },
+      "status": {
+        "state": "completed",
+        "stage": "complete",
+        "started_at": 1798735730.7627175,
+        "checkpoint": "checkpoint-00000004.pt",
+        "completed_iterations": 4,
+        "environment_steps": 32,
+        "error": null,
+        "updated_at": 1798735780.0321205,
+        "elapsed_seconds": 49.26940393447876,
+        "metric": {
+          "iteration": 4,
+          "local_iteration": 2,
+          "environment_steps": 32,
+          "steps_per_second": 10.577990157305935,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.036204542964696884,
+            "surrogate": -0.045452944934368134,
+            "entropy": 21.307355880737305
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.0,
+          "cpu_percent": 98.3,
+          "rss_bytes": 1341259776,
+          "elapsed_seconds": 49.23603296279907,
+          "timestamp": 1798735779.9987507,
+          "actor_weight_max_abs_delta": 0.0020081549882888794
+        },
+        "process_alive": false
+      },
+      "metrics": [
+        {
+          "iteration": 3,
+          "local_iteration": 1,
+          "environment_steps": 24,
+          "steps_per_second": 12.373061778963336,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.11700621247291565,
+            "surrogate": 0.06821097433567047,
+            "entropy": 21.303831100463867
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.6465659141540527,
+          "cpu_percent": 91.1,
+          "rss_bytes": 1340588032,
+          "elapsed_seconds": 48.432332277297974,
+          "timestamp": 1798735779.1950502,
+          "actor_weight_max_abs_delta": 0.0010034674778580666
+        },
+        {
+          "iteration": 4,
+          "local_iteration": 2,
+          "environment_steps": 32,
+          "steps_per_second": 10.577990157305935,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.036204542964696884,
+            "surrogate": -0.045452944934368134,
+            "entropy": 21.307355880737305
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.0,
+          "cpu_percent": 98.3,
+          "rss_bytes": 1341259776,
+          "elapsed_seconds": 49.23603296279907,
+          "timestamp": 1798735779.9987507,
+          "actor_weight_max_abs_delta": 0.0020081549882888794
+        }
+      ],
+      "checkpoints": [
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 2,
+          "environment_steps": 16,
+          "file": "checkpoint-00000002.pt",
+          "sha256": "8cf13bcbe577933e8f8a8a4c9ebc374b7501d1ae02c514ff74ab01841008c5e9",
+          "bytes": 4896013
+        },
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 3,
+          "environment_steps": 24,
+          "file": "checkpoint-00000003.pt",
+          "sha256": "1fed7f14cedefddec51895b32404a8e182de55f295d82f22e2a23675b245a47e",
+          "bytes": 4896013
+        },
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 4,
+          "environment_steps": 32,
+          "file": "checkpoint-00000004.pt",
+          "sha256": "48ef008202b3514b6106a0e8d6508cd81d05970b048fb0df1f00419093b0c6b5",
+          "bytes": 4896013
+        }
+      ]
+    },
+    "warm_start": {
+      "id": "d05793df4f854eca9b68eedcad249b67",
+      "config": {
+        "num_envs": 1,
+        "iterations": 1,
+        "seed": 1,
+        "rollout_steps": 8,
+        "epochs": 1,
+        "mini_batches": 1,
+        "learning_rate": 0.001,
+        "target_speed": 0.1,
+        "checkpoint_interval": 1,
+        "max_seconds": 180,
+        "memory_mb": 2048,
+        "threads": 1,
+        "mode": "warm_start",
+        "checkpoint": {
+          "run_id": "55ad04faaf1143a89fa6486cd547c5a1",
+          "file": "checkpoint-00000002.pt"
+        },
+        "reward_overrides": {}
+      },
+      "status": {
+        "state": "completed",
+        "stage": "complete",
+        "started_at": 1798735784.691433,
+        "checkpoint": "checkpoint-00000001.pt",
+        "completed_iterations": 1,
+        "environment_steps": 8,
+        "error": null,
+        "updated_at": 1798735824.3754852,
+        "elapsed_seconds": 39.68405246734619,
+        "metric": {
+          "iteration": 1,
+          "local_iteration": 1,
+          "environment_steps": 8,
+          "steps_per_second": 5.535655636961748,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.11700621247291565,
+            "surrogate": 0.06821097433567047,
+            "entropy": 21.303831100463867
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.0,
+          "cpu_percent": 84.1,
+          "rss_bytes": 1342078976,
+          "elapsed_seconds": 39.61923956871033,
+          "timestamp": 1798735824.310673,
+          "actor_weight_max_abs_delta": 0.0010000020265579224
+        },
+        "process_alive": false
+      },
+      "metrics": [
+        {
+          "iteration": 1,
+          "local_iteration": 1,
+          "environment_steps": 8,
+          "steps_per_second": 5.535655636961748,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.11700621247291565,
+            "surrogate": 0.06821097433567047,
+            "entropy": 21.303831100463867
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 0.0,
+          "cpu_percent": 84.1,
+          "rss_bytes": 1342078976,
+          "elapsed_seconds": 39.61923956871033,
+          "timestamp": 1798735824.310673,
+          "actor_weight_max_abs_delta": 0.0010000020265579224
+        }
+      ],
+      "checkpoints": [
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 0,
+          "environment_steps": 0,
+          "file": "checkpoint-00000000.pt",
+          "sha256": "c15c11b6c74097f6b56ee151d0ca60f9d12932b5d13680904eebcb509401d3f9",
+          "bytes": 1635305
+        },
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 1,
+          "environment_steps": 8,
+          "file": "checkpoint-00000001.pt",
+          "sha256": "2c147df1b4744f84f8d82ae6efe029426638c3587162f1183900a163352b5a57",
+          "bytes": 4896013
+        }
+      ]
+    },
+    "graceful_stop": {
+      "id": "071e2e8206524df485510dabc9b28b2e",
+      "config": {
+        "num_envs": 1,
+        "iterations": 10000,
+        "seed": 1,
+        "rollout_steps": 8,
+        "epochs": 1,
+        "mini_batches": 1,
+        "learning_rate": 0.001,
+        "target_speed": 0.1,
+        "checkpoint_interval": 5,
+        "max_seconds": 180,
+        "memory_mb": 2048,
+        "threads": 1,
+        "mode": "new",
+        "checkpoint": null,
+        "reward_overrides": {}
+      },
+      "status": {
+        "state": "stopped",
+        "stage": "stopped",
+        "started_at": 1798735833.5810823,
+        "checkpoint": "checkpoint-00000002.pt",
+        "completed_iterations": 2,
+        "environment_steps": 16,
+        "error": null,
+        "updated_at": 1798735870.5638072,
+        "elapsed_seconds": 36.98272514343262,
+        "metric": {
+          "iteration": 2,
+          "local_iteration": 2,
+          "environment_steps": 16,
+          "steps_per_second": 10.685757305162753,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.23744738101959229,
+            "surrogate": 0.05594445765018463,
+            "entropy": 21.295072555541992
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 7485.103555679321,
+          "cpu_percent": 98.8,
+          "rss_bytes": 1339392000,
+          "elapsed_seconds": 36.93252873420715,
+          "timestamp": 1798735870.5136113,
+          "actor_weight_max_abs_delta": 0.002001348417252302
+        },
+        "reason": "\uc0ac\uc6a9\uc790 \uc815\uc0c1 \uc911\ub2e8 \uc694\uccad",
+        "process_alive": false
+      },
+      "metrics": [
+        {
+          "iteration": 1,
+          "local_iteration": 1,
+          "environment_steps": 8,
+          "steps_per_second": 12.673848446837113,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.12302906066179276,
+            "surrogate": -0.00849119946360588,
+            "entropy": 21.284074783325195
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 6311.579338788986,
+          "cpu_percent": 93.4,
+          "rss_bytes": 1338466304,
+          "elapsed_seconds": 36.16357421875,
+          "timestamp": 1798735869.7446566,
+          "actor_weight_max_abs_delta": 0.0010000020265579224
+        },
+        {
+          "iteration": 2,
+          "local_iteration": 2,
+          "environment_steps": 16,
+          "steps_per_second": 10.685757305162753,
+          "mean_reward": null,
+          "episode_length": null,
+          "losses": {
+            "value": 0.23744738101959229,
+            "surrogate": 0.05594445765018463,
+            "entropy": 21.295072555541992
+          },
+          "learning_rate": 0.001,
+          "eta_seconds": 7485.103555679321,
+          "cpu_percent": 98.8,
+          "rss_bytes": 1339392000,
+          "elapsed_seconds": 36.93252873420715,
+          "timestamp": 1798735870.5136113,
+          "actor_weight_max_abs_delta": 0.002001348417252302
+        }
+      ],
+      "checkpoints": [
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 0,
+          "environment_steps": 0,
+          "file": "checkpoint-00000000.pt",
+          "sha256": "1a646fcf831d5ca74b38354a0d3df82dae377a454d3536f1460f56ac5e0eb155",
+          "bytes": 1635305
+        },
+        {
+          "engine": "A",
+          "task": "Mjlab-Velocity-Flat-MicroDuck",
+          "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+          "adapter": "flat-cpu-v1",
+          "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+          "runtime_versions": {
+            "mjlab": "1.3.0",
+            "mujoco": "3.10.0",
+            "mujoco-warp": "3.8.1",
+            "warp-lang": "1.12.0",
+            "rsl-rl-lib": "5.0.1"
+          },
+          "torch": "2.9.1+cpu",
+          "device": "cpu",
+          "layout": "mouth-v1",
+          "actor_dim": 65,
+          "action_dim": 15,
+          "physics_dt": 0.005,
+          "control_dt": 0.02,
+          "config_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+          "completed_iterations": 2,
+          "environment_steps": 16,
+          "file": "checkpoint-00000002.pt",
+          "sha256": "ce51f59f34c0b76b0ee653005093fcbba3b83f8109e12d17facb5232cff7dabe",
+          "bytes": 4896013
+        }
+      ]
+    },
+    "force_stop": {
+      "id": "c2abaa63261d4eb9bf79191917a163d3",
+      "config": {
+        "num_envs": 1,
+        "iterations": 10000,
+        "seed": 1,
+        "rollout_steps": 24,
+        "epochs": 1,
+        "mini_batches": 1,
+        "learning_rate": 0.001,
+        "target_speed": 0.1,
+        "checkpoint_interval": 5,
+        "max_seconds": 600,
+        "memory_mb": 2048,
+        "threads": 1,
+        "mode": "new",
+        "checkpoint": null,
+        "reward_overrides": {}
+      },
+      "status": {
+        "state": "killed",
+        "stage": "launch",
+        "started_at": 1798735875.0132856,
+        "checkpoint": null,
+        "reason": "\uc0ac\uc6a9\uc790 \uac15\uc81c \uc911\ub2e8",
+        "error": "\uac15\uc81c \uc911\ub2e8\ub418\uc5c8\uc2b5\ub2c8\ub2e4. \ub9c8\uc9c0\ub9c9 \uc800\uc7a5 checkpoint\ub9cc \ubcf5\uc6d0 \uac00\ub2a5\ud569\ub2c8\ub2e4.",
+        "process_alive": false
+      },
+      "metrics": [],
+      "checkpoints": []
+    },
+    "memory_limit": {
+      "id": "dd13bf48bbf543128e5d01770d498d8a",
+      "config": {
+        "num_envs": 1,
+        "iterations": 10000,
+        "seed": 1,
+        "rollout_steps": 24,
+        "epochs": 1,
+        "mini_batches": 1,
+        "learning_rate": 0.001,
+        "target_speed": 0.1,
+        "checkpoint_interval": 5,
+        "max_seconds": 600,
+        "memory_mb": 512,
+        "threads": 1,
+        "mode": "new",
+        "checkpoint": null,
+        "reward_overrides": {}
+      },
+      "status": {
+        "state": "failed",
+        "stage": "environment",
+        "started_at": 1798735875.158538,
+        "checkpoint": null,
+        "completed_iterations": 0,
+        "environment_steps": 0,
+        "error": "\ud559\uc2b5 \ud504\ub85c\uc138\uc2a4\uac00 \uc885\ub8cc\ub418\uc5c8\uc2b5\ub2c8\ub2e4. \ub9c8\uc9c0\ub9c9 \uccb4\ud06c\ud3ec\uc778\ud2b8\uc5d0\uc11c \uc7ac\uac1c\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+        "updated_at": 1798735905.3398247,
+        "elapsed_seconds": 30.18128752708435,
+        "process_alive": false,
+        "reason": "\uba54\ubaa8\ub9ac \ud55c\ub3c4 \ucd08\uacfc"
+      },
+      "metrics": [],
+      "checkpoints": []
+    }
+  },
+  "checkpoint_checks": {
+    "resume_actor_normalizer_optimizer_exact": true,
+    "warm_start_optimizer_empty": true
+  },
+  "all_passed": true
+}

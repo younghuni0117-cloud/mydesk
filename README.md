@@ -4,9 +4,10 @@
 
 **홈페이지:** https://younghuni0117-cloud.github.io/mydesk/
 
-Microduck CPU 개발은 [1단계 실측 보고서](docs/microduck/phase-1.md)와
-[검증 도구 실행 방법](tools/microduck_cpu/README.md)에 기록합니다. 현재는 공식 엔진의
-CPU 학습·체크포인트 검증 단계이며, 홈페이지 대시보드는 아직 구현하지 않았습니다.
+Microduck CPU 개발: [1단계 검증](docs/microduck/phase-1.md) · [2단계 보고](docs/microduck/phase-2.md) ·
+[Android 기기 자체에서 실행하기](docs/microduck/android.md).
+모바일 제어 화면과 로컬 CPU 학습 서비스를 추가했습니다. Linux 실제 PPO·저장·재개는
+검증했으며, 실제 Android 기기의 실행은 기기 점검 전까지 미검증입니다.
 
 ## 페이지와 파일
 

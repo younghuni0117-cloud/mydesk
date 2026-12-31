@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Microduck CPU RL | My Desk</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="microduck-rl.css"></head>
+<body data-page="microduck-rl" data-local-navigation>
+<aside class="sidebar" id="sidebar"><a class="brand" href="index.html">My Desk</a><nav aria-label="주 메뉴"></nav><a class="nav-manage" href="menus.html">메뉴 관리</a></aside>
+<button id="sidebar-backdrop" class="sidebar-backdrop" hidden aria-label="메뉴 닫기"></button>
+<div class="workspace"><header class="topbar"><div class="topbar-location"><button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">☰</button><span>강화학습 / Microduck CPU RL</span></div></header>
+<main id="main-content" class="duck-main">
+<div class="duck-title"><div><p class="eyebrow">MY DESK · LOCAL LEARNING</p><h1>Microduck CPU RL</h1><p>Android에서 제어하고, 기기 안의 Python에서 학습합니다.</p></div><span class="badge" id="connection">연결 확인 중</span></div>
+<p id="message" class="message" role="status" aria-live="polite" hidden></p>
+<section id="connect-panel" class="duck-card" hidden><h2>로컬 학습 서비스 연결</h2><p>Termux의 Debian에서 서비스를 시작한 뒤 연결 코드를 입력하세요. 외부 계정은 필요하지 않습니다.</p><form id="connect-form"><label>로컬 연결 코드<input id="access-code" type="password" autocomplete="off" required></label><button>연결</button></form><p id="local-help" class="hint">GitHub Pages에서는 학습 서비스가 실행되지 않습니다. 같은 Android 기기에서 <a href="http://127.0.0.1:8765/microduck-rl.html">로컬 제어 화면 열기</a>를 사용하세요.</p></section>
+<div class="duck-notice"><strong>공식 MuJoCo + BAM + PPO · CPU 고정</strong><span>현재는 학습 제어 단계입니다. 짧은 테스트 통과와 보행 습득은 구분합니다. Android 기기 실행은 직접 점검이 필요합니다.</span></div>
+<div class="duck-tabs" role="tablist" aria-label="Microduck 화면"><button role="tab" id="tab-training" aria-controls="panel-training" aria-selected="true" data-tab="training">학습</button><button role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" data-tab="models">모델</button><button role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" data-tab="settings">환경 · 설치</button></div>
+<section id="panel-training" role="tabpanel" aria-labelledby="tab-training">
+<div class="duck-grid"><section class="duck-card"><h2>평지 보행 설정</h2><p class="hint">모바일 시작값: 환경 1개 · 스레드 1개 · 10분 한도. 화면을 꺼도 Python 작업은 별도로 실행되지만 Android가 Termux를 종료하면 중단됩니다.</p>
+<form id="training-form"><div class="field-grid">
+<label>학습 방식<select name="mode"><option value="new">새 학습</option><option value="resume">Checkpoint에서 재개</option><option value="warm_start">가중치로 새로 시작</option></select></label>
+<label>환경 수<select name="num_envs"><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
+<label>추가 iteration<input name="iterations" type="number" value="10" min="1" max="100000" required></label>
+<label>Seed<input name="seed" type="number" value="1" min="0" max="2147483647" required></label>
+<label>목표 전진 속도 (m/s)<input name="target_speed" type="number" value="0.1" min="0" max="0.4" step="0.01" required></label>
+<label>실행 한도 (초)<input name="max_seconds" type="number" value="600" min="30" max="86400" required></label>
+</div><p id="checkpoint-source" class="hint">선택한 checkpoint 없음. 재개는 모델 탭에서 선택하세요.</p>
+<details><summary>PPO · 자원 · 저장</summary><div class="field-grid">
+<label>Rollout / 환경<input name="rollout_steps" type="number" value="24" min="8" max="256" required></label>
+<label>Epoch<input name="epochs" type="number" value="1" min="1" max="10" required></label>
+<label>Mini-batch 수<input name="mini_batches" type="number" value="1" min="1" max="16" required></label>
+<label>Learning rate<input name="learning_rate" type="number" value="0.001" min="0.000001" max="0.01" step="any" required></label>
+<label>Checkpoint 간격 (iteration)<input name="checkpoint_interval" type="number" value="5" min="1" max="10000" required></label>
+<label>메모리 한도 (MiB)<input name="memory_mb" type="number" value="2048" min="512" max="16384" required></label>
+<label>CPU 스레드<select name="threads"><option>1</option><option>2</option></select></label>
+</div><p class="hint">모바일용 PPO 시작값입니다. 공식 기본 5 epoch / 4 mini-batch와 다릅니다. 재개는 환경·PPO·Seed를 유지하며 optimizer와 normalizer를 복원합니다. 가중치 시작은 normalizer를 유지하고 optimizer·학습 카운터를 새로 시작합니다.</p></details>
+<details><summary>Reward 가중치</summary><p class="hint">선택한 공식 커밋의 초기값을 읽습니다. 복잡한 curriculum은 껐으며 변경한 가중치는 별도 설정으로 저장됩니다. 함수에 따라 비용의 부호가 다릅니다. Reward를 바꾼 작업의 절대 수치를 서로 비교하지 마세요.</p><div id="reward-fields" class="field-grid"></div></details>
+<div class="button-row"><button id="start" type="submit" disabled>학습 시작</button><button id="save-settings" type="button" class="secondary">설정 저장</button><button id="reset-settings" type="button" class="secondary">기본값</button></div>
+</form></section>
+<section class="duck-card"><h2>작업 목록</h2><p class="hint">한 번에 한 작업만 실행합니다. 화면 새로고침으로 학습은 초기화되지 않습니다.</p><div id="runs" class="run-list"><p class="empty">연결 후 작업을 확인할 수 있습니다.</p></div></section></div>
+<section class="duck-card run-detail"><div class="section-heading"><h2 id="run-title">작업 상세</h2><div class="button-row"><button id="stop" class="secondary" disabled>저장 후 중단</button><button id="force" class="danger" disabled>강제 중단</button></div></div><p id="run-state">작업을 선택하세요.</p><div id="metrics" class="metric-grid"></div><h3>학습 episode 평균 Reward</h3><p class="hint">실제 logger 기록만 표시합니다. 완료된 episode가 없으면 아직 데이터 없음으로 표시합니다. ETA는 최근 rollout·update 처리량 기준이며 수렴 예측이 아닙니다.</p><canvas id="reward-chart" height="180" aria-label="실제 학습 Reward 곡선"></canvas><p id="reward-empty" class="empty">아직 데이터 없음</p><details open><summary>실제 프로세스 로그</summary><pre id="logs">아직 로그 없음</pre></details></section>
+</section>
+<section id="panel-models" role="tabpanel" aria-labelledby="tab-models" hidden><section class="duck-card"><h2>선택 작업의 Checkpoint</h2><p>PT에는 가중치·optimizer·normalizer·설정 버전을 저장합니다. 이 서비스에서 만든 호환 checkpoint만 재개할 수 있습니다. ONNX는 학습 재개 파일로 사용하지 않습니다.</p><div id="checkpoints"><p class="empty">학습 탭에서 작업을 선택하세요.</p></div><p class="hint">독립 평가·3D 재생·검증된 ONNX 내보내기는 후속 단계입니다. 현재 화면에는 재생을 흉내 낸 애니메이션이 없습니다.</p></section></section>
+<section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden><section class="duck-card"><h2>기기 · 저장 환경</h2><dl id="environment"><dt>상태</dt><dd>로컬 서비스 연결 필요</dd></dl><h3>Android 실행 순서</h3><ol><li>Termux에서 Debian(proot)을 설치합니다.</li><li>Debian 내부에서 프로젝트의 <code>tools/microduck_cpu/android-setup.sh</code>를 실행합니다.</li><li><code>tools/microduck_cpu/android-check.sh</code>로 물리·PPO·저장·복원을 점검합니다.</li><li><code>tools/microduck_cpu/android-start.sh</code> 실행 후 같은 기기에서 로컬 주소를 엽니다.</li></ol><p class="hint">일반 Termux의 Android Python에 Linux wheel을 바로 설치하는 방식은 지원하지 않습니다. ARM64 Linux 의존성 해결과 실제 Android 작동은 별도 검증입니다. 최초 설치 후 학습에는 인터넷·외부 계정이 필요하지 않습니다.</p><h3>공식 Workshop</h3><p id="workshop">미연동: Workshop의 61/14 계약과 현재 공식 RL의 65/15 계약이 다릅니다.</p><a href="https://github.com/pollen-robotics/microduck-arena/blob/main/docs/guides/train-a-policy.md" target="_blank" rel="noopener noreferrer">공식 사용 설명</a></section></section>
+</main></div><script src="shell.js?v=microduck1"></script><script type="module" src="microduck-rl.mjs"></script></body></html>

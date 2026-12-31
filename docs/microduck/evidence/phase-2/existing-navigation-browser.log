@@ -1,0 +1,8 @@
+locator.textContent: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#blog-breadcrumb')
+
+    at /workspace/mydesk/scripts/verify-navigation.cjs:36:513 {
+  log: [ "  - waiting for locator('#blog-breadcrumb')" ],
+  name: 'TimeoutError'
+}
