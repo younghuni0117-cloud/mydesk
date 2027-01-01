@@ -550,3 +550,10 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 브라우저 기능과 실제 저장된 학습·재개 기록의 작은 JSON을 내려받는 기기 보고서를 추가했습니다.
 [휴대폰 시험 순서](docs/microduck/phone-trial.md) · [제공 상태와 검증](docs/microduck/phase-9.md).
 폴드8 실기기 결과는 아직 없으며 시험 origin의 저장소는 기존 홈페이지와 분리됩니다.
+
+### 폴드 내부 화면 대시보드 (10단계)
+
+주요 조작·실제 학습 지표/보상 그래프·독립 평가 3D를 한 화면에 배치하고 설정/모델/로그는
+별도 패널에 보존했습니다. 실제 checkpoint/평가를 불러온 CSS viewport 720×720, 840×540
+등 8개 크기에서 세로 스크롤 없이 주요 영역이 표시되는지 확인했습니다. 좁거나 짧은 창은
+스크롤을 허용하며 실기기 Fold8 검증과는 구분합니다. [10단계 보고서](docs/microduck/phase-10.md).
