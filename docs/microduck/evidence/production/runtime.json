@@ -1,0 +1,26 @@
+{
+  "device": "Linux Chromium; Fold8 hardware not tested",
+  "cpuProfile": "cpu-training-v8",
+  "sourceSteps": 512,
+  "resumedSteps": 1024,
+  "offlineSteps": 1536,
+  "sourceAdam": 40,
+  "resumedAdam": 80,
+  "settings": {
+    "initialStd": 1,
+    "epochs": 5,
+    "minibatch": 64,
+    "rollout": 256,
+    "lr": 0.001
+  },
+  "goalChangePreservedCheckpoint": true,
+  "resumePreservedSavedGoal": true,
+  "checkpointChanged": true,
+  "offlineResumeVerified": true,
+  "actual3DVerified": true,
+  "legacy48Hash": "dfb8135f2cb41aee9364cf4233f225d3af44b0ca922ac4260661745d5c7649e0",
+  "pageErrors": [],
+  "walkingValidationPerformed": false,
+  "sourceActorWeightMaxAbsDelta": 0.02907316978779502,
+  "initialStdVerified": true
+}

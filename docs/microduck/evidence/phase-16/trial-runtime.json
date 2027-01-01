@@ -1,0 +1,12 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "profile": "audit-v6",
+  "steps": 48,
+  "learningRate": 0.0001,
+  "adam": 4,
+  "ratioDiagnostics": {
+    "clamped": 0,
+    "maxAbsLogRatio": 0.12501258550891592
+  },
+  "actorDelta": 0.00020098437872162478
+}

@@ -1,0 +1,1 @@
+const w=new Worker(new URL('./base-physics-worker.mjs',import.meta.url),{type:'module'});w.onmessage=({data})=>{if(data.progress){console.log('AUDIT',data.progress,JSON.stringify(data.result??data.physics));return;}window.baseAuditResult=data;w.terminate();};w.onerror=e=>{window.baseAuditResult={status:'failed',error:e.message};w.terminate();};w.postMessage({});

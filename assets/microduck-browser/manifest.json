@@ -1,0 +1,24 @@
+{
+  "format": "microduck-browser-assets-v1",
+  "files": {
+    "mujoco.wasm": {
+      "url": "mujoco.wasm.gz",
+      "sha256": "832597ae0a0e306c97ed43d2a9bbca033cf3e547eced410fb9011d87a68d4207",
+      "bytes": 10143561,
+      "download_bytes": 2459398
+    },
+    "model.mjb": {
+      "url": "model.mjb.gz",
+      "sha256": "00be32871d8648a2d4fcf80deb5bbe511cc8b384c15177fcf71c680391ba754c",
+      "bytes": 93120493,
+      "download_bytes": 40107492
+    },
+    "model.bin": {
+      "url": "model.bin.gz",
+      "sha256": "ed34de1f46d01f5338e889d737fc600418fb82546a446828911e1bfdf4fe749d",
+      "bytes": 9269472,
+      "download_bytes": 4309915
+    }
+  },
+  "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf"
+}

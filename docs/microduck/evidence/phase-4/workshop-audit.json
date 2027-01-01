@@ -1,0 +1,62 @@
+{
+  "schema": "mydesk-workshop-audit-v1",
+  "method": "static inspection of pinned Git objects; not a runtime test",
+  "status": "blocked",
+  "training_integrated": false,
+  "revisions": {
+    "microduck-arena": "69ff0f00a4b88760d8964e39f1d7395ee44cae70",
+    "microduck-challenges": "5cee942d8b434aafd395070facb659034aac3b5e"
+  },
+  "file_evidence": {
+    "microduck-arena/arena/constants.py": {
+      "sha256": "73c4584255328f23b0b4124cc3780b5b0be00853fb25a64b216f18a44513318b"
+    },
+    "microduck-arena/arena/workshop/app.py": {
+      "sha256": "170444d574bc11ce6cb1cc20cda6f83d5ed7d18887d756e5af79ad1116112573"
+    },
+    "microduck-arena/app/src/workshop/trainform.js": {
+      "sha256": "f783b62e624e14dee038c0f29e912752f84b7126505ffe0b6febc64e21efc092"
+    },
+    "microduck-arena/arena/workshop/cli.py": {
+      "sha256": "7ca92d019fc93793e67ed9e7d183cd2ec2f63678bd265d9e024145af3a22a652"
+    },
+    "microduck-challenges/pyproject.toml": {
+      "sha256": "8720c630b3176b3f7e8e570f5b9e55f334667846bdd9bdfe023d93f967caf511"
+    }
+  },
+  "selected_cpu_sources": {
+    "microduck_rl": {
+      "url": "https://github.com/pollen-robotics/microduck_rl.git",
+      "commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf"
+    },
+    "bam": {
+      "url": "https://github.com/Rhoban/bam.git",
+      "commit": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec"
+    }
+  },
+  "official_interface": {
+    "observations": 61,
+    "actions": 14
+  },
+  "official_local_training_gpu_guard": true,
+  "gpu_detector": "def has_gpu() -> bool:\n    return shutil.which('nvidia-smi') is not None",
+  "challenges_rl_source": {
+    "git": "https://github.com/pollen-robotics/microduck_rl",
+    "branch": "challenge-recipe-publishing"
+  },
+  "challenges_bam_source": {
+    "git": "https://github.com/Rhoban/bam.git",
+    "rev": "62bd8ce12154340be97e06f7f41a0ca8f116d967"
+  },
+  "root_license_files": {
+    "microduck-arena": [],
+    "microduck-challenges": []
+  },
+  "reasons": [
+    "Official Workshop expects 61 observations / 14 actions; selected CPU model uses 65 / 15.",
+    "Official local launch requires NVIDIA GPU; removing this guard does not port training or replay.",
+    "Challenges selects a different RL branch and BAM revision from the measured CPU adapter.",
+    "No root LICENSE/COPYING file was found in the selected Arena/Challenges trees; UI redistribution rights need clarification."
+  ],
+  "decision": "Keep the measured official-engine CPU adapter and MyDesk local controls. Do not launch HF Jobs or change existing checkpoint layouts."
+}

@@ -4,6 +4,11 @@
 
 **홈페이지:** https://younghuni0117-cloud.github.io/mydesk/
 
+**Microduck CPU 학습:** [홈페이지에서 실행](https://younghuni0117-cloud.github.io/mydesk/microduck-browser.html) · [사용법](docs/microduck/phone-trial.md) · [운영 설정](docs/microduck/production.md).
+별도 설치 없이 기기 CPU로 실제 MuJoCo/BAM/PPO를 실행하고 저장·재개·독립평가3D를 사용합니다.
+기본은100만step/초기std1.0/lr0.001/5epoch/CPU배치256·64×4입니다.보행 수렴과Fold8실기기는
+검증하지 않았습니다.과거Python경로는 선택형으로 보존하며 GitHub모델첨부는 학습의 필수가 아닙니다.
+
 ## 페이지와 파일
 
 | 파일 | 내용 |
@@ -518,3 +523,110 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 ```
 
 생성된 `auto-adventure-rpg/`는 GitHub Pages가 제공한다. 게임 진행은 같은 브라우저의 기기 저장에 기록된다.
+
+
+## Microduck 설치 없는 웹 학습 전환 — 개발 검증
+
+사용자 선택에 따라 브라우저 Worker + 공식 MuJoCo CPU WASM + JavaScript PPO 경로를
+검증하고 있습니다. 휴대폰에 Termux/리눅스/Python을 설치하는 방식이 새 기본 경로는 아닙니다.
+공식 모델 물리, BAM 대조, 실제 PPO 갱신, IndexedDB 저장과 새 Worker의 재개는 짧은 검증
+프로필에서 통과했습니다. 전체 보행 환경과 홈페이지 UI 통합·배포·폴드8 실기기 검수는
+아직 미완료입니다. [브라우저 계획](docs/microduck/browser.md) · [실제 검증 결과](docs/microduck/phase-7.md).
+
+### 설치 없는 Microduck 학습 화면 (8단계)
+
+`microduck-browser.html`에서 공식 MuJoCo WASM/BAM 모델의 실제 CPU PPO를 실행합니다.
+기기 IndexedDB에 매 update 저장하며 새로고침 후 optimizer/normalizer를 이어서 복원합니다.
+독립 평가·실제 mesh/pose 재생·gzip 백업 가져오기를 제공합니다. 폴드8 미검증, 축소된 4-reward
+검증 프로필이며 보행 성능·공식 전체 환경·GitHub 결과 자동 저장은 완료되지 않았습니다.
+사용자 설치는 필요하지 않습니다. 모델 자산은 Pollen Robotics CC BY-NC-SA 4.0 조건을 따릅니다.
+자세한 동작·한계·개발용 검증: [8단계 보고서](docs/microduck/phase-8.md).
+
+### 폴드8 시험 화면 (9단계)
+
+본인 전용 HTTPS 미리보기에서 설치 없이 접속해 시험할 수 있도록 정적 파일만 격리해 제공합니다.
+개인 작업 폴더와 학습 API는 노출하지 않으며 기존 GitHub Pages/main은 변경하지 않습니다.
+브라우저 기능과 실제 저장된 학습·재개 기록의 작은 JSON을 내려받는 기기 보고서를 추가했습니다.
+[휴대폰 시험 순서](docs/microduck/phone-trial.md) · [제공 상태와 검증](docs/microduck/phase-9.md).
+폴드8 실기기 결과는 아직 없으며 시험 origin의 저장소는 기존 홈페이지와 분리됩니다.
+
+### 폴드 내부 화면 대시보드 (10단계)
+
+주요 조작·실제 학습 지표/보상 그래프·독립 평가 3D를 한 화면에 배치하고 설정/모델/로그는
+별도 패널에 보존했습니다. 실제 checkpoint/평가를 불러온 CSS viewport 720×720, 840×540
+등 8개 크기에서 세로 스크롤 없이 주요 영역이 표시되는지 확인했습니다. 좁거나 짧은 창은
+스크롤을 허용하며 실기기 Fold8 검증과는 구분합니다. [10단계 보고서](docs/microduck/phase-10.md).
+
+### 설치 없는 GitHub 수동 초안 백업 (11단계)
+
+모델·저장 패널에서 실제 checkpoint 패키지와 SHA-256 확인표를 만들고 GitHub 웹의
+미공개 초안에 첨부하는 경로를 제공합니다. 별도 백업 DB에 gzip을 보관하고 확인표와 파일을
+다른 브라우저에서 가져와 검증 후 새 run으로 복원할 수 있습니다. 선택 파일의 일치와 GitHub
+원격 API 검증은 구분하며, 파일 생성/초안 열기를 업로드 완료로 표시하지 않습니다.
+자동 업로드와 실제 원격 자산 재다운로드 검증은 미완료입니다.
+[휴대폰 사용법](docs/microduck/github-browser-backup.md) · [11단계 범위](docs/microduck/phase-11.md).
+
+### 연속 rollout과 프로필 호환 (12단계)
+
+새 기본 v2는 PPO의24-step 수집 경계에서 환경을 reset하지 않고 실제 종료까지 이어갑니다.
+공식 설정에서 읽은 episode20초, 기존v1 identity/재개 보존, 명시적 weights/normalizer-only
+warm start, v2 최대20초 독립 평가와 지표 축/버전 구분을 추가했습니다. 288-step 실제
+물리/PPO에서11개 경계 연속성을 확인했습니다. 초기/학습 정책이 약1초에 모두 넘어져
+보행 성능은 아직 미달입니다. [12단계 보고서](docs/microduck/phase-12.md).
+
+### 공식 상태 보상 확장 (13단계)
+
+선택형 v3는 공식 pose/body angular velocity/soft joint limit/mouth/head/angular momentum
+6개를 더해10개 보상을 계산합니다. 공식 Torch128개 입력과 실제 MuJoCo8개 상태의 대조,
+기존v1/v2 hash 보존과 프로필별 저장·재개를 검증합니다. 상세 패널에 실제 항목별 기여도를
+표시하며 보상이 다른 warm start의 critic을 초기화합니다. 기본값은 v2로 유지합니다.
+동일1,152-step 실험에서도 두 정책 모두 약1초에 넘어져 보행 성능은 미달입니다.
+[13단계 보고서](docs/microduck/phase-13.md). 폴드8 실기기는 아직 검증하지 않았습니다.
+
+### 접촉 센서·낙상 진단 (14단계)
+
+실제 공식 contact sensor와 발 world 속도를 검증하고 air_time/foot_slip/self_collisions를
+추가한 선택형 v4(13개 보상)를 제공합니다. 공식 제어 주기 후 forward를 적용하며 기존
+v1/v2/v3는 보존합니다. 고정 HOME 진단은 공식 CPU에서도 넘어져 보행 성공으로 처리하지
+않았습니다. [14단계 진단·실측](docs/microduck/phase-14.md). 기본값은 v2입니다.
+
+### 실제 ray 발 높이 보상 (15단계)
+
+선택형 v5는 실제 MuJoCo ray 기반 clearance와 착지 swing-height 보상을 더해 활성15개를
+계산합니다. 공식 CPU 센서/함수와 수치와 연속 상태 대조를 하고 센싱 시점과 reset 차이를 명시합니다.
+기본값v2와 기존v1~v4 정책은 보존합니다. [15단계 보고서](docs/microduck/phase-15.md).
+
+### 기본 보상·PPO 수치 감사 (16단계)
+
+새 학습 기본v6는 공식 root-link 보상 입력 시점과 극단 확률비 clamp gradient 오류를
+수정합니다. CPU PyTorch autograd/Adam과 대조하고15개 실제3-Seed 교차 조건을 분리했습니다.
+낮은 학습률0.0001에서 낙상까지 시간이 늘었으나 보행 성능은 미달입니다. 이전v1~v5
+checkpoint/재개를 보존하며 새 학습률 조절을 제공합니다. [16단계 보고서](docs/microduck/phase-16.md).
+
+### 보행 근거와 탐색 분리 실험 (17단계)
+
+큰 기울기 전의 실제 전진 속도·발 접촉/교대·보상 기여도를 분리했습니다.3 Seed×4조건을
+각2,304 step 학습했지만 전진 보행은 미달입니다. 기본v6는 유지하며 선택형v7에서 초기 탐색
+폭/rollout을 조절합니다. 저장한 학습 설정과 optimizer 재개를 보존합니다.
+[17단계 보고서](docs/microduck/phase-17.md). Fold8 실기기는 미검증입니다.
+
+18단계는 실제 CPU에서 속도 추종 보상 가중치/폭을 한 항목씩 비교했습니다.
+3 Seed×3조건×2,304step에서 모두 낙상·교대 착지0으로 보행 목표는 미달입니다.
+기본값은 유지하며 공식 critic의 추가 관측·정규화와 초기 탐색std 차이를 기록했습니다.
+9개 실제 체크포인트는 로컬에 보존·복원 검증했고 GitHub에는 코드/실측/hash 보고서를 저장합니다.
+[18단계 보고서](docs/microduck/phase-18.md). Fold8 실기기는 미검증입니다.
+
+19단계는 실제 CPU에서 초기 탐색std0.1/1.0을3 Seed×두 조건×2,304step으로 비교했습니다.
+std1.0은 탐색 중 접촉 전환을 방문했지만 최종 평균 정책의 교대 착지는0으로 보행 미달입니다.
+5초 비낙상 두 결과도 보행 성공으로 처리하지 않았고 기본값은 유지합니다.
+[19단계 보고서](docs/microduck/phase-19.md). 체크포인트6개는 로컬 보존·복원 검증했습니다.
+
+20단계는 실제 critic-only15개 입력/별도 정규화를 source CPU 함수와 대조한 뒤
+3 Seed×3조건×2,304step을 비교했습니다. 추가80D critic은 실제 가중치가 갱신됐지만
+최종 평균 정책의 교대 착지는0으로 보행 목표 미달이며 홈페이지 기본값은 유지합니다.
+[20단계 보고서](docs/microduck/phase-20.md). 실제 체크포인트9개는 로컬 보존·복원 검증했습니다.
+
+21단계는 고정v6/std1에서3 Seed×23,040step(총69,120)을 학습하고15개 체크포인트를 보존했습니다.
+학습량10배에서도 최종 canonical 정책은 모두 낙상/교대0으로 보행 미달입니다.
+실측 곡선·20초 초기조건 평가와 기존 웹 형식의 가져오기/실제3D/23,064step 재개도 검증했습니다.
+[21단계 보고서](docs/microduck/phase-21.md). Fold8 실기기는 여전히 미검증입니다.

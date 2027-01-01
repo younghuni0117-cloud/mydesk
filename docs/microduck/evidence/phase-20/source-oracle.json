@@ -1,0 +1,56 @@
+{
+  "scope": "Same-input numerical source oracle, not learned gait data",
+  "sourceCommit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+  "blockCases": 64,
+  "maxBlockError": 4.440892098500626e-16,
+  "normalizerSamples": 64,
+  "maxNormalizerError": 5.551115123125783e-17,
+  "criticOnlyDimension": 15,
+  "adapterDimension": 80,
+  "adapterOrder": [
+    "actor65",
+    "base_lin_vel3",
+    "foot_height2",
+    "foot_air_time2",
+    "foot_contact2",
+    "signed_log_force6"
+  ],
+  "officialTermOrder": [
+    "base_lin_vel",
+    "base_ang_vel",
+    "projected_gravity",
+    "joint_pos",
+    "joint_vel",
+    "actions",
+    "command",
+    "foot_height",
+    "foot_air_time",
+    "foot_contact",
+    "foot_contact_forces",
+    "head_command",
+    "body_command",
+    "mouth_command"
+  ],
+  "provenance": {
+    "base_lin_vel": {
+      "function": "mjlab.envs.mdp.observations.base_lin_vel",
+      "sourceHash": "493aab813b211cd25e173ef7072637b9a7e988eaed7ce4ec31130ee4497ff09f"
+    },
+    "foot_height": {
+      "function": "mjlab_microduck.tasks.mdp.foot_height_safe",
+      "sourceHash": "893fbd4e0b34d93cb2942038c8b0aac59bdba4f55e70f3998a28aa421f3eccc4"
+    },
+    "foot_air_time": {
+      "function": "mjlab_microduck.tasks.mdp.foot_air_time_safe",
+      "sourceHash": "893fbd4e0b34d93cb2942038c8b0aac59bdba4f55e70f3998a28aa421f3eccc4"
+    },
+    "foot_contact": {
+      "function": "mjlab.tasks.velocity.mdp.observations.foot_contact",
+      "sourceHash": "4e56cefa6481c42e641902cc124cfdd02c3c92b45d8b294253aad0fc87ec9134"
+    },
+    "foot_contact_forces": {
+      "function": "mjlab_microduck.tasks.mdp.foot_contact_forces_safe",
+      "sourceHash": "893fbd4e0b34d93cb2942038c8b0aac59bdba4f55e70f3998a28aa421f3eccc4"
+    }
+  }
+}

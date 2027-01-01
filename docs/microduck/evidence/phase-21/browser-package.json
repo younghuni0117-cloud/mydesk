@@ -1,0 +1,14 @@
+{
+  "scope": "Predetermined Seed1 final checkpoint; format conversion only, no additional learning or walking claim",
+  "seed": 1,
+  "steps": 23040,
+  "updates": 960,
+  "checkpointSha256": "c12b1906d181a412da90415967efeb9cf668d0ccc4908de0f7c58c581e9e9f94",
+  "archiveFile": ".microduck-validation/phase-21/browser-backup/microduck-f6350d7b-bb8a-474d-aba9-8463a905046f-u960-b3c17512.json.gz",
+  "manifestFile": ".microduck-validation/phase-21/browser-backup/microduck-f6350d7b-bb8a-474d-aba9-8463a905046f-u960-b3c17512.manifest.json",
+  "archiveBytes": 14578262,
+  "jsonBytes": 36633563,
+  "packageVerified": true,
+  "remoteUploadVerified": false,
+  "remoteAttemptProof": "remote-backup.json"
+}

@@ -1,0 +1,8 @@
+{
+  "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+  "task": "Mjlab-Velocity-Flat-MicroDuck",
+  "official_episode_seconds": 20.0,
+  "provenance": "microduck_service.engine.configs from pinned official task; episode_length_s unchanged",
+  "snapshot_path": "docs/microduck/evidence/config/official-env.yaml",
+  "snapshot_sha256": "4b68b03c1de7d55e24cb3ce0220c98e42054f76379fd84cbf00ce62514bf13c4"
+}

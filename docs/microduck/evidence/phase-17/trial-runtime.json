@@ -1,0 +1,18 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "origin": "http://127.0.0.1:3000",
+  "profile": "audit-v6",
+  "steps": 48,
+  "sha256": "dfb8135f2cb41aee9364cf4233f225d3af44b0ca922ac4260661745d5c7649e0",
+  "config": {
+    "rolloutSteps": 24,
+    "initialStd": 0.1,
+    "learningRate": 0.0001,
+    "updates": 2,
+    "seed": 1,
+    "maxSeconds": 120,
+    "profileKey": "audit-v6"
+  },
+  "adam": 4,
+  "pageErrors": []
+}

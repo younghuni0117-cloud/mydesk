@@ -1,0 +1,379 @@
+{
+  "all_passed": true,
+  "android_tested": false,
+  "evaluation_id": "b128ffc33f0b4f48a3263ebcdc48efda",
+  "actual_model": {
+    "triangles": 515228,
+    "bodies": 17,
+    "geoms": 68,
+    "binary_bytes": 9269472
+  },
+  "profile": {
+    "version": "flat-evaluation-v1",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "duration_seconds": 1,
+    "training_fingerprint": "8eef42e36361896a1b2c015add0657b1d16b39ea825f0490596f1ec39df6f48d",
+    "policy": "deterministic mean; frozen normalizer",
+    "reset": "fresh official environment for each checkpoint and seed",
+    "auto_reset": false,
+    "survival_definition": "No physical termination or NaN before the requested horizon; not walking success",
+    "evaluation_code_sha256": "adf8210b7e7c1ce175d7ee1364154f70b3a726061c11eb02deb0c26f50dd4027",
+    "id": "4234efd7a1e48cef82ffa6bb52311b3053d9f01d6869577634236f9dc9321f08"
+  },
+  "policies": [
+    {
+      "checkpoint": "checkpoint-00000000.pt",
+      "checkpoint_sha256": "1a646fcf831d5ca74b38354a0d3df82dae377a454d3536f1460f56ac5e0eb155",
+      "environment_steps": 0,
+      "episodes": [
+        {
+          "seed": 101,
+          "episode_steps": 50,
+          "episode_seconds": 1.0,
+          "displacement_x_m": 0.10104425251483917,
+          "path_distance_m": 0.10130948670848738,
+          "displacement_speed_mps": 0.10104425251483917,
+          "mean_forward_velocity_body_mps": 0.10643247716128826,
+          "target_velocity_mae_mps": 0.10097173936665058,
+          "cumulative_reward": 7.052195806056261,
+          "fell_over": false,
+          "non_finite": false,
+          "termination_reasons": [
+            "time_out"
+          ],
+          "survived_horizon": true,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000000-seed-101.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        },
+        {
+          "seed": 202,
+          "episode_steps": 50,
+          "episode_seconds": 1.0,
+          "displacement_x_m": 0.10980850458145142,
+          "path_distance_m": 0.1099776987612131,
+          "displacement_speed_mps": 0.10980850458145142,
+          "mean_forward_velocity_body_mps": 0.11683677030727267,
+          "target_velocity_mae_mps": 0.10886175559833645,
+          "cumulative_reward": 6.914245277643204,
+          "fell_over": false,
+          "non_finite": false,
+          "termination_reasons": [
+            "time_out"
+          ],
+          "survived_horizon": true,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000000-seed-202.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        },
+        {
+          "seed": 303,
+          "episode_steps": 50,
+          "episode_seconds": 1.0,
+          "displacement_x_m": 0.12255261093378067,
+          "path_distance_m": 0.12266761043429142,
+          "displacement_speed_mps": 0.12255261093378067,
+          "mean_forward_velocity_body_mps": 0.13398567986674606,
+          "target_velocity_mae_mps": 0.12140656578354538,
+          "cumulative_reward": 6.697931494563818,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "time_out",
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000000-seed-303.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        }
+      ],
+      "summary": {
+        "seed_count": 3,
+        "displacement_x_m": 0.11113512267669041,
+        "path_distance_m": 0.11131826530133064,
+        "displacement_speed_mps": 0.11113512267669041,
+        "target_velocity_mae_mps": 0.11041335358284414,
+        "episode_steps": 50.0,
+        "cumulative_reward": 6.888124192754428,
+        "fall_fraction": 0.3333333333333333,
+        "non_finite_fraction": 0.0,
+        "survived_horizon_fraction": 0.6666666666666666
+      },
+      "export": {
+        "verified": true,
+        "file": "checkpoint-00000000.onnx",
+        "max_abs_error": 8.754432201385498e-08,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "observation_shape": [
+          1,
+          65
+        ],
+        "action_shape": [
+          1,
+          15
+        ],
+        "contract": "official observation order + frozen normalizer + official action metadata; hardware untested"
+      }
+    },
+    {
+      "checkpoint": "checkpoint-00000001.pt",
+      "checkpoint_sha256": "ab6b45d390d16ae4c9340e666f833bea10f1484e5ba3da3ce523d6cc99733e22",
+      "environment_steps": 8,
+      "episodes": [
+        {
+          "seed": 101,
+          "episode_steps": 34,
+          "episode_seconds": 0.68,
+          "displacement_x_m": 0.11698153614997864,
+          "path_distance_m": 0.1172378253104398,
+          "displacement_speed_mps": 0.17203167080879211,
+          "mean_forward_velocity_body_mps": 0.18918777898173122,
+          "target_velocity_mae_mps": 0.1247300226789187,
+          "cumulative_reward": 3.7576960753649473,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000001-seed-101.json",
+          "pose_fidelity_max_error_m": 4.470348358154297e-08
+        },
+        {
+          "seed": 202,
+          "episode_steps": 34,
+          "episode_seconds": 0.68,
+          "displacement_x_m": 0.12110961973667145,
+          "path_distance_m": 0.12132688161364058,
+          "displacement_speed_mps": 0.17810238196569328,
+          "mean_forward_velocity_body_mps": 0.19747664914329482,
+          "target_velocity_mae_mps": 0.13184251676669673,
+          "cumulative_reward": 3.650645589455962,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000001-seed-202.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        },
+        {
+          "seed": 303,
+          "episode_steps": 34,
+          "episode_seconds": 0.68,
+          "displacement_x_m": 0.12268035113811493,
+          "path_distance_m": 0.12287893872417044,
+          "displacement_speed_mps": 0.18041228108546312,
+          "mean_forward_velocity_body_mps": 0.20081902296378223,
+          "target_velocity_mae_mps": 0.13396644415950185,
+          "cumulative_reward": 3.6342410016804934,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000001-seed-303.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        }
+      ],
+      "summary": {
+        "seed_count": 3,
+        "displacement_x_m": 0.120257169008255,
+        "path_distance_m": 0.12048121521608361,
+        "displacement_speed_mps": 0.1768487779533162,
+        "target_velocity_mae_mps": 0.13017966120170577,
+        "episode_steps": 34.0,
+        "cumulative_reward": 3.680860888833801,
+        "fall_fraction": 1.0,
+        "non_finite_fraction": 0.0,
+        "survived_horizon_fraction": 0.0
+      },
+      "export": {
+        "verified": true,
+        "file": "checkpoint-00000001.onnx",
+        "max_abs_error": 4.470348358154297e-07,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "observation_shape": [
+          1,
+          65
+        ],
+        "action_shape": [
+          1,
+          15
+        ],
+        "contract": "official observation order + frozen normalizer + official action metadata; hardware untested"
+      }
+    },
+    {
+      "checkpoint": "checkpoint-00000002.pt",
+      "checkpoint_sha256": "ce51f59f34c0b76b0ee653005093fcbba3b83f8109e12d17facb5232cff7dabe",
+      "environment_steps": 16,
+      "episodes": [
+        {
+          "seed": 101,
+          "episode_steps": 36,
+          "episode_seconds": 0.72,
+          "displacement_x_m": 0.12909384071826935,
+          "path_distance_m": 0.12972899923624936,
+          "displacement_speed_mps": 0.17929700099759632,
+          "mean_forward_velocity_body_mps": 0.20924127215726507,
+          "target_velocity_mae_mps": 0.14554903376847506,
+          "cumulative_reward": 4.01144159398973,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000002-seed-101.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        },
+        {
+          "seed": 202,
+          "episode_steps": 36,
+          "episode_seconds": 0.72,
+          "displacement_x_m": 0.1307287961244583,
+          "path_distance_m": 0.13123346681095427,
+          "displacement_speed_mps": 0.18156777239508098,
+          "mean_forward_velocity_body_mps": 0.21244934853166342,
+          "target_velocity_mae_mps": 0.14831805819024643,
+          "cumulative_reward": 3.9314914159476757,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000002-seed-202.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        },
+        {
+          "seed": 303,
+          "episode_steps": 36,
+          "episode_seconds": 0.72,
+          "displacement_x_m": 0.1250734180212021,
+          "path_distance_m": 0.12544271255319472,
+          "displacement_speed_mps": 0.1737130805850029,
+          "mean_forward_velocity_body_mps": 0.1995845952090652,
+          "target_velocity_mae_mps": 0.1372350013795464,
+          "cumulative_reward": 4.034244455397129,
+          "fell_over": true,
+          "non_finite": false,
+          "termination_reasons": [
+            "fell_over"
+          ],
+          "survived_horizon": false,
+          "policy_and_normalizer_unchanged": true,
+          "trace_file": "checkpoint-00000002-seed-303.json",
+          "pose_fidelity_max_error_m": 2.9802322387695312e-08
+        }
+      ],
+      "summary": {
+        "seed_count": 3,
+        "displacement_x_m": 0.12829868495464325,
+        "path_distance_m": 0.12880172620013278,
+        "displacement_speed_mps": 0.17819261799256006,
+        "target_velocity_mae_mps": 0.14370069777942263,
+        "episode_steps": 36.0,
+        "cumulative_reward": 3.9923924884448447,
+        "fall_fraction": 1.0,
+        "non_finite_fraction": 0.0,
+        "survived_horizon_fraction": 0.0
+      },
+      "export": {
+        "verified": true,
+        "file": "checkpoint-00000002.onnx",
+        "max_abs_error": 3.5762786865234375e-07,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "observation_shape": [
+          1,
+          65
+        ],
+        "action_shape": [
+          1,
+          15
+        ],
+        "contract": "official observation order + frozen normalizer + official action metadata; hardware untested"
+      }
+    }
+  ],
+  "pose_checks": [
+    {
+      "checkpoint": "checkpoint-00000000.pt",
+      "seed": 101,
+      "frames": 26,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000000.pt",
+      "seed": 202,
+      "frames": 26,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000000.pt",
+      "seed": 303,
+      "frames": 26,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000001.pt",
+      "seed": 101,
+      "frames": 18,
+      "fidelity_error_m": 4.470348358154297e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000001.pt",
+      "seed": 202,
+      "frames": 18,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000001.pt",
+      "seed": 303,
+      "frames": 18,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000002.pt",
+      "seed": 101,
+      "frames": 19,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000002.pt",
+      "seed": 202,
+      "frames": 19,
+      "fidelity_error_m": 2.9802322387695312e-08
+    },
+    {
+      "checkpoint": "checkpoint-00000002.pt",
+      "seed": 303,
+      "frames": 19,
+      "fidelity_error_m": 2.9802322387695312e-08
+    }
+  ],
+  "repeat_id": "3dc0d75400e44866961fbea588cddc23",
+  "repeat_exact": true,
+  "training_blocked_during_evaluation": true,
+  "graceful_evaluation_stop": true,
+  "forced_evaluation_stop": true
+}

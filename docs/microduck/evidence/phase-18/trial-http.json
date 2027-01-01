@@ -1,0 +1,20 @@
+{
+  "loopback": {
+    "/microduck-browser.html": 200,
+    "/docs/microduck/phase-18.md": 200,
+    "/tools/microduck_browser/reward-ablation.html": 404,
+    "/tools/microduck_browser/reward-ablation-worker.mjs": 404,
+    "/.microduck-validation/phase-18/checkpoints/seed-1-baseline.json.gz": 404,
+    "/docs/microduck/evidence/phase-18/checkpoint-manifest.json": 404,
+    "/api/status": 404
+  },
+  "nonLoopback": {
+    "/microduck-browser.html": 200,
+    "/docs/microduck/phase-18.md": 200,
+    "/tools/microduck_browser/reward-ablation.html": 404,
+    "/tools/microduck_browser/reward-ablation-worker.mjs": 404,
+    "/.microduck-validation/phase-18/checkpoints/seed-1-baseline.json.gz": 404,
+    "/docs/microduck/evidence/phase-18/checkpoint-manifest.json": 404,
+    "/api/status": 404
+  }
+}

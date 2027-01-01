@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {ContactClock,contactRewards} from '../microduck-browser/contact-rewards.mjs';
+const fixture=JSON.parse(fs.readFileSync('tests/fixtures/microduck-contact-reference.json'));
+test('three contact rewards match actual upstream functions on 128 identical inputs',()=>{for(const row of fixture.cases){const out=contactRewards(fixture.parameters,row);for(const name of Object.keys(out))assert.ok(Math.abs(out[name]-row.expected[name])<1e-12,`${name}: ${out[name]} != ${row.expected[name]}`);assert.ok(out.foot_slip>=0);assert.ok(out.self_collisions>=0);}});
+test('air/contact state matches 600 upstream float32 physics updates and reset',()=>{const clock=new ContactClock();for(const row of fixture.sequence){clock.update(row.found,fixture.parameters.physics_timestep);assert.equal(clock.time,row.time);assert.deepEqual(clock.air,row.air);assert.deepEqual(clock.contact,row.contact);}clock.reset();assert.deepEqual(clock.values(),[0,0,0,0,0]);});

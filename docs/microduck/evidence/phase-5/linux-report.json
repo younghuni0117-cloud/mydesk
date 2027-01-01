@@ -1,0 +1,63 @@
+{
+  "schema": "mydesk-device-report-v1",
+  "generated_at_unix": 1798760275.5031607,
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "system": "Linux",
+  "android_proot_declared": false,
+  "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+  "adapter_digest": "8599d49434dea2323a69d1ce2c61d12b78a51c43ba8210c2cfd28dabd7a20974",
+  "installed_versions": {
+    "torch": "2.9.1+cpu",
+    "mujoco": "3.10.0",
+    "mujoco-warp": "3.8.1",
+    "mjlab": "1.3.0",
+    "warp-lang": "1.12.0",
+    "rsl-rl-lib": "5.0.1",
+    "onnxruntime": "1.24.4"
+  },
+  "checks": {
+    "cpu_training": {
+      "recorded_status": "passed",
+      "evidence_matches_runtime": true,
+      "passed_for_current_runtime": true,
+      "recorded_at_unix": 1798760201.6962135
+    },
+    "cpu_evaluation_export": {
+      "recorded_status": "passed",
+      "evidence_matches_runtime": true,
+      "passed_for_current_runtime": true,
+      "recorded_at_unix": 1798760275.4809582
+    }
+  },
+  "suite": {
+    "recorded_status": "passed",
+    "evidence_matches_runtime": true,
+    "stage": "complete",
+    "process_measurements": {
+      "official": {
+        "reason": "completed",
+        "wall_seconds": 30.073730830001296,
+        "sampled_peak_tree_rss_bytes": 1353011200,
+        "sampled_tree_cpu_seconds": 29.77,
+        "sampled_cpu_percent_one_core": 98.99004605807572,
+        "learning_environment_steps_per_s": 10.91453121251848
+      },
+      "replay": {
+        "reason": "completed",
+        "wall_seconds": 28.508019273998798,
+        "sampled_peak_tree_rss_bytes": 1368444928,
+        "sampled_tree_cpu_seconds": 28.16,
+        "sampled_cpu_percent_one_core": 98.77922324012101,
+        "onnx_max_abs_error": 1.1920928955078125e-06
+      }
+    }
+  },
+  "unverified": [
+    "Android sustained background execution",
+    "Browser WebGL performance",
+    "Walking policy improvement",
+    "Official Workshop integration"
+  ],
+  "scope": "Local CPU smoke evidence only. A Linux report does not verify an Android device."
+}

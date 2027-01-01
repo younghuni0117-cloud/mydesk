@@ -1,0 +1,1109 @@
+{
+  "device": "Linux Chromium CPU; Fold8 NOT tested",
+  "totalTrainingSteps": 69120,
+  "all2304StepHashesExact": true,
+  "localArchives": 15,
+  "archiveBytes": 161595797,
+  "remoteUploadVerified": false,
+  "curves": [
+    {
+      "seed": 1,
+      "points": [
+        {
+          "steps": 2304,
+          "seconds": 1.6,
+          "fallen": true,
+          "uprightForwardMps": 0.029547808539758465,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "5dfe717365017225bd07ca8d7852d6411b3957f25175d83b2fba02af036b10d9"
+        },
+        {
+          "steps": 4608,
+          "seconds": 3.16,
+          "fallen": true,
+          "uprightForwardMps": 0.014480495676629375,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "aa7e7beffe33a141eb2bed2b05a2670e97173236dacfc0877f0137fc0ab74b14"
+        },
+        {
+          "steps": 9216,
+          "seconds": 0.96,
+          "fallen": true,
+          "uprightForwardMps": -0.06493729295147181,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "5f9c8567018abee1cee64ad078f6d1e6e51b87a7e385c4ef3cb4f5f4e5a135a6"
+        },
+        {
+          "steps": 13824,
+          "seconds": 5,
+          "fallen": false,
+          "uprightForwardMps": 0.00031473818374410214,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "b28591e89590ac7a8efdcaaae2027634e078fbda5d8ca895d0e9207d06b11c2b"
+        },
+        {
+          "steps": 23040,
+          "seconds": 1.1400000000000001,
+          "fallen": true,
+          "uprightForwardMps": -0.05085334305639385,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "c12b1906d181a412da90415967efeb9cf668d0ccc4908de0f7c58c581e9e9f94"
+        }
+      ],
+      "trainingWallSeconds": 253.44370000000308,
+      "stepsPerSecond": 90.90776373608703,
+      "totalRatioClamped": 0,
+      "training": {
+        "completedEpisodes": 676,
+        "qualifiedLandings": 311,
+        "qualifiedAlternations": 41
+      },
+      "finalBattery": [
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": 0,
+          "seconds": 1.1400000000000001,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 7.449669663870796,
+          "rewardTerms": {
+            "track_linear_velocity": 1.5155237326887727,
+            "track_angular_velocity": 1.1334023439262058,
+            "upright": 1.571768096688118,
+            "action_rate_l2": -0.00379777407339023,
+            "pose": 1.028799448459749,
+            "body_ang_vel": -0.2616283493328964,
+            "dof_pos_limits": -6.150423205334571e-06,
+            "mouth_tracking": 0.6954319545875398,
+            "head_pose_tracking": 1.7756986402744848,
+            "angular_momentum": -2.317385350558435e-06,
+            "air_time": 0,
+            "foot_slip": -0.00011491183919188665,
+            "self_collisions": 0,
+            "foot_clearance": -0.0006784429063378449,
+            "foot_swing_height": -0.004726606793701649
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 57,
+            "uprightSamples": 49,
+            "uprightSeconds": 0.98,
+            "uprightPathLength": 0.057847396656297304,
+            "uprightDisplacement": 0.047888870200066026,
+            "meanSignedBodyForwardSpeed": -0.05085334305639385,
+            "bodyForwardMAE": 0.15085334305639386,
+            "supportFraction": {
+              "double": 0.9795918367346939,
+              "single": 0,
+              "flight": 0.02040816326530612
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 1.5070523716637352,
+              "track_angular_velocity": 1.1334023437308829,
+              "upright": 1.5714538146969323,
+              "action_rate_l2": -0.0025219465143661315,
+              "pose": 0.9043517144225814,
+              "body_ang_vel": -0.040206207529587146,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.588469050116388,
+              "head_pose_tracking": 1.5529531562535817,
+              "angular_momentum": -3.6563759181611903e-07,
+              "air_time": 0,
+              "foot_slip": -1.228959298331166e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.0003069335654789493,
+              "foot_swing_height": -0.004324098229408264
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.5378085425140156,
+              "track_angular_velocity": 1.1565330038070234,
+              "upright": 1.6035243007111555,
+              "action_rate_l2": -0.0025734148105776853,
+              "pose": 0.922807871859777,
+              "body_ang_vel": -0.04102674237712974,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.6004786225677429,
+              "head_pose_tracking": 1.5846460778097773,
+              "angular_momentum": -3.7309958348583575e-07,
+              "air_time": 0,
+              "foot_slip": -1.2540401003379245e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00031319751579484626,
+              "foot_swing_height": -0.004412345132049249
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        },
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": -0.02,
+          "seconds": 0.98,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 6.140052310379107,
+          "rewardTerms": {
+            "track_linear_velocity": 1.2468338310983675,
+            "track_angular_velocity": 0.8602845092147929,
+            "upright": 1.286384899745745,
+            "action_rate_l2": -0.0037318788993997935,
+            "pose": 0.893405961390192,
+            "body_ang_vel": -0.2481912956633507,
+            "dof_pos_limits": 0,
+            "mouth_tracking": 0.5905870075377544,
+            "head_pose_tracking": 1.541078988153557,
+            "angular_momentum": -2.2061201377122366e-06,
+            "air_time": 0,
+            "foot_slip": -0.00042165280806836006,
+            "self_collisions": 0,
+            "foot_clearance": -0.0006377896249817019,
+            "foot_swing_height": -0.025538063645362853
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 49,
+            "uprightSamples": 41,
+            "uprightSeconds": 0.8200000000000001,
+            "uprightPathLength": 0.05312502023734668,
+            "uprightDisplacement": 0.04333909251986104,
+            "meanSignedBodyForwardSpeed": -0.05487843746450532,
+            "bodyForwardMAE": 0.1548784374645053,
+            "supportFraction": {
+              "double": 0.975609756097561,
+              "single": 0,
+              "flight": 0.024390243902439025
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 1.2371605274326472,
+              "track_angular_velocity": 0.8602845087451242,
+              "upright": 1.2860341508940973,
+              "action_rate_l2": -0.002535792164318955,
+              "pose": 0.7648324651433696,
+              "body_ang_vel": -0.03853514090311396,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.4842701577644456,
+              "head_pose_tracking": 1.3189097736369024,
+              "angular_momentum": -3.524664298414689e-07,
+              "air_time": 0,
+              "foot_slip": -1.1551096585757148e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00026627830000306964,
+              "foot_swing_height": -0.004292179942131043
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.5087323505276184,
+              "track_angular_velocity": 1.0491274496891758,
+              "upright": 1.5683343303586552,
+              "action_rate_l2": -0.0030924294686816524,
+              "pose": 0.9327225184675237,
+              "body_ang_vel": -0.046994074272090194,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.5905733631273726,
+              "head_pose_tracking": 1.6084265532157345,
+              "angular_momentum": -4.2983710956276693e-07,
+              "air_time": 0,
+              "foot_slip": -1.4086703153362374e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00032472963415008493,
+              "foot_swing_height": -0.005234365783086637
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        },
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": 0.02,
+          "seconds": 20,
+          "terminationReason": "time_limit",
+          "fallen": false,
+          "reward": 160.73182359015365,
+          "rewardTerms": {
+            "track_linear_velocity": 36.185413041368065,
+            "track_angular_velocity": 39.84933585482415,
+            "upright": 24.598577801461342,
+            "action_rate_l2": -0.0024678696143624656,
+            "pose": 16.936278108042398,
+            "body_ang_vel": -0.0015644189528506512,
+            "dof_pos_limits": -0.0026684855102520584,
+            "mouth_tracking": 13.69120556431246,
+            "head_pose_tracking": 29.482401223109328,
+            "angular_momentum": -4.479214602383316e-09,
+            "air_time": 0,
+            "foot_slip": -1.014779622448479e-05,
+            "self_collisions": 0,
+            "foot_clearance": -0.00035182205167055754,
+            "foot_swing_height": -0.0043252545595169065
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 1000,
+            "uprightSamples": 1000,
+            "uprightSeconds": 20,
+            "uprightPathLength": 0.01353445816858827,
+            "uprightDisplacement": 0.007597864489516008,
+            "meanSignedBodyForwardSpeed": 0.00038681660069926263,
+            "bodyForwardMAE": 0.09961318339930077,
+            "supportFraction": {
+              "double": 0.999,
+              "single": 0,
+              "flight": 0.001
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 36.185413041368065,
+              "track_angular_velocity": 39.84933585482415,
+              "upright": 24.598577801461342,
+              "action_rate_l2": -0.0024678696143624656,
+              "pose": 16.936278108042398,
+              "body_ang_vel": -0.0015644189528506512,
+              "dof_pos_limits": -0.0026684855102520584,
+              "mouth_tracking": 13.69120556431246,
+              "head_pose_tracking": 29.482401223109328,
+              "angular_momentum": -4.479214602383316e-09,
+              "air_time": 0,
+              "foot_slip": -1.014779622448479e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00035182205167055754,
+              "foot_swing_height": -0.0043252545595169065
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.8092706520684032,
+              "track_angular_velocity": 1.9924667927412074,
+              "upright": 1.2299288900730672,
+              "action_rate_l2": -0.00012339348071812328,
+              "pose": 0.8468139054021199,
+              "body_ang_vel": -7.822094764253255e-05,
+              "dof_pos_limits": -0.00013342427551260293,
+              "mouth_tracking": 0.684560278215623,
+              "head_pose_tracking": 1.4741200611554663,
+              "angular_momentum": -2.2396073011916583e-10,
+              "air_time": 0,
+              "foot_slip": -5.073898112242395e-07,
+              "self_collisions": 0,
+              "foot_clearance": -1.7591102583527876e-05,
+              "foot_swing_height": -0.00021626272797584532
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "points": [
+        {
+          "steps": 2304,
+          "seconds": 5,
+          "fallen": false,
+          "uprightForwardMps": 0.008293232205864854,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "ccbffb1c5690bdf2151b6514c5e5930a568f7950dca5bab9c4a11d86bd073d17"
+        },
+        {
+          "steps": 4608,
+          "seconds": 5,
+          "fallen": false,
+          "uprightForwardMps": 0.002092782443450125,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "76bb890323d920b1e96f4f5dc49681c13a20b3e4adaa0e21e92a6ec8fc73c174"
+        },
+        {
+          "steps": 9216,
+          "seconds": 1.76,
+          "fallen": true,
+          "uprightForwardMps": -0.03542001043062636,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "aa999153b701a881d955c1c1f7bf51e2e5e65ee9a3a8ab76fb86ac2bbbc8f08b"
+        },
+        {
+          "steps": 13824,
+          "seconds": 0.78,
+          "fallen": true,
+          "uprightForwardMps": -0.06966230624969048,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "1bb4982556b814ceb47a6537288f84c7eefcc4e0ae33b4b4c63ce3394ca039d6"
+        },
+        {
+          "steps": 23040,
+          "seconds": 0.84,
+          "fallen": true,
+          "uprightForwardMps": -0.07332243046317226,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "6e8d3b3259076e2e62422c6d6407d43ae2c118288f57bdb7bf57422e4f51aeb2"
+        }
+      ],
+      "trainingWallSeconds": 229.5073000000567,
+      "stepsPerSecond": 100.38896366256894,
+      "totalRatioClamped": 0,
+      "training": {
+        "completedEpisodes": 667,
+        "qualifiedLandings": 310,
+        "qualifiedAlternations": 29
+      },
+      "finalBattery": [
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": 0,
+          "seconds": 0.84,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 5.197037774099636,
+          "rewardTerms": {
+            "track_linear_velocity": 0.9520255256456699,
+            "track_angular_velocity": 0.7254989548020722,
+            "upright": 1.001334071714006,
+            "action_rate_l2": -0.0024174779012249193,
+            "pose": 0.7826933053197309,
+            "body_ang_vel": -0.2699838414189453,
+            "dof_pos_limits": -5.268086855060514e-05,
+            "mouth_tracking": 0.5018410566913154,
+            "head_pose_tracking": 1.5303035381615926,
+            "angular_momentum": -3.1573091270422945e-06,
+            "air_time": 0,
+            "foot_slip": -0.0005946595768017274,
+            "self_collisions": 0,
+            "foot_clearance": -0.0007556033888484874,
+            "foot_swing_height": -0.02285125777125359
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 42,
+            "uprightSamples": 33,
+            "uprightSeconds": 0.66,
+            "uprightPathLength": 0.0457826865489635,
+            "uprightDisplacement": 0.04551093840037305,
+            "meanSignedBodyForwardSpeed": -0.07332243046317226,
+            "bodyForwardMAE": 0.17332243046317228,
+            "supportFraction": {
+              "double": 0.9696969696969697,
+              "single": 0,
+              "flight": 0.030303030303030304
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 0.9449587159125034,
+              "track_angular_velocity": 0.7254989533869779,
+              "upright": 1.0008253769350064,
+              "action_rate_l2": -0.00214415280542456,
+              "pose": 0.6368155457336333,
+              "body_ang_vel": -0.0359129694568311,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.38035995832998976,
+              "head_pose_tracking": 1.2230445653982676,
+              "angular_momentum": -4.819825745704203e-07,
+              "air_time": 0,
+              "foot_slip": -1.3460593991299232e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.000188266516090421,
+              "foot_swing_height": -0.004324098229408264
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.4317556301704595,
+              "track_angular_velocity": 1.099240838465118,
+              "upright": 1.516402086265161,
+              "action_rate_l2": -0.0032487163718553933,
+              "pose": 0.9648720389903535,
+              "body_ang_vel": -0.05441359008610772,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.5763029671666511,
+              "head_pose_tracking": 1.8530978263610114,
+              "angular_momentum": -7.302766281370003e-07,
+              "air_time": 0,
+              "foot_slip": -2.039483938075641e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00028525229710669845,
+              "foot_swing_height": -0.006551663983951915
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        },
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": -0.02,
+          "seconds": 0.8,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 4.823996312219291,
+          "rewardTerms": {
+            "track_linear_velocity": 0.88533089264917,
+            "track_angular_velocity": 0.661134355759858,
+            "upright": 0.905959560097665,
+            "action_rate_l2": -0.0024495010026124356,
+            "pose": 0.7430874975445023,
+            "body_ang_vel": -0.2705750237103533,
+            "dof_pos_limits": -5.796272615577483e-05,
+            "mouth_tracking": 0.47596413614588634,
+            "head_pose_tracking": 1.458889759411941,
+            "angular_momentum": -3.1772919543123454e-06,
+            "air_time": 0,
+            "foot_slip": -0.0012081762688627695,
+            "self_collisions": 0,
+            "foot_clearance": -0.0007549525655516736,
+            "foot_swing_height": -0.03132109582424164
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 40,
+            "uprightSamples": 31,
+            "uprightSeconds": 0.62,
+            "uprightPathLength": 0.045425392487924175,
+            "uprightDisplacement": 0.043672063632475056,
+            "meanSignedBodyForwardSpeed": -0.07510687821290273,
+            "bodyForwardMAE": 0.17510687821290277,
+            "supportFraction": {
+              "double": 0.967741935483871,
+              "single": 0,
+              "flight": 0.03225806451612903
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 0.8787923064667773,
+              "track_angular_velocity": 0.6611343539955377,
+              "upright": 0.9055016132816025,
+              "action_rate_l2": -0.0021743358137317832,
+              "pose": 0.5979918050529701,
+              "body_ang_vel": -0.03567898304951312,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.3543820362999696,
+              "head_pose_tracking": 1.1512113481520179,
+              "angular_momentum": -4.852676114342401e-07,
+              "air_time": 0,
+              "foot_slip": -1.335412164933805e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00018590684799506146,
+              "foot_swing_height": -0.004292179942131043
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.417406945914157,
+              "track_angular_velocity": 1.0663457322508672,
+              "upright": 1.4604864730348428,
+              "action_rate_l2": -0.0035069932479544893,
+              "pose": 0.9645029113757583,
+              "body_ang_vel": -0.05754674685405342,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.5715839295160801,
+              "head_pose_tracking": 1.8567924970193836,
+              "angular_momentum": -7.826896958616775e-07,
+              "air_time": 0,
+              "foot_slip": -2.1538905886029113e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.0002998497548307443,
+              "foot_swing_height": -0.006922870874404907
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        },
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": 0.02,
+          "seconds": 0.88,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 5.640514854639555,
+          "rewardTerms": {
+            "track_linear_velocity": 1.036068186696553,
+            "track_angular_velocity": 0.8074249104767492,
+            "upright": 1.1086107575920738,
+            "action_rate_l2": -0.0023286470169217493,
+            "pose": 0.8241328568297466,
+            "body_ang_vel": -0.23194012743377104,
+            "dof_pos_limits": -2.283246450128035e-05,
+            "mouth_tracking": 0.5267969205965362,
+            "head_pose_tracking": 1.6037444354075319,
+            "angular_momentum": -2.7654182082358506e-06,
+            "air_time": 0,
+            "foot_slip": -0.0006487735919153629,
+            "self_collisions": 0,
+            "foot_clearance": -0.0007353168588404203,
+            "foot_swing_height": -0.030584750175476075
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 44,
+            "uprightSamples": 36,
+            "uprightSeconds": 0.72,
+            "uprightPathLength": 0.05096623833939267,
+            "uprightDisplacement": 0.050813674610607186,
+            "meanSignedBodyForwardSpeed": -0.0748625780080221,
+            "bodyForwardMAE": 0.17486257800802207,
+            "supportFraction": {
+              "double": 0.9722222222222222,
+              "single": 0,
+              "flight": 0.027777777777777776
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 1.030869154912997,
+              "track_angular_velocity": 0.8074249102342816,
+              "upright": 1.1082869713571235,
+              "action_rate_l2": -0.002111856331459867,
+              "pose": 0.6938377299526354,
+              "body_ang_vel": -0.04013833960078628,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.4192821699525326,
+              "head_pose_tracking": 1.3312042371847475,
+              "angular_momentum": -5.253819112305337e-07,
+              "air_time": 0,
+              "foot_slip": -1.3658095160360891e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.0001978567899401732,
+              "foot_swing_height": -0.0043252545595169065
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.4317627151569403,
+              "track_angular_velocity": 1.1214234864365022,
+              "upright": 1.5392874602182272,
+              "action_rate_l2": -0.0029331337936942597,
+              "pose": 0.9636635138231047,
+              "body_ang_vel": -0.055747693889980944,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.5823363471562952,
+              "head_pose_tracking": 1.8488947738677048,
+              "angular_momentum": -7.296970989312968e-07,
+              "air_time": 0,
+              "foot_slip": -1.896957661161235e-05,
+              "self_collisions": 0,
+              "foot_clearance": -0.00027480109713912945,
+              "foot_swing_height": -0.006007297999329037
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "points": [
+        {
+          "steps": 2304,
+          "seconds": 5,
+          "fallen": false,
+          "uprightForwardMps": 0.00022604123573274136,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "4e0cd8a86585e537a24ff3e2f997d37f7abc76927e3eab57174bf3a38a7951d9"
+        },
+        {
+          "steps": 4608,
+          "seconds": 3.34,
+          "fallen": true,
+          "uprightForwardMps": -0.017015380419550256,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "1800716ae70c1f6dd0c66a6b7fc32cf967b69aa8951b5b5893a802aaa941e073"
+        },
+        {
+          "steps": 9216,
+          "seconds": 5,
+          "fallen": false,
+          "uprightForwardMps": 0.002592614820764155,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "62d4325bb40da62ec541027c8687d228bf808aead6eabba93ce14bbab24ac741"
+        },
+        {
+          "steps": 13824,
+          "seconds": 1.42,
+          "fallen": true,
+          "uprightForwardMps": -0.03824949259795256,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "4d880f839d6ab38730747e09326a84a98dd5ae001128e7341da5b89de9fb96a9"
+        },
+        {
+          "steps": 23040,
+          "seconds": 2.14,
+          "fallen": true,
+          "uprightForwardMps": 0.027338007133665573,
+          "qualifiedLandings": [
+            0,
+            0
+          ],
+          "qualifiedAlternations": 0,
+          "policySha256": "7b27acdd5109a3095f6295b206b4f782331027d840ba471324629e1c41083207"
+        }
+      ],
+      "trainingWallSeconds": 224.51490000015485,
+      "stepsPerSecond": 102.62125141798656,
+      "totalRatioClamped": 0,
+      "training": {
+        "completedEpisodes": 655,
+        "qualifiedLandings": 350,
+        "qualifiedAlternations": 49
+      },
+      "finalBattery": [
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": 0,
+          "seconds": 2.14,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 16.724093392861793,
+          "rewardTerms": {
+            "track_linear_velocity": 3.731906028003101,
+            "track_angular_velocity": 3.1238807873430807,
+            "upright": 2.768920566597981,
+            "action_rate_l2": -0.0017286229230197322,
+            "pose": 1.822083804777537,
+            "body_ang_vel": -0.20623985233133862,
+            "dof_pos_limits": -7.932687395363237e-05,
+            "mouth_tracking": 1.3382314902162238,
+            "head_pose_tracking": 4.167642681393149,
+            "angular_momentum": -2.3573524641652206e-06,
+            "air_time": 0,
+            "foot_slip": -0.0004884796273675551,
+            "self_collisions": 0,
+            "foot_clearance": -0.0007092281317262956,
+            "foot_swing_height": -0.019324098229408265
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 107,
+            "uprightSamples": 96,
+            "uprightSeconds": 1.92,
+            "uprightPathLength": 0.05305555514484176,
+            "uprightDisplacement": 0.05271212795856036,
+            "meanSignedBodyForwardSpeed": 0.027338007133665573,
+            "bodyForwardMAE": 0.07669261798969629,
+            "supportFraction": {
+              "double": 0.9895833333333334,
+              "single": 0,
+              "flight": 0.010416666666666666
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 3.5698919472112385,
+              "track_angular_velocity": 3.123851018282795,
+              "upright": 2.7680883003526744,
+              "action_rate_l2": -0.0016558633527594098,
+              "pose": 1.661181732774844,
+              "body_ang_vel": -0.01391948039408643,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 1.1884598086351401,
+              "head_pose_tracking": 3.7391787736004227,
+              "angular_momentum": -1.6069833294091081e-07,
+              "air_time": 0,
+              "foot_slip": -8.327977955525873e-06,
+              "self_collisions": 0,
+              "foot_clearance": -0.000248469941388257,
+              "foot_swing_height": -0.004324098229408264
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.8593187225058534,
+              "track_angular_velocity": 1.6270057386889558,
+              "upright": 1.4417126564336846,
+              "action_rate_l2": -0.0008624288295621926,
+              "pose": 0.8651988191535646,
+              "body_ang_vel": -0.0072497293719200155,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.6189894836641355,
+              "head_pose_tracking": 1.9474889445835535,
+              "angular_momentum": -8.369704840672439e-08,
+              "air_time": 0,
+              "foot_slip": -4.337488518503059e-06,
+              "self_collisions": 0,
+              "foot_clearance": -0.00012941142780638384,
+              "foot_swing_height": -0.002252134494483471
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        },
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": -0.02,
+          "seconds": 3.34,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 27.765887238401298,
+          "rewardTerms": {
+            "track_linear_velocity": 5.937808211048862,
+            "track_angular_velocity": 5.57061126810282,
+            "upright": 5.000812442876059,
+            "action_rate_l2": -0.0016571553360722948,
+            "pose": 2.893047636035327,
+            "body_ang_vel": -0.17660003289040424,
+            "dof_pos_limits": -3.3539217947116394e-05,
+            "mouth_tracking": 2.109386970364531,
+            "head_pose_tracking": 6.457875455800064,
+            "angular_momentum": -2.0197514210029278e-06,
+            "air_time": 0,
+            "foot_slip": -0.0005251447819536075,
+            "self_collisions": 0,
+            "foot_clearance": -0.0005446739064310244,
+            "foot_swing_height": -0.024292179942131044
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 167,
+            "uprightSamples": 157,
+            "uprightSeconds": 3.14,
+            "uprightPathLength": 0.05715531449791363,
+            "uprightDisplacement": 0.05674362677716971,
+            "meanSignedBodyForwardSpeed": 0.018000886358957507,
+            "bodyForwardMAE": 0.08485450616497583,
+            "supportFraction": {
+              "double": 0.9936305732484076,
+              "single": 0,
+              "flight": 0.006369426751592357
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 5.787316168997114,
+              "track_angular_velocity": 5.570594719082574,
+              "upright": 5.000150956998402,
+              "action_rate_l2": -0.001610312691617659,
+              "pose": 2.7465156352454567,
+              "body_ang_vel": -0.014491244499834337,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 1.9738327475448547,
+              "head_pose_tracking": 6.069230589808011,
+              "angular_momentum": -1.7026078423359912e-07,
+              "air_time": 0,
+              "foot_slip": -8.061757764345918e-06,
+              "self_collisions": 0,
+              "foot_clearance": -0.00023611838467167787,
+              "foot_swing_height": -0.004292179942131043
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.8430943213366604,
+              "track_angular_velocity": 1.7740747513001827,
+              "upright": 1.5924047633752871,
+              "action_rate_l2": -0.0005128384368209104,
+              "pose": 0.8746865080399543,
+              "body_ang_vel": -0.004615046019055521,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.628609155269062,
+              "head_pose_tracking": 1.9328759840152898,
+              "angular_momentum": -5.4223179692229017e-08,
+              "air_time": 0,
+              "foot_slip": -2.567438778454114e-06,
+              "self_collisions": 0,
+              "foot_clearance": -7.519693779352798e-05,
+              "foot_swing_height": -0.0013669362873028799
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        },
+        {
+          "requestedSeconds": 20,
+          "initialPitchOffsetRadians": 0.02,
+          "seconds": 1.6,
+          "terminationReason": "fell_over",
+          "fallen": true,
+          "reward": 11.806630681897847,
+          "rewardTerms": {
+            "track_linear_velocity": 2.735598599434866,
+            "track_angular_velocity": 2.009520725021141,
+            "upright": 1.8265548119662496,
+            "action_rate_l2": -0.0018077940003752618,
+            "pose": 1.3497459829219693,
+            "body_ang_vel": -0.21818473078569553,
+            "dof_pos_limits": -9.352112184902672e-05,
+            "mouth_tracking": 0.99351973916103,
+            "head_pose_tracking": 3.13291020055255,
+            "angular_momentum": -2.479729877928558e-06,
+            "air_time": 0,
+            "foot_slip": -0.0005980419159047304,
+            "self_collisions": 0,
+            "foot_clearance": -0.0007593733058027575,
+            "foot_swing_height": -0.019773436300456526
+          },
+          "locomotion": {
+            "available": true,
+            "schema": "microduck-locomotion-evidence-v1",
+            "scope": "Control-sampled upright prefix, ends at first tilt threshold; not walking success",
+            "thresholds": {
+              "maxTiltRadians": 0.5,
+              "minAirSeconds": 0.08,
+              "minClearanceM": 0.01
+            },
+            "sampleCount": 80,
+            "uprightSamples": 69,
+            "uprightSeconds": 1.3800000000000001,
+            "uprightPathLength": 0.05173591272939057,
+            "uprightDisplacement": 0.050548788575531654,
+            "meanSignedBodyForwardSpeed": 0.036472884897731324,
+            "bodyForwardMAE": 0.06983554326420821,
+            "supportFraction": {
+              "double": 0.9855072463768116,
+              "single": 0,
+              "flight": 0.014492753623188406
+            },
+            "takeoffs": [
+              0,
+              0
+            ],
+            "landings": [
+              0,
+              0
+            ],
+            "qualifiedLandings": [
+              0,
+              0
+            ],
+            "qualifiedAlternations": 0,
+            "simultaneousQualifiedLandings": 0,
+            "uprightRewardTermTotals": {
+              "track_linear_velocity": 2.580655568468005,
+              "track_angular_velocity": 2.0095029445176897,
+              "upright": 1.8258559725258539,
+              "action_rate_l2": -0.0017072285268653858,
+              "pose": 1.1896768282111183,
+              "body_ang_vel": -0.015261677400961297,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.8432336496587602,
+              "head_pose_tracking": 2.703950740694293,
+              "angular_momentum": -1.7055991183697476e-07,
+              "air_time": 0,
+              "foot_slip": -8.811350660172905e-06,
+              "self_collisions": 0,
+              "foot_clearance": -0.0002482591665015322,
+              "foot_swing_height": -0.0043252545595169065
+            },
+            "uprightRewardPerSecond": {
+              "track_linear_velocity": 1.8700402670058005,
+              "track_angular_velocity": 1.4561615539983257,
+              "upright": 1.3230840380622129,
+              "action_rate_l2": -0.0012371221209169462,
+              "pose": 0.8620846581239987,
+              "body_ang_vel": -0.011059186522435722,
+              "dof_pos_limits": 0,
+              "mouth_tracking": 0.611038876564319,
+              "head_pose_tracking": 1.9593845947060091,
+              "angular_momentum": -1.2359413901230055e-07,
+              "air_time": 0,
+              "foot_slip": -6.385036710270221e-06,
+              "self_collisions": 0,
+              "foot_clearance": -0.00017989794674024072,
+              "foot_swing_height": -0.0031342424344325405
+            }
+          },
+          "policyFrozen": true,
+          "scope": "Frozen mean policy; one named initial condition; not aggregate gait success"
+        }
+      ]
+    }
+  ],
+  "scope": "5-second canonical independent curve; separate20-second pitch stress battery; rates are Linux training-only wall measurements excluding evaluation/archive; not Fold8 or convergence ETA"
+}

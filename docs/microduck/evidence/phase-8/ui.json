@@ -1,0 +1,58 @@
+{
+  "browser": "156.0.8078.79",
+  "device": "Linux x86_64 Chromium; Fold8 NOT tested",
+  "actual_physics": true,
+  "initial_steps": 48,
+  "resumed_steps": 72,
+  "adam_before": 4,
+  "adam_after": 6,
+  "first_weight_delta": 0.002001355741972682,
+  "resume_weight_delta": 0.0020078212410356983,
+  "saved_sha_before": "c30f775017e6cd48eece3951dfeb17a9bbd8681919fbba373541a43a6e129ea8",
+  "saved_sha_after": "6b3a99e6180da6fbd59685acdc9a6ea1f0fca6d8826b866a4da15c8bfcc1fc91",
+  "evaluations": [
+    {
+      "id": "e6262c42-c217-4ad4-9c58-7f09d5a0a721",
+      "checkpoint": "initial",
+      "sha256": "c48e2803b8ce00ec908db0ca74faf2b90c545a232e36954d478f67feafedb1d6",
+      "createdAt": 1798770976225,
+      "duration": 1,
+      "distance": 0.06692903363676624,
+      "meanSpeed": 0.06692903363676624,
+      "meanForwardTrackingError": 0.06941297558804899,
+      "reward": 3.3482924791250936,
+      "fallen": false,
+      "wallSeconds": 0.38629999999701975,
+      "scope": "Canonical deterministic reset; frozen policy/normalizer; maximum 1 second; not walking success",
+      "frame_count": 51
+    },
+    {
+      "id": "93e8c7ff-e714-48a8-a3e7-b761671deb8a",
+      "checkpoint": "checkpoint",
+      "sha256": "6b3a99e6180da6fbd59685acdc9a6ea1f0fca6d8826b866a4da15c8bfcc1fc91",
+      "createdAt": 1798770979341,
+      "duration": 1,
+      "distance": 0.09341010383864318,
+      "meanSpeed": 0.09341010383864318,
+      "meanForwardTrackingError": 0.19722377153781942,
+      "reward": 3.8218944502596877,
+      "fallen": false,
+      "wallSeconds": 0.49069999999552966,
+      "scope": "Canonical deterministic reset; frozen policy/normalizer; maximum 1 second; not walking success",
+      "frame_count": 51
+    }
+  ],
+  "backup_bytes": 14582161,
+  "import_verified": true,
+  "offline_reload_resume_verified": true,
+  "normal_stop_steps": 120,
+  "force_preserved_sha256": "8fff86620065c5a0b52036d87324baae6e8b970112c8dac92bbe46d4fec8362b",
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "page_errors": [],
+  "origin_compute_lock_verified": true
+}

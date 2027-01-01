@@ -1,0 +1,12 @@
+{
+  "nonLoopbackResponds": true,
+  "checks": {
+    "/microduck-browser/backups.mjs": 200,
+    "/microduck-browser/github-target.json": 200,
+    "/docs/microduck/github-browser-backup.md": 200,
+    "/.microduck-validation/browser/github-package.json.gz": 404,
+    "/tools/microduck_browser/verify_github_backup.py": 404,
+    "/api/status": 404
+  },
+  "phoneTested": false
+}

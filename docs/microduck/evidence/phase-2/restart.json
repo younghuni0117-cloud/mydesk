@@ -1,0 +1,9 @@
+{
+  "restart_reattached": true,
+  "worker_pid_preserved": true,
+  "stopped_state": "stopped",
+  "process_alive": false,
+  "final_environment_steps": 16,
+  "final_checkpoint": "checkpoint-00000002.pt",
+  "android_tested": false
+}

@@ -1,0 +1,20 @@
+{
+  "device": "Linux Chromium; Fold8 NOT tested",
+  "source": "Actual 72-step WASM/PPO checkpoint from integration test",
+  "archiveBytes": 14596785,
+  "archiveSha256": "7db95e238280bb7e20d18e0ffef620b45e17658260f4a48a013051ad6c5a014c",
+  "checkpointSha256": "39e6517c837424a5d7069ca569047658d473a73e190135346acddd235787d67e",
+  "compressedBlobPersistedExact": true,
+  "runHistoryPreserved": true,
+  "newContextManifestAndArchiveRestore": true,
+  "oneByteCorruptionRejected": true,
+  "restoredOptimizerT": 6,
+  "resumedOptimizerT": 8,
+  "resumedSteps": 96,
+  "resumeActorDelta": 0.0020177414226511536,
+  "resumedCheckpointSha256": "ff606f2de90420359dc2fbe10c2d48c4deb3fe0bd72c60e2ad3ae3dc27a1c3a1",
+  "frontendGithubApiRequests": [],
+  "remoteUploadVerified": false,
+  "scope": "Local packaging and integrity/restore tested; no asset uploaded",
+  "pageErrors": []
+}

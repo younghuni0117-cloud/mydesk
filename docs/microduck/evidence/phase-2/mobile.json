@@ -1,0 +1,23 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1280,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": [],
+  "authenticatedReload": true,
+  "androidHardwareTested": false
+}

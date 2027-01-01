@@ -1,0 +1,87 @@
+{
+  "task": "Mjlab-Velocity-Flat-MicroDuck",
+  "layout": "mouth-v1",
+  "actor_observation_dim": 65,
+  "actions": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "mouth",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "observation_slices": {
+    "ang_vel": [
+      0,
+      3
+    ],
+    "gravity": [
+      3,
+      6
+    ],
+    "joint_pos": [
+      6,
+      21
+    ],
+    "joint_vel": [
+      21,
+      36
+    ],
+    "last_action": [
+      36,
+      51
+    ],
+    "twist": [
+      51,
+      54
+    ],
+    "head_pose": [
+      54,
+      58
+    ],
+    "body_pose": [
+      58,
+      64
+    ],
+    "mouth": [
+      64,
+      65
+    ],
+    "_len": [
+      0,
+      65
+    ]
+  },
+  "physics_timestep_s": 0.005,
+  "decimation": 4,
+  "control_timestep_s": 0.02,
+  "reward_initial_weights": {
+    "track_linear_velocity": 2.0,
+    "track_angular_velocity": 2.0,
+    "upright": 2.0,
+    "pose": 1.0,
+    "body_ang_vel": -0.05,
+    "angular_momentum": -0.02,
+    "dof_pos_limits": -1.0,
+    "action_rate_l2": -0.1,
+    "air_time": 3.0,
+    "foot_clearance": -2.0,
+    "foot_swing_height": -0.25,
+    "foot_slip": -0.1,
+    "self_collisions": -1.0,
+    "mouth_tracking": 1.0,
+    "head_pose_tracking": 2.0,
+    "body_pose_tracking": 0.0,
+    "head_pose_bias": 0.0
+  },
+  "note": "Initial official weights only. Curricula may change weights; YAML records functions and schedules."
+}

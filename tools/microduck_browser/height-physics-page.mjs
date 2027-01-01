@@ -1,0 +1,1 @@
+const w=new Worker(new URL('./height-physics-worker.mjs',import.meta.url),{type:'module'});w.onmessage=({data})=>{window.heightPhysicsResult=data;w.terminate();};w.onerror=e=>{window.heightPhysicsResult={status:'failed',error:e.message};w.terminate();};w.postMessage({});

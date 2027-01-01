@@ -1,0 +1,32 @@
+{
+  "scope": "CPU Torch float64 autograd/Adam for defined independent JS PPO; not rsl_rl equivalence or learning performance",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "normalizerMaxAbsError": 1.2212453270876722e-14,
+  "cases": [
+    {
+      "edge": false,
+      "corrected": false,
+      "actorMaxAbsError": 5.551115123125783e-17,
+      "logStdMaxAbsError": 0.0
+    },
+    {
+      "edge": false,
+      "corrected": true,
+      "actorMaxAbsError": 5.551115123125783e-17,
+      "logStdMaxAbsError": 0.0
+    },
+    {
+      "edge": true,
+      "corrected": false,
+      "actorMaxAbsError": 0.006780178872375826,
+      "logStdMaxAbsError": 0.006952747490843958
+    },
+    {
+      "edge": true,
+      "corrected": true,
+      "actorMaxAbsError": 5.551115123125783e-17,
+      "logStdMaxAbsError": 0.0
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "profile": "contact-v4",
+  "steps": 48,
+  "adam": 4,
+  "terms": [
+    "track_linear_velocity",
+    "track_angular_velocity",
+    "upright",
+    "action_rate_l2",
+    "pose",
+    "body_ang_vel",
+    "dof_pos_limits",
+    "mouth_tracking",
+    "head_pose_tracking",
+    "angular_momentum",
+    "air_time",
+    "foot_slip",
+    "self_collisions"
+  ],
+  "contact": {
+    "found": [
+      3,
+      3
+    ],
+    "force": [
+      [
+        -0.4970903631214482,
+        0.0003242514585256179,
+        -4.082345707526077
+      ],
+      [
+        0.06607244901160779,
+        -0.5761354880249943,
+        -4.1533654321696165
+      ]
+    ],
+    "selfFound": 0,
+    "velocities": [
+      [
+        -0.0008967201980750984,
+        0.002281894248137061,
+        -0.0008785339892687648
+      ],
+      [
+        0.0024830221095971626,
+        -0.00585743436910597,
+        0.005672565718851205
+      ]
+    ],
+    "air": [
+      0,
+      0
+    ],
+    "contactTime": [
+      0.14499996602535248,
+      0.14499996602535248
+    ],
+    "sensorClock": 0.1799999624490738
+  }
+}

@@ -1,0 +1,12 @@
+test_invalid_job_never_creates_a_process_or_run (test_microduck_service.APITests.test_invalid_job_never_creates_a_process_or_run) ... ok
+test_private_files_are_not_static_assets (test_microduck_service.APITests.test_private_files_are_not_static_assets) ... ok
+test_unauthenticated_and_cross_origin_requests_are_rejected (test_microduck_service.APITests.test_unauthenticated_and_cross_origin_requests_are_rejected) ... ok
+test_corrupt_access_code_cannot_enable_an_empty_password (test_microduck_service.ConfigTests.test_corrupt_access_code_cannot_enable_an_empty_password) ... ok
+test_parameters_and_batches_are_validated (test_microduck_service.ConfigTests.test_parameters_and_batches_are_validated) ... ok
+test_paths_cannot_escape_job_storage (test_microduck_service.ConfigTests.test_paths_cannot_escape_job_storage) ... ok
+test_resume_contract_ignores_only_operational_settings (test_microduck_service.ConfigTests.test_resume_contract_ignores_only_operational_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.550s
+
+OK

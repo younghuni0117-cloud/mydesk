@@ -1,0 +1,83 @@
+[
+  {
+    "name": "seed-1-baseline",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-1-baseline.json.gz",
+    "bytes": 10822254,
+    "archiveSha256": "5aeeb9ceafae27c22de25d2967685cb687f18d585912e0f02885add682fda0e7",
+    "checkpointSha256": "b08cf9406f1b5d70559166fdbf795405ba0cab5a1a6d7eec23a1c32b87b67ca2",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-linear-weight-4",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-1-linear-weight-4.json.gz",
+    "bytes": 10810100,
+    "archiveSha256": "3a9353045ec48c0086767a261b31640cd19768bdc1991bdf4b25a661186e471c",
+    "checkpointSha256": "1c798da28ed4a7648738f93d50062fc88251201b9c659893c19ba2e41ee67013",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-linear-width-sqrt0.02",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-1-linear-width-sqrt0.02.json.gz",
+    "bytes": 10813805,
+    "archiveSha256": "9db751b2841ad520bfe4583477d190c4675696a5c820b3ed01af20163375556b",
+    "checkpointSha256": "912e607d5d31feab4ea02d29a3b36692047ad49a630b6273c697b26c65a4abf7",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-baseline",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-2-baseline.json.gz",
+    "bytes": 10803331,
+    "archiveSha256": "a9d6240abc0383c29f0d674dd003f9916d3c799451ee86b2336c662c1132da2d",
+    "checkpointSha256": "8d7ccba403d46bd8c8dcb9f813c46681796a2fa6f8502ef4c31e67506260d2c4",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-linear-weight-4",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-2-linear-weight-4.json.gz",
+    "bytes": 10805386,
+    "archiveSha256": "40aa7332a79d89c61166d183ccae9b2dfe738bc28f59569283027c46aad02ee7",
+    "checkpointSha256": "0b5a21377c08b48d78b00aae240489ebe0de40566a970942e249d632e7be3c72",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-linear-width-sqrt0.02",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-2-linear-width-sqrt0.02.json.gz",
+    "bytes": 10806645,
+    "archiveSha256": "9b5c2c277f8cda5d5025a6e8abe04c4fa90c3aba3d4d2c8bf020374307a71df5",
+    "checkpointSha256": "624619f989f87c9b86f6aede7e5d1f28038d4c9dbd5da7794e421dc05300ddde",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-baseline",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-3-baseline.json.gz",
+    "bytes": 10808233,
+    "archiveSha256": "01aba0ecaf8ef0feddac5cc04ad084b9a1491271f00ec42a676ffa44e00c432a",
+    "checkpointSha256": "1c1c7347d4aa6f6892a0d8eba2afd1a3a6504b72111df7f706341bda9a5fd8ae",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-linear-weight-4",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-3-linear-weight-4.json.gz",
+    "bytes": 10807456,
+    "archiveSha256": "31c9247cad9b4ff6febee917197a5d0f3d3033ce26933b3040cfdbcf4496e788",
+    "checkpointSha256": "0bc1e950eed5673d66febe2d0a004cf8bbedbef8df4a448d51677a4d059b785c",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-linear-width-sqrt0.02",
+    "file": ".microduck-validation/phase-18/checkpoints/seed-3-linear-width-sqrt0.02.json.gz",
+    "bytes": 10806842,
+    "archiveSha256": "ed0c4f09149e226ae6d7538d1e6f3cd44c8d54ab825186cea356d24401744e97",
+    "checkpointSha256": "ea42152db6071e9344a4e72a0dc82b7a434837dd9a56f40b9428432dffcd1739",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  }
+]

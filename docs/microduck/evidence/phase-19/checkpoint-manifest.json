@@ -1,0 +1,56 @@
+[
+  {
+    "name": "seed-1-std-0.1",
+    "file": ".microduck-validation/phase-19/checkpoints/seed-1-std-0.1.json.gz",
+    "bytes": 10822248,
+    "archiveSha256": "05a69915ac5f4242c63bb376ba42f087afd5bc511e3eab4b71fbd87bd9c28408",
+    "checkpointSha256": "b08cf9406f1b5d70559166fdbf795405ba0cab5a1a6d7eec23a1c32b87b67ca2",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-std-1",
+    "file": ".microduck-validation/phase-19/checkpoints/seed-1-std-1.json.gz",
+    "bytes": 10779062,
+    "archiveSha256": "601a8b5a633e43760a6ff67e3b52ff6d151faa81a129723635b8bc688857137a",
+    "checkpointSha256": "5dfe717365017225bd07ca8d7852d6411b3957f25175d83b2fba02af036b10d9",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-std-0.1",
+    "file": ".microduck-validation/phase-19/checkpoints/seed-2-std-0.1.json.gz",
+    "bytes": 10803329,
+    "archiveSha256": "a0c9e430566b56b6eab8198d41638f4b3211625ed4795ca8f0ba3fe4ef2703da",
+    "checkpointSha256": "8d7ccba403d46bd8c8dcb9f813c46681796a2fa6f8502ef4c31e67506260d2c4",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-std-1",
+    "file": ".microduck-validation/phase-19/checkpoints/seed-2-std-1.json.gz",
+    "bytes": 10777864,
+    "archiveSha256": "e509d81ab59b976c7a70868c6de4fffd153fdd9ff7c8255641850d1e18ee0bfa",
+    "checkpointSha256": "ccbffb1c5690bdf2151b6514c5e5930a568f7950dca5bab9c4a11d86bd073d17",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-std-0.1",
+    "file": ".microduck-validation/phase-19/checkpoints/seed-3-std-0.1.json.gz",
+    "bytes": 10808229,
+    "archiveSha256": "e32f402d8a5a348feaa1018bad92ca5d160a1c7815381dbb9ef1f3002fcde0e6",
+    "checkpointSha256": "1c1c7347d4aa6f6892a0d8eba2afd1a3a6504b72111df7f706341bda9a5fd8ae",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-std-1",
+    "file": ".microduck-validation/phase-19/checkpoints/seed-3-std-1.json.gz",
+    "bytes": 10776294,
+    "archiveSha256": "e03aa29ee9cd6ce2415e69aa383a91a549fd580b6ee6b51961e238bb68622b9f",
+    "checkpointSha256": "4e0cd8a86585e537a24ff3e2f997d37f7abc76927e3eab57174bf3a38a7951d9",
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  }
+]

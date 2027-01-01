@@ -1,0 +1,173 @@
+{
+  "device": "Linux Chromium; Fold8 NOT tested",
+  "totalTrainingSteps": 13824,
+  "allBaselinePhase18HashesExact": true,
+  "pairedFinalRngStatesEqual": true,
+  "localArchives": 6,
+  "archiveBytes": 64767026,
+  "allArchivesVerified": true,
+  "remoteUploadVerified": false,
+  "groups": {
+    "std-0.1": {
+      "finalSeconds": [
+        0.8200000000000001,
+        1.48,
+        1.58
+      ],
+      "finalFallen": [
+        true,
+        true,
+        true
+      ],
+      "uprightForwardMps": [
+        -0.04079434511742325,
+        -0.0392910584574767,
+        0.027630347379258555
+      ],
+      "qualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "qualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "completedTrainingQualifiedLandings": [
+        0,
+        0,
+        0
+      ],
+      "completedTrainingQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "clippedTargetCoordinateFraction": [
+        0.018258101851851852,
+        0.01678240740740741,
+        0.01394675925925926
+      ],
+      "clippedTargetStepFraction": [
+        0.2634548611111111,
+        0.2504340277777778,
+        0.20703125
+      ],
+      "observationClippedCoordinates": [
+        0,
+        0,
+        0
+      ],
+      "learnedStdRange": [
+        [
+          0.09979302156014462,
+          0.10019490976905475
+        ],
+        [
+          0.0997686354084403,
+          0.10032473559681333
+        ],
+        [
+          0.09980452959634994,
+          0.10029819926037152
+        ]
+      ],
+      "ppoRatioClampedSamples": [
+        0,
+        0,
+        0
+      ]
+    },
+    "std-1": {
+      "finalSeconds": [
+        1.6,
+        5,
+        5
+      ],
+      "finalFallen": [
+        true,
+        false,
+        false
+      ],
+      "uprightForwardMps": [
+        0.029547808539758465,
+        0.008293232205864854,
+        0.00022604123573274136
+      ],
+      "qualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "qualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "completedTrainingQualifiedLandings": [
+        41,
+        32,
+        38
+      ],
+      "completedTrainingQualifiedAlternations": [
+        6,
+        2,
+        7
+      ],
+      "clippedTargetCoordinateFraction": [
+        0.3564525462962963,
+        0.35457175925925927,
+        0.3566840277777778
+      ],
+      "clippedTargetStepFraction": [
+        0.9995659722222222,
+        1.0,
+        1.0
+      ],
+      "observationClippedCoordinates": [
+        0,
+        0,
+        0
+      ],
+      "learnedStdRange": [
+        [
+          0.9963497985716545,
+          1.0023817789338088
+        ],
+        [
+          0.9974439599055056,
+          1.0005081614701956
+        ],
+        [
+          0.9968121281643988,
+          1.000851319549442
+        ]
+      ],
+      "ppoRatioClampedSamples": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "scope": "Only initial action std changed; browser log-std/critic/normalizer/PPO unchanged, not full official trainer parity; canonical physical reset only;2304 steps is not convergence validation"
+}

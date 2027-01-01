@@ -1,0 +1,971 @@
+{
+  "device": "Linux Chromium CSS viewport tests; actual Fold8 NOT tested",
+  "loaded_actual_checkpoint": true,
+  "viewports": [
+    {
+      "width": 720,
+      "height": 720,
+      "scrollWidth": 720,
+      "scrollHeight": 720,
+      "elements": {
+        "start": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 471.03125,
+          "right": 529.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 537.515625,
+          "right": 618.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 626.078125,
+          "right": 710,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 10,
+          "right": 361.03125,
+          "height": 44,
+          "width": 351.03125
+        },
+        "open-models": {
+          "top": 54,
+          "bottom": 98,
+          "left": 458,
+          "right": 530.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 54,
+          "bottom": 98,
+          "left": 536.90625,
+          "right": 581,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 54,
+          "bottom": 98,
+          "left": 587,
+          "right": 659.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 276.28125,
+          "bottom": 409.5625,
+          "left": 21,
+          "right": 312.625,
+          "height": 133.28125,
+          "width": 291.625
+        },
+        "chart": {
+          "top": 450.75,
+          "bottom": 678.8125,
+          "left": 21,
+          "right": 312.625,
+          "height": 228.0625,
+          "width": 291.625
+        },
+        "viewer": {
+          "top": 325.28125,
+          "bottom": 596.40625,
+          "left": 344.625,
+          "right": 699,
+          "height": 271.125,
+          "width": 354.375
+        },
+        "evaluate-latest": {
+          "top": 275.28125,
+          "bottom": 319.28125,
+          "left": 464.75,
+          "right": 578.875,
+          "height": 44,
+          "width": 114.125
+        },
+        "play": {
+          "top": 602.40625,
+          "bottom": 646.40625,
+          "left": 344.625,
+          "right": 458.75,
+          "height": 44,
+          "width": 114.125
+        },
+        "eval-summary": {
+          "top": 652.40625,
+          "bottom": 666.40625,
+          "left": 344.625,
+          "right": 699,
+          "height": 14,
+          "width": 354.375
+        },
+        "frame-info": {
+          "top": 672.40625,
+          "bottom": 685,
+          "left": 344.625,
+          "right": 699,
+          "height": 12.59375,
+          "width": 354.375
+        }
+      }
+    },
+    {
+      "width": 840,
+      "height": 680,
+      "scrollWidth": 840,
+      "scrollHeight": 680,
+      "elements": {
+        "start": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 591.03125,
+          "right": 649.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 657.515625,
+          "right": 738.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 746.078125,
+          "right": 830,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 10,
+          "right": 481.03125,
+          "height": 44,
+          "width": 471.03125
+        },
+        "open-models": {
+          "top": 54,
+          "bottom": 98,
+          "left": 578,
+          "right": 650.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 54,
+          "bottom": 98,
+          "left": 656.90625,
+          "right": 701,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 54,
+          "bottom": 98,
+          "left": 707,
+          "right": 779.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 276.28125,
+          "bottom": 409.5625,
+          "left": 21,
+          "right": 367.171875,
+          "height": 133.28125,
+          "width": 346.171875
+        },
+        "chart": {
+          "top": 450.75,
+          "bottom": 638.8125,
+          "left": 21,
+          "right": 367.171875,
+          "height": 188.0625,
+          "width": 346.171875
+        },
+        "viewer": {
+          "top": 325.28125,
+          "bottom": 556.40625,
+          "left": 399.171875,
+          "right": 819,
+          "height": 231.125,
+          "width": 419.828125
+        },
+        "evaluate-latest": {
+          "top": 275.28125,
+          "bottom": 319.28125,
+          "left": 541.109375,
+          "right": 677.046875,
+          "height": 44,
+          "width": 135.9375
+        },
+        "play": {
+          "top": 562.40625,
+          "bottom": 606.40625,
+          "left": 399.171875,
+          "right": 535.109375,
+          "height": 44,
+          "width": 135.9375
+        },
+        "eval-summary": {
+          "top": 612.40625,
+          "bottom": 626.40625,
+          "left": 399.171875,
+          "right": 819,
+          "height": 14,
+          "width": 419.828125
+        },
+        "frame-info": {
+          "top": 632.40625,
+          "bottom": 645,
+          "left": 399.171875,
+          "right": 819,
+          "height": 12.59375,
+          "width": 419.828125
+        }
+      }
+    },
+    {
+      "width": 768,
+      "height": 600,
+      "scrollWidth": 768,
+      "scrollHeight": 600,
+      "elements": {
+        "start": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 519.03125,
+          "right": 577.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 585.515625,
+          "right": 666.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 674.078125,
+          "right": 758,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 10,
+          "right": 409.03125,
+          "height": 44,
+          "width": 399.03125
+        },
+        "open-models": {
+          "top": 54,
+          "bottom": 98,
+          "left": 506,
+          "right": 578.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 54,
+          "bottom": 98,
+          "left": 584.90625,
+          "right": 629,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 54,
+          "bottom": 98,
+          "left": 635,
+          "right": 707.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 276.28125,
+          "bottom": 409.5625,
+          "left": 21,
+          "right": 334.453125,
+          "height": 133.28125,
+          "width": 313.453125
+        },
+        "chart": {
+          "top": 450.75,
+          "bottom": 558.8125,
+          "left": 21,
+          "right": 334.453125,
+          "height": 108.0625,
+          "width": 313.453125
+        },
+        "viewer": {
+          "top": 325.28125,
+          "bottom": 476.40625,
+          "left": 366.453125,
+          "right": 746.984375,
+          "height": 151.125,
+          "width": 380.53125
+        },
+        "evaluate-latest": {
+          "top": 275.28125,
+          "bottom": 319.28125,
+          "left": 495.296875,
+          "right": 618.140625,
+          "height": 44,
+          "width": 122.84375
+        },
+        "play": {
+          "top": 482.40625,
+          "bottom": 526.40625,
+          "left": 366.453125,
+          "right": 489.296875,
+          "height": 44,
+          "width": 122.84375
+        },
+        "eval-summary": {
+          "top": 532.40625,
+          "bottom": 546.40625,
+          "left": 366.453125,
+          "right": 746.984375,
+          "height": 14,
+          "width": 380.53125
+        },
+        "frame-info": {
+          "top": 552.40625,
+          "bottom": 565,
+          "left": 366.453125,
+          "right": 746.984375,
+          "height": 12.59375,
+          "width": 380.53125
+        }
+      }
+    },
+    {
+      "width": 840,
+      "height": 540,
+      "scrollWidth": 840,
+      "scrollHeight": 540,
+      "elements": {
+        "start": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 591.03125,
+          "right": 649.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 657.515625,
+          "right": 738.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 746.078125,
+          "right": 830,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 10,
+          "right": 481.03125,
+          "height": 44,
+          "width": 471.03125
+        },
+        "open-models": {
+          "top": 54,
+          "bottom": 98,
+          "left": 578,
+          "right": 650.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 54,
+          "bottom": 98,
+          "left": 656.90625,
+          "right": 701,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 54,
+          "bottom": 98,
+          "left": 707,
+          "right": 779.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 276.28125,
+          "bottom": 399.0625,
+          "left": 21,
+          "right": 367.171875,
+          "height": 122.78125,
+          "width": 346.171875
+        },
+        "chart": {
+          "top": 440.25,
+          "bottom": 500.25,
+          "left": 21,
+          "right": 367.171875,
+          "height": 60,
+          "width": 346.171875
+        },
+        "viewer": {
+          "top": 325.28125,
+          "bottom": 416.40625,
+          "left": 399.171875,
+          "right": 819,
+          "height": 91.125,
+          "width": 419.828125
+        },
+        "evaluate-latest": {
+          "top": 275.28125,
+          "bottom": 319.28125,
+          "left": 541.109375,
+          "right": 677.046875,
+          "height": 44,
+          "width": 135.9375
+        },
+        "play": {
+          "top": 422.40625,
+          "bottom": 466.40625,
+          "left": 399.171875,
+          "right": 535.109375,
+          "height": 44,
+          "width": 135.9375
+        },
+        "eval-summary": {
+          "top": 472.40625,
+          "bottom": 486.40625,
+          "left": 399.171875,
+          "right": 819,
+          "height": 14,
+          "width": 419.828125
+        },
+        "frame-info": {
+          "top": 492.40625,
+          "bottom": 505,
+          "left": 399.171875,
+          "right": 819,
+          "height": 12.59375,
+          "width": 419.828125
+        }
+      }
+    },
+    {
+      "width": 720,
+      "height": 540,
+      "scrollWidth": 720,
+      "scrollHeight": 540,
+      "elements": {
+        "start": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 471.03125,
+          "right": 529.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 537.515625,
+          "right": 618.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 626.078125,
+          "right": 710,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 10,
+          "right": 361.03125,
+          "height": 44,
+          "width": 351.03125
+        },
+        "open-models": {
+          "top": 54,
+          "bottom": 98,
+          "left": 458,
+          "right": 530.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 54,
+          "bottom": 98,
+          "left": 536.90625,
+          "right": 581,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 54,
+          "bottom": 98,
+          "left": 587,
+          "right": 659.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 276.28125,
+          "bottom": 399.0625,
+          "left": 21,
+          "right": 312.625,
+          "height": 122.78125,
+          "width": 291.625
+        },
+        "chart": {
+          "top": 440.25,
+          "bottom": 500.25,
+          "left": 21,
+          "right": 312.625,
+          "height": 60,
+          "width": 291.625
+        },
+        "viewer": {
+          "top": 325.28125,
+          "bottom": 416.40625,
+          "left": 344.625,
+          "right": 699,
+          "height": 91.125,
+          "width": 354.375
+        },
+        "evaluate-latest": {
+          "top": 275.28125,
+          "bottom": 319.28125,
+          "left": 464.75,
+          "right": 578.875,
+          "height": 44,
+          "width": 114.125
+        },
+        "play": {
+          "top": 422.40625,
+          "bottom": 466.40625,
+          "left": 344.625,
+          "right": 458.75,
+          "height": 44,
+          "width": 114.125
+        },
+        "eval-summary": {
+          "top": 472.40625,
+          "bottom": 486.40625,
+          "left": 344.625,
+          "right": 699,
+          "height": 14,
+          "width": 354.375
+        },
+        "frame-info": {
+          "top": 492.40625,
+          "bottom": 505,
+          "left": 344.625,
+          "right": 699,
+          "height": 12.59375,
+          "width": 354.375
+        }
+      }
+    },
+    {
+      "width": 960,
+      "height": 720,
+      "scrollWidth": 960,
+      "scrollHeight": 720,
+      "elements": {
+        "start": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 711.03125,
+          "right": 769.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 777.515625,
+          "right": 858.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 866.078125,
+          "right": 950,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 184.28125,
+          "bottom": 228.28125,
+          "left": 10,
+          "right": 601.03125,
+          "height": 44,
+          "width": 591.03125
+        },
+        "open-models": {
+          "top": 54,
+          "bottom": 98,
+          "left": 698,
+          "right": 770.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 54,
+          "bottom": 98,
+          "left": 776.90625,
+          "right": 821,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 54,
+          "bottom": 98,
+          "left": 827,
+          "right": 899.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 276.28125,
+          "bottom": 409.5625,
+          "left": 21,
+          "right": 421.71875,
+          "height": 133.28125,
+          "width": 400.71875
+        },
+        "chart": {
+          "top": 450.75,
+          "bottom": 678.8125,
+          "left": 21,
+          "right": 421.71875,
+          "height": 228.0625,
+          "width": 400.71875
+        },
+        "viewer": {
+          "top": 325.28125,
+          "bottom": 596.40625,
+          "left": 453.71875,
+          "right": 939,
+          "height": 271.125,
+          "width": 485.28125
+        },
+        "evaluate-latest": {
+          "top": 275.28125,
+          "bottom": 319.28125,
+          "left": 617.46875,
+          "right": 775.234375,
+          "height": 44,
+          "width": 157.765625
+        },
+        "play": {
+          "top": 602.40625,
+          "bottom": 646.40625,
+          "left": 453.71875,
+          "right": 611.46875,
+          "height": 44,
+          "width": 157.75
+        },
+        "eval-summary": {
+          "top": 652.40625,
+          "bottom": 666.40625,
+          "left": 453.71875,
+          "right": 939,
+          "height": 14,
+          "width": 485.28125
+        },
+        "frame-info": {
+          "top": 672.40625,
+          "bottom": 685,
+          "left": 453.71875,
+          "right": 939,
+          "height": 12.59375,
+          "width": 485.28125
+        }
+      }
+    },
+    {
+      "width": 720,
+      "height": 960,
+      "scrollWidth": 720,
+      "scrollHeight": 960,
+      "elements": {
+        "start": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 467.03125,
+          "right": 525.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 533.515625,
+          "right": 614.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 622.078125,
+          "right": 706,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 14,
+          "right": 357.03125,
+          "height": 44,
+          "width": 343.03125
+        },
+        "open-models": {
+          "top": 64,
+          "bottom": 108,
+          "left": 454,
+          "right": 526.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 64,
+          "bottom": 108,
+          "left": 532.90625,
+          "right": 577,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 64,
+          "bottom": 108,
+          "left": 583,
+          "right": 655.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 299.28125,
+          "bottom": 449.5625,
+          "left": 27,
+          "right": 311,
+          "height": 150.28125,
+          "width": 284
+        },
+        "chart": {
+          "top": 496.75,
+          "bottom": 907,
+          "left": 27,
+          "right": 311,
+          "height": 410.25,
+          "width": 284
+        },
+        "viewer": {
+          "top": 349.28125,
+          "bottom": 821,
+          "left": 347,
+          "right": 693,
+          "height": 471.71875,
+          "width": 346
+        },
+        "evaluate-latest": {
+          "top": 297.28125,
+          "bottom": 341.28125,
+          "left": 464.328125,
+          "right": 575.65625,
+          "height": 44,
+          "width": 111.328125
+        },
+        "play": {
+          "top": 829,
+          "bottom": 873,
+          "left": 347,
+          "right": 458.328125,
+          "height": 44,
+          "width": 111.328125
+        },
+        "eval-summary": {
+          "top": 881,
+          "bottom": 895,
+          "left": 347,
+          "right": 693,
+          "height": 14,
+          "width": 346
+        },
+        "frame-info": {
+          "top": 903,
+          "bottom": 917,
+          "left": 347,
+          "right": 693,
+          "height": 14,
+          "width": 346
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "scrollHeight": 800,
+      "elements": {
+        "start": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 1027.03125,
+          "right": 1085.515625,
+          "height": 44,
+          "width": 58.484375
+        },
+        "resume": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 1093.515625,
+          "right": 1174.078125,
+          "height": 44,
+          "width": 80.5625
+        },
+        "stop": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 1182.078125,
+          "right": 1266,
+          "height": 44,
+          "width": 83.921875
+        },
+        "runs": {
+          "top": 200.28125,
+          "bottom": 244.28125,
+          "left": 14,
+          "right": 917.03125,
+          "height": 44,
+          "width": 903.03125
+        },
+        "open-models": {
+          "top": 64,
+          "bottom": 108,
+          "left": 1014,
+          "right": 1086.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "open-settings": {
+          "top": 64,
+          "bottom": 108,
+          "left": 1092.90625,
+          "right": 1137,
+          "height": 44,
+          "width": 44.09375
+        },
+        "open-details": {
+          "top": 64,
+          "bottom": 108,
+          "left": 1143,
+          "right": 1215.90625,
+          "height": 44,
+          "width": 72.90625
+        },
+        "metrics": {
+          "top": 299.28125,
+          "bottom": 449.5625,
+          "left": 27,
+          "right": 565.53125,
+          "height": 150.28125,
+          "width": 538.53125
+        },
+        "chart": {
+          "top": 496.75,
+          "bottom": 747,
+          "left": 27,
+          "right": 565.53125,
+          "height": 250.25,
+          "width": 538.53125
+        },
+        "viewer": {
+          "top": 349.28125,
+          "bottom": 661,
+          "left": 601.53125,
+          "right": 1253,
+          "height": 311.71875,
+          "width": 651.46875
+        },
+        "evaluate-latest": {
+          "top": 297.28125,
+          "bottom": 341.28125,
+          "left": 820.6875,
+          "right": 1033.84375,
+          "height": 44,
+          "width": 213.15625
+        },
+        "play": {
+          "top": 669,
+          "bottom": 713,
+          "left": 601.53125,
+          "right": 814.6875,
+          "height": 44,
+          "width": 213.15625
+        },
+        "eval-summary": {
+          "top": 721,
+          "bottom": 735,
+          "left": 601.53125,
+          "right": 1253,
+          "height": 14,
+          "width": 651.46875
+        },
+        "frame-info": {
+          "top": 743,
+          "bottom": 757,
+          "left": 601.53125,
+          "right": 1253,
+          "height": 14,
+          "width": 651.46875
+        }
+      }
+    }
+  ],
+  "modal_form_association": true,
+  "escape_focus_restore": true,
+  "sidebar_navigation": true,
+  "narrow_short_scroll_fallback": true,
+  "page_errors": []
+}

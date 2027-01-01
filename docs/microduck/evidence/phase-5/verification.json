@@ -1,0 +1,58 @@
+{
+  "all_passed": true,
+  "android_hardware_tested": false,
+  "successful_suite": {
+    "official": {
+      "reason": "completed",
+      "returncode": 0,
+      "wall_seconds": 30.073730830001296,
+      "sampled_peak_tree_rss_bytes": 1353011200,
+      "sampled_tree_cpu_seconds": 29.77,
+      "sampled_cpu_percent_one_core": 98.99004605807572,
+      "sampling_seconds": 0.1,
+      "scope": "Sampled process-tree RSS/CPU; not a kernel memory quota",
+      "learning_environment_steps_per_s": 10.91453121251848
+    },
+    "replay": {
+      "reason": "completed",
+      "returncode": 0,
+      "wall_seconds": 28.508019273998798,
+      "sampled_peak_tree_rss_bytes": 1368444928,
+      "sampled_tree_cpu_seconds": 28.16,
+      "sampled_cpu_percent_one_core": 98.77922324012101,
+      "sampling_seconds": 0.1,
+      "scope": "Sampled process-tree RSS/CPU; not a kernel memory quota",
+      "onnx_max_abs_error": 1.1920928955078125e-06
+    },
+    "adapter": {
+      "status": "passed",
+      "run_id": "e12cc65c9c704c228245da4f17752826",
+      "actor_weight_max_abs_delta": 0.0010000020265579224
+    },
+    "evaluation": {
+      "status": "passed",
+      "evaluation_id": "1b0d53bd625244df9662ca57f51e6132",
+      "onnx_max_abs_errors": [
+        8.754432201385498e-08,
+        2.980232238769531e-07
+      ]
+    }
+  },
+  "cpu_only": true,
+  "checkpoint_restore_and_onnx": true,
+  "actual_observations": 65,
+  "actual_actions": 15,
+  "evaluation_episodes": 6,
+  "memory_failure": {
+    "reason": "memory_limit",
+    "returncode": -9,
+    "wall_seconds": 21.159354508999968,
+    "sampled_peak_tree_rss_bytes": 649371648,
+    "sampled_tree_cpu_seconds": 20.740000000000002,
+    "sampled_cpu_percent_one_core": 98.01811293996894,
+    "sampling_seconds": 0.1,
+    "scope": "Sampled process-tree RSS/CPU; not a kernel memory quota"
+  },
+  "signal_interruption_cleaned": true,
+  "scope": "Linux CPU verification and fault handling; no gait improvement claim"
+}

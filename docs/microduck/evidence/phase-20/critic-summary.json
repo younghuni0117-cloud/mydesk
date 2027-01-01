@@ -1,0 +1,209 @@
+{
+  "device": "Linux Chromium; Fold8 NOT tested",
+  "totalTrainingSteps": 20736,
+  "allBaselinePhase19HashesExact": true,
+  "nativePhysicalParity": {
+    "baseMaxError": 5.551115123125783e-17,
+    "contactMaxError": 3.552713678800501e-15,
+    "heightMaxError": 2.9802322387695312e-08,
+    "readsPreservePhysics": true,
+    "baseStates": 8,
+    "contactStates": 8,
+    "heightStates": 12,
+    "heightPriorErrorExact": true
+  },
+  "archives": 9,
+  "archiveBytes": 97669366,
+  "remoteUploadVerified": false,
+  "extraInputWeightMaxAbs": {
+    "1": 0.007272986687125201,
+    "2": 0.005749453469898891,
+    "3": 0.006182200554549394
+  },
+  "groups": {
+    "baseline": {
+      "criticDimension": [
+        65,
+        65,
+        65
+      ],
+      "finalSeconds": [
+        1.6,
+        5,
+        5
+      ],
+      "finalFallen": [
+        true,
+        false,
+        false
+      ],
+      "uprightForwardMps": [
+        0.029547808539758465,
+        0.008293232205864854,
+        0.00022604123573274136
+      ],
+      "finalQualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "finalQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedLandings": [
+        41,
+        32,
+        38
+      ],
+      "trainingCompletedQualifiedAlternations": [
+        6,
+        2,
+        7
+      ],
+      "criticNormalizerCount": [
+        null,
+        null,
+        null
+      ],
+      "ratioClamped": [
+        0,
+        0,
+        0
+      ]
+    },
+    "split-native": {
+      "criticDimension": [
+        65,
+        65,
+        65
+      ],
+      "finalSeconds": [
+        2.24,
+        2.92,
+        5
+      ],
+      "finalFallen": [
+        true,
+        true,
+        false
+      ],
+      "uprightForwardMps": [
+        0.018344679717121008,
+        0.016046637287585066,
+        0.0015606874740312449
+      ],
+      "finalQualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "finalQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedLandings": [
+        36,
+        37,
+        39
+      ],
+      "trainingCompletedQualifiedAlternations": [
+        6,
+        5,
+        7
+      ],
+      "criticNormalizerCount": [
+        2304,
+        2304,
+        2304
+      ],
+      "ratioClamped": [
+        0,
+        0,
+        0
+      ]
+    },
+    "privileged-native": {
+      "criticDimension": [
+        80,
+        80,
+        80
+      ],
+      "finalSeconds": [
+        2.08,
+        4.5200000000000005,
+        5
+      ],
+      "finalFallen": [
+        true,
+        true,
+        false
+      ],
+      "uprightForwardMps": [
+        0.021912629997713626,
+        0.01034782213156804,
+        0.0023659146990198895
+      ],
+      "finalQualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "finalQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedLandings": [
+        41,
+        37,
+        35
+      ],
+      "trainingCompletedQualifiedAlternations": [
+        6,
+        6,
+        4
+      ],
+      "criticNormalizerCount": [
+        2304,
+        2304,
+        2304
+      ],
+      "ratioClamped": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "scope": "Actor input/normalizer and rewards fixed; actor learns; initialstd1; source critic formula per sample, adapter80 order differs from official full critic; canonical physical reset only; short trial not convergence"
+}

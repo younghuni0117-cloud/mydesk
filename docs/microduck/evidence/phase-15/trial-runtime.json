@@ -1,0 +1,28 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "profile": "height-v5",
+  "steps": 48,
+  "adam": 4,
+  "terms": [
+    "track_linear_velocity",
+    "track_angular_velocity",
+    "upright",
+    "action_rate_l2",
+    "pose",
+    "body_ang_vel",
+    "dof_pos_limits",
+    "mouth_tracking",
+    "head_pose_tracking",
+    "angular_momentum",
+    "air_time",
+    "foot_slip",
+    "self_collisions",
+    "foot_clearance",
+    "foot_swing_height"
+  ],
+  "heightInput": [
+    0,
+    0
+  ],
+  "actorDelta": 0.0020099051145203092
+}

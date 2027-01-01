@@ -1,0 +1,433 @@
+{
+  "status": "passed",
+  "device": "Linux Chromium; not Fold8",
+  "scope": "Crossed CPU ablation; 288 steps per arm; canonical physical initial condition; not convergence",
+  "physics": {
+    "states": 8,
+    "fieldMaxAbsError": 8.881784197001252e-16,
+    "rewardMaxAbsError": 1.1102230246251565e-16,
+    "maxInputTimingRewardDifference": 0.23589679849804274
+  },
+  "results": [
+    {
+      "seed": 1,
+      "arm": "v5",
+      "baseInputsCorrected": false,
+      "ratioGradientCorrected": false,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 4.249084634141278,
+      "initial": {
+        "duration": 1.02,
+        "fallen": true,
+        "bodyForwardMAE": 0.08882978855661829,
+        "distance": 0.1096883866283526,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.96,
+        "fallen": true,
+        "bodyForwardMAE": 0.08719048167621528,
+        "distance": 0.1101759073790295,
+        "policyFrozen": true
+      },
+      "wallSeconds": 2.99470000000298,
+      "sha256": "32b484815cdffde2a402e35ff8a23b96085e66170fee807f528010301f7ac15b"
+    },
+    {
+      "seed": 1,
+      "arm": "gradient-only",
+      "baseInputsCorrected": false,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 4.249084634141278,
+      "initial": {
+        "duration": 1.02,
+        "fallen": true,
+        "bodyForwardMAE": 0.08882978855661829,
+        "distance": 0.1096883866283526,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.96,
+        "fallen": true,
+        "bodyForwardMAE": 0.08719048167621528,
+        "distance": 0.1101759073790295,
+        "policyFrozen": true
+      },
+      "wallSeconds": 2.75770000000298,
+      "sha256": "1a903be92933d18981935812a15322514c8f96b987f8c95031e8398daa4e1572"
+    },
+    {
+      "seed": 1,
+      "arm": "base-only",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": false,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 4.308626360975113,
+      "initial": {
+        "duration": 1.02,
+        "fallen": true,
+        "bodyForwardMAE": 0.08882978855661829,
+        "distance": 0.1096883866283526,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.96,
+        "fallen": true,
+        "bodyForwardMAE": 0.11027771132044262,
+        "distance": 0.1251669737939627,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.0657000000029804,
+      "sha256": "32b0bdec5383211ce226f6bb1c2570c89e1f1f66df4408e04e0785211cdb3976"
+    },
+    {
+      "seed": 1,
+      "arm": "both",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 4.308626360975113,
+      "initial": {
+        "duration": 1.02,
+        "fallen": true,
+        "bodyForwardMAE": 0.08882978855661829,
+        "distance": 0.1096883866283526,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.96,
+        "fallen": true,
+        "bodyForwardMAE": 0.11027771132044262,
+        "distance": 0.1251669737939627,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.535,
+      "sha256": "39c0e2785e61affaf697a79cb0b3e97afa2dc23c6349e71bb1bd285bb5b2eeee"
+    },
+    {
+      "seed": 1,
+      "arm": "both-lr-0.0001",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.0001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 0.19104697651242653,
+      "initial": {
+        "duration": 1.02,
+        "fallen": true,
+        "bodyForwardMAE": 0.08882978855661829,
+        "distance": 0.1096883866283526,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 2.56,
+        "fallen": true,
+        "bodyForwardMAE": 0.10014651164155418,
+        "distance": 0.11285426015121963,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.942,
+      "sha256": "1d4f74ead7b05da70ef72973464e91ea79283c457bc0b3f7c322536e9b0b2ec6"
+    },
+    {
+      "seed": 2,
+      "arm": "v5",
+      "baseInputsCorrected": false,
+      "ratioGradientCorrected": false,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 2.392123428980911,
+      "initial": {
+        "duration": 1.4000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.19796348783220502,
+        "distance": 0.1164466461697748,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.78,
+        "fallen": true,
+        "bodyForwardMAE": 0.08578423283643961,
+        "distance": 0.09287662418872306,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.1574000000059605,
+      "sha256": "00a25bcf07e31d170c16931024c12d06471ee9708ce4e59ab45bb9dffdbbbdad"
+    },
+    {
+      "seed": 2,
+      "arm": "gradient-only",
+      "baseInputsCorrected": false,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 2.392123428980911,
+      "initial": {
+        "duration": 1.4000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.19796348783220502,
+        "distance": 0.1164466461697748,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.78,
+        "fallen": true,
+        "bodyForwardMAE": 0.08578423283643961,
+        "distance": 0.09287662418872306,
+        "policyFrozen": true
+      },
+      "wallSeconds": 4.0148999999910595,
+      "sha256": "abd1b56574fd0de9d6e66c04c125867b3c3560a5f56d7f09ab74afae372538cb"
+    },
+    {
+      "seed": 2,
+      "arm": "base-only",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": false,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 3.303394737142864,
+      "initial": {
+        "duration": 1.4000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.19796348783220502,
+        "distance": 0.1164466461697748,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 1,
+        "fallen": true,
+        "bodyForwardMAE": 0.09610690148336333,
+        "distance": 0.10581386683142226,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.4135999999940396,
+      "sha256": "9dde998565a6b54a63204045c34c4e7cd58f61184a9e8e64c8d068c763694359"
+    },
+    {
+      "seed": 2,
+      "arm": "both",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 3.303394737142864,
+      "initial": {
+        "duration": 1.4000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.19796348783220502,
+        "distance": 0.1164466461697748,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 1,
+        "fallen": true,
+        "bodyForwardMAE": 0.09610690148336333,
+        "distance": 0.10581386683142226,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.6935,
+      "sha256": "d59a980581fd2b1be7b11bd079fb8ace4cc53b99ac8e79c2aa234682d99d6938"
+    },
+    {
+      "seed": 2,
+      "arm": "both-lr-0.0001",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.0001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 0.3210038597011273,
+      "initial": {
+        "duration": 1.4000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.19796348783220502,
+        "distance": 0.1164466461697748,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 1.52,
+        "fallen": true,
+        "bodyForwardMAE": 0.10014978888987112,
+        "distance": 0.11479912835574704,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.59579999999702,
+      "sha256": "1d8a5995e9d9c2b6e6f2cfb86b5532e6ae3aa55c9a5fd2578509adcf959fae15"
+    },
+    {
+      "seed": 3,
+      "arm": "v5",
+      "baseInputsCorrected": false,
+      "ratioGradientCorrected": false,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 5.17784330472414,
+      "initial": {
+        "duration": 0.7000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.11363832457082278,
+        "distance": 0.10891280936190265,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.76,
+        "fallen": true,
+        "bodyForwardMAE": 0.121405859251022,
+        "distance": 0.11512048022422819,
+        "policyFrozen": true
+      },
+      "wallSeconds": 4.10040000000596,
+      "sha256": "9565b3609f9175186ee8fd75470619f4b7f703249a4dfbfb30fcf72e646b50bf"
+    },
+    {
+      "seed": 3,
+      "arm": "gradient-only",
+      "baseInputsCorrected": false,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 5.17784330472414,
+      "initial": {
+        "duration": 0.7000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.11363832457082278,
+        "distance": 0.10891280936190265,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.76,
+        "fallen": true,
+        "bodyForwardMAE": 0.121405859251022,
+        "distance": 0.11512048022422819,
+        "policyFrozen": true
+      },
+      "wallSeconds": 4.20670000000298,
+      "sha256": "deb7cc8885dc056c3a7809cebc023ca5a1ea9650a63d10af5eedd05b08758a03"
+    },
+    {
+      "seed": 3,
+      "arm": "base-only",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": false,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 5.361937066521849,
+      "initial": {
+        "duration": 0.7000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.11363832457082278,
+        "distance": 0.10891280936190265,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.72,
+        "fallen": true,
+        "bodyForwardMAE": 0.11204323265698762,
+        "distance": 0.08875358579535438,
+        "policyFrozen": true
+      },
+      "wallSeconds": 4.401899999991059,
+      "sha256": "006a4a34bfafed6da060baf2f159aaa56ab54a23e70853905a7c98c0e1a4f59e"
+    },
+    {
+      "seed": 3,
+      "arm": "both",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 5.361937066521849,
+      "initial": {
+        "duration": 0.7000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.11363832457082278,
+        "distance": 0.10891280936190265,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 0.72,
+        "fallen": true,
+        "bodyForwardMAE": 0.11204323265698762,
+        "distance": 0.08875358579535438,
+        "policyFrozen": true
+      },
+      "wallSeconds": 2.6869000000059606,
+      "sha256": "158250d28c23afbca6ce9870b4530b60581ad7290068b9ef70212e2b2068b696"
+    },
+    {
+      "seed": 3,
+      "arm": "both-lr-0.0001",
+      "baseInputsCorrected": true,
+      "ratioGradientCorrected": true,
+      "learningRate": 0.0001,
+      "steps": 288,
+      "updates": 12,
+      "adam": 24,
+      "ratioClamped": 0,
+      "maxAbsLogRatio": 0.25926482041072063,
+      "initial": {
+        "duration": 0.7000000000000001,
+        "fallen": true,
+        "bodyForwardMAE": 0.11363832457082278,
+        "distance": 0.10891280936190265,
+        "policyFrozen": true
+      },
+      "final": {
+        "duration": 2.46,
+        "fallen": true,
+        "bodyForwardMAE": 0.10086223105508461,
+        "distance": 0.11606811741452713,
+        "policyFrozen": true
+      },
+      "wallSeconds": 3.402,
+      "sha256": "906c94bb8526abb30ae85304b060c205a0a0ccb143f50b0da80e0dce8c048496"
+    }
+  ]
+}

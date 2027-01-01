@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "scope": "Pure actuator-math parity only; no MuJoCo closed-loop or PPO claim",
+  "cases": 96,
+  "joints": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "mouth",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "motor_names": [
+    "xl330",
+    "xl330",
+    "xl330m288t-MG",
+    "xl330m288t-MG",
+    "xl330",
+    "xl330m288t-MG",
+    "xl330",
+    "xl330",
+    "xl330",
+    "xl330",
+    "xl330",
+    "xl330",
+    "xl330m288t-MG",
+    "xl330m288t-MG",
+    "xl330"
+  ],
+  "source_sha256": {
+    "actuator.py-0": "6927d7b2341cbaca0e5d872fae4ddce6200056885310d9ee5acaba1f34e09c13",
+    "actuator.py-1": "36e10513f5d47d2c9931fc5779f967d88a527d6f282993c1b705c6f4da85d793",
+    "friction_dr_bam.py-2": "4de4e35a8af0a257f832d0b38d5d45aea6058198affe14af994b78e7664667ef"
+  },
+  "max_abs_errors": {
+    "vin": 0,
+    "duty": 2.220446049250313e-16,
+    "control": 1.7763568394002505e-15,
+    "motor_torque": 4.440892098500626e-16,
+    "frictionloss": 2.220446049250313e-16,
+    "damping": 0
+  },
+  "full_bam_environment_verified": false,
+  "ppo_verified": false
+}

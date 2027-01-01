@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "scope": "Numeric field parity and 3-second constant HOME physical fixture; not learned walking",
+  "physicalStates": 8,
+  "bodyWorldAngularMaxError": 0,
+  "angularMomentumMaxError": 1.3552527156068805e-20,
+  "rewardMaxError": 0,
+  "homeHold": {
+    "seconds": 3,
+    "firstFallSeconds": 2.12,
+    "finite": true,
+    "samples": [
+      {
+        "seconds": 0.5,
+        "height": 0.1151617114092287,
+        "tiltRadians": 0.09885208732750164,
+        "reward": 0.17469573276424777,
+        "reason": null
+      },
+      {
+        "seconds": 1,
+        "height": 0.11450359023671054,
+        "tiltRadians": 0.16264571403173048,
+        "reward": 0.16533656242957,
+        "reason": null
+      },
+      {
+        "seconds": 1.5,
+        "height": 0.11343110669480977,
+        "tiltRadians": 0.2554982347051592,
+        "reward": 0.14903177326111544,
+        "reason": null
+      },
+      {
+        "seconds": 2,
+        "height": 0.1067999048060202,
+        "tiltRadians": 0.7010539499045996,
+        "reward": 0.07834860229030409,
+        "reason": null
+      },
+      {
+        "seconds": 2.5,
+        "height": -0.062763493662648,
+        "tiltRadians": 2.3001046362234328,
+        "reward": 0.1045142987421784,
+        "reason": "fell_over"
+      },
+      {
+        "seconds": 3,
+        "height": -0.09112239755256861,
+        "tiltRadians": 2.6034254686371305,
+        "reward": 0.08412992427479751,
+        "reason": "fell_over"
+      }
+    ]
+  }
+}

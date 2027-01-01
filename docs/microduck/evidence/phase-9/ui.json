@@ -1,0 +1,59 @@
+{
+  "browser": "156.0.8078.79",
+  "device": "Linux x86_64 Chromium; Fold8 NOT tested",
+  "actual_physics": true,
+  "initial_steps": 48,
+  "resumed_steps": 72,
+  "adam_before": 4,
+  "adam_after": 6,
+  "first_weight_delta": 0.002001355741972682,
+  "resume_weight_delta": 0.0020078212410356983,
+  "saved_sha_before": "c30f775017e6cd48eece3951dfeb17a9bbd8681919fbba373541a43a6e129ea8",
+  "saved_sha_after": "6b3a99e6180da6fbd59685acdc9a6ea1f0fca6d8826b866a4da15c8bfcc1fc91",
+  "evaluations": [
+    {
+      "id": "f3ee7321-f418-4866-b3f0-19759f55806b",
+      "checkpoint": "initial",
+      "sha256": "c48e2803b8ce00ec908db0ca74faf2b90c545a232e36954d478f67feafedb1d6",
+      "createdAt": 1798771565713,
+      "duration": 1,
+      "distance": 0.06692903363676624,
+      "meanSpeed": 0.06692903363676624,
+      "meanForwardTrackingError": 0.06941297558804899,
+      "reward": 3.3482924791250936,
+      "fallen": false,
+      "wallSeconds": 0.2793999999985099,
+      "scope": "Canonical deterministic reset; frozen policy/normalizer; maximum 1 second; not walking success",
+      "frame_count": 51
+    },
+    {
+      "id": "71d68782-aa78-434c-b100-48d710da7357",
+      "checkpoint": "checkpoint",
+      "sha256": "6b3a99e6180da6fbd59685acdc9a6ea1f0fca6d8826b866a4da15c8bfcc1fc91",
+      "createdAt": 1798771570432,
+      "duration": 1,
+      "distance": 0.09341010383864318,
+      "meanSpeed": 0.09341010383864318,
+      "meanForwardTrackingError": 0.19722377153781942,
+      "reward": 3.8218944502596877,
+      "fallen": false,
+      "wallSeconds": 0.4891000000014901,
+      "scope": "Canonical deterministic reset; frozen policy/normalizer; maximum 1 second; not walking success",
+      "frame_count": 51
+    }
+  ],
+  "backup_bytes": 14582161,
+  "device_report_verified": true,
+  "import_verified": true,
+  "offline_reload_resume_verified": true,
+  "origin_compute_lock_verified": true,
+  "normal_stop_steps": 120,
+  "force_preserved_sha256": "e6248b857b6938d6dc63a775548328634df7b9d7dbdaa1410f16f10940a76c73",
+  "responsive_widths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "page_errors": []
+}

@@ -1,0 +1,12 @@
+✔ ELU MLP backpropagation matches central finite differences for every weight (3.480887ms)
+✔ Gaussian mean and log-std score gradients match finite differences (0.273035ms)
+✔ GAE bootstraps a timeout but not a true termination or a later episode (0.596134ms)
+✔ Checkpoint dimensions and optimizer corruption are rejected (143.396894ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.789857
