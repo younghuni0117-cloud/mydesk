@@ -1,0 +1,228 @@
+{
+  "device": "Linux Chromium; Fold8 NOT tested",
+  "totalTrainingSteps": 20736,
+  "localArchives": 9,
+  "archiveBytes": 97284052,
+  "allBaselinePhase17HashesExact": true,
+  "allArchivesVerified": true,
+  "remoteUploadVerified": false,
+  "groups": {
+    "baseline": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "finalSeconds": [
+        0.8200000000000001,
+        1.48,
+        1.58
+      ],
+      "finalFallen": [
+        true,
+        true,
+        true
+      ],
+      "finalSignedUprightForwardMps": [
+        -0.04079434511742325,
+        -0.0392910584574767,
+        0.027630347379258555
+      ],
+      "finalUprightSeconds": [
+        0.62,
+        1.32,
+        1.32
+      ],
+      "finalQualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "finalQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedLandings": [
+        0,
+        0,
+        0
+      ],
+      "medianFinalSeconds": 1.48,
+      "observedClippingFraction": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "commonBaselineReward": [
+        4.543816566590831,
+        10.325637886149956,
+        10.628020340012396
+      ],
+      "ownRewardSameTrace": [
+        4.543816566590831,
+        10.325637886149956,
+        10.628020340012396
+      ]
+    },
+    "linear-weight-4": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "finalSeconds": [
+        0.92,
+        1.84,
+        1.28
+      ],
+      "finalFallen": [
+        true,
+        true,
+        true
+      ],
+      "finalSignedUprightForwardMps": [
+        -0.06085158683033532,
+        -0.038700380472390446,
+        -0.049437083614674075
+      ],
+      "finalUprightSeconds": [
+        0.76,
+        1.7,
+        1.1400000000000001
+      ],
+      "finalQualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "finalQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedLandings": [
+        0,
+        0,
+        0
+      ],
+      "medianFinalSeconds": 1.28,
+      "observedClippingFraction": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "commonBaselineReward": [
+        5.677459887928473,
+        13.792237242448948,
+        8.852785535405056
+      ],
+      "ownRewardSameTrace": [
+        6.823940256365172,
+        16.54927423247033,
+        10.636379701592132
+      ]
+    },
+    "linear-width-sqrt0.02": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "finalSeconds": [
+        0.88,
+        1.8800000000000001,
+        1.3
+      ],
+      "finalFallen": [
+        true,
+        true,
+        true
+      ],
+      "finalSignedUprightForwardMps": [
+        -0.038467035951890494,
+        -0.03335943707735787,
+        -0.039200530193067726
+      ],
+      "finalUprightSeconds": [
+        0.7000000000000001,
+        1.72,
+        1.12
+      ],
+      "finalQualifiedLandings": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "finalQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedAlternations": [
+        0,
+        0,
+        0
+      ],
+      "trainingCompletedQualifiedLandings": [
+        0,
+        0,
+        0
+      ],
+      "medianFinalSeconds": 1.3,
+      "observedClippingFraction": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "commonBaselineReward": [
+        5.3442179316984175,
+        13.711893844387843,
+        9.098983435491046
+      ],
+      "ownRewardSameTrace": [
+        4.786977654318133,
+        12.504957824612044,
+        8.23691664856109
+      ]
+    }
+  },
+  "limitations": "Three NN/action seeds; one canonical physical reset; 2304 steps/condition; not convergence or statistical proof of causal failure"
+}

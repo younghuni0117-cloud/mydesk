@@ -5,9 +5,9 @@ import argparse,os,subprocess,threading
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*_):pass
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--suite',choices=['continuous','backups','layout','rewards','contacts','heights','audit','audit-ui','audit-resume','exploration','exploration-ui'],default='continuous')
+parser.add_argument('--suite',choices=['continuous','backups','layout','rewards','contacts','heights','audit','audit-ui','audit-resume','exploration','exploration-ui','reward-ablation'],default='continuous')
 args=parser.parse_args()
-script={'continuous':'verify-microduck-continuous.cjs','backups':'verify-microduck-browser-backups.cjs','layout':'verify-microduck-fold-layout.cjs','rewards':'verify-microduck-rewards.cjs','contacts':'verify-microduck-contacts.cjs','heights':'verify-microduck-heights.cjs','audit':'verify-microduck-audit.cjs','audit-ui':'verify-microduck-audit-ui.cjs','audit-resume':'verify-microduck-audit-resume.cjs','exploration':'verify-microduck-exploration.cjs','exploration-ui':'verify-microduck-exploration-ui.cjs'}[args.suite]
+script={'continuous':'verify-microduck-continuous.cjs','backups':'verify-microduck-browser-backups.cjs','layout':'verify-microduck-fold-layout.cjs','rewards':'verify-microduck-rewards.cjs','contacts':'verify-microduck-contacts.cjs','heights':'verify-microduck-heights.cjs','audit':'verify-microduck-audit.cjs','audit-ui':'verify-microduck-audit-ui.cjs','audit-resume':'verify-microduck-audit-resume.cjs','exploration':'verify-microduck-exploration.cjs','exploration-ui':'verify-microduck-exploration-ui.cjs','reward-ablation':'verify-microduck-reward-ablation.cjs'}[args.suite]
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=os.getcwd()))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {resolveProfile,AUDIT} from '../microduck-browser/profiles.mjs';
+import {BrowserPPO} from '../microduck-browser/ppo.mjs';
+import {REWARD_ARMS,rewardArm} from '../tools/microduck_browser/reward-ablation.mjs';
+const read=n=>JSON.parse(fs.readFileSync(`assets/microduck-browser/${n}.json`));
+const base=await resolveProfile(read('contract'),read('training-profiles'),AUDIT,read('reward-profile'),read('contact-profile'),read('height-profile'),read('base-profile'));
+test('reward experiments alter only the specified linear parameter without touching source',async()=>{const source=structuredClone(base);for(const arm of REWARD_ARMS){const derived=await rewardArm(base,arm.name),actual=structuredClone(derived.ref),expected=structuredClone(base.ref);for(const c of [actual.smoke_contract.reward_terms,actual.smoke_contract.base_rewards.terms]){assert.equal(c.track_linear_velocity.weight,arm.weight);assert.equal(c.track_linear_velocity.std,arm.std);c.track_linear_velocity.weight=2;c.track_linear_velocity.std=Math.sqrt(.1);}assert.deepEqual(actual,expected);assert.deepEqual(base,source);assert.equal(new BrowserPPO({hidden:[2],identity:derived.identity}).consistentRatioGradient,true);if(arm.name==='baseline')assert.equal(derived.identity,base.identity);else{assert.notEqual(derived.identity,base.identity);const p=new BrowserPPO({hidden:[2],identity:derived.identity}),official=new BrowserPPO({hidden:[2],identity:base.identity});assert.throws(()=>official.restore(p.snapshot()),/Incompatible/);}}});
+test('unknown variants and changed official starting contract are rejected',async()=>{await assert.rejects(rewardArm(base,'any-user-command'),/Unknown/);const bad=structuredClone(base);bad.ref.smoke_contract.base_rewards.terms.track_linear_velocity.weight=3;await assert.rejects(rewardArm(bad,'baseline'),/Unexpected/);});

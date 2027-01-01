@@ -88,3 +88,18 @@ oracle을 생성합니다. 극단 확률비에서 기존 gradient 오류를 재�
 `verify_exploration_package.mjs`는 위 UI에서 생성한 실제 파일을 수동 GitHub 패키지 형식으로
 검증하고16단계 parser가 새 버전을 거부하는지 확인합니다. 업로드는 하지 않습니다.
 LocomotionAudit는 읽기 전용 기록 분류이며 gait controller나 공식 성공 판정이 아닙니다.
+
+### 속도 추종 보상 통제 실험 / 관측 계약 감사
+
+`python scripts/verify-microduck-continuous.py --suite reward-ablation`은 실제 CPU WASM/PPO에서
+3 Seed×3조건×2,304step을 순차 실행합니다. 선형 추종 weight만2→4 또는 std만√0.1→√0.02로
+바꾸며, 모든 정책을 같은v6 평가 보상·물리 조건에서 다시 평가합니다. 기본v6/v7 설정은 바꾸지
+않습니다. 결과는 `docs/microduck/evidence/phase-18/`, 실제 가중치/Adam/normalizer/RNG와
+변경 config는 무시되는 `.microduck-validation/phase-18/checkpoints/`에 gzip으로 보존합니다.
+개발용 schema/identity이며 홈페이지 가져오기·공식 PT/ONNX 호환 파일이 아닙니다.
+파일 생성/복원 확인은 GitHub 원격 업로드 확인을 뜻하지 않습니다.
+
+`.microduck-validation/.venv/bin/python tools/microduck_browser/audit_observation_contract.py`는
+저장한 공식 YAML을 실행하지 않는 BaseLoader로 읽어 actor/critic·정규화·탐색/PPO 차이를
+기록합니다. 공식 std_type=scalar는 action별 std15개 직접 학습이며 단일 공통 std가 아닙니다.
+이 명령은 개발용이며 폴드8 설치 절차가 아닙니다.
