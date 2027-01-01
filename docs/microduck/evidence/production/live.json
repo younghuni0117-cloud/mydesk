@@ -1,0 +1,22 @@
+{
+  "url": "https://younghuni0117-cloud.github.io/mydesk/microduck-browser.html",
+  "homepageMenu": "microduck-browser.html",
+  "device": "Linux Chromium live-site functional smoke; Fold8 hardware not tested",
+  "defaultGoal": 1000000,
+  "profile": "cpu-training-v8",
+  "steps": 256,
+  "adam": 20,
+  "settings": {
+    "lr": 0.001,
+    "clip": 0.2,
+    "entropy": 0.01,
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "epochs": 5,
+    "minibatch": 64
+  },
+  "actorWeightMaxAbsDelta": 0.017568573995699957,
+  "sha256": "d475d72723b3a6bb8c1553438bb52e070f09689095b5f7a9c80204b9e60b72b0",
+  "pageErrors": [],
+  "walkingValidationPerformed": false
+}

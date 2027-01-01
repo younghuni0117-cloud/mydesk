@@ -1,0 +1,15 @@
+{
+  "url": "https://younghuni0117-cloud.github.io/mydesk/microduck-browser.html",
+  "pagesSource": {
+    "branch": "main",
+    "path": "/"
+  },
+  "verifiedAppCommit": "e6f532724805ee2696cc8cd60acbe00f6d0ea036",
+  "featureCommit": "1b5210a99d2903455b47af6a67c57a903ac7c3be",
+  "pullRequest": 2,
+  "pagesBuildStatus": "built",
+  "homepageMenuVerified": true,
+  "actualCpuUpdateVerified": true,
+  "device": "Linux Chromium live-site functional smoke; Fold8 hardware not tested",
+  "walkingValidationPerformed": false
+}

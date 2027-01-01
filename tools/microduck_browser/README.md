@@ -142,3 +142,7 @@ archive/hash와 학습 곡선을 확인하고PNG를 만듭니다. Fold8 설치 �
 검증하며 실험80Dcritic에는 적용하지 않습니다. `store_long_backup.py`는 이 검증을 통과한 한 쌍만
 기존 미공개 draft에 첨부하고 재다운로드 SHA를 확인하는 개발자용 도구입니다. 공개 발행/덮어쓰기나
 홈페이지 자동 업로드 기능은 아닙니다. 원격 접근 권한이 있어야 하며 파일명/경로/초안 상태를 검증합니다.
+
+정식 홈페이지 반영의 재현 가능한 짧은 기능 검사는 `node scripts/verify-microduck-live.cjs`입니다.
+새 브라우저 저장소에서 메뉴/기본값/CPU한update만 확인하며 서버 사용자 데이터나 보행 성능은
+검사·변경하지 않습니다. `evidence/production/live.json`에 실제 결과를 기록합니다.
