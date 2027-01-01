@@ -1,0 +1,20 @@
+{
+  "loopback": {
+    "/microduck-browser.html": 200,
+    "/docs/microduck/phase-19.md": 200,
+    "/tools/microduck_browser/std-ablation.html": 404,
+    "/tools/microduck_browser/std-ablation-worker.mjs": 404,
+    "/.microduck-validation/phase-19/checkpoints/seed-1-std-1.json.gz": 404,
+    "/docs/microduck/evidence/phase-19/checkpoint-manifest.json": 404,
+    "/api/status": 404
+  },
+  "nonLoopback": {
+    "/microduck-browser.html": 200,
+    "/docs/microduck/phase-19.md": 200,
+    "/tools/microduck_browser/std-ablation.html": 404,
+    "/tools/microduck_browser/std-ablation-worker.mjs": 404,
+    "/.microduck-validation/phase-19/checkpoints/seed-1-std-1.json.gz": 404,
+    "/docs/microduck/evidence/phase-19/checkpoint-manifest.json": 404,
+    "/api/status": 404
+  }
+}

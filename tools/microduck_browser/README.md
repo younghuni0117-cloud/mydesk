@@ -103,3 +103,13 @@ LocomotionAudit는 읽기 전용 기록 분류이며 gait controller나 공식 �
 저장한 공식 YAML을 실행하지 않는 BaseLoader로 읽어 actor/critic·정규화·탐색/PPO 차이를
 기록합니다. 공식 std_type=scalar는 action별 std15개 직접 학습이며 단일 공통 std가 아닙니다.
 이 명령은 개발용이며 폴드8 설치 절차가 아닙니다.
+
+### 초기 탐색std0.1/1.0 통제 비교
+
+`python scripts/verify-microduck-continuous.py --suite std-ablation`은 같은v6 물리·보상·관측·PPO에서
+초기 Gaussian std만 바꿔3 Seed×두 조건×2,304step을 실행합니다. 공식 초기값1.0만 비교하며
+공식 std 직접 학습/critic/normalizer/전체 trainer와 동등하다는 뜻은 아닙니다.
+실제 관절 목표 clipping도 읽기 전용으로 기록합니다. 로컬 archive는
+`.microduck-validation/phase-19/checkpoints/`, 공개 실측은 `evidence/phase-19/`입니다.
+`python tools/microduck_browser/summarize_std_ablation.py`로 archive hash를 재검증하고 요약합니다.
+개발용 schema이며 홈페이지 프로필/초기값/기존 저장 파일은 변경하지 않습니다.
