@@ -1,0 +1,13 @@
+{
+  "source": "Actual 192-step Chromium policy; local packaging only",
+  "profile": "exploration-v7",
+  "steps": 192,
+  "rollout": 96,
+  "initialStd": 0.2,
+  "archiveBytes": 14378938,
+  "checkpointHash": "bed04d02c25d51b2d031e293d107beee32a5faa9cb5f276ed180547ed3ae2aaf",
+  "packageVerified": true,
+  "legacyCommit": "7e000b75d669eda37bbc7bc04f806b7dd3acc094",
+  "oldParserRejectsNewProfile": true,
+  "remoteUploadVerified": false
+}

@@ -1,0 +1,1 @@
+const w=new Worker(new URL('./exploration-worker.mjs',import.meta.url),{type:'module'});w.onmessage=({data})=>{if(data.progress){console.log('EXPLORATION',data.progress,JSON.stringify(data.summary));return;}window.explorationResult=data;w.terminate();};w.onerror=e=>{window.explorationResult={status:'failed',error:e.message};w.terminate();};w.postMessage({});

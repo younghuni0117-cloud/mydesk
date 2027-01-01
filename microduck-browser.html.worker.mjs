@@ -4,8 +4,9 @@ import {json,unpack} from './microduck-browser/assets.mjs';
 import {createEnvironment} from './microduck-browser/environment.mjs';
 import {BrowserPPO,checkpointHash} from './microduck-browser/ppo.mjs';
 import {getRun,saveRun} from './microduck-browser/storage.mjs';
-import {AUDIT,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
+import {AUDIT,EXPLORATION,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
+import {LocomotionAudit} from './microduck-browser/locomotion-audit.mjs';
 let busy=false,stop=false;
 const send=(type,payload={})=>postMessage({type,...payload});
 const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -13,8 +14,9 @@ function validate(config){
  for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
  const profileKey=config.profileKey??DEFAULT_PROFILE;
  if(!PROFILE_KEYS.includes(profileKey))throw Error('Invalid training profile');
- const learningRate=config.learningRate??(profileKey===AUDIT?.0001:.001);if(!Number.isFinite(learningRate)||learningRate<.000001||learningRate>.01)throw Error('Invalid learning rate');
- return{learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey};
+ const rolloutSteps=config.rolloutSteps??24,initialStd=config.initialStd??.1;if(![24,48,96].includes(rolloutSteps)||![.05,.1,.2].includes(initialStd))throw Error('Invalid exploration/rollout configuration');
+ const learningRate=config.learningRate??((profileKey===AUDIT||profileKey===EXPLORATION)?.0001:.001);if(!Number.isFinite(learningRate)||learningRate<.000001||learningRate>.01)throw Error('Invalid learning rate');
+ return{rolloutSteps,initialStd,learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey};
 }
 async function engine(profileKey){
  send('progress',{text:'공식 CPU 엔진 다운로드 · 캐시 확인'});
@@ -39,10 +41,11 @@ async function training(message){
   const source=warm?await getRun(message.sourceId):null;
   if(warm&&!source)throw Error('Warm start 원본 작업 없음');
   const key=loaded?profileKeyForRun(loaded):config.profileKey;
+  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(![24,48,96].includes(rolloutSteps))throw Error('Invalid saved rollout');if(key!==EXPLORATION&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
   const e=await engine(key);env=e.env;
   if(loaded&&await checkpointHash(loaded.checkpoint)!==loaded.sha256)throw Error('Saved checkpoint hash mismatch');
   const p=learner(e.ref,e.identity,loaded?.config.seed??config.seed,loaded?.checkpoint);
-  if(!loaded)p.settings.lr=config.learningRate;
+  if(!loaded){p.settings.lr=config.learningRate;if(!warm)p.logStd.fill(Math.log(config.initialStd));}if(rolloutSteps%p.settings.minibatch)throw Error('Rollout/minibatch mismatch');
   let lineage=null;
   if(warm){
    if(await checkpointHash(source.checkpoint)!==source.sha256)throw Error('Warm start 원본 hash 불일치');
@@ -50,7 +53,7 @@ async function training(message){
    const previous=learner(original.ref,original.identity,source.config.seed,source.checkpoint);
    const copyCritic=JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms);
    copyWarmStart(previous,p,{copyCritic});
-   lineage={mode:copyCritic?'weights-and-normalizer-only':'actor-and-normalizer-only',copiedCritic:copyCritic,sourceRunId:source.id,sourceSha256:source.sha256,sourceProfile:original.key,targetProfile:key,optimizerReset:true,countersReset:true,newSeed:config.seed};
+   lineage={mode:copyCritic?'weights-and-normalizer-only':'actor-and-normalizer-only',copiedCritic:copyCritic,sourceRunId:source.id,sourceSha256:source.sha256,sourceProfile:original.key,targetProfile:key,initialStdMode:'copied-source-log-std',optimizerReset:true,countersReset:true,newSeed:config.seed};
   }
   const run=loaded??{schema:'microduck-browser-run-v1',id:crypto.randomUUID(),createdAt:Date.now(),config:{...config,profileKey:key},profile:e.ref.smoke_contract,metrics:[],evaluations:[],initial:p.snapshot(),checkpoint:p.snapshot(),lineage};
   run.profileKey=key;
@@ -63,12 +66,12 @@ async function training(message){
   for(let update=0;update<config.updates;update++){
    if(stop){reason='저장 후 중단';break;}
    if(performance.now()-started>=config.maxSeconds*1000){reason='시간 한도';break;}
-   const rollout=await collector.collect(24,yieldTask);
+   const rollout=await collector.collect(rolloutSteps,yieldTask);
    const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
    if(await env.fingerprint()!==rollout.diagnostic.endStateSha256)throw Error('PPO update changed physical state');
    const elapsed=(performance.now()-started)/1000,stepsPerSecond=sessionSteps/elapsed;
-   const record={...metric,ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(config.updates-update-1)*24/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
+   const record={...metric,ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(config.updates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
    run.metrics.push(record);run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
    await saveRun(run);send('metric',{metric:record,run:summary(run)});
    await yieldTask();
@@ -87,11 +90,12 @@ async function evaluate(message){let env;try{
  const horizon=Math.min(requested,e.ref.smoke_contract.episode_seconds),continuous=e.key!=='legacy-smoke-v1';
  const x0=env.data.qpos[0],y0=env.data.qpos[1];let lastX=x0,lastY=y0,pathLength=0,reward=0,error=0,fallen=false,count=0,reason='evaluation_horizon';
  function frame(){const row=[];for(const id of ids)row.push(...env.data.xpos.slice(id*3,id*3+3),...env.data.xquat.slice(id*4,id*4+4));frames.push(...row);times.push(env.data.time);}
- const rewardTermTotals={};
+ const rewardTermTotals={},locomotion=new LocomotionAudit({dt:env.dt,targetSpeed:e.ref.smoke_contract.target_speed,initialPosition:[x0,y0]});
  frame();
  for(let i=0;i<Math.ceil(horizon/env.dt);i++){
   if(stop)throw Error('평가 중단');
   const action=Array.from(p.actor.forward(p.normalizer.apply(env.observation())).y),transition=env.step(action);
+  const q=env.data.qpos;locomotion.observe({position:[q[0],q[1]],tilt:Math.acos(Math.max(-1,Math.min(1,1-2*(q[4]**2+q[5]**2)))),forwardVelocity:transition.bodyForwardVelocity,contact:transition.contactDiagnostics?.found,clearance:transition.contactDiagnostics?.heightInput,rewardTerms:transition.weightedRewardTerms});
   e.mj.mj_kinematics(env.model,env.data);frame();
   pathLength+=Math.hypot(env.data.qpos[0]-lastX,env.data.qpos[1]-lastY);lastX=env.data.qpos[0];lastY=env.data.qpos[1];
   count++;reward+=transition.reward;for(const[name,value]of Object.entries(transition.weightedRewardTerms))rewardTermTotals[name]=(rewardTermTotals[name]??0)+value;error+=Math.abs((continuous?transition.bodyForwardVelocity:env.data.qvel[0])-e.ref.smoke_contract.target_speed);fallen=transition.terminated;
@@ -100,7 +104,7 @@ async function evaluate(message){let env;try{
  }
  const duration=count*env.dt,distance=Math.hypot(env.data.qpos[0]-x0,env.data.qpos[1]-y0);
  if(await checkpointHash(p.snapshot())!==before)throw Error('Evaluation mutated policy/normalizer');
- const result={id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
+ const result={id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,locomotionAudit:locomotion.summary(),fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
  run.evaluations.push(result);run.savedAt=Date.now();await saveRun(run);send('evaluation',{result});
  }finally{env?.dispose();}}
 onmessage=async({data})=>{

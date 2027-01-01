@@ -80,3 +80,11 @@ oracle을 생성합니다. 극단 확률비에서 기존 gradient 오류를 재�
 `export_base_reference.py`는 실제4개 source 함수/객체 mapping 대조를 생성합니다.
 `--suite audit`는 실제 교차 조건15개, `--suite audit-ui`는 호환/저장/학습률 재개를 검사합니다.
 모두 개발용이며 폴드8 설치 명령이 아닙니다. 범위/한계는 phase-16.md에 있습니다.
+
+## 탐색·보행 근거 (17단계)
+
+`--suite exploration`은 실제3 policy seed×4조건을 각2,304 control step/Adam192로 비교합니다.
+`--suite exploration-ui`는 v7의96-step/std0.2 생성·복원·저장 설정 재개와 평가 표시를 검사합니다.
+`verify_exploration_package.mjs`는 위 UI에서 생성한 실제 파일을 수동 GitHub 패키지 형식으로
+검증하고16단계 parser가 새 버전을 거부하는지 확인합니다. 업로드는 하지 않습니다.
+LocomotionAudit는 읽기 전용 기록 분류이며 gait controller나 공식 성공 판정이 아닙니다.

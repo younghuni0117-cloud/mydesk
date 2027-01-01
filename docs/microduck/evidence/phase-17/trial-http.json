@@ -1,0 +1,8 @@
+{
+  "/microduck-browser.html": 200,
+  "/microduck-browser/locomotion-audit.mjs": 200,
+  "/tools/microduck_browser/exploration.html": 404,
+  "/tests/fixtures/": 404,
+  "/.git/config": 404,
+  "/api/status": 404
+}

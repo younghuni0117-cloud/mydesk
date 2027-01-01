@@ -1,13 +1,14 @@
 // Episode accounting spans PPO rollouts. Timeouts bootstrap from the terminal observation.
 export class RolloutCollector{
  constructor(env,policy,{resetAtRollout=false}={}){this.env=env;this.policy=policy;this.resetAtRollout=resetAtRollout;this.episodeReward=0;this.episodeSteps=0;this.completed=0;this.rewardSum=0;this.lengthSum=0;this.falls=0;this.outOfBounds=0;this.timeouts=0;this.episodeTerms={};this.completedTerms={};}
- async collect(length,yieldTask=async()=>{}){
+ async collect(length,yieldTask=async()=>{},observer=null){
   const env=this.env,p=this.policy;
   if(this.resetAtRollout){env.reset();this.episodeReward=0;this.episodeSteps=0;this.episodeTerms={};}
   const termSums={},rawTermSums={};
   const start=await env.fingerprint(),startTime=env.data.time,startResets=env.resetCount,rows=[],endings=[];
   for(let i=0;i<length;i++){
    const sample=p.action(env.observation()),transition=env.step(sample.action);
+   observer?.(transition,env);
    // Must precede reset: a timeout uses this terminal state's value, not the new episode's value.
    rows.push({...sample,...transition,nextValue:p.value(env.observation())});
    this.episodeReward+=transition.reward;this.episodeSteps++;

@@ -60,3 +60,7 @@ height-profile.json과 phase-15.md에 기록하며 기존 MjLab-LICENSE.txt를 �
 함수 source hash/객체 mapping은 base-profile.json에 기록합니다. 기존 MjLab-LICENSE.txt가
 적용됩니다. 독립 JS PPO의 clamp 미분 수정은 PyTorch CPU autograd로 별도 대조한 자체 코드이며
 공식 rsl_rl trainer 전체의 이식을 뜻하지 않습니다.
+
+17단계 LocomotionAudit는 MyDesk의 읽기 전용 평가 분류입니다. 실제 접촉/ray/몸체 기록을
+사용하며 임계값은 공식 Reward나 보행 제어기로 표시하지 않습니다. v7의 공식 모델/BAM/15개
+보상 출처와 라이선스는 v6와 같고, 초기 탐색·rollout 선택은 별도 실험 설정입니다.
