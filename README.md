@@ -524,3 +524,12 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 ```
 
 생성된 `auto-adventure-rpg/`는 GitHub Pages가 제공한다. 게임 진행은 같은 브라우저의 기기 저장에 기록된다.
+
+
+## Microduck 설치 없는 웹 학습 전환 — 개발 검증
+
+사용자 선택에 따라 브라우저 Worker + 공식 MuJoCo CPU WASM + JavaScript PPO 경로를
+검증하고 있습니다. 휴대폰에 Termux/리눅스/Python을 설치하는 방식이 새 기본 경로는 아닙니다.
+공식 모델 물리, BAM 대조, 실제 PPO 갱신, IndexedDB 저장과 새 Worker의 재개는 짧은 검증
+프로필에서 통과했습니다. 전체 보행 환경과 홈페이지 UI 통합·배포·폴드8 실기기 검수는
+아직 미완료입니다. [브라우저 계획](docs/microduck/browser.md) · [실제 검증 결과](docs/microduck/phase-7.md).

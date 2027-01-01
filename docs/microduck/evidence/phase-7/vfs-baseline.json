@@ -1,0 +1,26 @@
+{
+  "scope": "Prior generic MjVFS.addBuffer path; same model and physics, before MEMFS loading optimization",
+  "raw_model_load_ms": 17514.60000000149,
+  "ppo_wall_seconds_excluding_model_load": 0.7652000000029803,
+  "ppo_updates": [
+    {
+      "policyLoss": 0.12466474625375606,
+      "valueLoss": 0.2960526285041212,
+      "entropy": -0.8833465598449961,
+      "batches": 2,
+      "steps": 24,
+      "updates": 1,
+      "actorWeightMaxAbsDelta": 0.002001355741972682
+    },
+    {
+      "policyLoss": -0.017431053702597038,
+      "valueLoss": 0.6332928321803851,
+      "entropy": -0.882419992762756,
+      "batches": 2,
+      "steps": 48,
+      "updates": 2,
+      "actorWeightMaxAbsDelta": 0.002008905839443218
+    }
+  ],
+  "indexeddb_restore_exact": true
+}

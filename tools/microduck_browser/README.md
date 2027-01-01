@@ -1,0 +1,42 @@
+# 브라우저 실행 개발 검증 도구
+
+**휴대폰 사용자를 위한 설치 절차가 아닙니다.** 사용자 목표는 홈페이지에서 설치 없이
+실행하는 것입니다. 여기의 Python/Node는 개발 환경에서 모델·WASM·기준 계산을 준비하고
+검증할 때만 사용합니다. 아직 완성된 홈페이지 학습 기능이나 보행 정책은 아닙니다.
+
+엔진은 공식 `@mujoco/mujoco@3.10.0` 단일 스레드 CPU WASM입니다. npm tarball SRI와
+추출 파일 SHA-256은 `sources.json`에 고정했습니다. 원본 모델/컴파일된 모델/WASM binary는
+로컬 검증 폴더에만 두며 Git에 포함하지 않습니다. 모델 및 데이터 라이선스는
+`docs/microduck/third-party/NOTICE.md`를 확인하세요.
+
+이전 CPU 검증의 잠긴 개발용 venv와 공식 source checkout을 재사용하는 명령입니다.
+최초 엔진 다운로드 이후 검사는 네트워크 없이 로컬 정적 파일만 사용합니다.
+
+```bash
+python tools/microduck_browser/fetch_engine.py
+.microduck-validation/.venv/bin/python tools/microduck_browser/reference.py \
+  --source .microduck-validation/microduck_rl \
+  --output .microduck-validation/browser/native-reference.json
+.microduck-validation/.venv/bin/python tools/microduck_browser/bam_reference.py \
+  --output .microduck-validation/browser/bam-reference.json
+.microduck-validation/.venv/bin/python tools/microduck_browser/export_bam_bridge.py \
+  --output .microduck-validation/browser/bridge
+.microduck-validation/.venv/bin/python tools/microduck_browser/prepare.py \
+  --source .microduck-validation/microduck_rl \
+  --package .microduck-validation/browser/npm/package \
+  --output .microduck-validation/browser/site \
+  --bam-reference .microduck-validation/browser/bam-reference.json \
+  --bam-bridge-dir .microduck-validation/browser/bridge --ppo-smoke
+node tests/microduck-browser-ppo.test.mjs
+node scripts/verify-microduck-bam.mjs
+.microduck-validation/.venv/bin/python scripts/verify-microduck-wasm.py
+```
+
+`verify-microduck-wasm.py`의 서버는 loopback에 정적 파일만 제공합니다. 학습 HTTP API나
+Python 학습 worker가 아닙니다. 실제 계산은 Chromium의 Dedicated Worker에서 수행합니다.
+검사는 SharedArrayBuffer/COOP/COEP 없이 실행하며, 실제 기기나 보행 수렴을 대신하지 않습니다.
+
+원본 XML의 position actuator 검증, 공식 compiled model의 BAM 폐루프 비교, 실제 PPO와
+IndexedDB/새 Worker 재개를 분리 기록합니다. PPO는 명시한 축소 smoke profile입니다.
+공식 전체 reward/관측 noise/랜덤 delay 환경과 같다는 의미가 아닙니다. 다음 단계 UI가
+완료되었다고 표시하지 않습니다. 자세한 결과는 `docs/microduck/phase-7.md`에 있습니다.

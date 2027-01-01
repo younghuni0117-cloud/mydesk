@@ -1,0 +1,15 @@
+{
+  "mujoco": {
+    "package": "@mujoco/mujoco",
+    "version": "3.10.0",
+    "tarball": "https://registry.npmjs.org/@mujoco/mujoco/-/mujoco-3.10.0.tgz",
+    "integrity": "sha512-E1k0FiFf1vVRPkZtq2WKWY0D7DYGJ3BGQAEmup2H20UkTDOWj/JmyGDqf9Ils3RQrWxCEOHMdo9VtEBfymUd9g==",
+    "license": "Apache-2.0",
+    "files_sha256": {
+      "mujoco.js": "45e8e0e1617c19fbf7f00b36a6a72d1c0c980c0a4f38523e04f0641e8fbab7b9",
+      "mujoco.wasm": "832597ae0a0e306c97ed43d2a9bbca033cf3e547eced410fb9011d87a68d4207"
+    }
+  },
+  "microduck_source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+  "bam_source_commit": "7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec"
+}

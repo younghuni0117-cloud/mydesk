@@ -1,5 +1,17 @@
 # 공식 소스와 라이선스
 
+브라우저 전환의 `microduck-browser/bam-m6.mjs`는 BAM의 제어/마찰 수식을 JavaScript로
+이식했습니다. 원본은 Rhoban/bam commit `7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec`,
+copyright 2025 Marc Duclusaud & Grégoire Passault, Apache-2.0입니다.
+원문은 `BAM-LICENSE.txt`에 보존했습니다. 수정 사항은 단일 Microduck 환경의 배열 계산,
+전압 강하·전류 제한·m6 마찰 계산의 JavaScript 구현과 유한값 검증입니다.
+브라우저 원본/대조 계산은 선택한 Microduck 코드의 per-joint 모터 설정을 사용합니다.
+
+개발용 공식 MuJoCo WASM 패키지는 Google DeepMind `@mujoco/mujoco@3.10.0`, Apache-2.0입니다.
+출처: https://github.com/google-deepmind/mujoco/tree/3.10.0/wasm .
+`tools/microduck_browser/sources.json`에 패키지 무결성을 고정했습니다. 현재 JS/WASM binary와
+원본/컴파일된 모델 자산은 Git에 재배포하지 않고 개발용 로컬 검증 폴더에만 보관합니다.
+
 공식 RL 코드·MJCF·설정 출처: Pollen Robotics,
 https://github.com/pollen-robotics/microduck_rl,
 commit `5cb94acc14fdaeca0e0e2b20e076b18761db0aaf`.

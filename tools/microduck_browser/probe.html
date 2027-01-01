@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Microduck real WASM physics probe</title>
+<p>This developer probe has no training dashboard. See its recorded result.</p>
+<script type="module">
+const url=new URL('./probe-worker.mjs',import.meta.url);if(new URL(location.href).searchParams.get('resume')==='1')url.searchParams.set('resume','1');const worker=new Worker(url,{type:'module'});
+worker.onmessage=({data})=>{if(data.type==='progress'){window.probeProgress=data;console.log('probe-stage',JSON.stringify(data));return;}window.probeResult=data;worker.terminate();};
+worker.onerror=event=>{window.probeResult={status:'failed',error:event.message};worker.terminate();};
+</script>
