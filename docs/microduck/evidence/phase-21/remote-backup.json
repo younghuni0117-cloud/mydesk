@@ -1,0 +1,20 @@
+{
+  "scope": "One predetermined browser-format checkpoint upload attempt; no remote save or redownload success",
+  "verifiedAt": "2027-01-01T13:42:04.860253+00:00",
+  "repository": "younghuni0117-cloud/mydesk",
+  "releaseId": 506075478,
+  "releaseUrl": "https://github.com/younghuni0117-cloud/mydesk/releases/tag/untagged-b959e83f3a7050307fb2",
+  "draftVerified": true,
+  "published": false,
+  "httpStatus": 401,
+  "error": "Bad credentials at uploads.github.com; normal GitHub API release read still works",
+  "assetCountAfterAttempt": 0,
+  "seed": 1,
+  "steps": 23040,
+  "checkpointSha256": "c12b1906d181a412da90415967efeb9cf668d0ccc4908de0f7c58c581e9e9f94",
+  "archiveFile": ".microduck-validation/phase-21/browser-backup/microduck-f6350d7b-bb8a-474d-aba9-8463a905046f-u960-b3c17512.json.gz",
+  "manifestFile": ".microduck-validation/phase-21/browser-backup/microduck-f6350d7b-bb8a-474d-aba9-8463a905046f-u960-b3c17512.manifest.json",
+  "localFilesPreserved": true,
+  "remoteUploadVerified": false,
+  "redownloadVerified": false
+}

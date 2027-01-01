@@ -149,3 +149,22 @@ optimizer 포함 PPO 재개 파일로 취급해서는 안 됩니다.
 
 기존 MyDesk 메뉴/기능/robotdog/Python 서비스/DB/화면 배치는 변경하지 않았습니다.
 코드·실측 보고서는 작업 브랜치/초안PR에 보존하며 main/정식 홈페이지를 병합·공개하지 않습니다.
+
+## GitHub 모델 첨부 시도 결과: 미완료
+
+코드·실측·웹 가져오기/재개 검증을 `77f5246`으로 먼저 commit/push한 뒤 기존 미공개 초안에
+검증된 웹 gzip14.6MB와manifest 한 쌍을 첨부하려 했습니다. 업로드 endpoint
+`uploads.github.com`이HTTP401 `Bad credentials`를 반환해 중단됐습니다.
+일반 GitHub API로 초안을 다시 읽어draft=true/Assets0개임을 확인했습니다.
+따라서 **모델 원격 저장·재다운로드 검증은 완료하지 못했습니다.** 코드/보고서 push 성공과
+모델 파일 업로드 성공을 구분합니다. 초안을 발행하거나 main을 변경하지 않았습니다.
+
+실제 학습·원본15개 archive·웹 호환gzip/manifest·UI 검증은 로컬에 그대로 보존합니다.
+`browser-package.json`의 경로에서 두 파일을 받을 수 있으며 기존 GitHub 웹 초안에서 수동
+첨부할 수 있습니다. 업로드용 인증 경로가 확보되기 전에는 원격 저장 완료로 표시하지 않습니다.
+실측 오류/첨부 확인은 `remote-backup.json`,사용 절차는 `github-browser-backup.md`에 있습니다.
+
+최종 loopback/비루프백 접속 점검도 통과했습니다. HTML/보고서200,개발 학습·업로드 도구/
+원본 checkpoint/비공개 패키지 metadata/API404를 확인했습니다(`trial-http.json`).
+앞선 동일 점검은 자동 승인 검토의 사용량 한도로 실행되지 않았고,후속 정상 승인 요청에서
+실제로 실행·통과했습니다. GitHub 업로드401은 별개 인증 오류이며 해결됐다고 표시하지 않습니다.

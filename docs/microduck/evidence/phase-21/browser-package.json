@@ -9,5 +9,6 @@
   "archiveBytes": 14578262,
   "jsonBytes": 36633563,
   "packageVerified": true,
-  "remoteUploadVerified": false
+  "remoteUploadVerified": false,
+  "remoteAttemptProof": "remote-backup.json"
 }
