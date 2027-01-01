@@ -1,5 +1,5 @@
 """Build distributable pinned CPU assets; requires the already-verified private inputs."""
-import gzip, hashlib, json, shutil
+import gzip, hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 import mujoco
 from microduck_service.view_geometry import export_model
@@ -37,4 +37,5 @@ shutil.copyfile(root/'.microduck-validation/microduck_rl/LICENSE-MODELS.md',out/
 shutil.copyfile(root/'docs/microduck/third-party/Microduck-RL-LICENSE.txt',out/'Apache-2.0.txt')
 from tools.microduck_browser.export_profiles import export_metadata
 export_metadata(out/'training-profiles.json')
+subprocess.run([sys.executable,str(root/'tools/microduck_browser/export_reward_reference.py')],check=True)
 print(json.dumps(manifest,indent=2))

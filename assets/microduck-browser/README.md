@@ -39,3 +39,13 @@ limit and the SHA-256 of the recorded source configuration. Rebuild it with
 The bundle builder also invokes this exporter. The original `contract.json` is kept
 unchanged for legacy snapshot identity. Continuous-v2 derives a separately versioned
 contract; it does not imply all official rewards/randomization have been ported.
+
+`reward-profile.json` records six additional upstream state-based reward terms for
+opt-in `extended-v3` (10 terms total). It includes actual joint selectors, float32
+source posture variances/soft limits, sensor/body mapping, weights, units and source
+file hashes from Microduck RL and installed **mjlab 1.3.0**. The default remains v2.
+Rebuild using the pinned CPU developer environment:
+`PYTHONPATH=. .microduck-validation/.venv/bin/python tools/microduck_browser/export_reward_reference.py`.
+The bundle builder invokes this exporter too. The generated numerical reference is
+private; a selected regression fixture is under `tests/fixtures/` and is excluded
+from the hosted preview. See `docs/microduck/phase-13.md` and the third-party NOTICE.

@@ -1,0 +1,8 @@
+// Actual upstream Torch outputs on identical numeric inputs; not walking-performance evidence.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {stateRewards} from '../microduck-browser/state-rewards.mjs';
+const fixture=JSON.parse(fs.readFileSync('tests/fixtures/microduck-reward-reference.json')),p=fixture.parameters;
+test('six JavaScript reward terms match 128 upstream Torch cases',()=>{const errors={};for(const c of fixture.cases){const actual=stateRewards(p,c);for(const[name,expected]of Object.entries(c.expected)){const delta=Math.abs(actual[name]-expected);errors[name]=Math.max(errors[name]??0,delta);assert.ok(delta<5e-12,`${name}: ${delta}`);assert.ok(actual[name]>=0,`${name} raw sign`);if(p.terms[name].weight<0)assert.ok(p.terms[name].weight*actual[name]<=0);}}console.log('upstream-reward-max-abs-errors',JSON.stringify(errors));});
+test('joint selectors preserve head-yaw exclusion and actual mouth/head mapping',()=>{const state={positions:[...p.home],twist:[.1,0,0],head_command:[0,0,0,0],mouth_command:0,body_angular_velocity_world:[0,0,0],angular_momentum:[0,0,0]},base=stateRewards(p,state);assert.equal(base.pose,1);assert.equal(base.head_pose_tracking,1);assert.equal(base.mouth_tracking,1);assert.equal(base.dof_pos_limits,0);const yaw=p.joint_names.indexOf('head_yaw');state.positions[yaw]+=10;const changed=stateRewards(p,state);assert.equal(changed.pose,1);assert.equal(changed.dof_pos_limits,0);assert.ok(changed.head_pose_tracking<1);assert.equal(p.joint_names[p.mouth_joint_index],'mouth');assert.deepEqual(p.head_joint_indices.map(i=>p.joint_names[i]),['neck_pitch','head_pitch','head_yaw','head_roll']);});

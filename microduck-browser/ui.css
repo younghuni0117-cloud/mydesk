@@ -8,3 +8,5 @@
 @media(min-width:600px) and (min-height:540px) and (max-height:599px){.duck-main .duck-viewer{min-height:80px}.chart-area{min-height:60px}.metric-grid>div{padding:5px 8px}.metric-grid strong{font-size:20px}}
 
 #backup-facts{font-size:12px;overflow-wrap:anywhere}#github-draft{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #bbcbdc;border-radius:5px}#github-backup-state,#backup-check-state{padding:10px;border-radius:8px;background:#f0f5f8;font-size:12px}#backup-packages{margin-top:4px}
+
+.reward-table{overflow:auto}.reward-table table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.reward-table th,.reward-table td{padding:8px;border-bottom:1px solid #dfe6ee;text-align:right}.reward-table th:first-child,.reward-table td:first-child{text-align:left}

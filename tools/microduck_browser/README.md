@@ -40,3 +40,19 @@ Python 학습 worker가 아닙니다. 실제 계산은 Chromium의 Dedicated Wor
 IndexedDB/새 Worker 재개를 분리 기록합니다. PPO는 명시한 축소 smoke profile입니다.
 공식 전체 reward/관측 noise/랜덤 delay 환경과 같다는 의미가 아닙니다. 다음 단계 UI가
 완료되었다고 표시하지 않습니다. 자세한 결과는 `docs/microduck/phase-7.md`에 있습니다.
+
+## 선택형 v3 보상 검증
+
+고정된 native CPU venv의 mjlab1.3.0/공식 Microduck 환경에서 실제 보상 함수와 mapping을
+읽습니다. 휴대폰 설치 명령이 아닙니다. 원본 checkout HEAD/CPU Torch/모델 hash를 검증하며,
+메타데이터는 공개 자산, 대조 fixture는 개발 검증에만 사용합니다.
+
+```sh
+PYTHONPATH=. .microduck-validation/.venv/bin/python tools/microduck_browser/export_reward_reference.py
+node --test tests/microduck-state-rewards.test.mjs tests/microduck-browser-profiles.test.mjs
+python scripts/verify-microduck-continuous.py --suite rewards
+```
+
+`--suite rewards`는 실제 WASM의 필드 대조, 기존hash,10-term PPO,동일 예산 비교,
+v3 백업/새 Worker 재개를 실행합니다. 기본 프로필은 v2이며 공식 전체 환경이 아닙니다.
+새 수식의 출처/라이선스는 `docs/microduck/third-party/NOTICE.md`에 기록합니다.

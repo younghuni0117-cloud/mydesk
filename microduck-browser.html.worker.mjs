@@ -4,27 +4,27 @@ import {json,unpack} from './microduck-browser/assets.mjs';
 import {createEnvironment} from './microduck-browser/environment.mjs';
 import {BrowserPPO,checkpointHash} from './microduck-browser/ppo.mjs';
 import {getRun,saveRun} from './microduck-browser/storage.mjs';
-import {CONTINUOUS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
+import {DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
 let busy=false,stop=false;
 const send=(type,payload={})=>postMessage({type,...payload});
 const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
 function validate(config){
  for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
- const profileKey=config.profileKey??CONTINUOUS;
- if(!['legacy-smoke-v1',CONTINUOUS].includes(profileKey))throw Error('Invalid training profile');
+ const profileKey=config.profileKey??DEFAULT_PROFILE;
+ if(!PROFILE_KEYS.includes(profileKey))throw Error('Invalid training profile');
  return{updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey};
 }
 async function engine(profileKey){
  send('progress',{text:'공식 CPU 엔진 다운로드 · 캐시 확인'});
- const[manifest,baseRef,metadata]=await Promise.all([json('manifest.json'),json('contract.json'),json('training-profiles.json')]);
- const profile=await resolveProfile(baseRef,metadata,profileKey);
+ const[manifest,baseRef,metadata,rewards]=await Promise.all([json('manifest.json'),json('contract.json'),json('training-profiles.json'),json('reward-profile.json')]);
+ const profile=await resolveProfile(baseRef,metadata,profileKey,rewards);
  const wasm=await unpack(manifest.files['mujoco.wasm']);
  const mj=await loadMujoco({wasmBinary:new Uint8Array(wasm)});
  send('progress',{text:'공식 모델 다운로드 · 첫 실행 약 40MB'});
  const bytes=await unpack(manifest.files['model.mjb'],text=>send('progress',{text}));
  if(manifest.files['model.mjb'].sha256!==baseRef.binary_sha256)throw Error('Model/contract identity mismatch');
- return{mj,baseRef,metadata,...profile,env:createEnvironment(mj,profile.ref,bytes)};
+ return{mj,baseRef,metadata,rewards,...profile,env:createEnvironment(mj,profile.ref,bytes)};
 }
 function learner(ref,identity,seed,snapshot){const p=new BrowserPPO({seed,hidden:ref.smoke_contract.hidden_dims,identity});if(snapshot)p.restore(snapshot);return p;}
 async function training(message){
@@ -37,17 +37,18 @@ async function training(message){
   if(message.id&&!loaded)throw Error('저장된 작업 없음');
   const source=warm?await getRun(message.sourceId):null;
   if(warm&&!source)throw Error('Warm start 원본 작업 없음');
-  const key=loaded?profileKeyForRun(loaded):warm?CONTINUOUS:config.profileKey;
+  const key=loaded?profileKeyForRun(loaded):config.profileKey;
   const e=await engine(key);env=e.env;
   if(loaded&&await checkpointHash(loaded.checkpoint)!==loaded.sha256)throw Error('Saved checkpoint hash mismatch');
   const p=learner(e.ref,e.identity,loaded?.config.seed??config.seed,loaded?.checkpoint);
   let lineage=null;
   if(warm){
    if(await checkpointHash(source.checkpoint)!==source.sha256)throw Error('Warm start 원본 hash 불일치');
-   const original=await resolveProfile(e.baseRef,e.metadata,profileKeyForRun(source));
+   const original=await resolveProfile(e.baseRef,e.metadata,profileKeyForRun(source),e.rewards);
    const previous=learner(original.ref,original.identity,source.config.seed,source.checkpoint);
-   copyWarmStart(previous,p);
-   lineage={mode:'weights-and-normalizer-only',sourceRunId:source.id,sourceSha256:source.sha256,sourceProfile:original.key,targetProfile:key,optimizerReset:true,countersReset:true,newSeed:config.seed};
+   const copyCritic=JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms);
+   copyWarmStart(previous,p,{copyCritic});
+   lineage={mode:copyCritic?'weights-and-normalizer-only':'actor-and-normalizer-only',copiedCritic:copyCritic,sourceRunId:source.id,sourceSha256:source.sha256,sourceProfile:original.key,targetProfile:key,optimizerReset:true,countersReset:true,newSeed:config.seed};
   }
   const run=loaded??{schema:'microduck-browser-run-v1',id:crypto.randomUUID(),createdAt:Date.now(),config:{...config,profileKey:key},profile:e.ref.smoke_contract,metrics:[],evaluations:[],initial:p.snapshot(),checkpoint:p.snapshot(),lineage};
   run.profileKey=key;
@@ -81,22 +82,23 @@ async function evaluate(message){let env;try{
  const e=await engine(profileKeyForRun(run));env=e.env;
  const p=learner(e.ref,e.identity,run.config.seed,run[checkpoint]),before=await checkpointHash(p.snapshot());
  const model=await json('model.json'),ids=model.bodies.map(x=>x.id),frames=[],times=[],started=performance.now();
- const horizon=Math.min(requested,e.ref.smoke_contract.episode_seconds),continuous=e.key===CONTINUOUS;
+ const horizon=Math.min(requested,e.ref.smoke_contract.episode_seconds),continuous=e.key!=='legacy-smoke-v1';
  const x0=env.data.qpos[0],y0=env.data.qpos[1];let lastX=x0,lastY=y0,pathLength=0,reward=0,error=0,fallen=false,count=0,reason='evaluation_horizon';
  function frame(){const row=[];for(const id of ids)row.push(...env.data.xpos.slice(id*3,id*3+3),...env.data.xquat.slice(id*4,id*4+4));frames.push(...row);times.push(env.data.time);}
+ const rewardTermTotals={};
  frame();
  for(let i=0;i<Math.ceil(horizon/env.dt);i++){
   if(stop)throw Error('평가 중단');
   const action=Array.from(p.actor.forward(p.normalizer.apply(env.observation())).y),transition=env.step(action);
   e.mj.mj_kinematics(env.model,env.data);frame();
   pathLength+=Math.hypot(env.data.qpos[0]-lastX,env.data.qpos[1]-lastY);lastX=env.data.qpos[0];lastY=env.data.qpos[1];
-  count++;reward+=transition.reward;error+=Math.abs((continuous?transition.bodyForwardVelocity:env.data.qvel[0])-e.ref.smoke_contract.target_speed);fallen=transition.terminated;
+  count++;reward+=transition.reward;for(const[name,value]of Object.entries(transition.weightedRewardTerms))rewardTermTotals[name]=(rewardTermTotals[name]??0)+value;error+=Math.abs((continuous?transition.bodyForwardVelocity:env.data.qvel[0])-e.ref.smoke_contract.target_speed);fallen=transition.terminated;
   if(transition.terminated||transition.truncated){reason=transition.reason;break;}
   if(i%4===3)await yieldTask();
  }
  const duration=count*env.dt,distance=Math.hypot(env.data.qpos[0]-x0,env.data.qpos[1]-y0);
  if(await checkpointHash(p.snapshot())!==before)throw Error('Evaluation mutated policy/normalizer');
- const result={id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
+ const result={id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
  run.evaluations.push(result);run.savedAt=Date.now();await saveRun(run);send('evaluation',{result});
  }finally{env?.dispose();}}
 onmessage=async({data})=>{

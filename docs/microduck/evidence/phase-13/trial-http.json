@@ -1,0 +1,25 @@
+{
+  "scope": "isolated trial; Linux, not Fold8",
+  "origins": {
+    "http://127.0.0.1:3000": {
+      "/microduck-browser.html": 200,
+      "/microduck-browser/state-rewards.mjs": 200,
+      "/assets/microduck-browser/reward-profile.json": 200,
+      "/docs/microduck/third-party/MjLab-LICENSE.txt": 200,
+      "/tools/microduck_browser/reward-physics.html": 404,
+      "/tests/fixtures/microduck-reward-reference.json": 404,
+      "/api/status": 404,
+      "/.microduck-validation/": 404
+    },
+    "http://172.26.91.242:3000": {
+      "/microduck-browser.html": 200,
+      "/microduck-browser/state-rewards.mjs": 200,
+      "/assets/microduck-browser/reward-profile.json": 200,
+      "/docs/microduck/third-party/MjLab-LICENSE.txt": 200,
+      "/tools/microduck_browser/reward-physics.html": 404,
+      "/tests/fixtures/microduck-reward-reference.json": 404,
+      "/api/status": 404,
+      "/.microduck-validation/": 404
+    }
+  }
+}

@@ -34,3 +34,11 @@ manifest에 명시하고 UI에도 표시합니다. MuJoCo 컴파일 좌표를 �
 
 MuJoCo/mjlab/Warp/rsl_rl/BAM 등 설치 패키지의 라이선스는 각 원배포에 유지됩니다.
 Arena/Workshop 코드는 이 변경에 복사하지 않았습니다.
+
+13단계의 `microduck-browser/state-rewards.mjs`는 선택한 Microduck RL과 **MjLab Developers,
+mjlab 1.3.0**의 Apache-2.0 보상 수식을 JavaScript 배열 계산으로 이식했습니다.
+MjLab 출처: https://github.com/mujocolab/mjlab/tree/v1.3.0 . 원문 라이선스는
+`MjLab-LICENSE.txt`에 보존합니다. 선택 함수와 실제 소스 파일 SHA-256, 기본값·가중치·
+관절 선택은 `assets/microduck-browser/reward-profile.json`에 기록했습니다. 변경은
+단일 plain 15-servo 모델의 수식 계산, 실제 MuJoCo cvel/sensor 입력과 브라우저 로깅입니다.
+접촉/발 관련 함수와 passive backlash 모델을 이식했다고 주장하지 않습니다.

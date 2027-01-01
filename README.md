@@ -574,3 +574,12 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 warm start, v2 최대20초 독립 평가와 지표 축/버전 구분을 추가했습니다. 288-step 실제
 물리/PPO에서11개 경계 연속성을 확인했습니다. 초기/학습 정책이 약1초에 모두 넘어져
 보행 성능은 아직 미달입니다. [12단계 보고서](docs/microduck/phase-12.md).
+
+### 공식 상태 보상 확장 (13단계)
+
+선택형 v3는 공식 pose/body angular velocity/soft joint limit/mouth/head/angular momentum
+6개를 더해10개 보상을 계산합니다. 공식 Torch128개 입력과 실제 MuJoCo8개 상태의 대조,
+기존v1/v2 hash 보존과 프로필별 저장·재개를 검증합니다. 상세 패널에 실제 항목별 기여도를
+표시하며 보상이 다른 warm start의 critic을 초기화합니다. 기본값은 v2로 유지합니다.
+동일1,152-step 실험에서도 두 정책 모두 약1초에 넘어져 보행 성능은 미달입니다.
+[13단계 보고서](docs/microduck/phase-13.md). 폴드8 실기기는 아직 검증하지 않았습니다.

@@ -1,0 +1,21 @@
+{
+  "scope": "Actual isolated trial; Linux Chromium; not Fold8",
+  "profile": "extended-v3",
+  "steps": 48,
+  "adam": 4,
+  "sha256": "ec8be34e29bb14237b67d46469d4a465519a997d92a60e441be43fd57616a296",
+  "terms": [
+    "track_linear_velocity",
+    "track_angular_velocity",
+    "upright",
+    "action_rate_l2",
+    "pose",
+    "body_ang_vel",
+    "dof_pos_limits",
+    "mouth_tracking",
+    "head_pose_tracking",
+    "angular_momentum"
+  ],
+  "actorDelta": 0.002009532656058105,
+  "pageErrors": []
+}

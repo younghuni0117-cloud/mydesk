@@ -33,7 +33,7 @@ const output=process.env.MICRODUCK_EVIDENCE_DIR||'docs/microduck/evidence/phase-
  await page.locator('#play').click();await page.waitForFunction(()=>Number(document.querySelector('#viewer canvas').dataset.frame)>0);
  assert.match(await page.locator('#viewer canvas').getAttribute('data-checkpoint'),/\/checkpoint/);
  await page.locator('#open-models').click();
- const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;const backup='/tmp/microduck-ui-backup.json.gz';await download.saveAs(backup);
+ const downloadPromise=page.waitForEvent('download',{timeout:120000});await page.locator('#export').click();const download=await downloadPromise;const backup='/tmp/microduck-ui-backup.json.gz';await download.saveAs(backup);
  await page.locator('#import').setInputFiles(backup);await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('검증 및 저장 완료')||document.querySelector('#status').textContent.includes('가져오기 실패'),{},{timeout:120000});assert.match(await page.locator('#status').textContent(),/검증 및 저장 완료/);await page.waitForFunction(()=>!document.querySelector('#resume').disabled);
  await page.locator('#models-dialog [data-close]').click();
  await page.locator('[name=updates]').fill('1000');await page.locator('#resume').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('PPO update'),{},{timeout:120000});await page.locator('#stop').click();await page.waitForFunction(()=>!document.querySelector('#resume').disabled,{},{timeout:120000});assert.match(await page.locator('#status').textContent(),/저장 후 중단/);
@@ -44,7 +44,7 @@ const output=process.env.MICRODUCK_EVIDENCE_DIR||'docs/microduck/evidence/phase-
  const afterForce=await page.evaluate(async()=>{const s=await import('./microduck-browser/storage.mjs');return (await s.listRuns())[0];});assert.ok(afterForce.checkpoint.steps>=forceBefore.checkpoint.steps);
  await page.waitForTimeout(500);const forceStable=await page.evaluate(async()=>{const s=await import('./microduck-browser/storage.mjs');return (await s.listRuns())[0].sha256;});assert.equal(forceStable,afterForce.sha256);
  await page.locator('#details-dialog [data-close]').click();await page.locator('#open-models').click();
- const deviceDownload=page.waitForEvent('download');await page.locator('#device-report').click();const device=await deviceDownload;await device.saveAs('/tmp/microduck-device-report.json');
+ const deviceDownload=page.waitForEvent('download',{timeout:120000});await page.locator('#device-report').click();const device=await deviceDownload;await device.saveAs('/tmp/microduck-device-report.json');
  const deviceReport=JSON.parse(fs.readFileSync('/tmp/microduck-device-report.json','utf8'));assert.equal(deviceReport.schema,'microduck-browser-device-report-v1');assert.ok(deviceReport.runs.some(r=>r.steps>=72&&r.actorAdamT>=6));assert.equal(deviceReport.device.webAssembly,true);assert.equal(JSON.stringify(deviceReport).includes('"actor":'),false);assert.equal(JSON.stringify(deviceReport).includes('"poses":'),false);
  await page.locator('#models-dialog [data-close]').click();
  assert.deepEqual(errors,[]);

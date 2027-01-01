@@ -21,6 +21,7 @@ def prepare(destination):
     public.update('assets/microduck-browser/'+x['url'] for x in manifest['files'].values())
     public.update(['assets/microduck-browser/README.md','assets/microduck-browser/Apache-2.0.txt'])
     public.update(str(p.relative_to(ROOT)) for p in (ROOT/'docs/microduck').rglob('*.md'))
+    public.update(str(p.relative_to(ROOT)) for p in (ROOT/'docs/microduck/third-party').glob('*LICENSE.txt'))
     for relative in sorted(public):
         if any(part.startswith('.') for part in Path(relative).parts):
             raise ValueError('Hidden/traversal path in preview assets')
