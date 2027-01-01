@@ -16,10 +16,12 @@ const path=require('node:path');
  const layouts=[];
  for(const width of [320,390,768,1280]){
   await page.setViewportSize({width,height:844});
-  await page.locator('#tab-training').click();
-  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
-  if(overflow)throw Error('Horizontal overflow at '+width);
-  layouts.push({width,horizontalOverflow:overflow});
+  for(const tab of ['training','models','settings']){
+   await page.locator('#tab-'+tab).click();
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+   if(overflow)throw Error('Horizontal overflow at '+width+' / '+tab);
+  }
+  layouts.push({width,horizontalOverflow:false,tabs:['training','models','settings']});
  }
  await page.setViewportSize({width:390,height:844});
  await page.locator('#tab-models').click();

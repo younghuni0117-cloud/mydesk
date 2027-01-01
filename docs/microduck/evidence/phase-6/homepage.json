@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "browser": "156.0.8078.79",
+  "testFrontend": "local HTTPS origin; separate real HTTP loopback API",
+  "publicNetworkPermissionPolicyTested": false,
+  "androidHardwareTested": false,
+  "automaticBackendRequestsBeforePairing": 0,
+  "actualPpoRun": "5f522a7f8bc6472abbda1f19a42f5bd1",
+  "actorWeightMaxAbsDelta": 0.0010000020265579224,
+  "authenticatedReload": true,
+  "checkpointDownloadShaMatched": true,
+  "backupZipShaMatched": true,
+  "backupId": "bf526bc05bb14fcb86258f38f33372c1",
+  "github": null,
+  "realViewerTriangles": 515228,
+  "reportDownload": true,
+  "disconnected": true,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "pageErrors": []
+}

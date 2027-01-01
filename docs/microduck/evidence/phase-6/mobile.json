@@ -1,0 +1,44 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "horizontalOverflow": false,
+      "tabs": [
+        "training",
+        "models",
+        "settings"
+      ]
+    },
+    {
+      "width": 390,
+      "horizontalOverflow": false,
+      "tabs": [
+        "training",
+        "models",
+        "settings"
+      ]
+    },
+    {
+      "width": 768,
+      "horizontalOverflow": false,
+      "tabs": [
+        "training",
+        "models",
+        "settings"
+      ]
+    },
+    {
+      "width": 1280,
+      "horizontalOverflow": false,
+      "tabs": [
+        "training",
+        "models",
+        "settings"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "authenticatedReload": true,
+  "deviceReportDownload": true,
+  "androidHardwareTested": false
+}

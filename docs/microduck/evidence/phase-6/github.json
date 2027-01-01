@@ -1,0 +1,28 @@
+{
+  "draftCreated": true,
+  "zipUploadVerified": false,
+  "state": "failed",
+  "stage": "asset_upload",
+  "httpStatus": 401,
+  "error": "Bad credentials from uploads.github.com; repository API draft creation succeeded",
+  "remote": {
+    "assets": [],
+    "draft": true,
+    "tag": "mydesk-microduck-39bd9c9df3e4418597449a4d41940a8c",
+    "url": "https://github.com/younghuni0117-cloud/mydesk/releases/tag/untagged-17d65a7f4c96219e98a8"
+  },
+  "backupId": "39bd9c9df3e4418597449a4d41940a8c",
+  "localZipSha256": "febffd7e21f3257b72bdcd27af842db628904fa965cbaf0ec39dd17c4e7f662e",
+  "localZipBytes": 4898856,
+  "localZipManifestVerified": true,
+  "accessCodeExcluded": true,
+  "archiveFiles": [
+    "checkpoint.pt",
+    "config.json",
+    "checkpoint.json",
+    "recent-training-metrics.json",
+    "evaluations.json",
+    "manifest.json"
+  ],
+  "published": false
+}

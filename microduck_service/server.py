@@ -26,10 +26,13 @@ import psutil
 from .common import ACTIVE, ADAPTER_VERSION, DEFAULTS, PROJECT, SOURCE_COMMIT, adapter_digest, checkpoint_path, fingerprint, read_json, reward_defaults, run_path, validate_config, write_json
 from .evaluation_store import evaluation_file, evaluation_path, validate_evaluation
 from .device_report import device_report
+from .pairing import Pairing, validate_origin
+from . import backups
 
 
 class Manager:
-    def __init__(self, root):
+    def __init__(self, root, homepage_origin=None):
+        self.pairing = Pairing(homepage_origin)
         self.root = Path(root).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
         (self.root / "runs").mkdir(exist_ok=True)
@@ -300,6 +303,8 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get("Host") in {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
 
     def _authorized(self):
+        if self._remote():
+            return self.manager.pairing.authorized(self.headers.get("Origin"), self.headers.get("Authorization", ""))
         cookie = SimpleCookie()
         try:
             cookie.load(self.headers.get("Cookie", ""))
@@ -307,6 +312,25 @@ class Handler(BaseHTTPRequestHandler):
             return secrets.compare_digest(value, self.manager.token)
         except Exception:
             return False
+
+    def _remote(self):
+        origin = self.headers.get("Origin")
+        return bool(origin and origin not in self._local_origins())
+
+    def _local_origins(self):
+        return {f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}"}
+
+    def _origin_ok(self):
+        origin = self.headers.get("Origin")
+        return not origin or origin in self._local_origins() or origin == self.manager.pairing.origin
+
+    def end_headers(self):
+        origin = self.headers.get("Origin")
+        if self._host_ok() and origin and origin == self.manager.pairing.origin:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Expose-Headers", "Content-Disposition")
+        super().end_headers()
 
     def _send(self, data, code=200, cookie=None, attachment=None):
         raw = json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
@@ -323,7 +347,20 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_OPTIONS(self):
-        self._send({"error": "교차 origin API 접근은 허용하지 않습니다."}, 403)
+        requested = {item.strip().lower() for item in self.headers.get("Access-Control-Request-Headers", "").split(",") if item.strip()}
+        if (not self._host_ok() or not self.manager.pairing.origin
+                or self.headers.get("Origin") != self.manager.pairing.origin
+                or not urlsplit(self.path).path.startswith("/api/")
+                or self.headers.get("Access-Control-Request-Method") not in {"GET", "POST"}
+                or requested - {"authorization", "content-type", "x-microduck-csrf"}):
+            return self._send({"error": "허용되지 않은 기기 연결 요청"}, 403)
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Methods", "GET, POST")
+        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Microduck-CSRF")
+        if self.headers.get("Access-Control-Request-Private-Network") == "true":
+            self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def do_GET(self):
         if not self._host_ok():
@@ -331,6 +368,8 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(urlsplit(self.path).path)
         if not path.startswith("/api/"):
             return self._static(path)
+        if not self._origin_ok():
+            return self._send({"error": "허용되지 않은 Origin"}, 403)
         if not self._authorized():
             return self._send({"error": "로컬 연결 코드를 입력하세요."}, 401)
         try:
@@ -353,7 +392,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(self.manager.list_runs())
             if path == "/api/evaluations":
                 return self._send(self.manager.list_evaluations())
+            if path == "/api/backups":
+                with self.manager.lock:
+                    return self._send({"items": backups.listing(self.manager.root), "github_cli_available": shutil.which("gh") is not None})
             parts = path.strip("/").split("/")
+            if len(parts) == 4 and parts[:2] == ["api", "backups"] and parts[3] == "download":
+                target = backups.folder(self.manager.root, parts[2])
+                file = backups.checked(target / "backup.zip", target, 512 * 2**20)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Length", str(file.stat().st_size))
+                self.send_header("Content-Disposition", f'attachment; filename="microduck-{parts[2]}.zip"')
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                with file.open("rb") as stream:
+                    shutil.copyfileobj(stream, self.wfile)
+                return
             if len(parts) == 3 and parts[:2] == ["api", "evaluations"]:
                 return self._send(self.manager.evaluation_detail(parts[2]))
             if len(parts) == 5 and parts[:2] == ["api", "evaluations"] and parts[3] == "files":
@@ -389,29 +443,64 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._host_ok():
             return self._send({"error": "허용되지 않은 Host"}, 403)
-        origin = self.headers.get("Origin")
-        if origin and origin not in {f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}"}:
-            return self._send({"error": "동일 origin에서만 요청할 수 있습니다."}, 403)
+        if not self._origin_ok():
+            return self._send({"error": "허용되지 않은 Origin"}, 403)
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 <= length <= 65536:
                 raise ValueError("요청 크기 한도 초과")
             body = json.loads(self.rfile.read(length) or b"{}")
             path = urlsplit(self.path).path
-            if path == "/api/connect":
+            if path in {"/api/connect", "/api/pair"}:
+                if (path == "/api/pair") != self._remote():
+                    return self._send({"error": "페이지에 맞는 기기 연결 방식을 사용하세요."}, 403)
                 code = body.get("code", "") if isinstance(body, dict) else ""
                 if not isinstance(code, str) or not secrets.compare_digest(code, self.manager.token):
                     return self._send({"error": "연결 코드가 일치하지 않습니다."}, 401)
+                if path == "/api/pair":
+                    return self._send({**self.manager.pairing.issue(self.headers.get("Origin")), "csrf": self.manager.csrf})
                 return self._send({"csrf": self.manager.csrf}, cookie=f"microduck={self.manager.token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400")
             if not self._authorized():
                 return self._send({"error": "로컬 연결 코드를 입력하세요."}, 401)
             if not secrets.compare_digest(self.headers.get("X-Microduck-CSRF", ""), self.manager.csrf):
                 return self._send({"error": "유효하지 않은 요청 토큰"}, 403)
+            if path == "/api/disconnect":
+                if self._remote():
+                    self.manager.pairing.revoke(self.headers.get("Authorization", ""))
+                    return self._send({"disconnected": True})
+                return self._send({"disconnected": True}, cookie="microduck=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0")
             if path == "/api/runs":
                 return self._send(self.manager.create(body), 201)
             if path == "/api/evaluations":
                 return self._send(self.manager.evaluate(body), 201)
+            if path == "/api/backups":
+                with self.manager.lock:
+                    if any(self.manager._process(p) for p in self.manager._folders()):
+                        raise ValueError("학습/평가를 저장 후 중단하고 백업을 만드세요.")
+                    return self._send(backups.create(self.manager.root, body), 201)
             parts = path.strip("/").split("/")
+            if len(parts) == 4 and parts[:2] == ["api", "backups"] and parts[3] == "github":
+                if not isinstance(body, dict) or set(body) != {"repository"}:
+                    raise ValueError("GitHub 저장소만 지정하세요.")
+                repo = backups.repository(body["repository"])
+                if shutil.which("gh") is None:
+                    raise ValueError("기기에 GitHub CLI 설치와 gh auth login이 필요합니다.")
+                with self.manager.lock:
+                    if any(item["github_state"] == "uploading" for item in backups.listing(self.manager.root)):
+                        raise ValueError("GitHub 백업은 한 번에 하나만 저장합니다.")
+                    meta = backups.detail(self.manager.root, parts[2])
+                    if meta["github_state"] == "uploading":
+                        raise ValueError("이 백업은 GitHub 저장 중입니다.")
+                    target = backups.folder(self.manager.root, parts[2])
+                    meta.update(github_state="uploading", upload_started_at=time.time(), error=None)
+                    write_json(target / "metadata.json", meta)
+                    with (target / "upload.log").open("a") as output:
+                        child = subprocess.Popen([sys.executable, "-m", "microduck_service.backups", str(target), "--repo", repo],
+                            cwd=PROJECT, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT,
+                            start_new_session=True, env={**os.environ, "PYTHONUNBUFFERED": "1"})
+                    self.manager.children[target.name] = child
+                    write_json(target / "process.json", {"pid": child.pid, "create_time": psutil.Process(child.pid).create_time()})
+                    return self._send(meta, 202)
             if len(parts) == 4 and parts[:2] == ["api", "evaluations"] and parts[3] in ("stop", "force"):
                 return self._send(self.manager.stop_evaluation(parts[2], force=parts[3] == "force"))
             if len(parts) == 4 and parts[:2] == ["api", "runs"] and parts[3] in ("stop", "force"):
@@ -439,7 +528,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("X-Content-Type-Options", "nosniff")
         if file.name == "microduck-rl.html":
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:*; object-src 'none'; frame-ancestors 'none'")
         self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(raw)
@@ -450,10 +539,11 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--data", type=Path, default=PROJECT / ".microduck")
     parser.add_argument("--show-code", action="store_true", help="Show the local connection code in this terminal")
+    parser.add_argument("--homepage-origin", type=validate_origin, help="Opt in to pairing from one exact HTTPS origin")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("port must be 1024..65535")
-    manager = Manager(args.data)
+    manager = Manager(args.data, homepage_origin=args.homepage_origin)
     try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
         server.manager = manager

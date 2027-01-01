@@ -1,0 +1,10 @@
+✔ homepage transport is restricted to loopback and rejects path or port escapes (6.151581ms)
+✔ same origin retains cookie transport and discards expired pairing state (0.642515ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.166097

@@ -43,7 +43,7 @@ git clone https://github.com/younghuni0117-cloud/mydesk.git ~/mydesk-microduck
 cd ~/mydesk-microduck
 git checkout 11509c5974d5457f4a6ec18be8fa014a5ff5e7fa
 # 다운로드한 mydesk-microduck-android-overlay.zip의 실제 경로를 사용합니다.
-unzip /실제/다운로드/경로/mydesk-microduck-android-phase5-overlay.zip
+unzip /실제/다운로드/경로/mydesk-microduck-android-phase6-overlay.zip
 ```
 
 Termux에서 Android 다운로드 파일을 읽으려면 Termux의 저장소 접근 설정이 필요할 수 있습니다.
@@ -87,7 +87,9 @@ http://127.0.0.1:8765/microduck-rl.html
 
 연결 코드는 로컬 접근을 제한하는 비밀값이며 외부 서비스 로그인이나 계정이 아닙니다.
 브라우저에는 HttpOnly/SameSite 쿠키로 유지하고 모델·optimizer는 브라우저에 저장하지 않습니다.
-GitHub Pages의 Microduck 메뉴는 안내 페이지이며, 학습하려면 위 로컬 주소로 이동해야 합니다.
+새 홈페이지 소스 배포 후에는 MyDesk Microduck 화면에서 포트와 연결 코드를 입력해 같은
+기기 서비스에 연결할 수 있습니다. 브라우저가 로컬 네트워크 접근을 요청하면 허용해야 합니다.
+차단되면 위 로컬 주소를 사용하세요. 현재 공개 사이트에 최신 코드가 배포됐다고 가정하지 마세요.
 서버는 127.0.0.1에만 바인딩합니다. 포트 포워딩이나 외부 공개는 이 단계에 포함하지 않습니다.
 
 처음에는 **1환경·1스레드·10 iteration·600초**로 시작하세요. 공식 네트워크와 BAM 모델은
@@ -253,3 +255,34 @@ bash tools/microduck_cpu/android-verify.sh --max-seconds 1800 --memory-mb 2048
 자동 점검 후 서버를 시작하고 설정 탭에서 보고서를 내려받을 수 있습니다. 새 인터넷
 다운로드 단계는 추가하지 않았습니다. 공식 Workshop, Android 화면 꺼짐/절전 내구성,
 휴대폰 WebGL 및 의미 있는 보행 습득은 이 자동 점검으로 완료 처리하지 않습니다.
+
+## 6단계: 홈페이지 연결과 GitHub 백업
+
+최신 소스를 기기에 적용한 뒤 `bash tools/microduck_cpu/android-start.sh`를 실행하면
+MyDesk origin에 대한 기기 연결을 허용합니다. 새 홈페이지 소스가 실제 배포된 다음,
+같은 휴대폰의 MyDesk Microduck 화면에서 기본 포트 8765와 터미널 연결 코드를 입력하세요.
+연결은 탭 단위 30분이며 재시작/해제/만료 시 다시 연결해야 합니다. HTTPS 홈페이지에서
+loopback 접근을 브라우저가 차단하면 로컬 주소로 전환합니다. 폴드8에서 실제 권한 동작은
+아직 미검증이며 보안 설정을 끄도록 요구하지 않습니다.
+
+GitHub 저장을 쓰려면 Debian 내부에서 별도 초기 인증을 합니다.
+
+```bash
+apt install --no-remove gh
+gh auth login --hostname github.com
+```
+
+화면의 GitHub 인증 안내를 따르고 저장할 저장소에 쓰기 권한이 있는 계정을 선택하세요.
+이 인증은 GitHub 백업에만 필요합니다. ChatGPT에 연결한 GitHub 인증이 휴대폰의 gh에
+자동 복사되지는 않습니다. 토큰은 홈페이지 입력창·URL·Git 파일에 넣지 마세요.
+
+모델 탭에서 학습/평가를 저장 후 중단하고 checkpoint의 `백업 ZIP 만들기`를 누릅니다.
+로컬 ZIP 다운로드를 먼저 확인한 다음 `GitHub draft에 저장`을 요청합니다. draft는
+자동으로 공개하지 않지만 저장소 쓰기 권한 보유자는 볼 수 있습니다. 같은 저장소에서
+계속 보관하거나 자신의 비공개 저장소를 지정할 수 있습니다. GitHub 실패 시 원본 학습
+파일과 로컬 ZIP은 유지하며 `저장 실패`를 표시합니다.
+
+개발 환경에서는 GitHub draft 생성까지 성공했으나 ZIP 첨부 인증이 HTTP 401로 실패했습니다.
+따라서 원격 저장·재다운로드 검증 완료로 보고하지 않습니다. 기기에서 정상 gh 인증으로
+동일 작업을 확인해야 하며 성공을 미리 보장하지 않습니다. [6단계 보고서](phase-6.md)에
+실제 성공/실패 범위와 남은 브라우저·GitHub 검증을 기록했습니다.
