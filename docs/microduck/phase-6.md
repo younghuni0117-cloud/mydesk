@@ -5,6 +5,8 @@
 GitHub draft 생성은 성공했으나 **ZIP 첨부에서 HTTP 401이 발생해 원격 모델 저장은 미완료**입니다.
 폴드8 실기기와 실제 배포된 GitHub Pages의 로컬 네트워크 권한은 아직 미검증입니다.
 이번 홈페이지 소스를 실제 사이트에 배포하지 않았습니다.
+소스는 [검토 브랜치](https://github.com/younghuni0117-cloud/mydesk/tree/feat/microduck-cpu-preflight)에
+저장했습니다. 기존 main 병합과 홈페이지 배포는 하지 않았습니다.
 
 ## 기기 연결
 

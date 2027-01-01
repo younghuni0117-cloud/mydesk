@@ -34,21 +34,18 @@ apt install --no-remove python3 python3-venv git ca-certificates build-essential
 
 ## 2. 개발 파일 받기
 
-이번 작업은 로컬 커밋이며 GitHub Pages에 배포하지 않았습니다. 따라서 기존 `main`을
-clone하는 것만으로 새 기능을 얻을 수 없습니다. 함께 제공한 **Android overlay ZIP**을
-아래의 새 checkout에 적용합니다. ZIP에는 소스·문서만 있고 로봇 mesh·venv·학습 데이터는 없습니다.
+개발 소스는 GitHub의 `feat/microduck-cpu-preflight` 검토 브랜치에 저장했습니다. `main`에는
+병합하지 않았고 GitHub Pages에도 배포하지 않았습니다. 처음 설치할 때는 아래처럼 해당
+브랜치를 새 폴더에 받으면 ZIP을 별도로 옮길 필요가 없습니다.
 
 ```sh
-git clone https://github.com/younghuni0117-cloud/mydesk.git ~/mydesk-microduck
+git clone --branch feat/microduck-cpu-preflight --single-branch https://github.com/younghuni0117-cloud/mydesk.git ~/mydesk-microduck
 cd ~/mydesk-microduck
-git checkout 11509c5974d5457f4a6ec18be8fa014a5ff5e7fa
-# 다운로드한 mydesk-microduck-android-overlay.zip의 실제 경로를 사용합니다.
-unzip /실제/다운로드/경로/mydesk-microduck-android-phase6-overlay.zip
 ```
 
-Termux에서 Android 다운로드 파일을 읽으려면 Termux의 저장소 접근 설정이 필요할 수 있습니다.
-파일을 Debian 홈으로 복사한 뒤 위 경로를 바꾸세요. 이 절차는 기존 휴대폰의 MyDesk
-checkout이나 학습 데이터에 덮어쓰지 않도록 새 폴더를 사용합니다.
+이 절차는 기존 MyDesk checkout이나 학습 데이터에 덮어쓰지 않도록 새 폴더를 사용합니다.
+ZIP 방식도 제공하며 baseline `11509c5974d5457f4a6ec18be8fa014a5ff5e7fa`에 phase6 overlay를
+적용하는 방식입니다. ZIP에는 소스·문서만 있고 mesh·venv·학습 데이터·연결 코드는 없습니다.
 
 ## 3. CPU 패키지 설치와 실제 기기 점검
 
