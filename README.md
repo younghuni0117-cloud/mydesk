@@ -557,3 +557,12 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 별도 패널에 보존했습니다. 실제 checkpoint/평가를 불러온 CSS viewport 720×720, 840×540
 등 8개 크기에서 세로 스크롤 없이 주요 영역이 표시되는지 확인했습니다. 좁거나 짧은 창은
 스크롤을 허용하며 실기기 Fold8 검증과는 구분합니다. [10단계 보고서](docs/microduck/phase-10.md).
+
+### 설치 없는 GitHub 수동 초안 백업 (11단계)
+
+모델·저장 패널에서 실제 checkpoint 패키지와 SHA-256 확인표를 만들고 GitHub 웹의
+미공개 초안에 첨부하는 경로를 제공합니다. 별도 백업 DB에 gzip을 보관하고 확인표와 파일을
+다른 브라우저에서 가져와 검증 후 새 run으로 복원할 수 있습니다. 선택 파일의 일치와 GitHub
+원격 API 검증은 구분하며, 파일 생성/초안 열기를 업로드 완료로 표시하지 않습니다.
+자동 업로드와 실제 원격 자산 재다운로드 검증은 미완료입니다.
+[휴대폰 사용법](docs/microduck/github-browser-backup.md) · [11단계 범위](docs/microduck/phase-11.md).

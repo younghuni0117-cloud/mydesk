@@ -1,0 +1,12 @@
+{
+  "schema": "microduck-browser-github-check-v1",
+  "checkedAt": "2027-01-01T03:21:43.948528+00:00",
+  "repository": "younghuni0117-cloud/mydesk",
+  "releaseId": 506075478,
+  "draft": true,
+  "archiveName": "microduck-9cdd4b20-77fb-4ab7-8146-debcdf396216-u3-275e6b40.json.gz",
+  "expectedSha256": "6da6e43419ccc1440b7442ff2615b0607f44af2eb14f6771d942dba575e52900",
+  "state": "not_uploaded",
+  "remoteVerified": false,
+  "reason": "이 파일명의 자산이 GitHub 초안에 없습니다."
+}
