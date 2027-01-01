@@ -7,10 +7,11 @@ copyright 2025 Marc Duclusaud & Grégoire Passault, Apache-2.0입니다.
 전압 강하·전류 제한·m6 마찰 계산의 JavaScript 구현과 유한값 검증입니다.
 브라우저 원본/대조 계산은 선택한 Microduck 코드의 per-joint 모터 설정을 사용합니다.
 
-개발용 공식 MuJoCo WASM 패키지는 Google DeepMind `@mujoco/mujoco@3.10.0`, Apache-2.0입니다.
+공식 MuJoCo WASM 패키지는 Google DeepMind `@mujoco/mujoco@3.10.0`, Apache-2.0입니다.
 출처: https://github.com/google-deepmind/mujoco/tree/3.10.0/wasm .
-`tools/microduck_browser/sources.json`에 패키지 무결성을 고정했습니다. 현재 JS/WASM binary와
-원본/컴파일된 모델 자산은 Git에 재배포하지 않고 개발용 로컬 검증 폴더에만 보관합니다.
+`tools/microduck_browser/sources.json`에 패키지 무결성을 고정했습니다. 8단계부터 설치 없는 사용을 위해 단일 스레드 JS/WASM과 실제 컴파일 모델·visual geometry를
+`assets/microduck-browser/`에 배포합니다. SHA-256, 원문 라이선스 및 변환 내용은 해당
+디렉터리의 README/manifest에 기록합니다. JS 이름 변경과 바이너리 gzip 외에 런타임을 수정하지 않았습니다.
 
 공식 RL 코드·MJCF·설정 출처: Pollen Robotics,
 https://github.com/pollen-robotics/microduck_rl,
@@ -21,14 +22,15 @@ Apache License 2.0 원문은 `Microduck-RL-LICENSE.txt`에 보존했습니다.
 
 해당 저장소의 지정된 STL 자산은 Pollen Robotics의 CC BY-NC-SA 4.0입니다.
 https://creativecommons.org/licenses/by-nc-sa/4.0/
-원문의 `LICENSE-MODELS.md`가 적용 범위를 정합니다. 모델/mesh를 이 overlay에
-포함하거나 수정·재배포하지 않습니다. 최초 설치 과정에서 원저장소를 직접 clone합니다.
+원문의 `LICENSE-MODELS.md`가 적용 범위를 정합니다. 기존 Python overlay는 모델을 포함하지 않고 원저장소에서 받습니다.
+8단계 브라우저 자산에는 원본을 컴파일·직렬화한 파생 모델을 CC BY-NC-SA 4.0으로
+포함합니다. 출처·원 커밋·라이선스 링크·변환 사실을 자산 README, manifest, 화면에 표시하며
+모델을 단순화하지 않았습니다. 비상업적 이용과 동일 조건 공유가 적용됩니다.
 
-3D Viewer는 실행 시 공식 MuJoCo 모델에서 전체 visual mesh 좌표/indices를 추출해 로컬에만
-저장합니다. 이 파생 geometry에는 CC BY-NC-SA 4.0, 저작자·원본 URL·커밋·변환 내용을
+3D Viewer는 실행 시 공식 MuJoCo 모델에서 전체 visual mesh 좌표/indices를 추출해 저장합니다. 이 파생 geometry에는 CC BY-NC-SA 4.0, 저작자·원본 URL·커밋·변환 내용을
 manifest에 명시하고 UI에도 표시합니다. MuJoCo 컴파일 좌표를 직렬화하고 Three.js에서
-표시용 normal을 계산하며 mesh를 decimation하지 않습니다. 생성된 geometry/pose/ONNX는
-overlay ZIP이나 Git에 포함하지 않습니다.
+표시용 normal을 계산하며 mesh를 decimation하지 않습니다. 기존 Python overlay ZIP은 geometry/pose/ONNX를 포함하지 않습니다.
+브라우저 배포에는 실제 geometry만 포함하고 학습·평가 pose나 ONNX를 미리 넣지 않습니다.
 
 MuJoCo/mjlab/Warp/rsl_rl/BAM 등 설치 패키지의 라이선스는 각 원배포에 유지됩니다.
 Arena/Workshop 코드는 이 변경에 복사하지 않았습니다.

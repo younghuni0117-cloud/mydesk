@@ -44,3 +44,14 @@ test('adds Microduck to cached menus without changing existing entries or duplic
  assert.equal(next.find(m=>m.id==='microduck-rl').parent_id,'experiments');
  assert.equal(withMicroduckMenu(next),next);validateMenus(next);
 });
+
+test('migrates only the known Microduck Python route and preserves custom navigation',()=>{
+ const old=DEFAULT_MENUS.map(m=>m.id==='microduck-rl'?{...m,label:'내 오리',href:'microduck-rl.html'}:m);
+ const next=withMicroduckMenu(old);
+ assert.equal(next.find(m=>m.id==='microduck-rl').href,'microduck-browser.html');
+ assert.equal(next.find(m=>m.id==='microduck-rl').label,'내 오리');
+ assert.equal(old.find(m=>m.id==='microduck-rl').href,'microduck-rl.html');
+ for(let i=0;i<old.length;i++)if(old[i].id!=='microduck-rl')assert.equal(next[i],old[i]);
+ const custom=old.map(m=>m.id==='microduck-rl'?{...m,href:'https://example.com/my-duck'}:m);
+ assert.equal(withMicroduckMenu(custom),custom);
+});

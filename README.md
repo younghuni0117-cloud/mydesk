@@ -533,3 +533,12 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 공식 모델 물리, BAM 대조, 실제 PPO 갱신, IndexedDB 저장과 새 Worker의 재개는 짧은 검증
 프로필에서 통과했습니다. 전체 보행 환경과 홈페이지 UI 통합·배포·폴드8 실기기 검수는
 아직 미완료입니다. [브라우저 계획](docs/microduck/browser.md) · [실제 검증 결과](docs/microduck/phase-7.md).
+
+### 설치 없는 Microduck 학습 화면 (8단계)
+
+`microduck-browser.html`에서 공식 MuJoCo WASM/BAM 모델의 실제 CPU PPO를 실행합니다.
+기기 IndexedDB에 매 update 저장하며 새로고침 후 optimizer/normalizer를 이어서 복원합니다.
+독립 평가·실제 mesh/pose 재생·gzip 백업 가져오기를 제공합니다. 폴드8 미검증, 축소된 4-reward
+검증 프로필이며 보행 성능·공식 전체 환경·GitHub 결과 자동 저장은 완료되지 않았습니다.
+사용자 설치는 필요하지 않습니다. 모델 자산은 Pollen Robotics CC BY-NC-SA 4.0 조건을 따릅니다.
+자세한 동작·한계·개발용 검증: [8단계 보고서](docs/microduck/phase-8.md).

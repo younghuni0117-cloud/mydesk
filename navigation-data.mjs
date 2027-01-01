@@ -22,7 +22,7 @@ export const DEFAULT_MENUS=[
  {id:'robot',parent_id:'experiments',label:'로봇 강화학습',kind:'link',href:'robot.html'},
  {id:'robot-evolution',parent_id:'experiments',label:'로봇 강화학습2',kind:'link',href:'robot-evolution.html'},
  {id:'robotdog',parent_id:'experiments',label:'로봇독 강화학습',kind:'link',href:'robotdog.html'},
- {id:'microduck-rl',parent_id:'experiments',label:'Microduck CPU RL',kind:'link',href:'microduck-rl.html'},
+ {id:'microduck-rl',parent_id:'experiments',label:'Microduck CPU RL',kind:'link',href:'microduck-browser.html'},
  {id:'swing',parent_id:'experiments',label:'그네타기 강화학습',kind:'link',href:'swing.html'},
  {id:'neon-jump',parent_id:'experiments',label:'Neon Jump',kind:'link',href:'neon-jump.html'},
  {id:'games',parent_id:null,label:'게임',kind:'folder',href:null},
@@ -30,7 +30,8 @@ export const DEFAULT_MENUS=[
  {id:'rl-mesh-studio',parent_id:'reinforcement-learning',label:'RL Mesh Studio',kind:'link',href:'rl-mesh-studio.html'}
 ];
 export function withMicroduckMenu(menus){
- if(menus.some(m=>m.id==='microduck-rl'||m.href==='microduck-rl.html'))return menus;
+ if(menus.some(m=>m.id==='microduck-rl'&&m.href==='microduck-rl.html'))return menus.map(m=>m.id==='microduck-rl'&&m.href==='microduck-rl.html'?{...m,href:'microduck-browser.html'}:m);
+ if(menus.some(m=>m.id==='microduck-rl'||['microduck-rl.html','microduck-browser.html'].includes(m.href)))return menus;
  const next=menus.map(m=>({...m}));
  if(!next.some(m=>m.id==='experiments'))next.push({...DEFAULT_MENUS.find(m=>m.id==='experiments')});
  next.push({...DEFAULT_MENUS.find(m=>m.id==='microduck-rl')});

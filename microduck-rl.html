@@ -5,6 +5,7 @@
 <button id="sidebar-backdrop" class="sidebar-backdrop" hidden aria-label="메뉴 닫기"></button>
 <div class="workspace"><header class="topbar"><div class="topbar-location"><button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">☰</button><span>강화학습 / Microduck CPU RL</span></div></header>
 <main id="main-content" class="duck-main">
+<div class="duck-notice"><strong>설치 없는 학습 화면이 추가되었습니다.</strong><span><a href="microduck-browser.html">이 기기의 브라우저에서 학습하기</a> · 이 아래는 기존 Python 서비스용 선택 화면입니다.</span></div>
 <div class="duck-title"><div><p class="eyebrow">MY DESK · LOCAL LEARNING</p><h1>Microduck CPU RL</h1><p>Android에서 제어하고, 기기 안의 Python에서 학습합니다.</p></div><div><span class="badge" id="connection">연결 확인 중</span><button id="disconnect" type="button" class="secondary" hidden>기기 연결 해제</button></div></div>
 <p id="message" class="message" role="status" aria-live="polite" hidden></p>
 <section id="connect-panel" class="duck-card" hidden><h2>로컬 학습 서비스 연결</h2><p>Termux의 Debian에서 서비스를 시작한 뒤 연결 코드를 입력하세요. 외부 계정은 필요하지 않습니다.</p><form id="connect-form"><label id="device-port-field" hidden>이 기기의 서비스 포트<input id="device-port" type="number" min="1024" max="65535" value="8765" required></label><label>로컬 연결 코드<input id="access-code" type="password" autocomplete="off" required></label><button>연결</button></form><p id="local-help" class="hint">홈페이지에서 연결하면 브라우저의 로컬 네트워크 접근 허용이 필요할 수 있습니다. 서비스가 홈페이지 연결을 허용해야 합니다. 브라우저가 차단하면 같은 Android 기기에서 <a href="http://127.0.0.1:8765/microduck-rl.html">로컬 제어 화면 열기</a>를 사용하세요.</p></section>

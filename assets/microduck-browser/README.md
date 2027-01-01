@@ -1,0 +1,34 @@
+# Browser runtime and model assets
+
+Runtime: Google DeepMind, official `@mujoco/mujoco@3.10.0`, Apache-2.0. Source:
+https://github.com/google-deepmind/mujoco/tree/3.10.0/wasm .
+`mujoco.mjs` is the unmodified upstream `mujoco.js` renamed for static hosting.
+`mujoco.wasm.gz` is gzip of the unmodified single-thread CPU binary.
+Upstream package integrity and raw SHA-256: `tools/microduck_browser/sources.json`.
+Apache-2.0 text is included in this directory.
+
+Model author: **Pollen Robotics**.
+Source: https://github.com/pollen-robotics/microduck_rl
+Commit: `5cb94acc14fdaeca0e0e2b20e076b18761db0aaf`.
+Original MJCF and configuration are Apache-2.0. STL-derived compiled geometry in
+`model.mjb.gz` and `model.bin.gz` is distributed here under
+**CC BY-NC-SA 4.0**, including the adaptations in this directory.
+License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Original scope: [LICENSE-MODELS.md](LICENSE-MODELS.md).
+
+Modifications: official CPU environment compiled by MuJoCo 3.10.0 to MJB;
+visual vertices/indices serialized to float32/uint32; binary files gzip-compressed.
+No mesh decimation, collision geometry simplification, or mass/inertia changes.
+`contract.json` contains the actual model mapping, BAM parameters, canonical reset
+and explicitly reduced four-reward browser configuration, not a replay or learned
+trajectory. `model.json` records attribution and the actual body/mesh mapping.
+`manifest.json` records raw SHA-256 and sizes. Noncommercial use, attribution and
+sharing adaptations under the same terms are required. No commercial permission is
+implied by publishing these assets in the application repository.
+
+Rebuild on a developer computer after the phase-7 pinned source/bridge verification:
+`PYTHONPATH=. .microduck-validation/.venv/bin/python tools/microduck_browser/bundle.py`.
+This is a development build command, not an installation step for the mobile user.
+Users download the already-built assets through the website. Model data is cached
+locally; the UI reports offline cache readiness separately from checkpoint storage.

@@ -6,3 +6,8 @@ test('ELU MLP backpropagation matches central finite differences for every weigh
 test('Gaussian mean and log-std score gradients match finite differences',()=>{const z=[.8,-.3],mean=[.1,.2],s=[-.5,-.7],eps=1e-6;for(let i=0;i<2;i++){let a=[...mean],b=[...mean];a[i]+=eps;b[i]-=eps;assert.ok(Math.abs((logProbability(z,a,s)-logProbability(z,b,s))/(2*eps)-(z[i]-mean[i])/Math.exp(2*s[i]))<1e-7);a=[...s];b=[...s];a[i]+=eps;b[i]-=eps;assert.ok(Math.abs((logProbability(z,mean,a)-logProbability(z,mean,b))/(2*eps)-((z[i]-mean[i])**2/Math.exp(2*s[i])-1))<1e-7);}});
 test('GAE bootstraps a timeout but not a true termination or a later episode',()=>{const row={reward:1,value:.3,nextValue:10};assert.ok(Math.abs(gae([{...row,terminated:true}]).returns[0]-1)<1e-12);assert.ok(Math.abs(gae([{...row,truncated:true},{reward:100,value:0,nextValue:0,terminated:true}]).returns[0]-10.9)<1e-12);});
 test('Checkpoint dimensions and optimizer corruption are rejected',()=>{const policy=new BrowserPPO(),s=policy.snapshot();s.actor=s.actor.slice(1);assert.throws(()=>policy.restore(s));const bad=policy.snapshot();bad.actorAdam.v[0]=-1;assert.throws(()=>policy.restore(bad));});
+
+test('invalid late checkpoint fields do not partially mutate a live policy',()=>{
+ const p=new BrowserPPO(),s=p.snapshot(),before=p.snapshot();s.actor[0]=99;s.settings.minibatch=0;
+ assert.throws(()=>p.restore(s));assert.deepEqual(p.snapshot(),before);
+});
