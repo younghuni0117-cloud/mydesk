@@ -1,0 +1,34 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "stepsPerRun": 1024,
+  "liveDuringActiveTraining": true,
+  "renderedPoseEqualsActualWorkerPacket": true,
+  "distinctObservedPoses": 31,
+  "displayPauseVerified": true,
+  "staleOldWorkerIgnored": true,
+  "evaluationReplayResetVerified": true,
+  "telemetryOnCheckpointSha": "2e9d824f2ebfbca3c04b9558801548f2d67f3144e93209f28d3feb1c3026daf0",
+  "telemetryOffCheckpointSha": "2e9d824f2ebfbca3c04b9558801548f2d67f3144e93209f28d3feb1c3026daf0",
+  "identicalCheckpointAndPhysics": true,
+  "onDiagnostics": {
+    "sessionId": "f8038726-5722-4ca0-ad90-232aa32668ac",
+    "frames": 31,
+    "captureWallMs": 4.700000017881393,
+    "backpressureSkips": 206,
+    "maxRegularHz": 4,
+    "scope": "Snapshot copy CPU time only; excludes rendering/transport and NN compute; no frames stored in checkpoint"
+  },
+  "offDiagnostics": {
+    "sessionId": "33e6801d-a059-4dc4-a261-91918d757b73",
+    "frames": 0,
+    "captureWallMs": 0,
+    "backpressureSkips": 0,
+    "maxRegularHz": 4,
+    "scope": "Snapshot copy CPU time only; excludes rendering/transport and NN compute; no frames stored in checkpoint"
+  },
+  "onWallSeconds": 24.08459999999404,
+  "offWallSeconds": 21.189,
+  "performanceScope": "One paired functional sample; wall difference includes JIT/rendering/observer/display pause and is not phone performance; captureWallMs isolates snapshot copying",
+  "pageErrors": [],
+  "walkingValidationPerformed": false
+}

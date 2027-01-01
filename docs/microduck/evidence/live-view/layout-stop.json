@@ -1,0 +1,76 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "sizes": [
+    {
+      "width": 720,
+      "height": 720,
+      "scrollWidth": 720,
+      "scrollHeight": 720,
+      "mode": "live"
+    },
+    {
+      "width": 840,
+      "height": 680,
+      "scrollWidth": 840,
+      "scrollHeight": 680,
+      "mode": "live"
+    },
+    {
+      "width": 768,
+      "height": 600,
+      "scrollWidth": 768,
+      "scrollHeight": 600,
+      "mode": "live"
+    },
+    {
+      "width": 840,
+      "height": 540,
+      "scrollWidth": 840,
+      "scrollHeight": 540,
+      "mode": "live"
+    },
+    {
+      "width": 720,
+      "height": 540,
+      "scrollWidth": 720,
+      "scrollHeight": 540,
+      "mode": "live"
+    },
+    {
+      "width": 960,
+      "height": 720,
+      "scrollWidth": 960,
+      "scrollHeight": 720,
+      "mode": "live"
+    },
+    {
+      "width": 720,
+      "height": 960,
+      "scrollWidth": 720,
+      "scrollHeight": 960,
+      "mode": "live"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "scrollHeight": 800,
+      "mode": "live"
+    }
+  ],
+  "saved": {
+    "status": "stopped",
+    "reason": "저장 후 중단",
+    "steps": 256,
+    "session": {
+      "sessionId": "24fc121e-4ef8-4b9b-b53d-a5358d0aa070",
+      "frames": 8,
+      "captureWallMs": 0.9000000059604645,
+      "backpressureSkips": 112,
+      "maxRegularHz": 4,
+      "scope": "Snapshot copy CPU time only; excludes rendering/transport and NN compute; no frames stored in checkpoint"
+    }
+  },
+  "selectedRunVisibleDuringTraining": true,
+  "pageErrors": []
+}

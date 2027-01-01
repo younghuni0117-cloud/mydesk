@@ -5,7 +5,7 @@
 **홈페이지:** https://younghuni0117-cloud.github.io/mydesk/
 
 **Microduck CPU 학습:** [홈페이지에서 실행](https://younghuni0117-cloud.github.io/mydesk/microduck-browser.html) · [사용법](docs/microduck/phone-trial.md) · [운영 설정](docs/microduck/production.md).
-별도 설치 없이 기기 CPU로 실제 MuJoCo/BAM/PPO를 실행하고 저장·재개·독립평가3D를 사용합니다.
+별도 설치 없이 기기 CPU로 실제 MuJoCo/BAM/PPO를 실행하고 저장·재개·[학습중 실시간3D](docs/microduck/live-view.md)·독립평가를 사용합니다.
 기본은100만step/초기std1.0/lr0.001/5epoch/CPU배치256·64×4입니다.보행 수렴과Fold8실기기는
 검증하지 않았습니다.과거Python경로는 선택형으로 보존하며 GitHub모델첨부는 학습의 필수가 아닙니다.
 
