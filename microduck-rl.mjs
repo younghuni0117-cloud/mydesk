@@ -12,7 +12,7 @@ function seconds(value){if(!Number.isFinite(value))return 'N/A';const s=Math.max
 async function api(path,data){
  try{return await client.request(path,data,state.csrf||'');}catch(error){if(error.status===401){state.csrf=null;connection(false);}throw error;}
 }
-function connection(online){$('connection').textContent=online?'로컬 CPU 연결됨':'로컬 서비스 연결 필요';$('connection').classList.toggle('online',online);$('connect-panel').hidden=online;$('disconnect').hidden=!online;$('start').disabled=!online||operationActive();}
+function connection(online){online=Boolean(online&&state.csrf);$('connection').textContent=online?'로컬 CPU 연결됨':'로컬 서비스 연결 필요';$('connection').classList.toggle('online',online);$('connect-panel').hidden=online;$('disconnect').hidden=!online;$('start').disabled=!online||operationActive();}
 function tab(name){for(const button of document.querySelectorAll('[data-tab]')){const active=button.dataset.tab===name;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;$('panel-'+button.dataset.tab).hidden=!active;}}
 for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>tab(button.dataset.tab));
 document.querySelector('.duck-tabs').addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...document.querySelectorAll('[data-tab]')],index=buttons.findIndex(b=>b.getAttribute('aria-selected')==='true');const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;tab(buttons[next].dataset.tab);buttons[next].focus();});
