@@ -4,19 +4,19 @@ import {json,unpack} from './microduck-browser/assets.mjs';
 import {createEnvironment} from './microduck-browser/environment.mjs';
 import {BrowserPPO,checkpointHash} from './microduck-browser/ppo.mjs';
 import {getRun,saveRun} from './microduck-browser/storage.mjs';
-import {AUDIT,EXPLORATION,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
+import {AUDIT,EXPLORATION,TRAINING,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
+import {CPU_TRAINING,trainingGoal,remainingUpdates} from './microduck-browser/training-plan.mjs';
 import {LocomotionAudit} from './microduck-browser/locomotion-audit.mjs';
 let busy=false,stop=false;
 const send=(type,payload={})=>postMessage({type,...payload});
 const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
 function validate(config){
- for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
- const profileKey=config.profileKey??DEFAULT_PROFILE;
- if(!PROFILE_KEYS.includes(profileKey))throw Error('Invalid training profile');
- const rolloutSteps=config.rolloutSteps??24,initialStd=config.initialStd??.1;if(![24,48,96].includes(rolloutSteps)||![.05,.1,.2].includes(initialStd))throw Error('Invalid exploration/rollout configuration');
- const learningRate=config.learningRate??((profileKey===AUDIT||profileKey===EXPLORATION)?.0001:.001);if(!Number.isFinite(learningRate)||learningRate<.000001||learningRate>.01)throw Error('Invalid learning rate');
- return{rolloutSteps,initialStd,learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey};
+ const profileKey=config?.profileKey??DEFAULT_PROFILE;if(!PROFILE_KEYS.includes(profileKey))throw Error('Invalid training profile');
+ for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,profileKey===TRAINING?3600:600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
+ const cpu=profileKey===TRAINING,rolloutSteps=cpu?256:(config.rolloutSteps??24),initialStd=cpu?1:(config.initialStd??.1);if(!cpu&&(![24,48,96].includes(rolloutSteps)||![.05,.1,.2].includes(initialStd)))throw Error('Invalid exploration/rollout configuration');
+ const learningRate=config.learningRate??(cpu?.001:[AUDIT,EXPLORATION].includes(profileKey)?.0001:.001);if(!Number.isFinite(learningRate)||learningRate<.000001||learningRate>.01)throw Error('Invalid learning rate');
+ return{rolloutSteps,initialStd,learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey,...(cpu?{totalSteps:trainingGoal(config.totalSteps??CPU_TRAINING.totalSteps)}:{})};
 }
 async function engine(profileKey){
  send('progress',{text:'공식 CPU 엔진 다운로드 · 캐시 확인'});
@@ -41,11 +41,11 @@ async function training(message){
   const source=warm?await getRun(message.sourceId):null;
   if(warm&&!source)throw Error('Warm start 원본 작업 없음');
   const key=loaded?profileKeyForRun(loaded):config.profileKey;
-  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(![24,48,96].includes(rolloutSteps))throw Error('Invalid saved rollout');if(key!==EXPLORATION&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
+  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(!(key===TRAINING?[256]:[24,48,96]).includes(rolloutSteps))throw Error('Invalid saved rollout');if(![EXPLORATION,TRAINING].includes(key)&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
   const e=await engine(key);env=e.env;
   if(loaded&&await checkpointHash(loaded.checkpoint)!==loaded.sha256)throw Error('Saved checkpoint hash mismatch');
   const p=learner(e.ref,e.identity,loaded?.config.seed??config.seed,loaded?.checkpoint);
-  if(!loaded){p.settings.lr=config.learningRate;if(!warm)p.logStd.fill(Math.log(config.initialStd));}if(rolloutSteps%p.settings.minibatch)throw Error('Rollout/minibatch mismatch');
+  if(!loaded){p.settings.lr=config.learningRate;if(key===TRAINING){p.settings.epochs=5;p.settings.minibatch=64;}if(!warm)p.logStd.fill(Math.log(config.initialStd));}if(key===TRAINING&&(p.settings.minibatch!==64||p.settings.epochs!==5))throw Error('CPU checkpoint settings mismatch');if(rolloutSteps%p.settings.minibatch)throw Error('Rollout/minibatch mismatch');
   let lineage=null;
   if(warm){
    if(await checkpointHash(source.checkpoint)!==source.sha256)throw Error('Warm start 원본 hash 불일치');
@@ -57,25 +57,29 @@ async function training(message){
   }
   const run=loaded??{schema:'microduck-browser-run-v1',id:crypto.randomUUID(),createdAt:Date.now(),config:{...config,profileKey:key},profile:e.ref.smoke_contract,metrics:[],evaluations:[],initial:p.snapshot(),checkpoint:p.snapshot(),lineage};
   run.profileKey=key;
+  if(key===TRAINING&&!loaded)run.trainingGoal={totalSteps:config.totalSteps};
+  const totalUpdates=key===TRAINING?remainingUpdates(run.trainingGoal?.totalSteps,p.steps,rolloutSteps):config.updates;
+  const timeLimit=key===TRAINING?config.maxSeconds:Math.min(config.maxSeconds,600);
   const sessionId=crypto.randomUUID();
   if(loaded)run.physicsResumeResets=(run.physicsResumeResets??0)+1;
   run.status='running';run.error=null;run.savedAt=Date.now();run.sha256=await checkpointHash(run.checkpoint);await saveRun(run);
   send('saved',{run:summary(run)});
   const started=performance.now();let sessionSteps=0,reason='완료';
   const collector=new RolloutCollector(env,p,{resetAtRollout:e.resetAtRollout});
-  for(let update=0;update<config.updates;update++){
+  for(let update=0;update<totalUpdates;update++){
    if(stop){reason='저장 후 중단';break;}
-   if(performance.now()-started>=config.maxSeconds*1000){reason='시간 한도';break;}
+   if(performance.now()-started>=timeLimit*1000){reason=key===TRAINING?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
    const rollout=await collector.collect(rolloutSteps,yieldTask);
    const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
    if(await env.fingerprint()!==rollout.diagnostic.endStateSha256)throw Error('PPO update changed physical state');
    const elapsed=(performance.now()-started)/1000,stepsPerSecond=sessionSteps/elapsed;
-   const record={...metric,ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(config.updates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
-   run.metrics.push(record);run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
+   const record={...metric,ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(totalUpdates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
+   run.metrics.push(record);if(key===TRAINING&&run.metrics.length>10000){run.metrics.shift();run.metricsDropped=(run.metricsDropped??0)+1;}run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
    await saveRun(run);send('metric',{metric:record,run:summary(run)});
    await yieldTask();
   }
+  if(key===TRAINING&&p.steps>=run.trainingGoal.totalSteps)reason='목표 step 도달';
   run.status='stopped';run.reason=reason;run.savedAt=Date.now();await saveRun(run);send('done',{run:summary(run)});
  }finally{env?.dispose();}
 }

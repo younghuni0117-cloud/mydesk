@@ -4,11 +4,10 @@
 
 **홈페이지:** https://younghuni0117-cloud.github.io/mydesk/
 
-Microduck CPU 개발: [1단계 검증](docs/microduck/phase-1.md) · [2단계 보고](docs/microduck/phase-2.md) ·
-[3단계 평가·3D 재생](docs/microduck/phase-3.md) ·
-[Android 기기 자체에서 실행하기](docs/microduck/android.md).
-모바일 제어·로컬 CPU 학습·고정 Seed 평가·실제 mesh 3D 재생·검증된 ONNX 내보내기를 추가했습니다. Linux 실제 실행은
-검증했으며, 실제 Android 기기의 실행은 기기 점검 전까지 미검증입니다.
+**Microduck CPU 학습:** [홈페이지에서 실행](https://younghuni0117-cloud.github.io/mydesk/microduck-browser.html) · [사용법](docs/microduck/phone-trial.md) · [운영 설정](docs/microduck/production.md).
+별도 설치 없이 기기 CPU로 실제 MuJoCo/BAM/PPO를 실행하고 저장·재개·독립평가3D를 사용합니다.
+기본은100만step/초기std1.0/lr0.001/5epoch/CPU배치256·64×4입니다.보행 수렴과Fold8실기기는
+검증하지 않았습니다.과거Python경로는 선택형으로 보존하며 GitHub모델첨부는 학습의 필수가 아닙니다.
 
 ## 페이지와 파일
 
