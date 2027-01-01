@@ -1,0 +1,167 @@
+[
+  {
+    "name": "seed-1-step-2304",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-1-step-2304.json.gz",
+    "bytes": 10774573,
+    "archiveSha256": "1e2fd6bf97d10ab2e06cae6e1bd15b37dea35a9d3bda7020ba84fd895880b16b",
+    "checkpointSha256": "5dfe717365017225bd07ca8d7852d6411b3957f25175d83b2fba02af036b10d9",
+    "steps": 2304,
+    "seed": 1,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-step-4608",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-1-step-4608.json.gz",
+    "bytes": 10766066,
+    "archiveSha256": "88ef70c7f9cb5e8058b16e6ddd16366eedc3b6aeb7b72f5f53c1de3673adc2ce",
+    "checkpointSha256": "aa7e7beffe33a141eb2bed2b05a2670e97173236dacfc0877f0137fc0ab74b14",
+    "steps": 4608,
+    "seed": 1,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-step-9216",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-1-step-9216.json.gz",
+    "bytes": 10770927,
+    "archiveSha256": "d3a2d22b33ddfa647671c621ff17a15bc598e75c8558ae7eadc5c11e92e9e677",
+    "checkpointSha256": "5f9c8567018abee1cee64ad078f6d1e6e51b87a7e385c4ef3cb4f5f4e5a135a6",
+    "steps": 9216,
+    "seed": 1,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-step-13824",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-1-step-13824.json.gz",
+    "bytes": 10778840,
+    "archiveSha256": "80b6d4cf0354c9ae793c437753459357462d0ae4a7d6edebea23947620d4b281",
+    "checkpointSha256": "b28591e89590ac7a8efdcaaae2027634e078fbda5d8ca895d0e9207d06b11c2b",
+    "steps": 13824,
+    "seed": 1,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-1-step-23040",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-1-step-23040.json.gz",
+    "bytes": 10791931,
+    "archiveSha256": "0aeca867e99b1c505ed21b4c535948ae36e92a6aa9a5b2727577b24fc5b8e38e",
+    "checkpointSha256": "c12b1906d181a412da90415967efeb9cf668d0ccc4908de0f7c58c581e9e9f94",
+    "steps": 23040,
+    "seed": 1,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-step-2304",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-2-step-2304.json.gz",
+    "bytes": 10773465,
+    "archiveSha256": "8be5ac35ce8418393799ec128251b5477b4ed46f7d7cea26b5b81e976afba690",
+    "checkpointSha256": "ccbffb1c5690bdf2151b6514c5e5930a568f7950dca5bab9c4a11d86bd073d17",
+    "steps": 2304,
+    "seed": 2,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-step-4608",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-2-step-4608.json.gz",
+    "bytes": 10763895,
+    "archiveSha256": "594b95a3dbf9b196686e81714833c71f76d10ebe12204d805bead75841803e3f",
+    "checkpointSha256": "76bb890323d920b1e96f4f5dc49681c13a20b3e4adaa0e21e92a6ec8fc73c174",
+    "steps": 4608,
+    "seed": 2,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-step-9216",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-2-step-9216.json.gz",
+    "bytes": 10767808,
+    "archiveSha256": "1de02ecff8c0db771d385145182ce202f797699a37cad8ebfb5e4e2ccc2142b0",
+    "checkpointSha256": "aa999153b701a881d955c1c1f7bf51e2e5e65ee9a3a8ab76fb86ac2bbbc8f08b",
+    "steps": 9216,
+    "seed": 2,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-step-13824",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-2-step-13824.json.gz",
+    "bytes": 10773651,
+    "archiveSha256": "2814e499d00d668b9607ddbcaadfdd8dea75caa11840aa90eef3c36683731f01",
+    "checkpointSha256": "1bb4982556b814ceb47a6537288f84c7eefcc4e0ae33b4b4c63ce3394ca039d6",
+    "steps": 13824,
+    "seed": 2,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-2-step-23040",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-2-step-23040.json.gz",
+    "bytes": 10784666,
+    "archiveSha256": "ef0471e662cf3e51ed08b587d99b5accba861d522f8c0603e89a21e199415636",
+    "checkpointSha256": "6e8d3b3259076e2e62422c6d6407d43ae2c118288f57bdb7bf57422e4f51aeb2",
+    "steps": 23040,
+    "seed": 2,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-step-2304",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-3-step-2304.json.gz",
+    "bytes": 10771493,
+    "archiveSha256": "2b308e0da2b97b22eac5f57a734f0daceeca5c539a1f865d71119ca0db39e399",
+    "checkpointSha256": "4e0cd8a86585e537a24ff3e2f997d37f7abc76927e3eab57174bf3a38a7951d9",
+    "steps": 2304,
+    "seed": 3,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-step-4608",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-3-step-4608.json.gz",
+    "bytes": 10764479,
+    "archiveSha256": "534c48a841ea8833f22a080127091d624546d425411958b8c77cfc9024560e58",
+    "checkpointSha256": "1800716ae70c1f6dd0c66a6b7fc32cf967b69aa8951b5b5893a802aaa941e073",
+    "steps": 4608,
+    "seed": 3,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-step-9216",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-3-step-9216.json.gz",
+    "bytes": 10765252,
+    "archiveSha256": "9bec9841c57550cd3d23c8302760b0459093da91138e1b983b317ec27ed58c54",
+    "checkpointSha256": "62d4325bb40da62ec541027c8687d228bf808aead6eabba93ce14bbab24ac741",
+    "steps": 9216,
+    "seed": 3,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-step-13824",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-3-step-13824.json.gz",
+    "bytes": 10768367,
+    "archiveSha256": "e382c226f4b87be7f2fd2c5d047d4621e0b5331f09384ce033c206a80ff4278e",
+    "checkpointSha256": "4d880f839d6ab38730747e09326a84a98dd5ae001128e7341da5b89de9fb96a9",
+    "steps": 13824,
+    "seed": 3,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  },
+  {
+    "name": "seed-3-step-23040",
+    "file": ".microduck-validation/phase-21/checkpoints/seed-3-step-23040.json.gz",
+    "bytes": 10780384,
+    "archiveSha256": "7449b71f61bfa175c60327659646f98795a3db4d77601fd325826f23c5903240",
+    "checkpointSha256": "7b27acdd5109a3095f6295b206b4f782331027d840ba471324629e1c41083207",
+    "steps": 23040,
+    "seed": 3,
+    "restoreVerified": true,
+    "remoteUploadVerified": false
+  }
+]

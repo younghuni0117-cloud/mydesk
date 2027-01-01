@@ -1,0 +1,3 @@
+const w=new Worker(new URL('./long-trial-worker.mjs',import.meta.url),{type:'module'});
+w.onmessage=async({data})=>{try{if(data.archive){await window.storeLongArchive(data.archive);w.postMessage({archiveSaved:data.archive.name});return;}if(data.milestone){await window.storeLongMilestone(data.milestone);console.log('LONG-MILESTONE',JSON.stringify(data.milestone));return;}if(data.progress){console.log('LONG-PROGRESS',data.progress,JSON.stringify(data.summary));return;}if(data.seedComplete){await window.storeLongSeed(data.seedComplete);return;}window.longTrialResult=data;w.terminate();}catch(e){window.longTrialResult={status:'failed',error:e.stack};w.terminate();}};
+w.onerror=e=>{window.longTrialResult={status:'failed',error:e.message};w.terminate();};w.postMessage({});

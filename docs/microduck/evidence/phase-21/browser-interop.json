@@ -1,0 +1,21 @@
+{
+  "device": "Linux Chromium; Fold8 NOT tested",
+  "importedSteps": 23040,
+  "originalSha256": "c12b1906d181a412da90415967efeb9cf668d0ccc4908de0f7c58c581e9e9f94",
+  "evaluationSeconds": 1.1400000000000001,
+  "evaluationReward": 7.449669663870796,
+  "evaluationMatchesLongTrial": true,
+  "frameCount": 58,
+  "resumed": {
+    "sha256": "3eb16f01edd67369f9774caed55a16370025eac4447246120bda92fcd4422351",
+    "steps": 23064,
+    "adam": 1922,
+    "lr": 0.0001,
+    "physicsResumeResets": 1,
+    "learnedStdRange": [
+      0.9806954459551496,
+      0.9955017477388705
+    ]
+  },
+  "pageErrors": []
+}

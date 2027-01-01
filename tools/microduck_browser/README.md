@@ -125,3 +125,19 @@ LocomotionAudit는 읽기 전용 기록 분류이며 gait controller나 공식 �
 `python tools/microduck_browser/summarize_critic_ablation.py`로 로컬 archive/hash와 결과를 요약합니다.
 원자료 `evidence/phase-20/`,실제모델 `.microduck-validation/phase-20/checkpoints/`.
 홈페이지 추가 설치·기본값 변경이나 원격 모델 업로드 절차가 아닙니다.
+
+### 고정 설정10배 학습량
+
+`python scripts/verify-microduck-continuous.py --suite long-trial`은 같은v6/std1/공유65Dcritic에서
+3 Seed×23,040step을 순차 실행합니다.2,304/4,608/9,216/13,824/23,040step마다 실제 모델을
+저장·복원 검증하고5초 독립평가합니다. 최종은20초 canonical/pitch±0.02rad 초기조건도 따로
+평가합니다. Seed당 training wall900초/suite1800초 한도이며 마지막 archive/중간 JSON을 보존합니다.
+원자료 `evidence/phase-21/`,원본 모델 `.microduck-validation/phase-21/checkpoints/`.
+`.microduck-validation/.venv/bin/python tools/microduck_browser/summarize_long_trial.py`는 실제
+archive/hash와 학습 곡선을 확인하고PNG를 만듭니다. Fold8 설치 절차/보행 수렴 보장이 아닙니다.
+
+연구용 Seed1 최종 모델을 기존 브라우저 형식으로 연결하려면 `node tools/microduck_browser/package_long_trial.mjs`
+후 `python scripts/verify-microduck-continuous.py --suite long-ui`를 사용합니다. 실제 가져오기·평가·재개를
+검증하며 실험80Dcritic에는 적용하지 않습니다. `store_long_backup.py`는 이 검증을 통과한 한 쌍만
+기존 미공개 draft에 첨부하고 재다운로드 SHA를 확인하는 개발자용 도구입니다. 공개 발행/덮어쓰기나
+홈페이지 자동 업로드 기능은 아닙니다. 원격 접근 권한이 있어야 하며 파일명/경로/초안 상태를 검증합니다.
