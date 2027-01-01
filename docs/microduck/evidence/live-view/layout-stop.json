@@ -63,11 +63,11 @@
     "reason": "저장 후 중단",
     "steps": 256,
     "session": {
-      "sessionId": "24fc121e-4ef8-4b9b-b53d-a5358d0aa070",
-      "frames": 8,
-      "captureWallMs": 0.9000000059604645,
-      "backpressureSkips": 112,
-      "maxRegularHz": 4,
+      "sessionId": "5e52aac9-5ea1-43ec-a202-4fc9d734c355",
+      "frames": 20,
+      "captureWallMs": 3.0999999344348907,
+      "backpressureSkips": 160,
+      "maxRegularHz": 20,
       "scope": "Snapshot copy CPU time only; excludes rendering/transport and NN compute; no frames stored in checkpoint"
     }
   },
