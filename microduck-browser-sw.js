@@ -1,5 +1,5 @@
 // This registration controls only microduck-browser.html, never the rest of MyDesk.
-const core='mydesk.microduck.shell.v1';
+const core='mydesk.microduck.shell.v2';
 const paths=['microduck-browser.html','style.css','microduck-rl.css','header-shortcuts.css','shell.js?v=microduck1','site-navigation.mjs?v=microduck1','robot-shared-config.mjs','navigation-data.mjs?v=microduck1','microduck-browser/ui.css','microduck-browser/ui.mjs','microduck-browser/storage.mjs','microduck-browser/assets.mjs','microduck-browser/ppo.mjs','microduck-browser/bam-m6.mjs','microduck-browser/environment.mjs','microduck-browser.html.worker.mjs','microduck-replay.mjs','vendor/three-0.160.1.module.js','assets/microduck-browser/mujoco.mjs','assets/microduck-browser/manifest.json','assets/microduck-browser/contract.json','assets/microduck-browser/model.json','assets/microduck-browser/LICENSE-MODELS.md'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(core).then(cache=>cache.addAll(paths))));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));

@@ -1,0 +1,62 @@
+{
+  "static_server_checks": {
+    "/microduck-browser.html": {
+      "status": 200,
+      "location": null,
+      "type": "text/html",
+      "length": "8356"
+    },
+    "/microduck-browser.html.worker.mjs": {
+      "status": 200,
+      "location": null,
+      "type": "text/javascript",
+      "length": "7576"
+    },
+    "/assets/microduck-browser/model.mjb.gz": {
+      "status": 200,
+      "location": null,
+      "type": "application/gzip",
+      "length": "40107492"
+    },
+    "/.git/config": {
+      "status": 404,
+      "location": null,
+      "type": "text/html;charset=utf-8",
+      "length": "330"
+    },
+    "/.microduck/": {
+      "status": 404,
+      "location": null,
+      "type": "text/html;charset=utf-8",
+      "length": "330"
+    },
+    "/api/status": {
+      "status": 404,
+      "location": null,
+      "type": "text/html;charset=utf-8",
+      "length": "330"
+    },
+    "/assets/microduck-browser/": {
+      "status": 404,
+      "location": null,
+      "type": "text/html;charset=utf-8",
+      "length": "330"
+    },
+    "/_preview-files.json": {
+      "status": 404,
+      "location": null,
+      "type": "text/html;charset=utf-8",
+      "length": "330"
+    },
+    "/blog.html?post=physicsnemo": {
+      "status": 302,
+      "location": "https://younghuni0117-cloud.github.io/mydesk/blog.html?post=physicsnemo",
+      "type": null,
+      "length": null
+    }
+  },
+  "non_loopback_responds": true,
+  "repository_root_served": false,
+  "training_api_exposed": false,
+  "phone_tested": false
+}

@@ -542,3 +542,11 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 검증 프로필이며 보행 성능·공식 전체 환경·GitHub 결과 자동 저장은 완료되지 않았습니다.
 사용자 설치는 필요하지 않습니다. 모델 자산은 Pollen Robotics CC BY-NC-SA 4.0 조건을 따릅니다.
 자세한 동작·한계·개발용 검증: [8단계 보고서](docs/microduck/phase-8.md).
+
+### 폴드8 시험 화면 (9단계)
+
+본인 전용 HTTPS 미리보기에서 설치 없이 접속해 시험할 수 있도록 정적 파일만 격리해 제공합니다.
+개인 작업 폴더와 학습 API는 노출하지 않으며 기존 GitHub Pages/main은 변경하지 않습니다.
+브라우저 기능과 실제 저장된 학습·재개 기록의 작은 JSON을 내려받는 기기 보고서를 추가했습니다.
+[휴대폰 시험 순서](docs/microduck/phone-trial.md) · [제공 상태와 검증](docs/microduck/phase-9.md).
+폴드8 실기기 결과는 아직 없으며 시험 origin의 저장소는 기존 홈페이지와 분리됩니다.
