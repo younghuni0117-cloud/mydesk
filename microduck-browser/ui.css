@@ -10,3 +10,9 @@
 #backup-facts{font-size:12px;overflow-wrap:anywhere}#github-draft{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #bbcbdc;border-radius:5px}#github-backup-state,#backup-check-state{padding:10px;border-radius:8px;background:#f0f5f8;font-size:12px}#backup-packages{margin-top:4px}
 
 .reward-table{overflow:auto}.reward-table table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}.reward-table th,.reward-table td{padding:8px;border-bottom:1px solid #dfe6ee;text-align:right}.reward-table th:first-child,.reward-table td:first-child{text-align:left}
+
+/* Compact controls and robot-first layout. */
+.microduck-dashboard .topbar{height:36px;min-height:36px;padding:0 10px}.microduck-dashboard .sidebar,.microduck-dashboard .sidebar-backdrop{top:36px}
+.microduck-dashboard .duck-main{gap:5px;padding:5px 10px}.dashboard-heading h1{font-size:16px}.dashboard-heading h1 span{font-size:11px}.dashboard-caption{display:none}.duck-main button{min-height:34px;padding:5px 8px;font-size:11px}.dashboard-tools button{min-height:32px;padding:4px 7px}.duck-main input,.duck-main select{min-height:34px;padding:4px 6px}#status{padding:5px 8px;font-size:11px;max-height:40px}.control-bar{gap:5px}.duck-card{padding:8px}.panel-heading h2{font-size:13px}.learning-card{gap:6px}.metric-grid{gap:4px}.metric-grid>div{padding:5px 7px}.metric-grid strong{font-size:16px}.metric-grid span{font-size:10px}.evaluation-actions button,.playback-actions button{min-height:30px;font-size:10px}.replay-card{gap:4px}
+@media(min-width:600px){.dashboard-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.replay-card{grid-column:1;grid-row:1}.learning-card{grid-column:2;grid-row:1}}
+@media(max-width:599px){.replay-card{order:-1}}
