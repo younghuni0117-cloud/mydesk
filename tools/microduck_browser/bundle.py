@@ -35,4 +35,6 @@ pack('model.bin',(out/'model.bin').read_bytes())
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 shutil.copyfile(root/'.microduck-validation/microduck_rl/LICENSE-MODELS.md',out/'LICENSE-MODELS.md')
 shutil.copyfile(root/'docs/microduck/third-party/Microduck-RL-LICENSE.txt',out/'Apache-2.0.txt')
+from tools.microduck_browser.export_profiles import export_metadata
+export_metadata(out/'training-profiles.json')
 print(json.dumps(manifest,indent=2))

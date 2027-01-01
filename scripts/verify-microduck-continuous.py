@@ -1,0 +1,16 @@
+"""Developer-only loopback server for real continuous-profile browser tests."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+import argparse,os,subprocess,threading
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*_):pass
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--suite',choices=['continuous','backups','layout'],default='continuous')
+args=parser.parse_args()
+script={'continuous':'verify-microduck-continuous.cjs','backups':'verify-microduck-browser-backups.cjs','layout':'verify-microduck-fold-layout.cjs'}[args.suite]
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=os.getcwd()))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+try:
+    result=subprocess.run(['node','scripts/'+script],env={**os.environ,'MICRODUCK_WASM_ORIGIN':f'http://127.0.0.1:{server.server_port}'},timeout=480)
+finally:server.shutdown();server.server_close()
+raise SystemExit(result.returncode)

@@ -1,0 +1,14 @@
+{
+  "nonLoopbackResponds": true,
+  "checks": {
+    "/microduck-browser/profiles.mjs": 200,
+    "/microduck-browser/rollout.mjs": 200,
+    "/assets/microduck-browser/training-profiles.json": 200,
+    "/docs/microduck/phase-12.md": 200,
+    "/tools/microduck_browser/profile-physics.html": 404,
+    "/tools/microduck_browser/profile-physics-worker.mjs": 404,
+    "/.microduck-validation/browser/continuous-v2.json.gz": 404,
+    "/api/status": 404
+  },
+  "phoneTested": false
+}

@@ -32,3 +32,10 @@ Rebuild on a developer computer after the phase-7 pinned source/bridge verificat
 This is a development build command, not an installation step for the mobile user.
 Users download the already-built assets through the website. Model data is cached
 locally; the UI reports offline cache readiness separately from checkpoint storage.
+
+`training-profiles.json` records the pinned official task's actual 20-second episode
+limit and the SHA-256 of the recorded source configuration. Rebuild it with
+`PYTHONPATH=. .microduck-validation/.venv/bin/python tools/microduck_browser/export_profiles.py`.
+The bundle builder also invokes this exporter. The original `contract.json` is kept
+unchanged for legacy snapshot identity. Continuous-v2 derives a separately versioned
+contract; it does not imply all official rewards/randomization have been ported.

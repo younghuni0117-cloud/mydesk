@@ -566,3 +566,11 @@ VITE_MYDESK_HOME=/mydesk/ VITE_MYDESK_GAME_PATH=/mydesk/auto-adventure-rpg/ npm 
 원격 API 검증은 구분하며, 파일 생성/초안 열기를 업로드 완료로 표시하지 않습니다.
 자동 업로드와 실제 원격 자산 재다운로드 검증은 미완료입니다.
 [휴대폰 사용법](docs/microduck/github-browser-backup.md) · [11단계 범위](docs/microduck/phase-11.md).
+
+### 연속 rollout과 프로필 호환 (12단계)
+
+새 기본 v2는 PPO의24-step 수집 경계에서 환경을 reset하지 않고 실제 종료까지 이어갑니다.
+공식 설정에서 읽은 episode20초, 기존v1 identity/재개 보존, 명시적 weights/normalizer-only
+warm start, v2 최대20초 독립 평가와 지표 축/버전 구분을 추가했습니다. 288-step 실제
+물리/PPO에서11개 경계 연속성을 확인했습니다. 초기/학습 정책이 약1초에 모두 넘어져
+보행 성능은 아직 미달입니다. [12단계 보고서](docs/microduck/phase-12.md).
