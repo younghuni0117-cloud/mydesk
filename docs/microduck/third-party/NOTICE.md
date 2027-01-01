@@ -54,3 +54,9 @@ sensordata/cvel/site/subtree COM 입력, browser reset/진단 로깅입니다.
 검증된 단일 수평 plane, JS 배열/float32 계산과 sensor cache 시점을 사용합니다. 원본에
 없는 episode reset peak 초기화를 adapter에 명시적으로 추가했습니다. 설정/원본hash/차이는
 height-profile.json과 phase-15.md에 기록하며 기존 MjLab-LICENSE.txt를 유지합니다.
+
+16단계 `microduck-browser/base-rewards.mjs`는 MjLab Developers/mjlab1.3.0의 기본4개
+보상과 EntityData root-link 속도 변환을 JS로 이식합니다. 실제 파생값 시점을 보존하며
+함수 source hash/객체 mapping은 base-profile.json에 기록합니다. 기존 MjLab-LICENSE.txt가
+적용됩니다. 독립 JS PPO의 clamp 미분 수정은 PyTorch CPU autograd로 별도 대조한 자체 코드이며
+공식 rsl_rl trainer 전체의 이식을 뜻하지 않습니다.

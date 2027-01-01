@@ -64,3 +64,10 @@ sense/reward timing and the explicit adapter peak reset are included in identity
 Only the pinned upward horizontal plane is supported. The native CPU exporter is
 `tools/microduck_browser/export_height_reference.py` (`--metadata-only` for bundle).
 See phase-15.md; this does not imply walking convergence or full engine compatibility.
+
+`base-profile.json` records the four actual source reward formulas and root-link/body
+mapping for new default `audit-v6`. It preserves native derived-field reward timing
+and versions the corrected clipped-log-ratio derivative. V1–v5 retain old behavior.
+The default new learning rate is an empirical 0.0001, not an official convergence
+claim. Source exporter: `export_base_reference.py --metadata-only` (bundle invokes it).
+CPU Torch math and actual crossed learning experiments are documented in phase-16.md.

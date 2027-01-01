@@ -1,0 +1,20 @@
+{
+  "127.0.0.1": {
+    "/microduck-browser.html": 200,
+    "/assets/microduck-browser/base-profile.json": 200,
+    "/microduck-browser/base-rewards.mjs": 200,
+    "/tools/microduck_browser/base-physics.html": 404,
+    "/tests/fixtures/microduck-ppo-autograd-reference.json": 404,
+    "/api/status": 404,
+    "/.microduck-validation/": 404
+  },
+  "172.26.91.242": {
+    "/microduck-browser.html": 200,
+    "/assets/microduck-browser/base-profile.json": 200,
+    "/microduck-browser/base-rewards.mjs": 200,
+    "/tools/microduck_browser/base-physics.html": 404,
+    "/tests/fixtures/microduck-ppo-autograd-reference.json": 404,
+    "/api/status": 404,
+    "/.microduck-validation/": 404
+  }
+}

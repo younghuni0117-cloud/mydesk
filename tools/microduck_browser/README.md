@@ -72,3 +72,11 @@ v3 백업/새 Worker 재개를 실행합니다. 기본 프로필은 v2이며 공
 terrain-height 상태를 대조 fixture로 생성합니다. `--metadata-only`는 배포용 설정만 생성하며
 bundle에서 호출합니다. `--suite heights`는 실제 WASM ray/센서 시점/물리 보존 및 v5 PPO·
 호환·백업 재개를 검사합니다. 범위/명시적 reset 차이는 `docs/microduck/phase-15.md`에 있습니다.
+
+## 수치 감사 (16단계)
+
+`make_ppo_audit.mjs`→`audit_ppo.py`는 같은 NN/관측/행동/mini-batch 순서의 CPU Torch
+oracle을 생성합니다. 극단 확률비에서 기존 gradient 오류를 재현하고 v6 수정과 비교합니다.
+`export_base_reference.py`는 실제4개 source 함수/객체 mapping 대조를 생성합니다.
+`--suite audit`는 실제 교차 조건15개, `--suite audit-ui`는 호환/저장/학습률 재개를 검사합니다.
+모두 개발용이며 폴드8 설치 명령이 아닙니다. 범위/한계는 phase-16.md에 있습니다.

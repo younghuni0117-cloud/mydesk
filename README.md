@@ -596,3 +596,10 @@ v1/v2/v3는 보존합니다. 고정 HOME 진단은 공식 CPU에서도 넘어져
 선택형 v5는 실제 MuJoCo ray 기반 clearance와 착지 swing-height 보상을 더해 활성15개를
 계산합니다. 공식 CPU 센서/함수와 수치와 연속 상태 대조를 하고 센싱 시점과 reset 차이를 명시합니다.
 기본값v2와 기존v1~v4 정책은 보존합니다. [15단계 보고서](docs/microduck/phase-15.md).
+
+### 기본 보상·PPO 수치 감사 (16단계)
+
+새 학습 기본v6는 공식 root-link 보상 입력 시점과 극단 확률비 clamp gradient 오류를
+수정합니다. CPU PyTorch autograd/Adam과 대조하고15개 실제3-Seed 교차 조건을 분리했습니다.
+낮은 학습률0.0001에서 낙상까지 시간이 늘었으나 보행 성능은 미달입니다. 이전v1~v5
+checkpoint/재개를 보존하며 새 학습률 조절을 제공합니다. [16단계 보고서](docs/microduck/phase-16.md).
