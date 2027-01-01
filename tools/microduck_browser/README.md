@@ -146,3 +146,7 @@ archive/hash와 학습 곡선을 확인하고PNG를 만듭니다. Fold8 설치 �
 정식 홈페이지 반영의 재현 가능한 짧은 기능 검사는 `node scripts/verify-microduck-live.cjs`입니다.
 새 브라우저 저장소에서 메뉴/기본값/CPU한update만 확인하며 서버 사용자 데이터나 보행 성능은
 검사·변경하지 않습니다. `evidence/production/live.json`에 실제 결과를 기록합니다.
+
+실시간3D 기능검사는 `python scripts/verify-microduck-continuous.py --suite live-view`,
+실제학습중8개viewport/정상중단 검사는 `--suite live-layout`입니다.표시 켜짐/꺼짐의 동일
+checkpoint·물리상태를 대조하며 보행성능 검사가 아닙니다. `evidence/live-view/`에 실제값을 보존합니다.

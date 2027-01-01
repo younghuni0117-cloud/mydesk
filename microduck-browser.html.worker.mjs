@@ -7,8 +7,9 @@ import {getRun,saveRun} from './microduck-browser/storage.mjs';
 import {AUDIT,EXPLORATION,TRAINING,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
 import {CPU_TRAINING,trainingGoal,remainingUpdates} from './microduck-browser/training-plan.mjs';
+import {LiveSnapshots} from './microduck-browser/live-snapshots.mjs';
 import {LocomotionAudit} from './microduck-browser/locomotion-audit.mjs';
-let busy=false,stop=false;
+let busy=false,stop=false,liveEnabled=true,liveSampler=null;
 const send=(type,payload={})=>postMessage({type,...payload});
 const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
 function validate(config){
@@ -61,27 +62,34 @@ async function training(message){
   const totalUpdates=key===TRAINING?remainingUpdates(run.trainingGoal?.totalSteps,p.steps,rolloutSteps):config.updates;
   const timeLimit=key===TRAINING?config.maxSeconds:Math.min(config.maxSeconds,600);
   const sessionId=crypto.randomUUID();
+  const visual=await json('model.json');liveSampler=new LiveSnapshots({bodyIds:visual.bodies.map(x=>x.id),runId:run.id,sessionId,seed:run.config.seed,enabled:liveEnabled});
+  function emitLive(steps,updates,force=false){try{const frame=liveSampler.capture(env,{steps,updates,force});if(frame)send('live-frame',{frame});}catch(error){liveSampler.setEnabled(false);send('live-error',{text:String(error.message)});}}
   if(loaded)run.physicsResumeResets=(run.physicsResumeResets??0)+1;
   run.status='running';run.error=null;run.savedAt=Date.now();run.sha256=await checkpointHash(run.checkpoint);await saveRun(run);
   send('saved',{run:summary(run)});
   const started=performance.now();let sessionSteps=0,reason='완료';
+  send('live-phase',{sessionId,phase:'rollout'});emitLive(p.steps,p.updates,true);
   const collector=new RolloutCollector(env,p,{resetAtRollout:e.resetAtRollout});
   for(let update=0;update<totalUpdates;update++){
    if(stop){reason='저장 후 중단';break;}
    if(performance.now()-started>=timeLimit*1000){reason=key===TRAINING?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
-   const rollout=await collector.collect(rolloutSteps,yieldTask);
+   let liveStep=0;send('live-phase',{sessionId,phase:'rollout'});
+   const rollout=await collector.collect(rolloutSteps,yieldTask,()=>{liveStep++;emitLive(p.steps+liveStep,p.updates);});
+   send('live-phase',{sessionId,phase:'optimizer'});
    const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
    if(await env.fingerprint()!==rollout.diagnostic.endStateSha256)throw Error('PPO update changed physical state');
    const elapsed=(performance.now()-started)/1000,stepsPerSecond=sessionSteps/elapsed;
-   const record={...metric,ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(totalUpdates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
+   const record={...metric,liveViewer:liveSampler.diagnostics(),ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(totalUpdates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
    run.metrics.push(record);if(key===TRAINING&&run.metrics.length>10000){run.metrics.shift();run.metricsDropped=(run.metricsDropped??0)+1;}run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
    await saveRun(run);send('metric',{metric:record,run:summary(run)});
    await yieldTask();
   }
   if(key===TRAINING&&p.steps>=run.trainingGoal.totalSteps)reason='목표 step 도달';
+  emitLive(p.steps,p.updates,true);send('live-phase',{sessionId,phase:'finished'});
+  run.liveViewerSessions=[...(run.liveViewerSessions??[]).slice(-99),{sessionId,...liveSampler.diagnostics()}];
   run.status='stopped';run.reason=reason;run.savedAt=Date.now();await saveRun(run);send('done',{run:summary(run)});
- }finally{env?.dispose();}
+ }finally{liveSampler=null;env?.dispose();}
 }
 function summary(run){const{initial,checkpoint,evaluations,...rest}=run;return{...rest,metrics:run.metrics.slice(-100),evaluations:(evaluations||[]).map(({poses,...x})=>x)};}
 async function evaluate(message){let env;try{
@@ -112,8 +120,10 @@ async function evaluate(message){let env;try{
  run.evaluations.push(result);run.savedAt=Date.now();await saveRun(run);send('evaluation',{result});
  }finally{env?.dispose();}}
 onmessage=async({data})=>{
+ if(data.type==='live-ack'){if(data.sessionId===liveSampler?.sessionId)liveSampler.acknowledge(data.sequence);return;}
+ if(data.type==='live-control'){liveEnabled=Boolean(data.enabled);liveSampler?.setEnabled(liveEnabled);return;}
  if(data.type==='stop'){stop=true;send('progress',{text:'현재 PPO update 완료 후 저장·중단 요청됨'});return;}
- if(busy)return;busy=true;stop=false;
+ if(busy)return;busy=true;stop=false;liveEnabled=data.liveView!==false;
  try{if(!navigator.locks)throw Error('이 브라우저는 안전한 단일 작업 잠금을 지원하지 않습니다.');
   await navigator.locks.request('mydesk.microduck.compute.v1',{ifAvailable:true},async lock=>{if(!lock)throw Error('다른 탭에서 Microduck 계산 중입니다. 해당 작업을 중단한 뒤 실행하세요.');if(data.type==='train')await training(data);else if(data.type==='evaluate')await evaluate(data);else throw Error('Unknown worker operation');});
  }catch(error){send('error',{text:String(error?.message||error)});}finally{busy=false;send('idle');}
