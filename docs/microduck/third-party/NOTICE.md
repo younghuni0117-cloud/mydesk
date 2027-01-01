@@ -48,3 +48,9 @@ MjLab 출처: https://github.com/mujocolab/mjlab/tree/v1.3.0 . 원문 라이선�
 속도 변환을 단일 환경 JS로 이식했습니다. 원 함수/센서 source hash와 설정·mapping은
 `contact-profile.json`에 기록합니다. 변경은 JS 배열과 float32 명시 처리, MuJoCo 실제
 sensordata/cvel/site/subtree COM 입력, browser reset/진단 로깅입니다.
+
+15단계의 `microduck-browser/height-rewards.mjs`는 같은 mjlab1.3.0의 terrain-height/ray
+설정과 feet_clearance/feet_swing_height를 이식했습니다. 실제 MuJoCo ray의 scalar 결과,
+검증된 단일 수평 plane, JS 배열/float32 계산과 sensor cache 시점을 사용합니다. 원본에
+없는 episode reset peak 초기화를 adapter에 명시적으로 추가했습니다. 설정/원본hash/차이는
+height-profile.json과 phase-15.md에 기록하며 기존 MjLab-LICENSE.txt를 유지합니다.

@@ -57,3 +57,10 @@ contact clock, and has a distinct snapshot identity. V1–v3 remain unchanged.
 Developer exporter: `tools/microduck_browser/export_contact_reference.py --metadata-only`;
 the bundle invokes it. Full fixture regeneration first needs `diagnose_contacts.py`.
 See phase-14.md for measured failures and incomplete terrain-height rewards.
+
+`height-profile.json` records the actual 3-rays-per-foot flat terrain sensor and
+clearance/swing terms for opt-in `height-v5` (15 active terms). Source hashes,
+sense/reward timing and the explicit adapter peak reset are included in identity.
+Only the pinned upward horizontal plane is supported. The native CPU exporter is
+`tools/microduck_browser/export_height_reference.py` (`--metadata-only` for bundle).
+See phase-15.md; this does not imply walking convergence or full engine compatibility.

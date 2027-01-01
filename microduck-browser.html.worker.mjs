@@ -17,14 +17,14 @@ function validate(config){
 }
 async function engine(profileKey){
  send('progress',{text:'공식 CPU 엔진 다운로드 · 캐시 확인'});
- const[manifest,baseRef,metadata,rewards,contacts]=await Promise.all([json('manifest.json'),json('contract.json'),json('training-profiles.json'),json('reward-profile.json'),json('contact-profile.json')]);
- const profile=await resolveProfile(baseRef,metadata,profileKey,rewards,contacts);
+ const[manifest,baseRef,metadata,rewards,contacts,heights]=await Promise.all([json('manifest.json'),json('contract.json'),json('training-profiles.json'),json('reward-profile.json'),json('contact-profile.json'),json('height-profile.json')]);
+ const profile=await resolveProfile(baseRef,metadata,profileKey,rewards,contacts,heights);
  const wasm=await unpack(manifest.files['mujoco.wasm']);
  const mj=await loadMujoco({wasmBinary:new Uint8Array(wasm)});
  send('progress',{text:'공식 모델 다운로드 · 첫 실행 약 40MB'});
  const bytes=await unpack(manifest.files['model.mjb'],text=>send('progress',{text}));
  if(manifest.files['model.mjb'].sha256!==baseRef.binary_sha256)throw Error('Model/contract identity mismatch');
- return{mj,baseRef,metadata,rewards,contacts,...profile,env:createEnvironment(mj,profile.ref,bytes)};
+ return{mj,baseRef,metadata,rewards,contacts,heights,...profile,env:createEnvironment(mj,profile.ref,bytes)};
 }
 function learner(ref,identity,seed,snapshot){const p=new BrowserPPO({seed,hidden:ref.smoke_contract.hidden_dims,identity});if(snapshot)p.restore(snapshot);return p;}
 async function training(message){
@@ -44,7 +44,7 @@ async function training(message){
   let lineage=null;
   if(warm){
    if(await checkpointHash(source.checkpoint)!==source.sha256)throw Error('Warm start 원본 hash 불일치');
-   const original=await resolveProfile(e.baseRef,e.metadata,profileKeyForRun(source),e.rewards,e.contacts);
+   const original=await resolveProfile(e.baseRef,e.metadata,profileKeyForRun(source),e.rewards,e.contacts,e.heights);
    const previous=learner(original.ref,original.identity,source.config.seed,source.checkpoint);
    const copyCritic=JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms);
    copyWarmStart(previous,p,{copyCritic});

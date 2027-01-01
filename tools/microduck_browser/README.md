@@ -65,3 +65,10 @@ v3 백업/새 Worker 재개를 실행합니다. 기본 프로필은 v2이며 공
 대조 fixture를 생성합니다. metadata만 필요하면 `--metadata-only`이며 bundle이 사용합니다.
 `python scripts/verify-microduck-continuous.py --suite contacts`로 실제 WASM/PPO/재개를 검증합니다.
 보행 성능은 미달이며 자료는 `docs/microduck/phase-14.md`에 기록합니다.
+
+## Terrain height (15단계)
+
+개발용 `export_height_reference.py`는 source 함수192개 연속 계산과 실제 CPU Warp의12개
+terrain-height 상태를 대조 fixture로 생성합니다. `--metadata-only`는 배포용 설정만 생성하며
+bundle에서 호출합니다. `--suite heights`는 실제 WASM ray/센서 시점/물리 보존 및 v5 PPO·
+호환·백업 재개를 검사합니다. 범위/명시적 reset 차이는 `docs/microduck/phase-15.md`에 있습니다.

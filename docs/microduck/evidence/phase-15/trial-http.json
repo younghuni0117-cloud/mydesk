@@ -1,0 +1,20 @@
+{
+  "127.0.0.1": {
+    "/microduck-browser.html": 200,
+    "/assets/microduck-browser/height-profile.json": 200,
+    "/microduck-browser/height-rewards.mjs": 200,
+    "/tools/microduck_browser/height-physics.html": 404,
+    "/tests/fixtures/microduck-height-reference.json": 404,
+    "/api/status": 404,
+    "/.microduck-validation/": 404
+  },
+  "172.26.91.242": {
+    "/microduck-browser.html": 200,
+    "/assets/microduck-browser/height-profile.json": 200,
+    "/microduck-browser/height-rewards.mjs": 200,
+    "/tools/microduck_browser/height-physics.html": 404,
+    "/tests/fixtures/microduck-height-reference.json": 404,
+    "/api/status": 404,
+    "/.microduck-validation/": 404
+  }
+}

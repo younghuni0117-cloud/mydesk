@@ -1,0 +1,93 @@
+{
+  "source_commit": "5cb94acc14fdaeca0e0e2b20e076b18761db0aaf",
+  "mjlab_version": "1.3.0",
+  "model_sha256": "00be32871d8648a2d4fcf80deb5bbe511cc8b384c15177fcf71c680391ba754c",
+  "site_ids": [
+    2,
+    7
+  ],
+  "site_names": [
+    "left_foot",
+    "right_foot"
+  ],
+  "offsets": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.03999999910593033,
+      0.0,
+      0.0
+    ],
+    [
+      -0.03999999910593033,
+      4.898587162186488e-18,
+      0.0
+    ]
+  ],
+  "directions": [
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "geom_groups": [
+    0
+  ],
+  "included_geom_ids": [
+    0
+  ],
+  "plane_geom_id": 0,
+  "max_distance": 1.0,
+  "alignment": "yaw",
+  "reduction": "min",
+  "exclude_parent_body": true,
+  "control_dt": 0.02,
+  "height_timing": "reset and after control-boundary forward; rewards use previous sense result",
+  "terrain_scope": "Only the pinned single upward horizontal plane in included group; reject other geometry",
+  "sensor_source_sha256": "18a7b190a01fe57cf1e2dcf597dedc3da410eef1d571f4ae000edb6a68e5d692",
+  "ray_source_sha256": "f8f4a02d87d9befe04586f217ca9f578f0514559cc775bb9873d09288d8055df",
+  "native_swing_reset_hook": false,
+  "peak_reset_on_environment_reset": true,
+  "landing_tolerance": 1e-08,
+  "terms": {
+    "foot_clearance": {
+      "weight": -2.0,
+      "parameters": {
+        "target_height": 0.02,
+        "height_sensor_name": "foot_height_scan",
+        "command_name": "twist",
+        "command_threshold": 0.01
+      },
+      "function": "mjlab.tasks.velocity.mdp.rewards.feet_clearance",
+      "source_sha256": "5149776c24c8499c05c1f4941a295647779867efd645f78be02408fd85c96dfb",
+      "units_raw": "m^2/s"
+    },
+    "foot_swing_height": {
+      "weight": -0.25,
+      "parameters": {
+        "sensor_name": "feet_ground_contact",
+        "height_sensor_name": "foot_height_scan",
+        "target_height": 0.02,
+        "command_name": "twist",
+        "command_threshold": 0.01
+      },
+      "function": "mjlab.tasks.velocity.mdp.rewards.feet_swing_height",
+      "source_sha256": "5149776c24c8499c05c1f4941a295647779867efd645f78be02408fd85c96dfb",
+      "units_raw": "dimensionless squared relative landing-height error"
+    }
+  }
+}
