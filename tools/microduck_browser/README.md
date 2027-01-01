@@ -113,3 +113,15 @@ LocomotionAudit는 읽기 전용 기록 분류이며 gait controller나 공식 �
 `.microduck-validation/phase-19/checkpoints/`, 공개 실측은 `evidence/phase-19/`입니다.
 `python tools/microduck_browser/summarize_std_ablation.py`로 archive hash를 재검증하고 요약합니다.
 개발용 schema이며 홈페이지 프로필/초기값/기존 저장 파일은 변경하지 않습니다.
+
+### Critic 입력·정규화 비교
+
+`export_critic_reference.py`는 실제 source critic-only5개 함수와 rsl_rl 정규화의CPU fixture를
+생성합니다. `node tests/microduck-critic.test.mjs`는 source 대조/정규화/기존수식 분리 no-op/
+80D 가중치·RNG/optimizer·추가 normalizer 복원 및 다음 update 일치를 검사합니다.
+`python scripts/verify-microduck-continuous.py --suite critic-ablation`은 실제 native/WASM 고정 상태
+대조 후3 Seed×공유65D/별도65D정규화/추가80D관측을 학습 비교합니다. actor·보상·초기std1은
+유지합니다.80D 순서는 adapter이며 공식 full critic 호환 파일이 아닙니다.
+`python tools/microduck_browser/summarize_critic_ablation.py`로 로컬 archive/hash와 결과를 요약합니다.
+원자료 `evidence/phase-20/`,실제모델 `.microduck-validation/phase-20/checkpoints/`.
+홈페이지 추가 설치·기본값 변경이나 원격 모델 업로드 절차가 아닙니다.

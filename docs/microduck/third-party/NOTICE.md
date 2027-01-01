@@ -64,3 +64,12 @@ height-profile.json과 phase-15.md에 기록하며 기존 MjLab-LICENSE.txt를 �
 17단계 LocomotionAudit는 MyDesk의 읽기 전용 평가 분류입니다. 실제 접촉/ray/몸체 기록을
 사용하며 임계값은 공식 Reward나 보행 제어기로 표시하지 않습니다. v7의 공식 모델/BAM/15개
 보상 출처와 라이선스는 v6와 같고, 초기 탐색·rollout 선택은 별도 실험 설정입니다.
+
+20단계 개발용 `critic-inputs.mjs`는 mjlab1.3.0의 critic 관측 변환과 Microduck RL의
+nonfinite safe wrapper를 단일 MuJoCo CPU 환경의 JS 배열로 이식합니다. 원 함수/파일 해시는
+`tests/fixtures/microduck-critic-reference.json`에 기록합니다. 기존 Apache-2.0 고지를 유지합니다.
+`critic-ppo.mjs`의 critic 정규화는 rsl_rl5.0.1 EmpiricalNormalization의 수식을 JS로 이식했고
+per-sample CPU float64/float32-rate 갱신을 대조했습니다. Copyright(c)2021-2026 ETH Zurich/
+NVIDIA CORPORATION; Copyright(c)2020 Preferred Networks, Inc. BSD-3-Clause 원문은
+`RSL-RL-LICENSE.txt`에 보존합니다. 독립 MyDesk PPO에 별도 critic 입력/상태를 연결한 실험이며
+원본 rsl_rl 전체 알고리즘이나 공식 critic 관측 순서·지연·randomization의 이식은 아닙니다.
