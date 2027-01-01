@@ -583,3 +583,10 @@ warm start, v2 최대20초 독립 평가와 지표 축/버전 구분을 추가�
 표시하며 보상이 다른 warm start의 critic을 초기화합니다. 기본값은 v2로 유지합니다.
 동일1,152-step 실험에서도 두 정책 모두 약1초에 넘어져 보행 성능은 미달입니다.
 [13단계 보고서](docs/microduck/phase-13.md). 폴드8 실기기는 아직 검증하지 않았습니다.
+
+### 접촉 센서·낙상 진단 (14단계)
+
+실제 공식 contact sensor와 발 world 속도를 검증하고 air_time/foot_slip/self_collisions를
+추가한 선택형 v4(13개 보상)를 제공합니다. 공식 제어 주기 후 forward를 적용하며 기존
+v1/v2/v3는 보존합니다. 고정 HOME 진단은 공식 CPU에서도 넘어져 보행 성공으로 처리하지
+않았습니다. [14단계 진단·실측](docs/microduck/phase-14.md). 기본값은 v2입니다.

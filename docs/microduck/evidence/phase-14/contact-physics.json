@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "scope": "Native/WASM contact/velocity/reward parity and 3-second HOME diagnosis; no walking success",
+  "physicalStates": 8,
+  "sensorError": 1.7319479184152442e-14,
+  "velocityError": 2.7755575615628914e-17,
+  "rewardError": 6.938893903907228e-18,
+  "traces": [
+    {
+      "mode": "legacy_no_boundary_forward",
+      "maxQposError": 7.827072323607354e-15,
+      "maxQvelError": 5.115907697472721e-13,
+      "firstFallSeconds": 2.12
+    },
+    {
+      "mode": "forward_at_control_boundary",
+      "maxQposError": 4.372305469069193e-14,
+      "maxQvelError": 1.4477308241112041e-12,
+      "firstFallSeconds": 2.1
+    },
+    {
+      "mode": "production_contact_v4",
+      "maxQposError": 4.372305469069193e-14,
+      "maxQvelError": 1.4477308241112041e-12,
+      "firstFallSeconds": 2.1
+    }
+  ],
+  "officialCPUFirstFall": 1.3800000000000001
+}

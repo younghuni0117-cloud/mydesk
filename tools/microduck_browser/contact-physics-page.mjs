@@ -1,0 +1,1 @@
+const worker=new Worker(new URL('./contact-physics-worker.mjs',import.meta.url),{type:'module'});worker.onmessage=({data})=>{window.contactPhysicsResult=data;worker.terminate();};worker.onerror=e=>{window.contactPhysicsResult={status:'failed',error:e.message};worker.terminate();};worker.postMessage({});

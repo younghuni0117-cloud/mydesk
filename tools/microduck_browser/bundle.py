@@ -38,4 +38,5 @@ shutil.copyfile(root/'docs/microduck/third-party/Microduck-RL-LICENSE.txt',out/'
 from tools.microduck_browser.export_profiles import export_metadata
 export_metadata(out/'training-profiles.json')
 subprocess.run([sys.executable,str(root/'tools/microduck_browser/export_reward_reference.py')],check=True)
+subprocess.run([sys.executable,str(root/'tools/microduck_browser/export_contact_reference.py'),'--metadata-only'],check=True)
 print(json.dumps(manifest,indent=2))

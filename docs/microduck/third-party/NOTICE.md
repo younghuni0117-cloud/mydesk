@@ -42,3 +42,9 @@ MjLab 출처: https://github.com/mujocolab/mjlab/tree/v1.3.0 . 원문 라이선�
 관절 선택은 `assets/microduck-browser/reward-profile.json`에 기록했습니다. 변경은
 단일 plain 15-servo 모델의 수식 계산, 실제 MuJoCo cvel/sensor 입력과 브라우저 로깅입니다.
 접촉/발 관련 함수와 passive backlash 모델을 이식했다고 주장하지 않습니다.
+
+14단계의 `microduck-browser/contact-rewards.mjs`는 같은 mjlab1.3.0 ContactSensor의 공중/
+접촉 시간 갱신과 feet_air_time/feet_slip/self_collision_cost, EntityData의 cvel→site
+속도 변환을 단일 환경 JS로 이식했습니다. 원 함수/센서 source hash와 설정·mapping은
+`contact-profile.json`에 기록합니다. 변경은 JS 배열과 float32 명시 처리, MuJoCo 실제
+sensordata/cvel/site/subtree COM 입력, browser reset/진단 로깅입니다.

@@ -49,3 +49,11 @@ Rebuild using the pinned CPU developer environment:
 The bundle builder invokes this exporter too. The generated numerical reference is
 private; a selected regression fixture is under `tests/fixtures/` and is excluded
 from the hosted preview. See `docs/microduck/phase-13.md` and the third-party NOTICE.
+
+`contact-profile.json` records actual built-in foot contact/force/self-contact sensor
+mapping, foot site IDs and three source rewards for opt-in `contact-v4` (13 total).
+V4 also applies the official post-control forward timing, uses the source float32
+contact clock, and has a distinct snapshot identity. V1–v3 remain unchanged.
+Developer exporter: `tools/microduck_browser/export_contact_reference.py --metadata-only`;
+the bundle invokes it. Full fixture regeneration first needs `diagnose_contacts.py`.
+See phase-14.md for measured failures and incomplete terrain-height rewards.

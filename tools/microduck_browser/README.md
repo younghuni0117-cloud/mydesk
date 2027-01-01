@@ -56,3 +56,12 @@ python scripts/verify-microduck-continuous.py --suite rewards
 `--suite rewards`는 실제 WASM의 필드 대조, 기존hash,10-term PPO,동일 예산 비교,
 v3 백업/새 Worker 재개를 실행합니다. 기본 프로필은 v2이며 공식 전체 환경이 아닙니다.
 새 수식의 출처/라이선스는 `docs/microduck/third-party/NOTICE.md`에 기록합니다.
+
+## 접촉/낙상 진단 (14단계)
+
+개발용 `diagnose_contacts.py`는 공식 BAM/native MuJoCo와 실제 mjlab CPU zero-action
+3초 진단을 실행해 private contact-diagnostic.json을 남깁니다. `export_contact_reference.py`는
+실제 내장 센서/site mapping과3개 보상 설정을 읽고128개 함수/600개 센서 시간/8개 물리
+대조 fixture를 생성합니다. metadata만 필요하면 `--metadata-only`이며 bundle이 사용합니다.
+`python scripts/verify-microduck-continuous.py --suite contacts`로 실제 WASM/PPO/재개를 검증합니다.
+보행 성능은 미달이며 자료는 `docs/microduck/phase-14.md`에 기록합니다.
