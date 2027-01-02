@@ -1,0 +1,4 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{PoseBlend,blendPoses}from'../microduck-browser/pose-blend.mjs';
+const pose=x=>new Float32Array([x,0,0,1,0,0,0]);
+test('display interpolation stays between measured positions and ends at exact source',()=>{const a=pose(0),b=pose(2),copy=a.slice();assert.equal(blendPoses(a,b,.25)[0],.5);assert.deepEqual(blendPoses(a,b,1),b);assert.deepEqual(a,copy);const q=blendPoses(pose(0),new Float32Array([0,0,0,-1,0,0,0]),.5);assert.equal(q[3],1);});
+test('episode reset and long gaps snap instead of making a fabricated transition',()=>{const b=new PoseBlend(70);assert.equal(b.push(pose(0),'session:1',0)[0],0);b.push(pose(2),'session:1',20);assert.equal(b.sample(55)[0],1);assert.equal(b.sample(100)[0],2);assert.equal(b.push(pose(9),'session:2',110)[0],9);assert.equal(b.push(pose(0),'session:2',500)[0],0);});

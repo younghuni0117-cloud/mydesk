@@ -44,3 +44,5 @@
 @media(max-width:420px){.settings-fields{grid-template-columns:1fr}.settings-fields .run-field{grid-column:auto}}
 
 .microduck-dashboard .chart-area{border:1px solid #e2e8ea;border-radius:0 0 9px 9px;background:#fff;padding:0 4px 5px}.microduck-dashboard .chart-heading{border:1px solid #e2e8ea;border-bottom:0;border-radius:9px 9px 0 0;background:#fff;padding:7px 7px 2px;margin-bottom:-6px;gap:4px;align-items:center}.microduck-dashboard .chart-heading #chart-policy{display:inline;font-size:10px;color:#849aa6;white-space:nowrap}.microduck-dashboard .chart-heading>div{margin-left:auto;justify-content:flex-end;gap:3px 8px;font-size:10px}.microduck-dashboard .chart-heading .chart-train-label{color:#849aa6}.microduck-dashboard .chart-heading .chart-eval-label{color:#43898b}
+
+.settings-fields label:has(#smooth-motion){flex-direction:row;align-items:center;grid-column:1/-1}.settings-fields #smooth-motion{width:16px;min-height:16px}
