@@ -8,6 +8,7 @@ import {AUDIT,EXPLORATION,TRAINING,GROUNDED,BALANCE,isCpuTraining,DEFAULT_PROFIL
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
 import {CPU_TRAINING,trainingGoal,remainingUpdates} from './microduck-browser/training-plan.mjs';
 import {LiveSnapshots} from './microduck-browser/live-snapshots.mjs';
+import {attemptHistory,appendAttempts} from './microduck-browser/chart-history.mjs';
 import {LocomotionAudit} from './microduck-browser/locomotion-audit.mjs';
 let busy=false,stop=false,liveEnabled=true,liveSampler=null;
 const send=(type,payload={})=>postMessage({type,...payload});
@@ -65,18 +66,20 @@ async function training(message){
   const visual=await json('model.json');liveSampler=new LiveSnapshots({bodyIds:visual.bodies.map(x=>x.id),runId:run.id,sessionId,seed:run.config.seed,enabled:liveEnabled});
   function emitLive(steps,updates,force=false){try{const frame=liveSampler.capture(env,{steps,updates,force});if(frame)send('live-frame',{frame});}catch(error){liveSampler.setEnabled(false);send('live-error',{text:String(error.message)});}}
   if(loaded)run.physicsResumeResets=(run.physicsResumeResets??0)+1;
+  if(!Array.isArray(run.trainingAttempts)){const h=attemptHistory(run);run.trainingAttempts=h.rows;run.attemptHistoryOrigin=h.retainedOnly?'retained-metrics':'run-start';}
   run.status='running';run.error=null;run.savedAt=Date.now();run.sha256=await checkpointHash(run.checkpoint);await saveRun(run);
   send('saved',{run:summary(run)});
-  const started=performance.now();let sessionSteps=0,reason='완료';
+  run.attemptAccumulator={reward:0,length:0};const started=performance.now();let sessionSteps=0,reason='완료';
   send('live-phase',{sessionId,phase:'rollout'});emitLive(p.steps,p.updates,true);
   const collector=new RolloutCollector(env,p,{resetAtRollout:e.resetAtRollout});
   for(let update=0;update<totalUpdates;update++){
    if(stop){reason='저장 후 중단';break;}
    if(performance.now()-started>=timeLimit*1000){reason=isCpuTraining(key)?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
    let liveStep=0;send('live-phase',{sessionId,phase:'rollout'});
+   if(e.resetAtRollout)run.attemptAccumulator={reward:0,length:0};
    const rollout=await collector.collect(rolloutSteps,yieldTask,async (transition,observedEnv,lastAction)=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.reason==='fell_over'){send('live-phase',{sessionId,phase:'fall-observe'});emitLive(p.steps+liveStep,p.updates,true);for(let tail=0;tail<Math.ceil(1.5/env.dt)&&liveEnabled&&!stop;tail++){env.step(lastAction);emitLive(p.steps+liveStep,p.updates);await new Promise(resolve=>setTimeout(resolve,20));}emitLive(p.steps+liveStep,p.updates,true);send('live-phase',{sessionId,phase:'fall-hold'});await new Promise(resolve=>setTimeout(resolve,1000));send('live-phase',{sessionId,phase:'rollout'});}}});
    send('live-phase',{sessionId,phase:'optimizer'});
-   const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
+   const metric=p.update(rollout.rows);appendAttempts(run,rollout,p.steps);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
    if(await env.fingerprint()!==rollout.diagnostic.endStateSha256)throw Error('PPO update changed physical state');
    const elapsed=(performance.now()-started)/1000,stepsPerSecond=sessionSteps/elapsed;
@@ -117,7 +120,7 @@ async function evaluate(message){let env;try{
  const duration=count*env.dt,distance=Math.hypot(env.data.qpos[0]-x0,env.data.qpos[1]-y0);
  const postFall={seconds:0,control:'last commanded action held',scope:'Actual MuJoCo settling after termination; excluded from evaluation metrics and PPO'};if(terminalAction){for(let tail=0;tail<Math.ceil(1.5/env.dt)&&!stop;tail++){env.step(terminalAction);e.mj.mj_kinematics(env.model,env.data);frame();postFall.seconds+=env.dt;if(tail%4===3)await yieldTask();}}
  if(await checkpointHash(p.snapshot())!==before)throw Error('Evaluation mutated policy/normalizer');
- const result={trainingSteps:p.steps,postFall,id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,locomotionAudit:locomotion.summary(),fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{metric_end_time:duration,post_fall_seconds:postFall.seconds,format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
+ const result={trainingAttempts:attemptHistory(run).rows.at(-1)?.attempt??0,trainingSteps:p.steps,postFall,id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,locomotionAudit:locomotion.summary(),fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{metric_end_time:duration,post_fall_seconds:postFall.seconds,format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
  run.evaluations.push(result);run.savedAt=Date.now();await saveRun(run);send('evaluation',{result});
  }finally{env?.dispose();}}
 onmessage=async({data})=>{
