@@ -1,0 +1,7 @@
+[
+ {"id":"wolf","name":"늑대","eraId":"paleolithic","hp":32,"damage":8,"speed":108,"range":43,"interval":1.5,"defense":0,"size":30,"pattern":"chase","reward":18,"color":"#8d928b","weakspot":"head"},
+ {"id":"boar","name":"멧돼지","eraId":"paleolithic","hp":62,"damage":13,"speed":68,"range":48,"interval":2.1,"defense":2,"size":38,"pattern":"charge","reward":27,"color":"#9a7560","weakspot":"head"},
+ {"id":"bear","name":"곰","eraId":"paleolithic","hp":160,"damage":21,"speed":46,"range":54,"interval":2.4,"defense":4,"size":52,"pattern":"heavy","reward":55,"color":"#745c4e","weakspot":"head"},
+ {"id":"leopard","name":"표범","eraId":"paleolithic","hp":55,"damage":12,"speed":134,"range":45,"interval":1.35,"defense":1,"size":32,"pattern":"pounce","reward":32,"color":"#bc9b63","weakspot":"head"},
+ {"id":"giant-bear","name":"동굴의 대형 곰","eraId":"paleolithic","hp":820,"damage":25,"speed":44,"range":72,"interval":2.1,"defense":5,"size":86,"pattern":"boss","reward":190,"color":"#655346","weakspot":"head","boss":true}
+]

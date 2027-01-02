@@ -1,0 +1,13 @@
+[
+ {"id":"paleolithic","name":"후기 구석기","period":"BC 10000 ~ BC 9900","status":"playable","note":"빙하기가 끝나가는 한반도, 생존의 기술을 익히다"},
+ {"id":"neolithic","name":"신석기","period":"개발 예정","status":"planned"},
+ {"id":"bronze","name":"청동기","period":"개발 예정","status":"planned"},
+ {"id":"iron","name":"철기 · 고조선","period":"개발 예정","status":"planned"},
+ {"id":"three-kingdoms","name":"삼국시대","period":"개발 예정","status":"planned"},
+ {"id":"north-south","name":"남북국시대","period":"개발 예정","status":"planned"},
+ {"id":"goryeo","name":"고려시대","period":"개발 예정","status":"planned"},
+ {"id":"joseon","name":"조선시대","period":"개발 예정","status":"planned"},
+ {"id":"modern-early","name":"근대","period":"개발 예정","status":"planned"},
+ {"id":"modern","name":"현대","period":"개발 예정","status":"planned"},
+ {"id":"future","name":"미래","period":"개발 예정","status":"planned"}
+]

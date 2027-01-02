@@ -1,0 +1,5 @@
+[
+ {"id":"stone","name":"돌 투척","eraId":"paleolithic","unlockMission":1,"damage":10,"interval":0.65,"speed":590,"gravity":560,"range":920,"pierce":0,"crit":0.06,"upgradeBase":35,"color":"#d6c7ac","size":7,"description":"빠르게 던지는 기본 투척 무기"},
+ {"id":"wood-spear","name":"나무 투척창","eraId":"paleolithic","unlockMission":4,"damage":24,"interval":1.25,"speed":680,"gravity":390,"range":1100,"pierce":0,"crit":0.08,"upgradeBase":70,"color":"#d69b55","size":13,"description":"묵직한 일격의 긴 투창"},
+ {"id":"stone-spear","name":"돌촉 투척창","eraId":"paleolithic","unlockMission":7,"damage":34,"interval":1.45,"speed":750,"gravity":320,"range":1250,"pierce":1,"crit":0.1,"upgradeBase":110,"color":"#87a5a0","size":15,"description":"돌촉을 단 강력한 투창 · 1회 관통"}
+]

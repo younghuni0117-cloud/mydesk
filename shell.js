@@ -80,6 +80,6 @@ function syncCalendarMenuLinks(){
 syncCalendarMenuLinks();window.addEventListener('pageshow',syncCalendarMenuLinks);window.addEventListener('storage',e=>{if(e.key==='mydesk.calendar.family')syncCalendarMenuLinks();});
 
 // Navigation is shared by all pages and refreshed from the server.
-import('./site-navigation.mjs?v=microduck1').then(module=>{
+import('./site-navigation.mjs?v=hanbando1').then(module=>{
  if(!document.body.hasAttribute('data-local-navigation'))module.loadNavigation();
 }).catch(()=>{});

@@ -1,0 +1,16 @@
+{
+ "character":[
+  {"id":"vitality","name":"강인한 생명력","description":"최대 체력 +15","baseCost":45,"scale":1.55,"maxLevel":12},
+  {"id":"armor","name":"가죽 방어","description":"받는 피해 -1","baseCost":55,"scale":1.65,"maxLevel":8},
+  {"id":"pace","name":"발걸음","description":"이동 속도 +6%","baseCost":50,"scale":1.6,"maxLevel":8},
+  {"id":"evasion","name":"민첩한 회피","description":"회피 확률 +2%","baseCost":75,"scale":1.7,"maxLevel":8},
+  {"id":"wisdom","name":"생존 지혜","description":"성장 포인트 +8%","baseCost":65,"scale":1.7,"maxLevel":8}
+ ],
+ "weapon":[
+  {"id":"damage","name":"공격력","description":"피해량 +12%","baseCost":1,"scale":1.6,"maxLevel":12},
+  {"id":"rate","name":"공격 속도","description":"공격 간격 -5%","baseCost":1.15,"scale":1.65,"maxLevel":10},
+  {"id":"velocity","name":"투사체 속도","description":"속도 +7%","baseCost":0.9,"scale":1.55,"maxLevel":8},
+  {"id":"pierce","name":"관통력","description":"관통 횟수 +1","baseCost":3.5,"scale":2.5,"maxLevel":2},
+  {"id":"critical","name":"치명타 확률","description":"확률 +2%","baseCost":1.2,"scale":1.65,"maxLevel":8}
+ ]
+}

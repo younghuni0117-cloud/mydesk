@@ -27,6 +27,7 @@ export const DEFAULT_MENUS=[
  {id:'neon-jump',parent_id:'experiments',label:'Neon Jump',kind:'link',href:'neon-jump.html'},
  {id:'games',parent_id:null,label:'게임',kind:'folder',href:null},
  {id:'auto-adventure-rpg',parent_id:'games',label:'Auto Adventure RPG',kind:'link',href:'auto-adventure-rpg.html'},
+ {id:'hanbando-time-war',parent_id:'games',label:'한반도: 시대의 전쟁',kind:'link',href:'hanbando-time-war.html'},
  {id:'rl-mesh-studio',parent_id:'reinforcement-learning',label:'RL Mesh Studio',kind:'link',href:'rl-mesh-studio.html'}
 ];
 export function withMicroduckMenu(menus){
@@ -145,4 +146,11 @@ export function withAutoAdventureMenu(menus){
  if(!existing)return [...next,{...entry}];
  if(existing.parent_id===entry.parent_id)return next;
  return next.map(menu=>menu===existing?{...menu,parent_id:entry.parent_id}:menu);
+}
+
+export function withHanbandoMenu(menus){
+ const entry=DEFAULT_MENUS.find(menu=>menu.id==='hanbando-time-war');
+ if(menus.length>=100||menus.some(menu=>menu.id===entry.id||menu.href===entry.href))return menus;
+ if(!menus.some(menu=>menu.id==='games'&&menu.kind==='folder'))return menus;
+ return [...menus,{...entry}];
 }

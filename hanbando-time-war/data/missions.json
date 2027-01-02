@@ -1,0 +1,952 @@
+[
+  {
+    "id": "m01",
+    "chapterId": "survival",
+    "number": 1,
+    "year": -10000,
+    "location": "동굴 입구",
+    "title": "첫 발자국",
+    "environment": "cave",
+    "distance": 2600,
+    "reward": 100,
+    "enemyPool": [
+      "wolf"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          }
+        ]
+      }
+    ],
+    "description": "동굴 입구에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m02",
+    "chapterId": "survival",
+    "number": 2,
+    "year": -9990,
+    "location": "침엽수림",
+    "title": "숲속의 기척",
+    "environment": "forest",
+    "distance": 2730,
+    "reward": 118,
+    "enemyPool": [
+      "boar"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          }
+        ]
+      }
+    ],
+    "description": "침엽수림에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m03",
+    "chapterId": "survival",
+    "number": 3,
+    "year": -9980,
+    "location": "강가",
+    "title": "물길을 따라서",
+    "environment": "river",
+    "distance": 2860,
+    "reward": 136,
+    "enemyPool": [
+      "wolf"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          }
+        ]
+      }
+    ],
+    "description": "강가에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m04",
+    "chapterId": "survival",
+    "number": 4,
+    "year": -9970,
+    "location": "바위 협곡",
+    "title": "바위 사이의 돌진",
+    "environment": "canyon",
+    "distance": 2990,
+    "reward": 154,
+    "enemyPool": [
+      "boar"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "boar",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "boar",
+            "delay": 6.8999999999999995
+          }
+        ]
+      }
+    ],
+    "description": "바위 협곡에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m05",
+    "chapterId": "survival",
+    "number": 5,
+    "year": -9960,
+    "location": "산기슭",
+    "title": "산의 주인",
+    "environment": "mountain",
+    "distance": 3120,
+    "reward": 172,
+    "enemyPool": [
+      "bear",
+      "wolf"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "bear",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "bear",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "bear",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "bear",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "bear",
+            "delay": 6.8999999999999995
+          }
+        ]
+      }
+    ],
+    "description": "산기슭에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m06",
+    "chapterId": "survival",
+    "number": 6,
+    "year": -9950,
+    "location": "습지",
+    "title": "습지의 그림자",
+    "environment": "marsh",
+    "distance": 3250,
+    "reward": 190,
+    "enemyPool": [
+      "wolf",
+      "boar"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "boar",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          }
+        ]
+      }
+    ],
+    "description": "습지에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m07",
+    "chapterId": "survival",
+    "number": 7,
+    "year": -9940,
+    "location": "깊은 숲",
+    "title": "밤의 포식자",
+    "environment": "deepforest",
+    "distance": 3380,
+    "reward": 208,
+    "enemyPool": [
+      "leopard",
+      "wolf"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "leopard",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "leopard",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 9.2
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 9.2
+          }
+        ]
+      }
+    ],
+    "description": "깊은 숲에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m08",
+    "chapterId": "survival",
+    "number": 8,
+    "year": -9930,
+    "location": "산악 지대",
+    "title": "거친 능선",
+    "environment": "highland",
+    "distance": 3510,
+    "reward": 226,
+    "enemyPool": [
+      "bear",
+      "wolf"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "bear",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "bear",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "bear",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "bear",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "bear",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "bear",
+            "delay": 9.2
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "bear",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 9.2
+          }
+        ]
+      }
+    ],
+    "description": "산악 지대에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m09",
+    "chapterId": "survival",
+    "number": 9,
+    "year": -9920,
+    "location": "원시 초원",
+    "title": "열린 땅",
+    "environment": "grassland",
+    "distance": 3640,
+    "reward": 244,
+    "enemyPool": [
+      "wolf",
+      "boar",
+      "leopard",
+      "bear"
+    ],
+    "waves": [
+      {
+        "at": 5.0,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "boar",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "bear",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 11.5,
+        "enemies": [
+          {
+            "enemyId": "boar",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "bear",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          }
+        ]
+      },
+      {
+        "at": 18.0,
+        "enemies": [
+          {
+            "enemyId": "leopard",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "boar",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 9.2
+          }
+        ]
+      },
+      {
+        "at": 24.5,
+        "enemies": [
+          {
+            "enemyId": "bear",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "boar",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "leopard",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "bear",
+            "delay": 9.2
+          }
+        ]
+      }
+    ],
+    "description": "원시 초원에서 생존의 길을 개척하세요."
+  },
+  {
+    "id": "m10",
+    "chapterId": "survival",
+    "number": 10,
+    "year": -9910,
+    "location": "깊은 동굴",
+    "title": "동굴의 포효",
+    "environment": "deepcave",
+    "distance": 3770,
+    "reward": 262,
+    "enemyPool": [
+      "wolf",
+      "bear"
+    ],
+    "waves": [
+      {
+        "at": 5,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "bear",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 9.2
+          }
+        ]
+      },
+      {
+        "at": 13,
+        "enemies": [
+          {
+            "enemyId": "bear",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "bear",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "bear",
+            "delay": 9.2
+          }
+        ]
+      },
+      {
+        "at": 21,
+        "enemies": [
+          {
+            "enemyId": "wolf",
+            "delay": 0.0
+          },
+          {
+            "enemyId": "bear",
+            "delay": 2.3
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 4.6
+          },
+          {
+            "enemyId": "bear",
+            "delay": 6.8999999999999995
+          },
+          {
+            "enemyId": "wolf",
+            "delay": 9.2
+          },
+          {
+            "enemyId": "bear",
+            "delay": 11.5
+          }
+        ]
+      },
+      {
+        "at": 31,
+        "enemies": [
+          {
+            "enemyId": "giant-bear",
+            "delay": 0
+          }
+        ]
+      }
+    ],
+    "description": "깊은 동굴에서 생존의 길을 개척하세요."
+  }
+]
