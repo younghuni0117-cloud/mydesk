@@ -29,27 +29,27 @@
       },
       "gear": {
         "x": 670.53125,
-        "y": 46,
+        "y": 50,
         "right": 701,
-        "bottom": 73
+        "bottom": 77
       },
       "header": {
         "x": 504,
-        "y": 46,
+        "y": 50,
         "right": 701,
-        "bottom": 73
+        "bottom": 77
       },
       "mode": {
         "x": 551.609375,
-        "y": 79,
+        "y": 83,
         "right": 701,
-        "bottom": 108
+        "bottom": 112
       },
       "modeLabel": {
         "x": 504,
-        "y": 79,
+        "y": 83,
         "right": 701,
-        "bottom": 108
+        "bottom": 112
       },
       "scrollWidth": 720,
       "scrollHeight": 720
@@ -83,27 +83,27 @@
       },
       "gear": {
         "x": 790.53125,
-        "y": 46,
+        "y": 50,
         "right": 821,
-        "bottom": 73
+        "bottom": 77
       },
       "header": {
         "x": 601.203125,
-        "y": 46,
+        "y": 50,
         "right": 821,
-        "bottom": 73
+        "bottom": 77
       },
       "mode": {
         "x": 648.8125,
-        "y": 79,
+        "y": 83,
         "right": 821,
-        "bottom": 108
+        "bottom": 112
       },
       "modeLabel": {
         "x": 601.203125,
-        "y": 79,
+        "y": 83,
         "right": 821,
-        "bottom": 108
+        "bottom": 112
       },
       "scrollWidth": 840,
       "scrollHeight": 540
@@ -137,27 +137,27 @@
       },
       "gear": {
         "x": 718.53125,
-        "y": 46,
+        "y": 50,
         "right": 749,
-        "bottom": 73
+        "bottom": 77
       },
       "header": {
         "x": 550.09375,
-        "y": 46,
+        "y": 50,
         "right": 749,
-        "bottom": 73
+        "bottom": 77
       },
       "mode": {
         "x": 597.703125,
-        "y": 79,
+        "y": 83,
         "right": 749,
-        "bottom": 108
+        "bottom": 112
       },
       "modeLabel": {
         "x": 550.09375,
-        "y": 79,
+        "y": 83,
         "right": 749,
-        "bottom": 108
+        "bottom": 112
       },
       "scrollWidth": 768,
       "scrollHeight": 600
@@ -191,27 +191,27 @@
       },
       "gear": {
         "x": 670.53125,
-        "y": 46,
+        "y": 50,
         "right": 701,
-        "bottom": 73
+        "bottom": 77
       },
       "header": {
         "x": 504,
-        "y": 46,
+        "y": 50,
         "right": 701,
-        "bottom": 73
+        "bottom": 77
       },
       "mode": {
         "x": 551.609375,
-        "y": 79,
+        "y": 83,
         "right": 701,
-        "bottom": 108
+        "bottom": 112
       },
       "modeLabel": {
         "x": 504,
-        "y": 79,
+        "y": 83,
         "right": 701,
-        "bottom": 108
+        "bottom": 112
       },
       "scrollWidth": 720,
       "scrollHeight": 960
