@@ -1,4 +1,8 @@
 {
+  "singleRowControls": true,
+  "balanceActualPpo": true,
+  "axisLabels": true,
+  "cameraButtonRemoved": true,
   "unifiedDefaultResume": true,
   "resetCreatesNewRunAndPreservesOld": true,
   "settingsRunSelector": true,

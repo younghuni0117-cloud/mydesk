@@ -4,7 +4,7 @@ import {json,unpack} from './microduck-browser/assets.mjs';
 import {createEnvironment} from './microduck-browser/environment.mjs';
 import {BrowserPPO,checkpointHash} from './microduck-browser/ppo.mjs';
 import {getRun,saveRun} from './microduck-browser/storage.mjs';
-import {AUDIT,EXPLORATION,TRAINING,GROUNDED,isCpuTraining,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
+import {AUDIT,EXPLORATION,TRAINING,GROUNDED,BALANCE,isCpuTraining,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
 import {CPU_TRAINING,trainingGoal,remainingUpdates} from './microduck-browser/training-plan.mjs';
 import {LiveSnapshots} from './microduck-browser/live-snapshots.mjs';
@@ -42,7 +42,7 @@ async function training(message){
   const source=warm?await getRun(message.sourceId):null;
   if(warm&&!source)throw Error('Warm start 원본 작업 없음');
   const key=loaded?profileKeyForRun(loaded):config.profileKey;
-  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(!(isCpuTraining(key)?[256]:[24,48,96]).includes(rolloutSteps))throw Error('Invalid saved rollout');if(![EXPLORATION,TRAINING,GROUNDED].includes(key)&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
+  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(!(isCpuTraining(key)?[256]:[24,48,96]).includes(rolloutSteps))throw Error('Invalid saved rollout');if(![EXPLORATION,TRAINING,GROUNDED,BALANCE].includes(key)&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
   const e=await engine(key);env=e.env;
   if(loaded&&await checkpointHash(loaded.checkpoint)!==loaded.sha256)throw Error('Saved checkpoint hash mismatch');
   const p=learner(e.ref,e.identity,loaded?.config.seed??config.seed,loaded?.checkpoint);
@@ -52,7 +52,7 @@ async function training(message){
    if(await checkpointHash(source.checkpoint)!==source.sha256)throw Error('Warm start 원본 hash 불일치');
    const original=await resolveProfile(e.baseRef,e.metadata,profileKeyForRun(source),e.rewards,e.contacts,e.heights,e.base);
    const previous=learner(original.ref,original.identity,source.config.seed,source.checkpoint);
-   const copyCritic=JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms)&&JSON.stringify(original.ref.smoke_contract.ground_contact)===JSON.stringify(e.ref.smoke_contract.ground_contact);
+   const copyCritic=original.ref.smoke_contract.target_speed===e.ref.smoke_contract.target_speed&&JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms)&&JSON.stringify(original.ref.smoke_contract.ground_contact)===JSON.stringify(e.ref.smoke_contract.ground_contact);
    copyWarmStart(previous,p,{copyCritic});
    lineage={mode:copyCritic?'weights-and-normalizer-only':'actor-and-normalizer-only',copiedCritic:copyCritic,sourceRunId:source.id,sourceSha256:source.sha256,sourceProfile:original.key,targetProfile:key,initialStdMode:'copied-source-log-std',optimizerReset:true,countersReset:true,newSeed:config.seed};
   }
