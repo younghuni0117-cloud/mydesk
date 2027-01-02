@@ -1,0 +1,171 @@
+{
+  "svgLikeRobotdog": true,
+  "actualTrainingAndIndependentEvaluation": true,
+  "layouts": [
+    {
+      "width": 720,
+      "height": 720,
+      "status": {
+        "x": 21,
+        "y": 666.109375,
+        "right": 474,
+        "bottom": 684.609375,
+        "width": 453
+      },
+      "gauge": {
+        "x": 21,
+        "y": 689.609375,
+        "right": 474,
+        "bottom": 706,
+        "width": 453
+      },
+      "progress": {
+        "x": 21,
+        "y": 695.796875,
+        "right": 387.078125,
+        "bottom": 699.796875,
+        "width": 366.078125
+      },
+      "label": {
+        "x": 394.078125,
+        "y": 689.609375,
+        "right": 474,
+        "bottom": 706,
+        "width": 79.921875
+      },
+      "stage": {
+        "x": 10,
+        "y": 35,
+        "right": 485,
+        "bottom": 715,
+        "width": 475
+      },
+      "scrollWidth": 720,
+      "scrollHeight": 720
+    },
+    {
+      "width": 840,
+      "height": 540,
+      "status": {
+        "x": 21,
+        "y": 486.109375,
+        "right": 571.203125,
+        "bottom": 504.609375,
+        "width": 550.203125
+      },
+      "gauge": {
+        "x": 21,
+        "y": 509.609375,
+        "right": 571.203125,
+        "bottom": 526,
+        "width": 550.203125
+      },
+      "progress": {
+        "x": 21,
+        "y": 515.796875,
+        "right": 484.28125,
+        "bottom": 519.796875,
+        "width": 463.28125
+      },
+      "label": {
+        "x": 491.28125,
+        "y": 509.609375,
+        "right": 571.203125,
+        "bottom": 526,
+        "width": 79.921875
+      },
+      "stage": {
+        "x": 10,
+        "y": 35,
+        "right": 582.203125,
+        "bottom": 535,
+        "width": 572.203125
+      },
+      "scrollWidth": 840,
+      "scrollHeight": 540
+    },
+    {
+      "width": 768,
+      "height": 600,
+      "status": {
+        "x": 21,
+        "y": 546.109375,
+        "right": 520.09375,
+        "bottom": 564.609375,
+        "width": 499.09375
+      },
+      "gauge": {
+        "x": 21,
+        "y": 569.609375,
+        "right": 520.09375,
+        "bottom": 586,
+        "width": 499.09375
+      },
+      "progress": {
+        "x": 21,
+        "y": 575.796875,
+        "right": 433.171875,
+        "bottom": 579.796875,
+        "width": 412.171875
+      },
+      "label": {
+        "x": 440.171875,
+        "y": 569.609375,
+        "right": 520.09375,
+        "bottom": 586,
+        "width": 79.921875
+      },
+      "stage": {
+        "x": 10,
+        "y": 35,
+        "right": 531.09375,
+        "bottom": 595,
+        "width": 521.09375
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 600
+    },
+    {
+      "width": 720,
+      "height": 960,
+      "status": {
+        "x": 21,
+        "y": 906.109375,
+        "right": 474,
+        "bottom": 924.609375,
+        "width": 453
+      },
+      "gauge": {
+        "x": 21,
+        "y": 929.609375,
+        "right": 474,
+        "bottom": 946,
+        "width": 453
+      },
+      "progress": {
+        "x": 21,
+        "y": 935.796875,
+        "right": 387.078125,
+        "bottom": 939.796875,
+        "width": 366.078125
+      },
+      "label": {
+        "x": 394.078125,
+        "y": 929.609375,
+        "right": 474,
+        "bottom": 946,
+        "width": 79.921875
+      },
+      "stage": {
+        "x": 10,
+        "y": 35,
+        "right": 485,
+        "bottom": 955,
+        "width": 475
+      },
+      "scrollWidth": 720,
+      "scrollHeight": 960
+    }
+  ],
+  "pageErrors": []
+}
