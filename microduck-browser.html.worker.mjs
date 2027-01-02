@@ -1,3 +1,4 @@
+import {attemptGoal,completedAttempts} from './microduck-browser/attempt-plan.mjs';
 // Filename remains inside the narrow offline Service Worker scope.
 import loadMujoco from './assets/microduck-browser/mujoco.mjs';
 import {json,unpack} from './microduck-browser/assets.mjs';
@@ -6,7 +7,6 @@ import {BrowserPPO,checkpointHash} from './microduck-browser/ppo.mjs';
 import {getRun,saveRun} from './microduck-browser/storage.mjs';
 import {AUDIT,EXPLORATION,TRAINING,GROUNDED,BALANCE,isCpuTraining,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
-import {CPU_TRAINING,trainingGoal,remainingUpdates} from './microduck-browser/training-plan.mjs';
 import {LiveSnapshots} from './microduck-browser/live-snapshots.mjs';
 import {attemptHistory,appendAttempts} from './microduck-browser/chart-history.mjs';
 import {LocomotionAudit} from './microduck-browser/locomotion-audit.mjs';
@@ -18,7 +18,7 @@ function validate(config){
  for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,isCpuTraining(profileKey)?3600:600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
  const cpu=isCpuTraining(profileKey),rolloutSteps=cpu?256:(config.rolloutSteps??24),initialStd=cpu?1:(config.initialStd??.1);if(!cpu&&(![24,48,96].includes(rolloutSteps)||![.05,.1,.2].includes(initialStd)))throw Error('Invalid exploration/rollout configuration');
  const learningRate=config.learningRate??(cpu?.001:[AUDIT,EXPLORATION].includes(profileKey)?.0001:.001);if(!Number.isFinite(learningRate)||learningRate<.000001||learningRate>.01)throw Error('Invalid learning rate');
- return{rolloutSteps,initialStd,learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey,...(cpu?{totalSteps:trainingGoal(config.totalSteps??CPU_TRAINING.totalSteps)}:{})};
+ return{rolloutSteps,initialStd,learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey,totalAttempts:attemptGoal(config.totalAttempts??1000)};
 }
 async function engine(profileKey){
  send('progress',{text:'공식 CPU 엔진 다운로드 · 캐시 확인'});
@@ -59,12 +59,13 @@ async function training(message){
   }
   const run=loaded??{schema:'microduck-browser-run-v1',id:crypto.randomUUID(),createdAt:Date.now(),config:{...config,profileKey:key},profile:e.ref.smoke_contract,metrics:[],evaluations:[],initial:p.snapshot(),checkpoint:p.snapshot(),lineage};
   run.profileKey=key;
-  if(isCpuTraining(key)&&!loaded)run.trainingGoal={totalSteps:config.totalSteps};
-  const totalUpdates=isCpuTraining(key)?remainingUpdates(run.trainingGoal?.totalSteps,p.steps,rolloutSteps):config.updates;
+  if(isCpuTraining(key)&&!run.trainingGoal?.totalAttempts)run.trainingGoal={...run.trainingGoal,unit:'attempts',totalAttempts:config.totalAttempts};
+  const totalUpdates=isCpuTraining(key)?(completedAttempts(run)>=run.trainingGoal.totalAttempts?0:Infinity):config.updates;
   const timeLimit=isCpuTraining(key)?config.maxSeconds:Math.min(config.maxSeconds,600);
   const sessionId=crypto.randomUUID();
   const visual=await json('model.json');liveSampler=new LiveSnapshots({bodyIds:visual.bodies.map(x=>x.id),runId:run.id,sessionId,seed:run.config.seed,enabled:liveEnabled});
-  function emitLive(steps,updates,force=false){try{const frame=liveSampler.capture(env,{steps,updates,force});if(frame)send('live-frame',{frame});}catch(error){liveSampler.setEnabled(false);send('live-error',{text:String(error.message)});}}
+  let visibleAttempts=completedAttempts(run);const initialAttempts=visibleAttempts;
+  function emitLive(steps,updates,force=false){try{const frame=liveSampler.capture(env,{steps,updates,force});if(frame){frame.trainingAttempts=visibleAttempts;send('live-frame',{frame});}}catch(error){liveSampler.setEnabled(false);send('live-error',{text:String(error.message)});}}
   if(loaded)run.physicsResumeResets=(run.physicsResumeResets??0)+1;
   if(!Array.isArray(run.trainingAttempts)){const h=attemptHistory(run);run.trainingAttempts=h.rows;run.attemptHistoryOrigin=h.retainedOnly?'retained-metrics':'run-start';}
   run.status='running';run.error=null;run.savedAt=Date.now();run.sha256=await checkpointHash(run.checkpoint);await saveRun(run);
@@ -77,18 +78,19 @@ async function training(message){
    if(performance.now()-started>=timeLimit*1000){reason=isCpuTraining(key)?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
    let liveStep=0;send('live-phase',{sessionId,phase:'rollout'});
    if(e.resetAtRollout)run.attemptAccumulator={reward:0,length:0};
-   const rollout=await collector.collect(rolloutSteps,yieldTask,async (transition,observedEnv,lastAction)=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.reason==='fell_over'){send('live-phase',{sessionId,phase:'fall-observe'});emitLive(p.steps+liveStep,p.updates,true);for(let tail=0;tail<Math.ceil(1.5/env.dt)&&liveEnabled&&!stop;tail++){env.step(lastAction);emitLive(p.steps+liveStep,p.updates);await new Promise(resolve=>setTimeout(resolve,20));}emitLive(p.steps+liveStep,p.updates,true);send('live-phase',{sessionId,phase:'fall-hold'});await new Promise(resolve=>setTimeout(resolve,1000));send('live-phase',{sessionId,phase:'rollout'});}}});
+   const rollout=await collector.collect(rolloutSteps,yieldTask,async (transition,observedEnv,lastAction)=>{liveStep++;if(transition.terminated||transition.truncated)visibleAttempts++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.reason==='fell_over'){send('live-phase',{sessionId,phase:'fall-observe'});emitLive(p.steps+liveStep,p.updates,true);for(let tail=0;tail<Math.ceil(1.5/env.dt)&&liveEnabled&&!stop;tail++){env.step(lastAction);emitLive(p.steps+liveStep,p.updates);await new Promise(resolve=>setTimeout(resolve,20));}emitLive(p.steps+liveStep,p.updates,true);send('live-phase',{sessionId,phase:'fall-hold'});await new Promise(resolve=>setTimeout(resolve,1000));send('live-phase',{sessionId,phase:'rollout'});}}},()=>isCpuTraining(key)&&visibleAttempts>=run.trainingGoal.totalAttempts);
    send('live-phase',{sessionId,phase:'optimizer'});
-   const metric=p.update(rollout.rows);appendAttempts(run,rollout,p.steps);sessionSteps+=rollout.rows.length;
+   const metric=p.update(rollout.rows,{allowPartial:isCpuTraining(key)});appendAttempts(run,rollout,p.steps);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
    if(await env.fingerprint()!==rollout.diagnostic.endStateSha256)throw Error('PPO update changed physical state');
    const elapsed=(performance.now()-started)/1000,stepsPerSecond=sessionSteps/elapsed;
-   const record={...metric,liveViewer:liveSampler.diagnostics(),ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(totalUpdates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
+   const record={...metric,liveViewer:liveSampler.diagnostics(),ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:isCpuTraining(key)?(visibleAttempts>initialAttempts?Math.max(0,run.trainingGoal.totalAttempts-visibleAttempts)*elapsed/(visibleAttempts-initialAttempts):null):(totalUpdates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
    run.metrics.push(record);if(isCpuTraining(key)&&run.metrics.length>10000){run.metrics.shift();run.metricsDropped=(run.metricsDropped??0)+1;}run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
    await saveRun(run);send('metric',{metric:record,run:summary(run)});
+   if(isCpuTraining(key)&&visibleAttempts>=run.trainingGoal.totalAttempts)break;
    await yieldTask();
   }
-  if(isCpuTraining(key)&&p.steps>=run.trainingGoal.totalSteps)reason='목표 step 도달';
+  if(isCpuTraining(key)&&visibleAttempts>=run.trainingGoal.totalAttempts)reason='목표 학습 시도 도달';
   emitLive(p.steps,p.updates,true);send('live-phase',{sessionId,phase:'finished'});
   run.liveViewerSessions=[...(run.liveViewerSessions??[]).slice(-99),{sessionId,...liveSampler.diagnostics()}];
   run.status='stopped';run.reason=reason;run.savedAt=Date.now();await saveRun(run);send('done',{run:summary(run)});

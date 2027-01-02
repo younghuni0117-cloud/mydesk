@@ -1,0 +1,19 @@
+{
+  "profile": "cpu-grounded-v9",
+  "first": {
+    "attempts": 1,
+    "steps": 26,
+    "adam": 5,
+    "weightDelta": 0.004991372926991623
+  },
+  "resumed": {
+    "attempts": 2,
+    "steps": 50,
+    "adam": 10
+  },
+  "exactAttemptStop": true,
+  "gaugeMatchesAttempts": true,
+  "axisNumbersOutside": true,
+  "noEndUnitSuffix": true,
+  "pageErrors": []
+}
