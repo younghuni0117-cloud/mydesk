@@ -4,13 +4,13 @@ import * as THREE from './vendor/three-0.160.1.module.js';
 export class MicroduckReplay {
  constructor(container,onFrame=()=>{},{lowPower=false}={}){
   this.container=container;this.onFrame=onFrame;this.frame=0;this.playing=false;this.speed=1;this.az=-.8;this.el=.35;this.radius=.7;
-  this.scene=new THREE.Scene();this.scene.background=new THREE.Color('#edf2f6');
+  this.scene=new THREE.Scene();this.scene.background=new THREE.Color('#dce8e6');
   this.camera=new THREE.PerspectiveCamera(42,1,.005,40);this.camera.up.set(0,0,1);this.target=new THREE.Vector3(0,0,.12);
-  this.renderer=new THREE.WebGLRenderer({antialias:!lowPower,powerPreference:'low-power'});this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,lowPower?1:1.5));
+  this.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'low-power'});this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   this.renderer.domElement.setAttribute('aria-label','선택 체크포인트의 실제 MuJoCo 평가 기록');this.renderer.domElement.style.touchAction='none';container.append(this.renderer.domElement);
   this.scene.add(new THREE.HemisphereLight(0xffffff,0x606570,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(1,-1,2);this.scene.add(sun);
-  const grassCanvas=document.createElement('canvas');grassCanvas.width=128;grassCanvas.height=128;const grassContext=grassCanvas.getContext('2d');grassContext.fillStyle='#638743';grassContext.fillRect(0,0,128,128);let grassSeed=73;for(let i=0;i<3000;i++){grassSeed=(Math.imul(grassSeed,1664525)+1013904223)>>>0;const x=grassSeed%128;grassSeed=(Math.imul(grassSeed,1664525)+1013904223)>>>0;const y=grassSeed%128;grassContext.strokeStyle=['#78984e','#456b35','#8ba65c'][i%3];grassContext.beginPath();grassContext.moveTo(x,y);grassContext.lineTo(x+1,y-3);grassContext.stroke();}this.grassTexture=new THREE.CanvasTexture(grassCanvas);this.grassTexture.wrapS=this.grassTexture.wrapT=THREE.RepeatWrapping;this.grassTexture.repeat.set(200,200);
-  this.floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({map:this.grassTexture,color:0xffffff,roughness:1,side:THREE.DoubleSide}));this.floor.position.z=-.001;this.scene.add(this.floor);this.grid=new THREE.GridHelper(200,400,0x8799aa,0xb8c5d0);this.grid.rotation.x=Math.PI/2;this.grid.position.z=.0001;this.grid.visible=false;this.scene.add(this.grid);this.root=new THREE.Group();this.scene.add(this.root);this.pointers=new Map();
+  this.grassTexture=(()=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const c=canvas.getContext('2d');c.fillStyle='#e1e3d8';c.fillRect(0,0,256,256);let seed=481;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};for(let i=0;i<1600;i++){const x=random()*256,y=random()*256;c.strokeStyle=i%2?'#6e8a4c60':'#edf6c45a';c.lineWidth=.6+random()*.7;c.beginPath();c.moveTo(x,y);c.lineTo(x+(random()-.5)*4,y-1-random()*5);c.stroke();}const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(12,10);texture.anisotropy=Math.min(4,this.renderer.capabilities.getMaxAnisotropy());return texture;})();this.grassTexture.repeat.set(200,200);
+  this.floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({map:this.grassTexture,color:0x819d59,roughness:1,side:THREE.DoubleSide}));this.floor.position.z=-.001;this.scene.add(this.floor);this.grid=new THREE.GridHelper(200,400,0x8799aa,0xb8c5d0);this.grid.rotation.x=Math.PI/2;this.grid.position.z=.0001;this.grid.visible=false;this.scene.add(this.grid);this.root=new THREE.Group();this.scene.add(this.root);this.pointers=new Map();
   const canvas=this.renderer.domElement;
   canvas.addEventListener('pointerdown',event=>{event.preventDefault();canvas.setPointerCapture(event.pointerId);this.pointers.set(event.pointerId,[event.clientX,event.clientY]);});
   canvas.addEventListener('pointermove',event=>{if(!this.pointers.has(event.pointerId))return;event.preventDefault();const old=[...this.pointers.values()],previous=this.pointers.get(event.pointerId);this.pointers.set(event.pointerId,[event.clientX,event.clientY]);const next=[...this.pointers.values()];if(next.length===1){this.az-=(event.clientX-previous[0])/170;this.el=Math.max(.02,Math.min(1.45,this.el+(event.clientY-previous[1])/220));}else if(next.length===2){const dist=a=>Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(dist(next)>1)this.radius=Math.max(.2,Math.min(5,this.radius*dist(old)/dist(next)));}this.cameraPosition();});
@@ -27,13 +27,15 @@ export class MicroduckReplay {
   this.playing=false;this.trace=null;this.live=false;this.clearModel();this.model=model;this.groups=new Map();const meshes=new Map();
   for(const item of model.meshes){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(binary,item.vertex_offset,item.vertex_count*3),3));geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(binary,item.face_offset,item.face_count*3),1));geometry.computeVertexNormals();meshes.set(item.id,geometry);}
   for(const item of model.bodies){const group=new THREE.Group();this.groups.set(item.id,group);this.root.add(group);}
-  for(const geom of model.geoms){let geometry;
+  for(const geom of model.geoms){if(geom.type===0)continue;let geometry;
    if(geom.type===7)geometry=meshes.get(geom.mesh_id);
    else if(geom.type===0)geometry=new THREE.PlaneGeometry(20,20);
    else if(geom.type===2)geometry=new THREE.SphereGeometry(geom.size[0],16,12);
    else if(geom.type===6)geometry=new THREE.BoxGeometry(...geom.size.map(x=>2*x));
    else throw Error('지원하지 않는 공식 visual geom 형식: '+geom.type);
    const rgba=geom.rgba,material=new THREE.MeshStandardMaterial({color:new THREE.Color(rgba[0],rgba[1],rgba[2]),opacity:rgba[3],transparent:rgba[3]<1,roughness:.85,side:geom.type===0?THREE.DoubleSide:THREE.FrontSide});
+   // Photo palette: warm ivory shells, orange trim, golden soles, dark servos.
+   const [r,g,b]=rgba;if(r>.94&&g>.45&&b<.15)material.color.set(g<.6?'#ee651d':'#ffbb09');else if(r>.83&&Math.abs(r-g)<.04&&Math.abs(g-b)<.06)material.color.set('#e9e5d5');else if(r<.38&&g<.4)material.color.set('#242a29');material.roughness=.55;
    const mesh=new THREE.Mesh(geometry,material),q=geom.quaternion_wxyz;mesh.position.fromArray(geom.position);mesh.quaternion.set(q[1],q[2],q[3],q[0]);this.groups.get(geom.body_id).add(mesh);
   }
   this.trunkIndex=model.bodies.findIndex(body=>body.name.endsWith('/trunk_base'));this.renderer.domElement.dataset.modelTriangles=String(model.triangle_count);

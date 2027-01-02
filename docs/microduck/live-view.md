@@ -61,3 +61,9 @@ python scripts/verify-microduck-continuous.py --suite live-layout
 화면 갱신은 requestAnimationFrame(60Hz 화면에서 목표60FPS)을 사용하고 현재 control 상태를
 최대50Hz 전송합니다. 실제 제어 주기20ms는 유지하며 없는 중간 동작을 만들지 않습니다.
 초원은 시각화 재질이며 물리 마찰/평지 설정은 그대로입니다. 좁은 화면에서도 조작은 오른쪽입니다.
+
+화질 보완: 실시간도 antialias와 최대 devicePixelRatio2 사용. 로봇독 grassTexture의
+동일 seed481/256px 텍스처 및 #819d59 바닥색을 사용하고 가리던 흰 terrain 표시를 제외합니다.
+사진을 참고해 표시 재질만 아이보리/오렌지/골드/짙은 회색으로 조정했습니다.
+원본 mesh에 포함되지 않은 사진의 세부 부품이나 질감까지 재현한 것은 아닙니다.
+오른쪽 위 ‘학습 모델 실행’은 선택한 저장 checkpoint로 독립 rollout을 계산하고 자동 재생합니다.
