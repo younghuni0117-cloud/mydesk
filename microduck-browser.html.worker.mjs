@@ -125,6 +125,6 @@ onmessage=async({data})=>{
  if(data.type==='stop'){stop=true;send('progress',{text:'현재 PPO update 완료 후 저장·중단 요청됨'});return;}
  if(busy)return;busy=true;stop=false;liveEnabled=data.liveView!==false;
  try{if(!navigator.locks)throw Error('이 브라우저는 안전한 단일 작업 잠금을 지원하지 않습니다.');
-  await navigator.locks.request('mydesk.microduck.compute.v1',{ifAvailable:true},async lock=>{if(!lock)throw Error('다른 탭에서 Microduck 계산 중입니다. 해당 작업을 중단한 뒤 실행하세요.');if(data.type==='train')await training(data);else if(data.type==='evaluate')await evaluate(data);else throw Error('Unknown worker operation');});
+  await navigator.locks.request('mydesk.microduck.compute.v1',{ifAvailable:true},async lock=>{if(!lock)throw Error('다른 탭에서 Microduck 계산 중입니다. 해당 작업을 중단한 뒤 실행하세요.');if(data.type==='train')await training(data);else if(data.type==='evaluate')await evaluate(data);else if(data.type==='preview'){const e=await engine(TRAINING);try{const visual=await json('model.json');const sampler=new LiveSnapshots({bodyIds:visual.bodies.map(b=>b.id),runId:'preview',sessionId:'preview',seed:1});send('preview',{frame:sampler.capture(e.env,{steps:0,updates:0,force:true})});}finally{e.env.dispose();}}else throw Error('Unknown worker operation');});
  }catch(error){send('error',{text:String(error?.message||error)});}finally{busy=false;send('idle');}
 };
