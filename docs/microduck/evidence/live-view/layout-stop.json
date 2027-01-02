@@ -61,12 +61,12 @@
   "saved": {
     "status": "stopped",
     "reason": "저장 후 중단",
-    "steps": 256,
+    "steps": 768,
     "session": {
-      "sessionId": "e9a45e1b-8704-49c9-88b1-dba624711da6",
-      "frames": 15,
-      "captureWallMs": 2.7999999821186066,
-      "backpressureSkips": 243,
+      "sessionId": "b66ce7dc-af5b-4b00-9c3b-42ee39e70eac",
+      "frames": 155,
+      "captureWallMs": 18.30000001192093,
+      "backpressureSkips": 615,
       "maxRegularHz": 50,
       "scope": "Snapshot copy CPU time only; excludes rendering/transport and NN compute; no frames stored in checkpoint"
     }
