@@ -46,3 +46,23 @@
 .microduck-dashboard .chart-area{border:1px solid #e2e8ea;border-radius:0 0 9px 9px;background:#fff;padding:0 4px 5px}.microduck-dashboard .chart-heading{border:1px solid #e2e8ea;border-bottom:0;border-radius:9px 9px 0 0;background:#fff;padding:7px 7px 2px;margin-bottom:-6px;gap:4px;align-items:center}.microduck-dashboard .chart-heading #chart-policy{display:inline;font-size:10px;color:#849aa6;white-space:nowrap}.microduck-dashboard .chart-heading>div{margin-left:auto;justify-content:flex-end;gap:3px 8px;font-size:10px}.microduck-dashboard .chart-heading .chart-train-label{color:#849aa6}.microduck-dashboard .chart-heading .chart-eval-label{color:#43898b}
 
 .settings-fields label:has(#smooth-motion){flex-direction:row;align-items:center;grid-column:1/-1}.settings-fields #smooth-motion{width:16px;min-height:16px}
+/* Cover screen: robot above controls. Inner screen retains the existing side-by-side grid. */
+@media(max-width:599px){
+ .microduck-dashboard .workspace{height:100dvh;min-height:0}
+ .microduck-dashboard .duck-main{height:calc(100dvh - 36px);min-height:0;padding:5px 8px max(5px,env(safe-area-inset-bottom))}
+ .microduck-dashboard .dashboard-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto;gap:7px;height:100%;min-height:0}
+ .microduck-dashboard .replay-card{grid-column:1;grid-row:1;order:0;min-height:0}
+ .microduck-dashboard .learning-card{grid-column:1;grid-row:2;min-height:0;overflow:visible;gap:6px;padding:8px}
+ .microduck-dashboard .duck-main .duck-viewer{min-height:0;height:100%;border-radius:8px}
+ .microduck-dashboard .dashboard-heading{align-items:center;flex-wrap:nowrap}
+ .microduck-dashboard .stage-caption #status,.microduck-dashboard .stage-caption #training-progress-label{font-size:8px}
+}
+/* A short rotated cover screen can scroll vertically; controls are never clipped. */
+@media(max-width:599px) and (max-height:560px),(max-height:500px) and (min-aspect-ratio:3/2){
+ .microduck-dashboard .workspace{height:auto;min-height:100dvh}
+ .microduck-dashboard .duck-main{height:auto;min-height:calc(100dvh - 36px)}
+ .microduck-dashboard .dashboard-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:220px auto;height:auto;min-height:0}
+ .microduck-dashboard .replay-card{grid-column:1;grid-row:1;min-height:0}
+ .microduck-dashboard .learning-card{grid-column:1;grid-row:2;min-height:0;overflow:visible}
+ .microduck-dashboard .duck-main .duck-viewer{min-height:0;height:100%}
+}
