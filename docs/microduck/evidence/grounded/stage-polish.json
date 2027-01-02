@@ -1,0 +1,189 @@
+{
+  "results": [
+    {
+      "width": 720,
+      "height": 720,
+      "statusBg": "rgba(0, 0, 0, 0)",
+      "labelBg": "rgba(0, 0, 0, 0)",
+      "gaugeBg": "rgba(0, 0, 0, 0)",
+      "gaugeBorder": "rgb(0, 0, 0)",
+      "label": {
+        "x": 400.078125,
+        "y": 683.609375,
+        "right": 474,
+        "bottom": 698
+      },
+      "bar": {
+        "x": 21,
+        "y": 701,
+        "right": 474,
+        "bottom": 706
+      },
+      "gear": {
+        "x": 670.53125,
+        "y": 14,
+        "right": 701,
+        "bottom": 41
+      },
+      "header": {
+        "x": 504,
+        "y": 14,
+        "right": 701,
+        "bottom": 41
+      },
+      "mode": {
+        "x": 551.609375,
+        "y": 47,
+        "right": 701,
+        "bottom": 76
+      },
+      "modeLabel": {
+        "x": 504,
+        "y": 47,
+        "right": 701,
+        "bottom": 76
+      },
+      "scrollWidth": 720,
+      "scrollHeight": 720
+    },
+    {
+      "width": 840,
+      "height": 540,
+      "statusBg": "rgba(0, 0, 0, 0)",
+      "labelBg": "rgba(0, 0, 0, 0)",
+      "gaugeBg": "rgba(0, 0, 0, 0)",
+      "gaugeBorder": "rgb(0, 0, 0)",
+      "label": {
+        "x": 497.28125,
+        "y": 503.609375,
+        "right": 571.203125,
+        "bottom": 518
+      },
+      "bar": {
+        "x": 21,
+        "y": 521,
+        "right": 571.203125,
+        "bottom": 526
+      },
+      "gear": {
+        "x": 790.53125,
+        "y": 14,
+        "right": 821,
+        "bottom": 41
+      },
+      "header": {
+        "x": 601.203125,
+        "y": 14,
+        "right": 821,
+        "bottom": 41
+      },
+      "mode": {
+        "x": 648.8125,
+        "y": 47,
+        "right": 821,
+        "bottom": 76
+      },
+      "modeLabel": {
+        "x": 601.203125,
+        "y": 47,
+        "right": 821,
+        "bottom": 76
+      },
+      "scrollWidth": 840,
+      "scrollHeight": 540
+    },
+    {
+      "width": 768,
+      "height": 600,
+      "statusBg": "rgba(0, 0, 0, 0)",
+      "labelBg": "rgba(0, 0, 0, 0)",
+      "gaugeBg": "rgba(0, 0, 0, 0)",
+      "gaugeBorder": "rgb(0, 0, 0)",
+      "label": {
+        "x": 446.171875,
+        "y": 563.609375,
+        "right": 520.09375,
+        "bottom": 578
+      },
+      "bar": {
+        "x": 21,
+        "y": 581,
+        "right": 520.09375,
+        "bottom": 586
+      },
+      "gear": {
+        "x": 718.53125,
+        "y": 14,
+        "right": 749,
+        "bottom": 41
+      },
+      "header": {
+        "x": 550.09375,
+        "y": 14,
+        "right": 749,
+        "bottom": 41
+      },
+      "mode": {
+        "x": 597.703125,
+        "y": 47,
+        "right": 749,
+        "bottom": 76
+      },
+      "modeLabel": {
+        "x": 550.09375,
+        "y": 47,
+        "right": 749,
+        "bottom": 76
+      },
+      "scrollWidth": 768,
+      "scrollHeight": 600
+    },
+    {
+      "width": 720,
+      "height": 960,
+      "statusBg": "rgba(0, 0, 0, 0)",
+      "labelBg": "rgba(0, 0, 0, 0)",
+      "gaugeBg": "rgba(0, 0, 0, 0)",
+      "gaugeBorder": "rgb(0, 0, 0)",
+      "label": {
+        "x": 400.078125,
+        "y": 923.609375,
+        "right": 474,
+        "bottom": 938
+      },
+      "bar": {
+        "x": 21,
+        "y": 941,
+        "right": 474,
+        "bottom": 946
+      },
+      "gear": {
+        "x": 670.53125,
+        "y": 14,
+        "right": 701,
+        "bottom": 41
+      },
+      "header": {
+        "x": 504,
+        "y": 14,
+        "right": 701,
+        "bottom": 41
+      },
+      "mode": {
+        "x": 551.609375,
+        "y": 47,
+        "right": 701,
+        "bottom": 76
+      },
+      "modeLabel": {
+        "x": 504,
+        "y": 47,
+        "right": 701,
+        "bottom": 76
+      },
+      "scrollWidth": 720,
+      "scrollHeight": 960
+    }
+  ],
+  "pageErrors": []
+}
