@@ -74,7 +74,7 @@ async function training(message){
    if(stop){reason='저장 후 중단';break;}
    if(performance.now()-started>=timeLimit*1000){reason=key===TRAINING?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
    let liveStep=0;send('live-phase',{sessionId,phase:'rollout'});
-   const rollout=await collector.collect(rolloutSteps,yieldTask,()=>{liveStep++;emitLive(p.steps+liveStep,p.updates);});
+   const rollout=await collector.collect(rolloutSteps,yieldTask,async transition=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.terminated||transition.truncated)await new Promise(resolve=>setTimeout(resolve,180));}});
    send('live-phase',{sessionId,phase:'optimizer'});
    const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.

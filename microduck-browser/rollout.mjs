@@ -8,7 +8,7 @@ export class RolloutCollector{
   const start=await env.fingerprint(),startTime=env.data.time,startResets=env.resetCount,rows=[],endings=[];
   for(let i=0;i<length;i++){
    const sample=p.action(env.observation()),transition=env.step(sample.action);
-   observer?.(transition,env);
+   if(observer)await observer(transition,env);
    // Must precede reset: a timeout uses this terminal state's value, not the new episode's value.
    rows.push({...sample,...transition,nextValue:p.value(env.observation())});
    this.episodeReward+=transition.reward;this.episodeSteps++;
