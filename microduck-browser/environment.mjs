@@ -12,6 +12,8 @@ export function createEnvironment(mj,ref,bytes){
  for(const scale of Object.values(c.observation_scales))if(scale!==null&&scale!==1)throw Error('Unsupported observation scaling');
  const vfs=new mj.MjVFS();let model,data;
  try{mj.FS.writeFile('/browser-model.mjb',new Uint8Array(bytes),{canOwn:true});model=mj.MjModel.from_binary_path('/browser-model.mjb',vfs);mj.FS.unlink('/browser-model.mjb');data=new mj.MjData(model);}catch(error){data?.delete();model?.delete();throw error;}finally{vfs.delete();}
+ // Dedicated floor-only collision channel; preserve original robot self-collision bits.
+ if(c.ground_contact){const g=c.ground_contact,bit=g.bit;for(let i=0;i<model.ngeom;i++){if(model.geom_type[i]===0){model.geom_contype[i]|=bit;model.geom_conaffinity[i]|=bit;model.geom_margin[i]=g.ground_margin;model.geom_solref[i*2]=g.ground_solref[0];model.geom_solref[i*2+1]=g.ground_solref[1];}else{model.geom_conaffinity[i]|=bit;}const body=model.geom_bodyid[i];model.body_contype[body]|=model.geom_contype[i];model.body_conaffinity[body]|=model.geom_conaffinity[i];}}
  if(c.extra_rewards){const p=c.extra_rewards,s=p.angular_momentum_sensor;if(p.trunk_body_id<0||p.trunk_body_id>=model.nbody||model.sensor_dim[s.id]!==3||model.sensor_adr[s.id]!==s.address){data.delete();model.delete();throw Error('Reward sensor/body mapping mismatch');}}
  const contact=c.contact_rewards,clock=contact?new ContactClock():null,hp=c.height_rewards,heightEngine=hp?new HeightRewards(hp):null;let heightCache=null;
  if(contact)for(const s of [...contact.found,...contact.force,contact.self_found])if(model.sensor_dim[s.id]!==s.dimension||model.sensor_adr[s.id]!==s.address){data.delete();model.delete();throw Error('Contact sensor mapping mismatch');}

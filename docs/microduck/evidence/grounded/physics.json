@@ -1,0 +1,74 @@
+[
+  {
+    "key": "cpu-training-v8",
+    "axis": "home",
+    "finalMin": -0.2520002885099391,
+    "minAfterSettling": -0.2739017542882881,
+    "minAllSamples": -0.2739017542882881,
+    "maxContacts": 6,
+    "masks": {
+      "body_contype": true,
+      "body_conaffinity": true
+    }
+  },
+  {
+    "key": "cpu-training-v8",
+    "axis": "side",
+    "finalMin": -0.2644905474373204,
+    "minAfterSettling": -0.26454900671293696,
+    "minAllSamples": -0.2745040353381572,
+    "maxContacts": 5,
+    "masks": {
+      "body_contype": true,
+      "body_conaffinity": true
+    }
+  },
+  {
+    "key": "cpu-training-v8",
+    "axis": "front",
+    "finalMin": -0.26447929967025313,
+    "minAfterSettling": -0.264594798738377,
+    "minAllSamples": -0.2700285399321099,
+    "maxContacts": 6,
+    "masks": {
+      "body_contype": true,
+      "body_conaffinity": true
+    }
+  },
+  {
+    "key": "cpu-grounded-v9",
+    "axis": "home",
+    "finalMin": 0.0014297149412550655,
+    "minAfterSettling": 0.0014297149412550655,
+    "minAllSamples": 0.001097408441573508,
+    "maxContacts": 31,
+    "masks": {
+      "body_contype": true,
+      "body_conaffinity": true
+    }
+  },
+  {
+    "key": "cpu-grounded-v9",
+    "axis": "side",
+    "finalMin": 0.0017645577320047207,
+    "minAfterSettling": 0.0017620158410065895,
+    "minAllSamples": 0.0017031476557796896,
+    "maxContacts": 12,
+    "masks": {
+      "body_contype": true,
+      "body_conaffinity": true
+    }
+  },
+  {
+    "key": "cpu-grounded-v9",
+    "axis": "front",
+    "finalMin": 0.001714899064541399,
+    "minAfterSettling": 0.0017130380610269197,
+    "minAllSamples": 0.0012726032639470697,
+    "maxContacts": 19,
+    "masks": {
+      "body_contype": true,
+      "body_conaffinity": true
+    }
+  }
+]

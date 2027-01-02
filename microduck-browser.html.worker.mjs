@@ -4,7 +4,7 @@ import {json,unpack} from './microduck-browser/assets.mjs';
 import {createEnvironment} from './microduck-browser/environment.mjs';
 import {BrowserPPO,checkpointHash} from './microduck-browser/ppo.mjs';
 import {getRun,saveRun} from './microduck-browser/storage.mjs';
-import {AUDIT,EXPLORATION,TRAINING,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
+import {AUDIT,EXPLORATION,TRAINING,GROUNDED,isCpuTraining,DEFAULT_PROFILE,PROFILE_KEYS,profileKeyForRun,resolveProfile,copyWarmStart} from './microduck-browser/profiles.mjs';
 import {RolloutCollector} from './microduck-browser/rollout.mjs';
 import {CPU_TRAINING,trainingGoal,remainingUpdates} from './microduck-browser/training-plan.mjs';
 import {LiveSnapshots} from './microduck-browser/live-snapshots.mjs';
@@ -14,8 +14,8 @@ const send=(type,payload={})=>postMessage({type,...payload});
 const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
 function validate(config){
  const profileKey=config?.profileKey??DEFAULT_PROFILE;if(!PROFILE_KEYS.includes(profileKey))throw Error('Invalid training profile');
- for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,profileKey===TRAINING?3600:600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
- const cpu=profileKey===TRAINING,rolloutSteps=cpu?256:(config.rolloutSteps??24),initialStd=cpu?1:(config.initialStd??.1);if(!cpu&&(![24,48,96].includes(rolloutSteps)||![.05,.1,.2].includes(initialStd)))throw Error('Invalid exploration/rollout configuration');
+ for(const[key,min,max]of [['updates',1,1000],['seed',0,2147483647],['maxSeconds',10,isCpuTraining(profileKey)?3600:600]])if(!Number.isInteger(config?.[key])||config[key]<min||config[key]>max)throw Error('Invalid training configuration');
+ const cpu=isCpuTraining(profileKey),rolloutSteps=cpu?256:(config.rolloutSteps??24),initialStd=cpu?1:(config.initialStd??.1);if(!cpu&&(![24,48,96].includes(rolloutSteps)||![.05,.1,.2].includes(initialStd)))throw Error('Invalid exploration/rollout configuration');
  const learningRate=config.learningRate??(cpu?.001:[AUDIT,EXPLORATION].includes(profileKey)?.0001:.001);if(!Number.isFinite(learningRate)||learningRate<.000001||learningRate>.01)throw Error('Invalid learning rate');
  return{rolloutSteps,initialStd,learningRate,updates:config.updates,seed:config.seed,maxSeconds:config.maxSeconds,profileKey,...(cpu?{totalSteps:trainingGoal(config.totalSteps??CPU_TRAINING.totalSteps)}:{})};
 }
@@ -42,25 +42,25 @@ async function training(message){
   const source=warm?await getRun(message.sourceId):null;
   if(warm&&!source)throw Error('Warm start 원본 작업 없음');
   const key=loaded?profileKeyForRun(loaded):config.profileKey;
-  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(!(key===TRAINING?[256]:[24,48,96]).includes(rolloutSteps))throw Error('Invalid saved rollout');if(![EXPLORATION,TRAINING].includes(key)&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
+  const rolloutSteps=loaded?(loaded.config.rolloutSteps??24):config.rolloutSteps;if(!(isCpuTraining(key)?[256]:[24,48,96]).includes(rolloutSteps))throw Error('Invalid saved rollout');if(![EXPLORATION,TRAINING,GROUNDED].includes(key)&&(rolloutSteps!==24||(!loaded&&config.initialStd!==.1)))throw Error('v1~v6는 rollout24/초기std0.1 고정입니다. 실험 설정은 v7을 사용하세요.');
   const e=await engine(key);env=e.env;
   if(loaded&&await checkpointHash(loaded.checkpoint)!==loaded.sha256)throw Error('Saved checkpoint hash mismatch');
   const p=learner(e.ref,e.identity,loaded?.config.seed??config.seed,loaded?.checkpoint);
-  if(!loaded){p.settings.lr=config.learningRate;if(key===TRAINING){p.settings.epochs=5;p.settings.minibatch=64;}if(!warm)p.logStd.fill(Math.log(config.initialStd));}if(key===TRAINING&&(p.settings.minibatch!==64||p.settings.epochs!==5))throw Error('CPU checkpoint settings mismatch');if(rolloutSteps%p.settings.minibatch)throw Error('Rollout/minibatch mismatch');
+  if(!loaded){p.settings.lr=config.learningRate;if(isCpuTraining(key)){p.settings.epochs=5;p.settings.minibatch=64;}if(!warm)p.logStd.fill(Math.log(config.initialStd));}if(isCpuTraining(key)&&(p.settings.minibatch!==64||p.settings.epochs!==5))throw Error('CPU checkpoint settings mismatch');if(rolloutSteps%p.settings.minibatch)throw Error('Rollout/minibatch mismatch');
   let lineage=null;
   if(warm){
    if(await checkpointHash(source.checkpoint)!==source.sha256)throw Error('Warm start 원본 hash 불일치');
    const original=await resolveProfile(e.baseRef,e.metadata,profileKeyForRun(source),e.rewards,e.contacts,e.heights,e.base);
    const previous=learner(original.ref,original.identity,source.config.seed,source.checkpoint);
-   const copyCritic=JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms);
+   const copyCritic=JSON.stringify(original.ref.smoke_contract.reward_terms)===JSON.stringify(e.ref.smoke_contract.reward_terms)&&JSON.stringify(original.ref.smoke_contract.ground_contact)===JSON.stringify(e.ref.smoke_contract.ground_contact);
    copyWarmStart(previous,p,{copyCritic});
    lineage={mode:copyCritic?'weights-and-normalizer-only':'actor-and-normalizer-only',copiedCritic:copyCritic,sourceRunId:source.id,sourceSha256:source.sha256,sourceProfile:original.key,targetProfile:key,initialStdMode:'copied-source-log-std',optimizerReset:true,countersReset:true,newSeed:config.seed};
   }
   const run=loaded??{schema:'microduck-browser-run-v1',id:crypto.randomUUID(),createdAt:Date.now(),config:{...config,profileKey:key},profile:e.ref.smoke_contract,metrics:[],evaluations:[],initial:p.snapshot(),checkpoint:p.snapshot(),lineage};
   run.profileKey=key;
-  if(key===TRAINING&&!loaded)run.trainingGoal={totalSteps:config.totalSteps};
-  const totalUpdates=key===TRAINING?remainingUpdates(run.trainingGoal?.totalSteps,p.steps,rolloutSteps):config.updates;
-  const timeLimit=key===TRAINING?config.maxSeconds:Math.min(config.maxSeconds,600);
+  if(isCpuTraining(key)&&!loaded)run.trainingGoal={totalSteps:config.totalSteps};
+  const totalUpdates=isCpuTraining(key)?remainingUpdates(run.trainingGoal?.totalSteps,p.steps,rolloutSteps):config.updates;
+  const timeLimit=isCpuTraining(key)?config.maxSeconds:Math.min(config.maxSeconds,600);
   const sessionId=crypto.randomUUID();
   const visual=await json('model.json');liveSampler=new LiveSnapshots({bodyIds:visual.bodies.map(x=>x.id),runId:run.id,sessionId,seed:run.config.seed,enabled:liveEnabled});
   function emitLive(steps,updates,force=false){try{const frame=liveSampler.capture(env,{steps,updates,force});if(frame)send('live-frame',{frame});}catch(error){liveSampler.setEnabled(false);send('live-error',{text:String(error.message)});}}
@@ -72,20 +72,20 @@ async function training(message){
   const collector=new RolloutCollector(env,p,{resetAtRollout:e.resetAtRollout});
   for(let update=0;update<totalUpdates;update++){
    if(stop){reason='저장 후 중단';break;}
-   if(performance.now()-started>=timeLimit*1000){reason=key===TRAINING?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
+   if(performance.now()-started>=timeLimit*1000){reason=isCpuTraining(key)?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
    let liveStep=0;send('live-phase',{sessionId,phase:'rollout'});
-   const rollout=await collector.collect(rolloutSteps,yieldTask,async transition=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.terminated||transition.truncated)await new Promise(resolve=>setTimeout(resolve,180));}});
+   const rollout=await collector.collect(rolloutSteps,yieldTask,async transition=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.reason==='fell_over'){send('live-phase',{sessionId,phase:'fall-hold'});await new Promise(resolve=>setTimeout(resolve,3000));send('live-phase',{sessionId,phase:'rollout'});}}});
    send('live-phase',{sessionId,phase:'optimizer'});
    const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
    if(await env.fingerprint()!==rollout.diagnostic.endStateSha256)throw Error('PPO update changed physical state');
    const elapsed=(performance.now()-started)/1000,stepsPerSecond=sessionSteps/elapsed;
    const record={...metric,liveViewer:liveSampler.diagnostics(),ratioDiagnostics:{...p.ratioDiagnostics},time:Date.now(),sessionId,profileKey:key,episodeStatisticsScope:'current worker session; incomplete interrupted episodes excluded',elapsedSeconds:elapsed,stepsPerSecond,etaSeconds:(totalUpdates-update-1)*rolloutSteps/stepsPerSecond,meanRolloutReward:rollout.rows.reduce((s,r)=>s+r.reward,0)/rollout.rows.length,...rollout.statistics,continuity:rollout.diagnostic};
-   run.metrics.push(record);if(key===TRAINING&&run.metrics.length>10000){run.metrics.shift();run.metricsDropped=(run.metricsDropped??0)+1;}run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
+   run.metrics.push(record);if(isCpuTraining(key)&&run.metrics.length>10000){run.metrics.shift();run.metricsDropped=(run.metricsDropped??0)+1;}run.checkpoint=p.snapshot();run.sha256=await checkpointHash(run.checkpoint);run.savedAt=Date.now();
    await saveRun(run);send('metric',{metric:record,run:summary(run)});
    await yieldTask();
   }
-  if(key===TRAINING&&p.steps>=run.trainingGoal.totalSteps)reason='목표 step 도달';
+  if(isCpuTraining(key)&&p.steps>=run.trainingGoal.totalSteps)reason='목표 step 도달';
   emitLive(p.steps,p.updates,true);send('live-phase',{sessionId,phase:'finished'});
   run.liveViewerSessions=[...(run.liveViewerSessions??[]).slice(-99),{sessionId,...liveSampler.diagnostics()}];
   run.status='stopped';run.reason=reason;run.savedAt=Date.now();await saveRun(run);send('done',{run:summary(run)});
@@ -125,6 +125,6 @@ onmessage=async({data})=>{
  if(data.type==='stop'){stop=true;send('progress',{text:'현재 PPO update 완료 후 저장·중단 요청됨'});return;}
  if(busy)return;busy=true;stop=false;liveEnabled=data.liveView!==false;
  try{if(!navigator.locks)throw Error('이 브라우저는 안전한 단일 작업 잠금을 지원하지 않습니다.');
-  await navigator.locks.request('mydesk.microduck.compute.v1',{ifAvailable:true},async lock=>{if(!lock)throw Error('다른 탭에서 Microduck 계산 중입니다. 해당 작업을 중단한 뒤 실행하세요.');if(data.type==='train')await training(data);else if(data.type==='evaluate')await evaluate(data);else if(data.type==='preview'){const e=await engine(TRAINING);try{const visual=await json('model.json');const sampler=new LiveSnapshots({bodyIds:visual.bodies.map(b=>b.id),runId:'preview',sessionId:'preview',seed:1});send('preview',{frame:sampler.capture(e.env,{steps:0,updates:0,force:true})});}finally{e.env.dispose();}}else throw Error('Unknown worker operation');});
+  await navigator.locks.request('mydesk.microduck.compute.v1',{ifAvailable:true},async lock=>{if(!lock)throw Error('다른 탭에서 Microduck 계산 중입니다. 해당 작업을 중단한 뒤 실행하세요.');if(data.type==='train')await training(data);else if(data.type==='evaluate')await evaluate(data);else if(data.type==='preview'){const e=await engine(GROUNDED);try{const visual=await json('model.json');const sampler=new LiveSnapshots({bodyIds:visual.bodies.map(b=>b.id),runId:'preview',sessionId:'preview',seed:1});send('preview',{frame:sampler.capture(e.env,{steps:0,updates:0,force:true})});}finally{e.env.dispose();}}else throw Error('Unknown worker operation');});
  }catch(error){send('error',{text:String(error?.message||error)});}finally{busy=false;send('idle');}
 };

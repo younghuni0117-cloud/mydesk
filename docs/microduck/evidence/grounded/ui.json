@@ -1,0 +1,11 @@
+{
+  "device": "Linux Chromium; not Fold8",
+  "profile": "cpu-grounded-v9",
+  "holdWallMs": 14187,
+  "actualPpoDelta": 0.017118492126917483,
+  "firstSteps": 256,
+  "resumedSteps": 512,
+  "initialAdam": 20,
+  "resumedAdam": 40,
+  "errors": []
+}

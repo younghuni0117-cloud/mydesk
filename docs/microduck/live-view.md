@@ -80,3 +80,6 @@ python scripts/verify-microduck-continuous.py --suite live-layout
 몸체 geometry는 자기 충돌 전용이므로 낙상 때 지면을 통과할 수 있습니다. 모든 몸체의 지면
 충돌을 보장하려면 별도 환경 버전 및 기존 checkpoint의 재평가가 필요하며 이번 UI 수정으로
 해결됐다고 주장하지 않습니다.
+
+현재 전신 지면 충돌 수정은 별도 v9 환경으로 적용했습니다. 위 과거의 미해결 안내 대신
+[현재 충돌 환경·기존 가중치 이전·낙상3초 유지 설명](grounded-contact.md)을 참고하세요.
