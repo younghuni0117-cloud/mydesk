@@ -1,7 +1,12 @@
 {
+  "tail": {
+    "frames": 4,
+    "distinct": 4,
+    "simSeconds": 1.43999999999998
+  },
   "device": "Linux Chromium; not Fold8",
   "profile": "cpu-grounded-v9",
-  "holdWallMs": 14187,
+  "holdWallMs": 5663.399999991059,
   "actualPpoDelta": 0.017118492126917483,
   "firstSteps": 256,
   "resumedSteps": 512,

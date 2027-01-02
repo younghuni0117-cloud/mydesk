@@ -74,7 +74,7 @@ async function training(message){
    if(stop){reason='저장 후 중단';break;}
    if(performance.now()-started>=timeLimit*1000){reason=isCpuTraining(key)?'세션 시간 한도 · 저장 후 이어서 학습':'시간 한도';break;}
    let liveStep=0;send('live-phase',{sessionId,phase:'rollout'});
-   const rollout=await collector.collect(rolloutSteps,yieldTask,async transition=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.reason==='fell_over'){send('live-phase',{sessionId,phase:'fall-hold'});await new Promise(resolve=>setTimeout(resolve,3000));send('live-phase',{sessionId,phase:'rollout'});}}});
+   const rollout=await collector.collect(rolloutSteps,yieldTask,async (transition,observedEnv,lastAction)=>{liveStep++;if(liveEnabled){const at=performance.now();emitLive(p.steps+liveStep,p.updates,Boolean(transition.terminated||transition.truncated));await new Promise(resolve=>setTimeout(resolve,Math.max(0,20-(performance.now()-at))));if(transition.reason==='fell_over'){send('live-phase',{sessionId,phase:'fall-observe'});emitLive(p.steps+liveStep,p.updates,true);for(let tail=0;tail<Math.ceil(1.5/env.dt)&&liveEnabled&&!stop;tail++){env.step(lastAction);emitLive(p.steps+liveStep,p.updates);await new Promise(resolve=>setTimeout(resolve,20));}emitLive(p.steps+liveStep,p.updates,true);send('live-phase',{sessionId,phase:'fall-hold'});await new Promise(resolve=>setTimeout(resolve,3000));send('live-phase',{sessionId,phase:'rollout'});}}});
    send('live-phase',{sessionId,phase:'optimizer'});
    const metric=p.update(rollout.rows);sessionSteps+=rollout.rows.length;
    // PPO/serialization must not move physics or clear actuator/observation history.
@@ -100,7 +100,7 @@ async function evaluate(message){let env;try{
  const p=learner(e.ref,e.identity,run.config.seed,run[checkpoint]),before=await checkpointHash(p.snapshot());
  const model=await json('model.json'),ids=model.bodies.map(x=>x.id),frames=[],times=[],started=performance.now();
  const horizon=Math.min(requested,e.ref.smoke_contract.episode_seconds),continuous=e.key!=='legacy-smoke-v1';
- const x0=env.data.qpos[0],y0=env.data.qpos[1];let lastX=x0,lastY=y0,pathLength=0,reward=0,error=0,fallen=false,count=0,reason='evaluation_horizon';
+ const x0=env.data.qpos[0],y0=env.data.qpos[1];let terminalAction=null;let lastX=x0,lastY=y0,pathLength=0,reward=0,error=0,fallen=false,count=0,reason='evaluation_horizon';
  function frame(){const row=[];for(const id of ids)row.push(...env.data.xpos.slice(id*3,id*3+3),...env.data.xquat.slice(id*4,id*4+4));frames.push(...row);times.push(env.data.time);}
  const rewardTermTotals={},locomotion=new LocomotionAudit({dt:env.dt,targetSpeed:e.ref.smoke_contract.target_speed,initialPosition:[x0,y0]});
  frame();
@@ -111,12 +111,13 @@ async function evaluate(message){let env;try{
   e.mj.mj_kinematics(env.model,env.data);frame();
   pathLength+=Math.hypot(env.data.qpos[0]-lastX,env.data.qpos[1]-lastY);lastX=env.data.qpos[0];lastY=env.data.qpos[1];
   count++;reward+=transition.reward;for(const[name,value]of Object.entries(transition.weightedRewardTerms))rewardTermTotals[name]=(rewardTermTotals[name]??0)+value;error+=Math.abs((continuous?transition.bodyForwardVelocity:env.data.qvel[0])-e.ref.smoke_contract.target_speed);fallen=transition.terminated;
-  if(transition.terminated||transition.truncated){reason=transition.reason;break;}
+  if(transition.terminated||transition.truncated){reason=transition.reason;if(reason==='fell_over')terminalAction=action;break;}
   if(i%4===3)await yieldTask();
  }
  const duration=count*env.dt,distance=Math.hypot(env.data.qpos[0]-x0,env.data.qpos[1]-y0);
+ const postFall={seconds:0,control:'last commanded action held',scope:'Actual MuJoCo settling after termination; excluded from evaluation metrics and PPO'};if(terminalAction){for(let tail=0;tail<Math.ceil(1.5/env.dt)&&!stop;tail++){env.step(terminalAction);e.mj.mj_kinematics(env.model,env.data);frame();postFall.seconds+=env.dt;if(tail%4===3)await yieldTask();}}
  if(await checkpointHash(p.snapshot())!==before)throw Error('Evaluation mutated policy/normalizer');
- const result={id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,locomotionAudit:locomotion.summary(),fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
+ const result={postFall,id:crypto.randomUUID(),checkpoint,profileKey:e.key,sha256:before,createdAt:Date.now(),duration,requestedDuration:requested,horizon,distance,pathLength,meanSpeed:(continuous?pathLength:distance)/duration,meanForwardTrackingError:error/count,trackingFrame:continuous?'body':'world',metricVersion:continuous?'body-forward-v2':'world-forward-v1',terminationReason:reason,reward,rewardTermTotals,locomotionAudit:locomotion.summary(),fallen,frozenPolicyVerified:true,wallSeconds:(performance.now()-started)/1000,scope:'Canonical deterministic reset; frozen policy/normalizer; one initial condition; not walking success',poses:new Float32Array(frames),trace:{metric_end_time:duration,post_fall_seconds:postFall.seconds,format:'mujoco-body-poses-v1',checkpoint:`${run.id}/${checkpoint}`,seed:run.config.seed,seed_scope:'policy initialization/action RNG; deterministic canonical environment reset',body_ids:ids,frame_count:times.length,pose_stride:ids.length*7,times}};
  run.evaluations.push(result);run.savedAt=Date.now();await saveRun(run);send('evaluation',{result});
  }finally{env?.dispose();}}
 onmessage=async({data})=>{

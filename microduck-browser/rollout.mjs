@@ -8,9 +8,10 @@ export class RolloutCollector{
   const start=await env.fingerprint(),startTime=env.data.time,startResets=env.resetCount,rows=[],endings=[];
   for(let i=0;i<length;i++){
    const sample=p.action(env.observation()),transition=env.step(sample.action);
-   if(observer)await observer(transition,env);
    // Must precede reset: a timeout uses this terminal state's value, not the new episode's value.
    rows.push({...sample,...transition,nextValue:p.value(env.observation())});
+   // Observer may inspect terminal settling only after the training row is frozen; reset follows.
+   if(observer)await observer(transition,env,sample.action);
    this.episodeReward+=transition.reward;this.episodeSteps++;
    for(const[name,value]of Object.entries(transition.weightedRewardTerms??{})){termSums[name]=(termSums[name]??0)+value;this.episodeTerms[name]=(this.episodeTerms[name]??0)+value;}
    for(const[name,value]of Object.entries(transition.rawRewardTerms??{}))rawTermSums[name]=(rawTermSums[name]??0)+value;
